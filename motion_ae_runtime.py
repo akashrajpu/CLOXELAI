@@ -430,9 +430,23 @@ def draw_giant_bg_text(canvas: Image.Image, text: str, y_center: int, accent: Tu
     clean_t = str(text).strip().upper()[:18]
     # Scale slam settle in first 0.35s
     slam = spring_overshoot(t, settle_time=0.35)
-    f_size = int(min(w * 0.24, max(64, (w * 0.92) / max(3, len(clean_t) * 0.56))) * (0.85 + 0.15 * min(1.0, slam)))
-    fnt = load_font(f_size, "condensed", is_hindi=has_devanagari(clean_t))
+    anim_scale = 0.85 + 0.15 * min(1.0, slam)
+    is_hi = has_devanagari(clean_t)
     d = ImageDraw.Draw(canvas, "RGBA")
+
+    # Start with bold size and strictly shrink to fit actual measured bounding box inside 88% canvas width
+    base_fs = int(min(h * 0.36, w * 0.24) * anim_scale)
+    f_size = max(28, base_fs)
+    fnt = load_font(f_size, "condensed", is_hindi=is_hi)
+    bb = d.textbbox((0, 0), clean_t, font=fnt)
+    tw, th = max(1, bb[2] - bb[0]), max(1, bb[3] - bb[1])
+    max_allowed_w = int(w * 0.88)
+    max_allowed_h = int(h * 0.45)
+    if tw > max_allowed_w or th > max_allowed_h:
+        ratio = min(max_allowed_w / float(tw), max_allowed_h / float(th))
+        f_size = max(24, int(f_size * ratio * 0.96))
+        fnt = load_font(f_size, "condensed", is_hindi=is_hi)
+
     alpha = int(52 * min(1.0, t / 0.22)) if is_dark else int(38 * min(1.0, t / 0.22))
     col = (*accent, alpha) if is_dark else (30, 30, 35, alpha)
     d.text((w // 2 + 4, y_center + 6), clean_t, font=fnt, fill=(0, 0, 0, int(alpha * 0.7)), anchor="mm")
@@ -446,35 +460,50 @@ def draw_highlighter_headline(canvas: Image.Image, headline: str, kicker: str, h
     d = ImageDraw.Draw(canvas, "RGBA")
     reveal = ease_out_cubic(min(1.0, t / 0.45))
 
-    pad_x = int(w * 0.06)
+    pad_x = int(w * 0.055)
     top_y = int(h * 0.065)
+    max_zone_w = int(w * 0.70)  # Reserve right side for year badge & right margin
 
     # Kicker pill at top
     if kicker:
-        kf = load_font(max(16, int(w * 0.024)), "bold", is_hindi=has_devanagari(kicker))
+        kf_size = max(15, int(min(w, h * 1.4) * 0.024))
         k_txt = str(kicker).upper()[:42]
+        kf = load_font(kf_size, "bold", is_hindi=has_devanagari(k_txt))
         kb = d.textbbox((0, 0), k_txt, font=kf)
+        if (kb[2] - kb[0] + 24) > max_zone_w:
+            kf_size = max(12, int(kf_size * (max_zone_w / max(1, kb[2] - kb[0] + 24))))
+            kf = load_font(kf_size, "bold", is_hindi=has_devanagari(k_txt))
+            kb = d.textbbox((0, 0), k_txt, font=kf)
         kw = kb[2] - kb[0] + 24
         kh = kb[3] - kb[1] + 14
-        kx = int(pad_x - 30 * (1.0 - reveal))
+        kx = max(int(w * 0.03), int(pad_x - 30 * (1.0 - reveal)))
+        kx = min(kx, w - kw - int(w * 0.03))
         bg_pill = (12, 18, 32, int(205 * reveal)) if is_dark else (28, 26, 24, int(225 * reveal))
         d.rounded_rectangle((kx, top_y, kx + kw, top_y + kh), radius=8, fill=bg_pill, outline=(*accent, int(220 * reveal)), width=2)
-        d.text((kx + 12, top_y + 7), k_txt, font=kf, fill=(255, 255, 255, int(245 * reveal)))
+        d.text((kx + kw // 2, top_y + kh // 2), k_txt, font=kf, fill=(255, 255, 255, int(245 * reveal)), anchor="mm")
 
     # Headline + animated fluorescent highlighter sweep
     if headline:
-        hf = load_font(max(24, int(w * 0.044)), "bold", is_hindi=has_devanagari(headline))
+        hf_size = max(22, int(min(w, h * 1.4) * 0.042))
         h_txt = str(headline).strip()[:44]
-        hy = top_y + int(h * 0.048)
-        hx = int(pad_x - 40 * (1.0 - reveal))
+        hf = load_font(hf_size, "bold", is_hindi=has_devanagari(h_txt))
+        hb0 = d.textbbox((0, 0), h_txt, font=hf)
+        if (hb0[2] - hb0[0] + 28) > max_zone_w:
+            hf_size = max(16, int(hf_size * (max_zone_w / max(1, hb0[2] - hb0[0] + 28))))
+            hf = load_font(hf_size, "bold", is_hindi=has_devanagari(h_txt))
+            hb0 = d.textbbox((0, 0), h_txt, font=hf)
+        hw = hb0[2] - hb0[0]
+        hy = top_y + int(h * 0.052)
+        hx = max(int(w * 0.03), int(pad_x - 40 * (1.0 - reveal)))
+        hx = min(hx, max(int(w * 0.03), w - hw - int(w * 0.04)))
         hb = d.textbbox((hx, hy), h_txt, font=hf)
 
-        # Animated yellow/accent highlighter sweep under highlight_word or full headline
+        # Animated yellow/accent highlighter sweep under headline
         sweep = ease_out_cubic(max(0.0, min(1.0, (t - 0.18) / 0.55)))
         if sweep > 0.02:
             bar_w = int((hb[2] - hb[0] + 24) * sweep)
             bar_col = (255, 224, 30, 215) if not is_dark else (*accent, 130)
-            d.rounded_rectangle((hb[0] - 10, hb[1], hb[0] - 10 + bar_w, hb[3] + 8), radius=6, fill=bar_col)
+            d.rounded_rectangle((max(8, hb[0] - 10), hb[1], min(w - 8, hb[0] - 10 + bar_w), hb[3] + 8), radius=6, fill=bar_col)
 
         txt_fill = (22, 22, 24, int(255 * reveal)) if not is_dark else (255, 255, 255, int(255 * reveal))
         if is_dark:
@@ -491,10 +520,15 @@ def draw_year_badge(canvas: Image.Image, year_badge: str, accent: Tuple[int, int
     if pop <= 0.05:
         return
     label = str(year_badge).strip()[:16]
-    fnt = load_font(max(22, int(w * 0.042 * min(1.05, pop))), "condensed")
+    f_size = max(20, int(min(w, h * 1.4) * 0.040 * min(1.05, pop)))
+    fnt = load_font(f_size, "condensed")
     tb = d.textbbox((0, 0), label, font=fnt)
+    if (tb[2] - tb[0] + 34) > int(w * 0.24):
+        f_size = max(16, int(f_size * (int(w * 0.24) / max(1, tb[2] - tb[0] + 34))))
+        fnt = load_font(f_size, "condensed")
+        tb = d.textbbox((0, 0), label, font=fnt)
     bw, bh = (tb[2] - tb[0]) + 34, (tb[3] - tb[1]) + 20
-    bx = w - bw - int(w * 0.055)
+    bx = max(int(w * 0.04), w - bw - int(w * 0.055))
     by = int(h * 0.065)
     d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=10, fill=(10, 14, 24, 220), outline=(*accent, 245), width=3)
     d.text((bx + bw // 2, by + bh // 2), label, font=fnt, fill=(255, 255, 255, 255), anchor="mm")
@@ -510,13 +544,20 @@ def draw_callout_pointer(canvas: Image.Image, label: str, target_xy: Tuple[int, 
     d = ImageDraw.Draw(canvas, "RGBA")
     tx, ty = target_xy
     # Draw pulsing focus ring around target point
-    r = int(max(26, w * 0.045) * (0.85 + 0.15 * math.sin(t * 4.0)))
+    r = int(max(24, min(w, h) * 0.042) * (0.85 + 0.15 * math.sin(t * 4.0)))
     ring_col = (255, 224, 30, int(235 * prog)) if not is_dark else (*accent, int(235 * prog))
     d.ellipse((tx - r, ty - r, tx + r, ty + r), outline=ring_col, width=4)
 
-    # Curved bezier line out to label
-    lx = int(w * 0.14) if tx > w * 0.5 else int(w * 0.72)
-    ly = max(int(h * 0.22), ty - int(h * 0.13))
+    fnt = load_font(max(15, int(min(w, h * 1.4) * 0.024)), "bold")
+    txt = str(label).strip().upper()[:22]
+    tb = d.textbbox((0, 0), txt, font=fnt)
+    pw, ph = (tb[2] - tb[0]) + 22, (tb[3] - tb[1]) + 14
+
+    # Keep callout pill safely inside horizontal margins
+    safe_lx = int(w * 0.18) if tx >= w * 0.5 else int(w * 0.78)
+    bx = max(int(w * 0.045), min(w - pw - int(w * 0.045), safe_lx - pw // 2))
+    lx = bx + pw // 2
+    ly = max(int(h * 0.22), min(int(h * 0.70), ty - int(h * 0.12)))
     ctrl_x = (tx + lx) // 2
     ctrl_y = min(ty, ly) - int(h * 0.06)
     pts = []
@@ -531,14 +572,9 @@ def draw_callout_pointer(canvas: Image.Image, label: str, target_xy: Tuple[int, 
         ex, ey = pts[-1]
         d.ellipse((ex - 6, ey - 6, ex + 6, ey + 6), fill=ring_col)
     if prog > 0.7:
-        fnt = load_font(max(16, int(w * 0.026)), "bold")
-        txt = str(label).strip().upper()[:22]
-        tb = d.textbbox((0, 0), txt, font=fnt)
-        pw, ph = (tb[2] - tb[0]) + 22, (tb[3] - tb[1]) + 14
-        bx = max(12, min(w - pw - 12, lx - pw // 2))
-        by = max(12, ly - ph - 8)
+        by = max(int(h * 0.15), min(int(h * 0.72), ly - ph - 8))
         d.rounded_rectangle((bx, by, bx + pw, by + ph), radius=8, fill=(14, 18, 28, 225), outline=ring_col, width=2)
-        d.text((bx + 11, by + 7), txt, font=fnt, fill=(255, 255, 255, 255))
+        d.text((bx + pw // 2, by + ph // 2), txt, font=fnt, fill=(255, 255, 255, 255), anchor="mm")
 
 
 def draw_kinetic_subtitle(canvas: Image.Image, text: str, t: float, duration: float, font_path: Optional[str], font_color: str, font_size: int):
