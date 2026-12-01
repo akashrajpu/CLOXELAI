@@ -236,10 +236,10 @@ def _call_gemini_for_ae_code(
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
                 payload = {
                     "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"temperature": 0.45, "maxOutputTokens": 8192},
+                    "generationConfig": {"temperature": 0.45, "maxOutputTokens": 32768},
                 }
-                print(f"🤖 [Motion AE Gemini] Requesting After Effects Python code from {model_name} (attempt {attempt+1})...")
-                r = requests.post(url, json=payload, timeout=90.0)
+                print(f"🤖 [Motion AE Gemini] Requesting After Effects Python code from {model_name} (attempt {attempt+1}, timeout=300s)...")
+                r = requests.post(url, json=payload, timeout=(20.0, 300.0))
                 if r.status_code == 200:
                     data = r.json()
                     cands = data.get("candidates", [])
