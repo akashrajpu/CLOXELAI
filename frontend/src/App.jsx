@@ -44,15 +44,11 @@ const STANDARD_CATEGORIES = [
 const ULTRA_CATEGORIES = [
   '🎵 Song Video',
   '✨ After Effect Video',
-  '🎨 Color Anime (After Effects)',
-  '📜 Documentary (After Effects)',
   ...STANDARD_CATEGORIES
 ];
 
 const CATEGORIES = [
   '✨ After Effect Video',
-  '🎨 Color Anime (After Effects)',
-  '📜 Documentary (After Effects)',
   ...STANDARD_CATEGORIES
 ];
 
@@ -1572,9 +1568,7 @@ function App() {
             : topic,
           category: getEffectiveCategory(),
           after_effects_substyle: videoType === 'ultra'
-            ? (generationMode === 'documentary' 
-                ? 'documentary' 
-                : ((category && category.includes('Color Anime')) ? 'color_anime' : afterEffectsSubstyle))
+            ? afterEffectsSubstyle
             : '',
           scenes: scenes,
           font_name: fontName,
@@ -3046,11 +3040,6 @@ function App() {
                       value={category} 
                       onChange={(val) => {
                         setCategory(val);
-                        if (val.includes('Color Anime')) {
-                          setAfterEffectsSubstyle('color_anime');
-                        } else if (val.includes('Documentary')) {
-                          setAfterEffectsSubstyle('documentary');
-                        }
                       }}
                       options={ULTRA_CATEGORIES.map(cat => ({
                         value: cat,
@@ -3061,7 +3050,7 @@ function App() {
                 </div>
 
                 {/* Dedicated Ultra / After Effects Substyle Toggle Buttons - Strictly shown for Ultra + After Effects category only */}
-                {videoType === 'ultra' && category && (category.includes('After Effect') || category.includes('Color Anime') || category.includes('Documentary')) && (
+                {videoType === 'ultra' && category && category.includes('After Effect') && (
                   <div style={{
                     marginTop: '10px',
                     marginBottom: '14px',
@@ -3085,7 +3074,7 @@ function App() {
                         type="button"
                         onClick={() => {
                           setAfterEffectsSubstyle('documentary');
-                          setCategory('📜 Documentary (After Effects)');
+                          setCategory('✨ After Effect Video');
                         }}
                         style={{
                           padding: '12px 14px',
@@ -3111,7 +3100,7 @@ function App() {
                         type="button"
                         onClick={() => {
                           setAfterEffectsSubstyle('color_anime');
-                          setCategory('🎨 Color Anime (After Effects)');
+                          setCategory('✨ After Effect Video');
                         }}
                         style={{
                           padding: '12px 14px',
