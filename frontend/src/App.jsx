@@ -44,11 +44,15 @@ const STANDARD_CATEGORIES = [
 const ULTRA_CATEGORIES = [
   '🎵 Song Video',
   '✨ After Effect Video',
+  '🎨 Color Anime (After Effects)',
+  '📜 Documentary (After Effects)',
   ...STANDARD_CATEGORIES
 ];
 
 const CATEGORIES = [
   '✨ After Effect Video',
+  '🎨 Color Anime (After Effects)',
+  '📜 Documentary (After Effects)',
   ...STANDARD_CATEGORIES
 ];
 
@@ -1568,7 +1572,9 @@ function App() {
             : topic,
           category: getEffectiveCategory(),
           after_effects_substyle: videoType === 'ultra'
-            ? afterEffectsSubstyle
+            ? (generationMode === 'documentary' 
+                ? 'documentary' 
+                : ((category && category.includes('Color Anime')) ? 'color_anime' : afterEffectsSubstyle))
             : '',
           scenes: scenes,
           font_name: fontName,
@@ -3040,6 +3046,11 @@ function App() {
                       value={category} 
                       onChange={(val) => {
                         setCategory(val);
+                        if (val.includes('Color Anime')) {
+                          setAfterEffectsSubstyle('color_anime');
+                        } else if (val.includes('Documentary')) {
+                          setAfterEffectsSubstyle('documentary');
+                        }
                       }}
                       options={ULTRA_CATEGORIES.map(cat => ({
                         value: cat,
@@ -3048,82 +3059,6 @@ function App() {
                     />
                   </div>
                 </div>
-
-                {/* Dedicated Ultra / After Effects Substyle Toggle Buttons - Strictly shown for Ultra + After Effects category only */}
-                {videoType === 'ultra' && category && category.includes('After Effect') && (
-                  <div style={{
-                    marginTop: '10px',
-                    marginBottom: '14px',
-                    padding: '14px 16px',
-                    background: 'linear-gradient(135deg, rgba(30, 27, 75, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%)',
-                    borderRadius: '16px',
-                    border: '1.5px solid rgba(168, 85, 247, 0.35)',
-                    boxShadow: '0 6px 20px rgba(0, 0, 0, 0.3)'
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                      <label style={{ margin: 0, fontWeight: '800', fontSize: '0.9rem', color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Sparkles size={18} color="#a855f7" /> Ultra / After Effects Visual Mode
-                      </label>
-                      <span style={{ fontSize: '0.74rem', padding: '3px 8px', borderRadius: '6px', background: afterEffectsSubstyle === 'color_anime' ? 'rgba(0, 230, 118, 0.2)' : 'rgba(234, 179, 8, 0.2)', color: afterEffectsSubstyle === 'color_anime' ? '#00e676' : '#facc15', fontWeight: 'bold' }}>
-                        {afterEffectsSubstyle === 'color_anime' ? '🎨 100% Pure Photos • Dark Cosmic' : '📜 Vox Documentary • Paper Canvas'}
-                      </span>
-                    </div>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAfterEffectsSubstyle('documentary');
-                          setCategory('✨ After Effect Video');
-                        }}
-                        style={{
-                          padding: '12px 14px',
-                          borderRadius: '12px',
-                          border: afterEffectsSubstyle === 'documentary' ? '2px solid #eab308' : '1px solid rgba(255, 255, 255, 0.12)',
-                          background: afterEffectsSubstyle === 'documentary' ? 'linear-gradient(135deg, rgba(234, 179, 8, 0.25) 0%, rgba(202, 138, 4, 0.15) 100%)' : 'rgba(15, 23, 42, 0.6)',
-                          color: afterEffectsSubstyle === 'documentary' ? '#fef08a' : '#94a3b8',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          transition: 'all 0.2s ease',
-                          boxShadow: afterEffectsSubstyle === 'documentary' ? '0 4px 16px rgba(234, 179, 8, 0.25)' : 'none'
-                        }}
-                      >
-                        <div style={{ fontWeight: '800', fontSize: '0.92rem', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          📜 Documentary
-                        </div>
-                        <div style={{ fontSize: '0.74rem', opacity: 0.85, lineHeight: 1.3 }}>
-                          Paper canvas, evidence, yellow highlighter, newspaper clips & maps.
-                        </div>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAfterEffectsSubstyle('color_anime');
-                          setCategory('✨ After Effect Video');
-                        }}
-                        style={{
-                          padding: '12px 14px',
-                          borderRadius: '12px',
-                          border: afterEffectsSubstyle === 'color_anime' ? '2px solid #00e676' : '1px solid rgba(255, 255, 255, 0.12)',
-                          background: afterEffectsSubstyle === 'color_anime' ? 'linear-gradient(135deg, rgba(0, 230, 118, 0.22) 0%, rgba(5, 150, 105, 0.15) 100%)' : 'rgba(15, 23, 42, 0.6)',
-                          color: afterEffectsSubstyle === 'color_anime' ? '#a7f3d0' : '#94a3b8',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          transition: 'all 0.2s ease',
-                          boxShadow: afterEffectsSubstyle === 'color_anime' ? '0 4px 16px rgba(0, 230, 118, 0.25)' : 'none'
-                        }}
-                      >
-                        <div style={{ fontWeight: '800', fontSize: '0.92rem', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          🎨 Color Anime
-                        </div>
-                        <div style={{ fontSize: '0.74rem', opacity: 0.85, lineHeight: 1.3 }}>
-                          100% Photos (Zero video clips), dark cosmic space, emerald neon glow, giant 3D text & halo rings.
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                )}
 
                 {category === '✍️ Custom Category (Type Below)' && (
                   <div className="form-group">
