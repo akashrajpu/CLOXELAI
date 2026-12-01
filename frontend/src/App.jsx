@@ -46,6 +46,7 @@ const ULTRA_CATEGORIES = [
   '✨ After Effect Video',
   '🎨 Color Anime (After Effects)',
   '📜 Documentary (After Effects)',
+  '🎞️ Motion After Effects',
   ...STANDARD_CATEGORIES
 ];
 
@@ -53,6 +54,7 @@ const CATEGORIES = [
   '✨ After Effect Video',
   '🎨 Color Anime (After Effects)',
   '📜 Documentary (After Effects)',
+  '🎞️ Motion After Effects',
   ...STANDARD_CATEGORIES
 ];
 

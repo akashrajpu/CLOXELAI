@@ -2089,6 +2089,101 @@ def full_process(req: VideoRequest, job_id: str):
 
             return
 
+        is_motion_after_effects = bool(
+            req.category and
+            ("motion after effect" in str(req.category).lower())
+        )
+        if is_motion_after_effects:
+            print(f"🎞️ [ROUTING] Entering Gemini-Coded Motion After Effects Engine for Job {job_id}...")
+            output_file = f"acoumation_video_{job_id}.mp4"
+            with render_queue_lock:
+                release_system_memory()
+                from motion_after_effects_engine import build_motion_after_effects_video
+                build_motion_after_effects_video(
+                    req=req,
+                    job_id=job_id,
+                    job_dir=job_dir,
+                    output_file=output_file,
+                    make_audio_fn=make_audio,
+                    smart_split_fn=smart_split_script_to_scenes,
+                    get_audio_duration_fn=get_audio_duration_fast,
+                    generate_ai_script_fn=generate_ai_script_core,
+                )
+                release_system_memory()
+
+            if jobs.get(job_id, {}).get("status") == "cancelled":
+                print(f"🛑 [WORKFLOW CANCELLED] Job ID {job_id} was cancelled during Motion After Effects build. Stopping immediately...")
+                return
+
+            print(f"\n☁️ [PROGRESS 90%] STEP 6/6: Uploading Completed Motion After Effects Video to Cloudinary CDN...")
+            cloudinary_url = None
+            try:
+                upload_result = cloudinary.uploader.upload(output_file, resource_type="video")
+                cloudinary_url = upload_result.get("secure_url")
+                print(f"✅ Cloudinary HD CDN URL: {cloudinary_url}")
+                if cloudinary_url and os.path.exists(output_file):
+                    try:
+                        os.remove(output_file)
+                    except Exception:
+                        pass
+            except Exception as e:
+                print(f"⚠️ Cloudinary upload warning: {e}")
+
+            full_script_content = req.full_script or " ".join([s.text for s in (req.scenes or []) if s.text]) or (req.topic or "Motion After Effects Documentary")
+            gen_title, gen_desc = build_youtube_metadata(
+                topic=req.topic or "Motion After Effects Documentary",
+                full_script=full_script_content,
+                video_type=req.video_type
+            )
+
+            update_job_status(job_id, {
+                "status": "completed",
+                "file": output_file,
+                "dir": job_dir,
+                "cloudinary_url": cloudinary_url,
+                "title": gen_title,
+                "description": gen_desc,
+                "video_type": req.video_type,
+                "topic": req.topic,
+                "created_at": datetime.utcnow()
+            })
+
+            clean_user_id = sanitize_alphanumeric_id(user_id) if user_id else None
+            if videos_collection is not None and user_id != "anonymous":
+                try:
+                    videos_collection.insert_one({
+                        "internal_id": clean_user_id or req.user_id,
+                        "job_id": job_id,
+                        "topic": req.topic or gen_title,
+                        "title": gen_title,
+                        "description": gen_desc,
+                        "video_type": req.video_type,
+                        "cloudinary_url": cloudinary_url,
+                        "created_at": datetime.utcnow()
+                    })
+                    print(f"✅ Motion After Effects history saved to MongoDB for user {req.user_id}: {gen_title}")
+                except Exception as e_vid_hist:
+                    print(f"❌ Failed to save Motion After Effects history to DB: {e_vid_hist}")
+
+            if users_collection is not None and clean_user_id:
+                try:
+                    history_entry = {
+                        "job_id": job_id,
+                        "title": gen_title,
+                        "topic": req.topic or gen_title,
+                        "video_type": req.video_type,
+                        "cloudinary_url": cloudinary_url,
+                        "created_at": datetime.utcnow()
+                    }
+                    users_collection.update_one(
+                        {"internal_id": clean_user_id},
+                        {"$push": {"video_history": {"$each": [history_entry], "$slice": -50}}}
+                    )
+                except Exception as e_hist:
+                    print(f"⚠️ History save error: {e_hist}")
+
+            return
+
         scenes_data = []
 
         print(f"\n==================================================")
