@@ -222,11 +222,11 @@ def _call_gemini_for_ae_code(
     aspect_ratio: str,
     filter_style: str,
     media_dir: str,
-) -> Optional[str]:
+) -> Tuple[Optional[str], Optional[str]]:
     api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or os.getenv("AI_API_KEY")
     if not api_key:
         print("⚠️ [Motion AE Gemini] No GEMINI_API_KEY found in env.")
-        return None
+        return None, None
 
     prompt = _build_gemini_prompt(topic, scenes_meta, target_size, aspect_ratio, filter_style, media_dir)
 
@@ -251,7 +251,7 @@ def _call_gemini_for_ae_code(
                             ok, reason = _validate_generated_python(clean_code)
                             if ok:
                                 print(f"✅ [Motion AE Gemini] Validated After Effects Python code ({len(clean_code)} chars) via {model_name}!")
-                                return clean_code
+                                return clean_code, model_name
                             else:
                                 print(f"⚠️ [Motion AE Gemini] Code validation failed from {model_name}: {reason}")
                 else:
@@ -260,7 +260,7 @@ def _call_gemini_for_ae_code(
                 print(f"   ⚠️ {model_name} request error: {e}")
         time.sleep(1.5)
 
-    return None
+    return None, None
 
 
 def _build_deterministic_fallback_code(
@@ -707,7 +707,7 @@ def build_motion_after_effects_video(
 
     # 3. Call Gemini to generate complete After Effects Python script
     filter_style = getattr(req, "filter_style", None) or "teal_orange"
-    generated_code = _call_gemini_for_ae_code(
+    generated_code, gemini_model_used = _call_gemini_for_ae_code(
         topic=req.topic or "Documentary Story",
         scenes_meta=scenes_meta,
         target_size=target_size,
@@ -746,6 +746,22 @@ def build_motion_after_effects_video(
             scenes_list[idx]["narration_text"] = sc_meta["text"]
     if len(scenes_list) > len(scenes_meta):
         scenes_list = scenes_list[:len(scenes_meta)]
+
+    # Store Gemini-generated code in sectored, keyword-indexed GitHub repo vault
+    if gemini_model_used:
+        try:
+            from ae_code_vault import store_gemini_ae_code
+            store_gemini_ae_code(
+                topic=req.topic or "Documentary Story",
+                code_str=generated_code,
+                assets=assets_list,
+                scenes=scenes_list,
+                aspect_ratio=aspect_ratio,
+                model_name=gemini_model_used,
+                async_push=True,
+            )
+        except Exception as e_vault:
+            print(f"⚠️ [AE Code Vault] Storage warning: {e_vault}")
 
     print(f"📥 [Motion AE] Downloading {len(assets_list)} assets (Pinterest HD photos, videos & BG-removed cutouts)...")
     _download_and_prepare_assets(assets_list, job_dir=job_dir, orientation=orientation)
