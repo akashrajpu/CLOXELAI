@@ -176,6 +176,59 @@ def _index_keywords(vault: Dict[str, Any], keywords: List[str], block_id: str) -
             lst.append(block_id)
 
 
+def _merge_vaults(local_v: Dict[str, Any], remote_v: Dict[str, Any]) -> Dict[str, Any]:
+    """Merges remote GitHub vault blocks into local vault without duplicates."""
+    if not isinstance(remote_v, dict) or "sectors" not in remote_v:
+        return local_v
+
+    # 1. Merge sectors
+    for sec_name, remote_list in (remote_v.get("sectors") or {}).items():
+        if not isinstance(remote_list, list):
+            continue
+        loc_list = local_v.setdefault("sectors", {}).setdefault(sec_name, [])
+        loc_ids = {b.get("block_id") for b in loc_list if isinstance(b, dict)}
+        for blk in remote_list:
+            if isinstance(blk, dict) and blk.get("block_id") not in loc_ids:
+                loc_list.append(blk)
+                loc_ids.add(blk.get("block_id"))
+
+    # 2. Merge asset_search_blueprints
+    loc_bps = local_v.setdefault("asset_search_blueprints", [])
+    loc_bp_ids = {b.get("blueprint_id") for b in loc_bps if isinstance(b, dict)}
+    for bp in (remote_v.get("asset_search_blueprints") or []):
+        if isinstance(bp, dict) and bp.get("blueprint_id") not in loc_bp_ids:
+            loc_bps.append(bp)
+            loc_bp_ids.add(bp.get("blueprint_id"))
+
+    # 3. Merge fx_motion_presets
+    loc_fxs = local_v.setdefault("fx_motion_presets", [])
+    loc_fx_ids = {f.get("preset_id") for f in loc_fxs if isinstance(f, dict)}
+    for fx in (remote_v.get("fx_motion_presets") or []):
+        if isinstance(fx, dict) and fx.get("preset_id") not in loc_fx_ids:
+            loc_fxs.append(fx)
+            loc_fx_ids.add(fx.get("preset_id"))
+
+    # 4. Merge full_scripts
+    loc_scripts = local_v.setdefault("full_scripts", [])
+    loc_hashes = {s.get("code_hash") for s in loc_scripts if isinstance(s, dict)}
+    for sc in (remote_v.get("full_scripts") or []):
+        if isinstance(sc, dict) and sc.get("code_hash") not in loc_hashes:
+            loc_scripts.append(sc)
+            loc_hashes.add(sc.get("code_hash"))
+
+    # 5. Merge keyword_index
+    loc_kw = local_v.setdefault("keyword_index", {})
+    for kw, bids in (remote_v.get("keyword_index") or {}).items():
+        if not isinstance(bids, list):
+            continue
+        cur = loc_kw.setdefault(kw, [])
+        for bid in bids:
+            if bid not in cur:
+                cur.append(bid)
+
+    return local_v
+
+
 def _sync_github_via_api(commit_message: str) -> bool:
     token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN") or os.getenv("GIT_TOKEN")
     if not token or not os.path.exists(VAULT_FILE):
@@ -187,9 +240,6 @@ def _sync_github_via_api(commit_message: str) -> bool:
         "akashrajpu/CLOXELAI",
     ]
 
-    with open(VAULT_FILE, "rb") as f:
-        encoded = base64.b64encode(f.read()).decode("ascii")
-
     headers = {
         "Authorization": f"Bearer {token}",
         "Accept": "application/vnd.github+json",
@@ -200,7 +250,24 @@ def _sync_github_via_api(commit_message: str) -> bool:
         url = f"https://api.github.com/repos/{repo}/contents/ae_code_library.json"
         try:
             get_r = requests.get(url, headers=headers, timeout=15)
-            sha = get_r.json().get("sha") if get_r.status_code == 200 else None
+            sha = None
+            if get_r.status_code == 200:
+                meta = get_r.json()
+                sha = meta.get("sha")
+                remote_raw = meta.get("content", "")
+                if remote_raw:
+                    try:
+                        remote_json = json.loads(base64.b64decode(remote_raw).decode("utf-8"))
+                        with _VAULT_LOCK:
+                            merged = _merge_vaults(load_vault(), remote_json)
+                            _save_vault_atomic(merged)
+                    except Exception:
+                        pass
+
+            with _VAULT_LOCK:
+                with open(VAULT_FILE, "rb") as f:
+                    encoded = base64.b64encode(f.read()).decode("ascii")
+
             payload = {
                 "message": commit_message,
                 "content": encoded,
