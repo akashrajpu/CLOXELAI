@@ -50,14 +50,26 @@ Output ONLY the complete, copy-paste ready, single-file HTML code without placeh
     generated_code = ""
     used_model = None
 
+    models_to_try = [
+        'gemini-2.5-flash',
+        'gemini-flash-latest',
+        'gemini-3-flash-preview',
+        'gemini-3.8-flash',
+        'gemini-3.6-flash',
+        'gemini-3.5-flash',
+        'gemini-2.5-pro',
+        'gemini-3.1-pro-preview',
+    ]
+
     for attempt in range(max_retries):
-        print(f"   🤖 Calling Gemini API for HTML WebGL (attempt {attempt+1}/{max_retries})...")
-        models_to_try = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-3.1-pro-preview']
+        print(f"   🤖 Calling Gemini API for HTML WebGL (attempt {attempt+1}/{max_retries}, timeout=300s)...")
+        saw_rate_limit = False
+        retry_wait_sec = 8
         for m_name in models_to_try:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent?key={api_key}"
                 payload = {"contents": [{"parts": [{"text": system_instruction}]}]}
-                r_rest = requests.post(url, json=payload, timeout=300.0)
+                r_rest = requests.post(url, json=payload, timeout=(20.0, 300.0))
                 if r_rest.status_code == 200:
                     r_data = r_rest.json()
                     candidates = r_data.get("candidates", [])
@@ -65,20 +77,27 @@ Output ONLY the complete, copy-paste ready, single-file HTML code without placeh
                         parts = candidates[0]["content"].get("parts", [])
                         if parts:
                             generated_code = parts[0].get("text", "")
-                            if generated_code: 
+                            if generated_code:
                                 used_model = m_name
                                 break
+                elif r_rest.status_code == 429:
+                    saw_rate_limit = True
+                    ra = r_rest.headers.get("Retry-After")
+                    if ra and str(ra).isdigit():
+                        retry_wait_sec = max(retry_wait_sec, min(30, int(ra)))
+                    print(f"      ⚠️ Model {m_name} rate-limited (HTTP 429 quota/RPM limit, not timeout) - trying next model...")
                 else:
                     print(f"      ⚠️ Model {m_name} failed (HTTP {r_rest.status_code}) - skipping...")
             except Exception as e:
                 print(f"      ⚠️ Model {m_name} exception: {e} - skipping...")
-                
+
         if generated_code:
             print(f"   ✅ Gemini API returned WebGL code ({len(generated_code)} chars) using model: {used_model}")
             break
         else:
-            print(f"⚠️ All Gemini models failed on attempt {attempt+1}. Sleeping 2s before retry...")
-            time.sleep(2)
+            sleep_sec = retry_wait_sec if saw_rate_limit else 3
+            print(f"⚠️ All Gemini models failed on attempt {attempt+1}. Sleeping {sleep_sec}s before retry...")
+            time.sleep(sleep_sec)
 
     if not generated_code:
         print("⚠️ Gemini API offline or 503. WebGL Generation Failed.")

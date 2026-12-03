@@ -402,8 +402,11 @@ def generate_gemini_cartoon_animation(user_prompt: str, output_mp4: str, duratio
     Used for Ultra Mode when Category is 'Cartoon' or 'Animation'.
     Optimized for 640x360 resolution to guarantee RAM usage stays under 80MB!
     """
-    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or os.getenv("AI_API_KEY")
-    if not api_key:
+    api_keys = []
+    for env_k in (os.getenv("GEMINI_API_KEY"), os.getenv("GOOGLE_API_KEY"), os.getenv("AI_API_KEY")):
+        if env_k and env_k.strip() and env_k.strip() not in api_keys:
+            api_keys.append(env_k.strip())
+    if not api_keys:
         print("⚠️ GEMINI_API_KEY / GOOGLE_API_KEY environment variable not set. Skipping AI animation generation.")
         return None
 
@@ -465,37 +468,59 @@ def generate_gemini_cartoon_animation(user_prompt: str, output_mp4: str, duratio
     
     generated_code = ""
     max_retries = 3
+    models_to_try = [
+        'gemini-2.5-flash',
+        'gemini-flash-latest',
+        'gemini-3-flash-preview',
+        'gemini-3.8-flash',
+        'gemini-3.6-flash',
+        'gemini-3.5-flash',
+        'gemini-2.5-pro',
+        'gemini-pro-latest',
+        'gemini-3.1-pro-preview',
+    ]
     for attempt in range(max_retries):
-        print(f"   🤖 Calling Gemini API (attempt {attempt+1}/{max_retries})...")
-        models_to_try = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-3.1-pro-preview']
+        print(f"   🤖 Calling Gemini API (attempt {attempt+1}/{max_retries}, read timeout=300s)...")
         used_model = None
-        for m_name in models_to_try:
-            try:
-                import requests
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent?key={api_key}"
-                payload = {"contents": [{"parts": [{"text": system_instruction}]}]}
-                r_rest = requests.post(url, json=payload, timeout=300.0)
-                if r_rest.status_code == 200:
-                    r_data = r_rest.json()
-                    candidates = r_data.get("candidates", [])
-                    if candidates and "content" in candidates[0]:
-                        parts = candidates[0]["content"].get("parts", [])
-                        if parts:
-                            generated_code = parts[0].get("text", "")
-                            if generated_code: 
-                                used_model = m_name
-                                break
-                else:
-                    print(f"      ⚠️ Model {m_name} failed (HTTP {r_rest.status_code}) - skipping...")
-            except Exception as e:
-                print(f"      ⚠️ Model {m_name} exception: {e} - skipping...")
-                
+        saw_rate_limit = False
+        retry_wait_sec = 8
+        for cur_key in api_keys:
+            for m_name in models_to_try:
+                try:
+                    import requests
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent?key={cur_key}"
+                    payload = {"contents": [{"parts": [{"text": system_instruction}]}]}
+                    r_rest = requests.post(url, json=payload, timeout=(20.0, 300.0))
+                    if r_rest.status_code == 200:
+                        r_data = r_rest.json()
+                        candidates = r_data.get("candidates", [])
+                        if candidates and "content" in candidates[0]:
+                            parts = candidates[0]["content"].get("parts", [])
+                            if parts:
+                                generated_code = parts[0].get("text", "")
+                                if generated_code:
+                                    used_model = m_name
+                                    break
+                    elif r_rest.status_code == 429:
+                        saw_rate_limit = True
+                        ra = r_rest.headers.get("Retry-After")
+                        if ra and str(ra).isdigit():
+                            retry_wait_sec = max(retry_wait_sec, min(30, int(ra)))
+                        print(f"      ⚠️ Model {m_name} rate-limited (HTTP 429 quota/RPM limit, not timeout) - trying next model...")
+                    else:
+                        print(f"      ⚠️ Model {m_name} failed (HTTP {r_rest.status_code}) - skipping...")
+                except Exception as e:
+                    print(f"      ⚠️ Model {m_name} exception: {e} - skipping...")
+            if generated_code:
+                break
+
         if generated_code:
             print(f"   ✅ Gemini API returned animation code ({len(generated_code)} chars) using model: {used_model}")
             break
         else:
-            print(f"⚠️ All Gemini models failed on attempt {attempt+1}. Sleeping 2s before retry...")
-            time.sleep(2)
+            sleep_sec = retry_wait_sec if saw_rate_limit else 3
+            print(f"⚠️ All Gemini models failed on attempt {attempt+1}. Sleeping {sleep_sec}s before retry...")
+            time.sleep(sleep_sec)
 
     if not generated_code:
         print("⚠️ Gemini API offline or 503. Triggering guaranteed local 2D Cartoon Canvas Renderer...")

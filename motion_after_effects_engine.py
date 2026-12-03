@@ -52,11 +52,13 @@ except Exception:
 # ---------------------------------------------------------------------------
 
 GEMINI_MODELS_PRIORITY = [
+    "gemini-2.5-flash",
     "gemini-3-flash-preview",
+    "gemini-flash-latest",
     "gemini-3.8-flash",
     "gemini-3.6-flash",
     "gemini-3.5-flash",
-    "gemini-flash-latest",
+    "gemini-2.5-pro",
     "gemini-4-hydrogen",
     "gemini-pro-latest",
     "gemini-3.1-pro-preview",
@@ -231,6 +233,8 @@ def _call_gemini_for_ae_code(
     prompt = _build_gemini_prompt(topic, scenes_meta, target_size, aspect_ratio, filter_style, media_dir)
 
     for attempt in range(2):
+        saw_rate_limit = False
+        retry_wait_sec = 8
         for model_name in GEMINI_MODELS_PRIORITY:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
@@ -254,11 +258,17 @@ def _call_gemini_for_ae_code(
                                 return clean_code, model_name
                             else:
                                 print(f"⚠️ [Motion AE Gemini] Code validation failed from {model_name}: {reason}")
+                elif r.status_code == 429:
+                    saw_rate_limit = True
+                    ra = r.headers.get("Retry-After")
+                    if ra and str(ra).isdigit():
+                        retry_wait_sec = max(retry_wait_sec, min(30, int(ra)))
+                    print(f"   ⚠️ {model_name} rate-limited (HTTP 429 quota/RPM limit, not timeout) - trying next model...")
                 else:
                     print(f"   ⚠️ {model_name} HTTP {r.status_code} - trying next model...")
             except Exception as e:
                 print(f"   ⚠️ {model_name} request error: {e}")
-        time.sleep(1.5)
+        time.sleep(retry_wait_sec if saw_rate_limit else 2.0)
 
     return None, None
 

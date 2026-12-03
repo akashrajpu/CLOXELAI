@@ -2330,7 +2330,7 @@ def full_process(req: VideoRequest, job_id: str):
             )
 
             # Direct Engine Generation Mode control from UI:
-            if is_classic_after_effects:
+            if is_classic_after_effects or (is_color_anime and mode_req != "standard"):
                 is_after_effects_req = True
             elif mode_req == "standard":
                 is_after_effects_req = False
@@ -2376,6 +2376,7 @@ def full_process(req: VideoRequest, job_id: str):
                     # Deep Space / Emerald Neon Glow, Giant Typography behind Cutout,
                     # and Sleek Glassmorphism UI Badges / Checklists / Alert Cards!
                     # -------------------------------------------------------------
+                    v_paths = []
                     try:
                         main_topic = req.topic if req.topic else "visionary"
                         scene_text = sc.get('text', '').strip()
