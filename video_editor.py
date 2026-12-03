@@ -1885,7 +1885,8 @@ def merge_and_export(
             prompt_lines.append(f"Scene {idx+1} (Frames {start_frames[-1]} to {end_frames[-1]}, Duration {sc_dur:.1f}s): Dialogue & Action: '{sc_text}'")
 
         full_prompt_story = "\n".join(prompt_lines)
-        full_anim_mp4 = os.path.join(job_dir, "gemini_full_ultra_video.mp4")
+        job_tag = os.path.splitext(os.path.basename(output_name))[0] or "ultra"
+        full_anim_mp4 = os.path.join(job_dir, f"gemini_full_ultra_{job_tag}.mp4")
         anim_result = None
 
         if is_world_news_cat:
@@ -1911,7 +1912,7 @@ def merge_and_export(
                 fps=15
             )
 
-        if not anim_result or not os.path.exists(anim_result) or os.path.getsize(anim_result) < 500:
+        if not anim_result or not os.path.exists(anim_result) or os.path.getsize(anim_result) < 500 or not has_video_stream(anim_result):
             print(f"⚠️ Generating emergency fallback 2D canvas MP4 -> {full_anim_mp4}...")
             from gemini_animator import create_pro_cartoon_canvas_mp4
             anim_result = create_pro_cartoon_canvas_mp4(
@@ -1922,69 +1923,73 @@ def merge_and_export(
                 fps=15
             )
 
-        full_vclip = VideoFileClip(anim_result)
+        anim_dur = get_audio_duration_fast(anim_result, fallback=total_audio_duration)
+        if anim_dur <= 0.3:
+            anim_dur = max(3.0, total_audio_duration)
+        tw, th = target_size
 
         for i, scene in enumerate(scene_list):
             sc_dur = scene_durations[i]
             sc_start_t = sum(scene_durations[:i])
-            sc_end_t = sc_start_t + sc_dur
 
             a_path = audio_paths[i]
             if not a_path or not os.path.exists(a_path) or os.path.getsize(a_path) < 1000:
-                safe_audio_path = os.path.join(job_dir, f"safe_audio_{i}.mp3")
+                safe_audio_path = os.path.join(job_dir, f"safe_audio_{i}_{job_tag}.mp3")
                 try:
                     subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", str(sc_dur), "-q:a", "9", "-acodec", "libmp3lame", safe_audio_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     a_path = safe_audio_path
                 except Exception:
                     pass
 
-            a_clip = AudioFileClip(a_path)
-            actual_a_dur = a_clip.duration
+            actual_a_dur = get_audio_duration_fast(a_path, fallback=sc_dur)
+            safe_start = sc_start_t if sc_start_t < max(0.0, anim_dur - 0.25) else (sc_start_t % max(0.5, anim_dur - 0.25))
+            needs_loop = (safe_start + actual_a_dur) > (anim_dur - 0.05)
 
-            sub_vclip = full_vclip.subclip(min(sc_start_t, max(0, full_vclip.duration - 0.1)), min(sc_end_t, full_vclip.duration))
-            sub_vclip = sub_vclip.set_duration(actual_a_dur).set_audio(a_clip)
-
-            scene_combined = sub_vclip
-            scene_output = os.path.join(job_dir, f"temp_rendered_scene_{i}.mp4")
-
+            scene_output = os.path.join(job_dir, f"temp_rendered_scene_{i}_{job_tag}.mp4")
             print(f"🎬 [FFMPEG RENDER] Stitching Ultra Cartoon Scene {i+1}/{len(scene_list)} (1-to-1 Sync Duration: {actual_a_dur:.1f}s)...")
-            try:
-                scene_combined.write_videofile(
-                    scene_output,
-                    codec="libx264",
-                    audio_codec="aac",
-                    fps=15,
-                    preset="ultrafast",
-                    threads=1,
-                    ffmpeg_params=["-crf", "26", "-pix_fmt", "yuv420p"],
-                    logger=None
-                )
-            except Exception as e_stitch:
-                print(f"⚠️ Warning during Ultra scene {i+1} stitch: {e_stitch}. Retrying with single thread fallback...")
-                scene_combined.write_videofile(
-                    scene_output,
-                    codec="libx264",
-                    audio_codec="aac",
-                    fps=15,
-                    preset="ultrafast",
-                    threads=1,
-                    ffmpeg_params=["-crf", "28", "-pix_fmt", "yuv420p"],
-                    logger=None
-                )
 
-            scene_combined.close()
-            sub_vclip.close()
-            a_clip.close()
-            try:
-                if 'txt_clip' in locals() and txt_clip:
-                    txt_clip.close()
-            except Exception:
-                pass
+            def _run_cartoon_ffmpeg_slice(src_vid, start_sec, loop_flag):
+                in_vid_args = (["-stream_loop", "-1", "-i", os.path.abspath(src_vid)] if loop_flag
+                               else ["-ss", f"{start_sec:.3f}", "-i", os.path.abspath(src_vid)])
+                cmd = [
+                    "ffmpeg", "-y", "-threads", "1",
+                    *in_vid_args,
+                    "-i", os.path.abspath(a_path),
+                    "-t", f"{actual_a_dur:.3f}",
+                    "-map", "0:v:0", "-map", "1:a:0",
+                    "-vf", f"scale={tw}:{th}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop={tw}:{th},setsar=1,fps=15",
+                    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "26",
+                    "-pix_fmt", "yuv420p", "-threads", "1",
+                    "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                    "-shortest",
+                    scene_output,
+                ]
+                return subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=180)
+
+            res_slice = _run_cartoon_ffmpeg_slice(anim_result, safe_start, needs_loop)
+            if res_slice.returncode != 0 or not os.path.exists(scene_output) or os.path.getsize(scene_output) < 500:
+                print(f"⚠️ Warning during Ultra scene {i+1} stitch: {(res_slice.stderr or b'').decode(errors='ignore')[-200:]}. Retrying with loop-safe canvas fallback...")
+                res_slice = _run_cartoon_ffmpeg_slice(anim_result, 0.0, True)
+                if res_slice.returncode != 0 or not os.path.exists(scene_output) or os.path.getsize(scene_output) < 500:
+                    subprocess.run([
+                        "ffmpeg", "-y", "-threads", "1",
+                        "-f", "lavfi", "-i", f"color=c=0x19192d:s={tw}x{th}:r=15",
+                        "-i", os.path.abspath(a_path),
+                        "-t", f"{actual_a_dur:.3f}",
+                        "-map", "0:v:0", "-map", "1:a:0",
+                        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "26", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-shortest",
+                        scene_output,
+                    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
             gc.collect()
-
             temp_scene_files.append(scene_output)
 
-        full_vclip.close()
+        if anim_result and os.path.exists(anim_result):
+            try:
+                os.remove(anim_result)
+            except Exception:
+                pass
 
         valid_temp_files = [tf for tf in temp_scene_files if os.path.exists(tf) and os.path.getsize(tf) > 500]
         if not valid_temp_files:

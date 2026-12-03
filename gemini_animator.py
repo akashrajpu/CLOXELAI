@@ -337,6 +337,65 @@ class SafeImageDrawModule:
     def __getattr__(self, name):
         return getattr(self._mod, name)
 
+
+class SafeMathModule:
+    """Wraps stdlib math with common JS/GLSL helpers (min, max, clamp, lerp) often hallucinated by LLMs."""
+    def __init__(self, mod):
+        self._mod = mod
+
+    @staticmethod
+    def min(*args):
+        return min(*args)
+
+    @staticmethod
+    def max(*args):
+        return max(*args)
+
+    @staticmethod
+    def abs(x):
+        return abs(x)
+
+    @staticmethod
+    def round(x, ndigits=None):
+        return round(x) if ndigits is None else round(x, ndigits)
+
+    @staticmethod
+    def clamp(x, lo, hi):
+        return max(lo, min(hi, x))
+
+    @staticmethod
+    def lerp(a, b, t):
+        return a + (b - a) * t
+
+    @staticmethod
+    def sign(x):
+        return 1 if x > 0 else (-1 if x < 0 else 0)
+
+    def __getattr__(self, name):
+        return getattr(self._mod, name)
+
+
+def _verify_mp4_playable(mp4_path: str) -> bool:
+    """Checks via ffprobe that an MP4 exists, is non-trivial, and has at least one video frame."""
+    if not mp4_path or not os.path.exists(mp4_path) or os.path.getsize(mp4_path) < 1000:
+        return False
+    try:
+        cmd = [
+            "ffprobe", "-v", "error",
+            "-select_streams", "v:0",
+            "-show_entries", "stream=codec_type,nb_frames",
+            "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1",
+            os.path.abspath(mp4_path),
+        ]
+        out = subprocess.check_output(cmd, stderr=subprocess.DEVNULL, timeout=15).decode(errors="ignore").strip().splitlines()
+        if not out:
+            return False
+        return any("video" in line for line in out)
+    except Exception:
+        return os.path.getsize(mp4_path) > 5000
+
+
 def generate_gemini_cartoon_animation(user_prompt: str, output_mp4: str, duration: float = 5.0, target_size: tuple = (640, 360), fps: int = 15) -> str:
     """
     Generates a frame-by-frame 2D Cartoon / Anime Animation MP4 video using Gemini AI code generation.
@@ -446,12 +505,27 @@ def generate_gemini_cartoon_animation(user_prompt: str, output_mp4: str, duratio
     clean_code = re.sub(r"^```\n?", "", clean_code, flags=re.MULTILINE)
     clean_code = clean_code.strip()
 
-    import random, sys, colorsys, copy
+    import random, sys, colorsys, copy, builtins
+    safe_math = SafeMathModule(math)
+
+    def _safe_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if name == "math":
+            return safe_math
+        if name == "PIL.ImageDraw":
+            return SafeImageDrawModule(ImageDraw)
+        return builtins.__import__(name, globals, locals, fromlist, level)
+
+    exec_builtins = dict(vars(builtins))
+    exec_builtins["__import__"] = _safe_import
+
     exec_globals = {
+        "__builtins__": exec_builtins,
         "Image": Image,
         "ImageDraw": SafeImageDrawModule(ImageDraw),
         "ImageFont": ImageFont,
-        "math": math,
+        "math": safe_math,
+        "clamp": safe_math.clamp,
+        "lerp": safe_math.lerp,
         "random": random,
         "sys": sys,
         "time": time,
@@ -466,11 +540,11 @@ def generate_gemini_cartoon_animation(user_prompt: str, output_mp4: str, duratio
     try:
         print(f"   ⚙️ Executing Gemini generated Python animation code...")
         exec(clean_code, exec_globals)
-        if os.path.exists(output_mp4) and os.path.getsize(output_mp4) > 1000:
+        if _verify_mp4_playable(output_mp4):
             print(f"🎉 [Gemini Cartoon Engine] Successfully rendered AI Cartoon MP4: {output_mp4}")
             return output_mp4
         else:
-            print(f"⚠️ [Gemini Cartoon Engine] Output MP4 missing. Running local 2D Cartoon Canvas Renderer...")
+            print(f"⚠️ [Gemini Cartoon Engine] Output MP4 missing or invalid. Running local 2D Cartoon Canvas Renderer...")
             return create_pro_cartoon_canvas_mp4(user_prompt, output_mp4, duration, target_size, fps)
     except Exception as exec_err:
         import traceback
@@ -528,10 +602,20 @@ def create_pro_cartoon_canvas_mp4(user_prompt: str, output_mp4: str, duration: f
 
     writer = None
     try:
-        writer = imageio.get_writer(output_mp4, fps=fps, macro_block_size=1)
+        writer = imageio.get_writer(
+            output_mp4,
+            fps=fps,
+            macro_block_size=1,
+            pixelformat="yuv420p",
+            ffmpeg_params=["-movflags", "+faststart", "-g", str(max(1, int(fps)))],
+        )
     except Exception:
-        writer = None
+        try:
+            writer = imageio.get_writer(output_mp4, fps=fps, macro_block_size=1)
+        except Exception:
+            writer = None
 
+    written_frames = 0
     frames_fallback = [] if writer is None else None
 
     for frame_idx in range(total_frames):
@@ -579,8 +663,16 @@ def create_pro_cartoon_canvas_mp4(user_prompt: str, output_mp4: str, duration: f
         if writer:
             try:
                 writer.append_data(np.array(img.convert('RGB')))
-            except Exception:
-                pass
+                written_frames += 1
+            except Exception as e_app:
+                print(f"⚠️ [Local 2D Cartoon Engine] Frame append failed at {frame_idx}: {e_app}")
+                try:
+                    writer.close()
+                except Exception:
+                    pass
+                writer = None
+                frames_fallback = [img]
+                continue
             del img, draw
             if frame_idx % 15 == 0:
                 gc.collect()
@@ -594,8 +686,8 @@ def create_pro_cartoon_canvas_mp4(user_prompt: str, output_mp4: str, duration: f
             pass
         gc.collect()
 
-    if os.path.exists(output_mp4) and os.path.getsize(output_mp4) > 1000:
-        print(f"🎨 [Local 2D Cartoon Engine] Successfully rendered 2D Cartoon MP4 via ImageIO: {output_mp4}")
+    if written_frames >= max(5, int(total_frames * 0.8)) and _verify_mp4_playable(output_mp4):
+        print(f"🎨 [Local 2D Cartoon Engine] Successfully rendered 2D Cartoon MP4 via ImageIO ({written_frames}/{total_frames} frames): {output_mp4}")
         return output_mp4
 
     if frames_fallback:

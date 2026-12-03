@@ -2313,9 +2313,26 @@ def full_process(req: VideoRequest, job_id: str):
                 substyle_req == 'color_anime' or
                 any(k in cat_lower_req for k in ["color anime", "color animation", "anime motion", "neon motion"])
             )
+            is_documentary_cat = any(k in cat_lower_req or k in clean_cat for k in [
+                "documentary", "documentary collage"
+            ])
+            is_motion_ae_cat = "motion after effect" in cat_lower_req or "motion after effect" in clean_cat
+            is_classic_after_effects = (
+                is_ultra and
+                not is_color_anime and
+                not is_documentary_cat and
+                not is_motion_ae_cat and
+                any(k in cat_lower_req or k in clean_cat for k in [
+                    "after effect", "aftereffect", "after iffect", "afteriffect",
+                    "after effects", "aftereffects", "after-effect", "after-effects"
+                ]) and
+                mode_req != "standard"
+            )
 
             # Direct Engine Generation Mode control from UI:
-            if mode_req == "standard":
+            if is_classic_after_effects:
+                is_after_effects_req = True
+            elif mode_req == "standard":
                 is_after_effects_req = False
             elif mode_req == "ultra":
                 is_after_effects_req = False
@@ -2412,6 +2429,87 @@ def full_process(req: VideoRequest, job_id: str):
                             print(f"✅ [Color Anime Scene {i+1}] Motion clip ready: {os.path.basename(color_anime_clip)} (Duration: {sc_a_dur:.1f}s)")
                     except Exception as e_ca:
                         print(f"⚠️ [Color Anime Scene {i+1} Exception]: {e_ca}")
+                elif is_classic_after_effects:
+                    # -------------------------------------------------------------
+                    # ✨ CLASSIC CORE AFTER EFFECT VIDEO PIPELINE (Nov 21 Ultra Flow)
+                    # Exclusive ONLY to Ultra -> '✨ After Effect Video'.
+                    # Preserves Color Anime, 3D Documentary, Motion AE untouched.
+                    # Contrast -> 2 Pinterest photos | Short (<=7w) -> 1 Pinterest photo |
+                    # Narrative -> 1 Pinterest video ('cinematic animation video') + photo fallback.
+                    # -------------------------------------------------------------
+                    try:
+                        main_topic = req.topic if req.topic else "motion graphics"
+                        scene_text = sc.get('text', '').strip()
+                        scene_kw = sc.get('keyword', '').strip()
+                        words = scene_text.split()
+
+                        contrast_patterns = [
+                            r'\s+(?:ya\s+phir|ya\s+fir|ya)\s+',
+                            r'\s+or\s+',
+                            r'\s+vs\.?\s+',
+                            r'\s+versus\s+'
+                        ]
+                        is_contrast = False
+                        contrast_parts = []
+                        for pat in contrast_patterns:
+                            parts = re.split(pat, scene_text, maxsplit=1, flags=re.IGNORECASE)
+                            if len(parts) == 2 and len(parts[0].split()) >= 1 and len(parts[1].split()) >= 1 and len(words) <= 14:
+                                is_contrast = True
+                                contrast_parts = [parts[0].strip(), parts[1].strip()]
+                                break
+
+                        is_short_line = (len(words) <= 7 or len(scene_text) <= 45)
+                        v_paths = []
+                        en_visual_phrase = translate_to_visual_english(scene_text or scene_kw, main_topic) if translate_to_visual_english else ""
+                        if not en_visual_phrase:
+                            clean_t = " ".join([w for w in (req.topic or main_topic).split() if w.lower() not in ["ancient", "historical", "deep", "outer"]][:3]) or main_topic
+                            clean_p = scene_kw or main_topic
+                            en_visual_phrase = f"{clean_t} {clean_p}".strip()
+
+                        if is_contrast and len(contrast_parts) == 2:
+                            p1_clean = translate_to_visual_english(contrast_parts[0], main_topic) if translate_to_visual_english else contrast_parts[0]
+                            p2_clean = translate_to_visual_english(contrast_parts[1], main_topic) if translate_to_visual_english else contrast_parts[1]
+                            p1_term = f"{p1_clean} cinematic animation photo".strip()
+                            p2_term = f"{p2_clean} cinematic animation photo".strip()
+                            print(f"🎬 [Ultra After Effects Scene {i+1}] Contrast Punchline detected! Fetching 2 Pinterest Photos: '{p1_term}' & '{p2_term}' (Pinterest Only)...")
+                            p1_files = fetch_pinterest_photos_via_gallery_dl(p1_term, limit=1, output_dir=job_dir, used_media_ids=used_media_ids, orientation=orientation)
+                            p2_files = fetch_pinterest_photos_via_gallery_dl(p2_term, limit=1, output_dir=job_dir, used_media_ids=used_media_ids, orientation=orientation)
+                            if p1_files and os.path.exists(p1_files[0]):
+                                v_paths.append(p1_files[0])
+                            if p2_files and os.path.exists(p2_files[0]):
+                                v_paths.append(p2_files[0])
+                        elif is_short_line:
+                            photo_term = f"{en_visual_phrase} cinematic animation photo".strip()
+                            print(f"📸 [Ultra After Effects Scene {i+1}] Short Line detected ({len(words)} words)! Translated Pinterest {orientation.upper()} Photo: '{photo_term}' (Pinterest Only)...")
+                            p_files = fetch_pinterest_photos_via_gallery_dl(photo_term, limit=1, output_dir=job_dir, used_media_ids=used_media_ids, orientation=orientation)
+                            if p_files and os.path.exists(p_files[0]):
+                                v_paths.append(p_files[0])
+                        else:
+                            vid_term = f"{en_visual_phrase} cinematic animation video".strip()
+                            print(f"🎬 [Ultra After Effects Scene {i+1}] Narrative Video Line detected ({len(words)} words)! Translated Pinterest {orientation.upper()} Video: '{vid_term}' (Pinterest Only)...")
+                            vid_files = fetch_pinterest_videos_via_gallery_dl(vid_term, limit=1, output_dir=job_dir, used_media_ids=used_media_ids, orientation=orientation)
+                            if vid_files and os.path.exists(vid_files[0]):
+                                v_paths.append(vid_files[0])
+
+                        if not v_paths or not os.path.exists(v_paths[0]) or os.path.getsize(v_paths[0]) < 1000:
+                            fb_photo_term = f"{en_visual_phrase} cinematic animation photo".strip()
+                            print(f"🔄 [Ultra After Effects Scene {i+1}] Pinterest Video fallback -> Fetching Pinterest {orientation.upper()} Photo: '{fb_photo_term}'...")
+                            p_fb_files = fetch_pinterest_photos_via_gallery_dl(fb_photo_term, limit=1, output_dir=job_dir, used_media_ids=used_media_ids, orientation=orientation)
+                            if p_fb_files and os.path.exists(p_fb_files[0]):
+                                v_paths = [p_fb_files[0]]
+                            else:
+                                en_topic_only = translate_to_visual_english(main_topic, "") if translate_to_visual_english else main_topic
+                                ult_p = fetch_pinterest_photos_via_gallery_dl(f"{en_topic_only} cinematic animation photo", limit=1, output_dir=job_dir, used_media_ids=used_media_ids, orientation=orientation)
+                                if ult_p and os.path.exists(ult_p[0]):
+                                    v_paths = [ult_p[0]]
+                    except Exception as e_ae:
+                        print(f"⚠️ [Ultra After Effects Pinterest Pipeline Error]: {e_ae}")
+                        try:
+                            en_topic = translate_to_visual_english(req.topic or "cinematic", "") if translate_to_visual_english else (req.topic or "cinematic")
+                            fb = fetch_pinterest_photos_via_gallery_dl(f"{en_topic} cinematic animation photo", limit=1, output_dir=job_dir, used_media_ids=used_media_ids, orientation=orientation)
+                            v_paths = fb if fb else []
+                        except Exception:
+                            v_paths = []
                 else:
                     # -------------------------------------------------------------
                     # 📜 DEDICATED PRO DOCUMENTARY AFTER EFFECTS PIPELINE (EXCLUSIVE)
