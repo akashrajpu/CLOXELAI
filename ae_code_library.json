@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-02T15:28:06.619126+00:00",
+  "updated_at": "2026-12-09T02:29:17.510160+00:00",
   "stats": {
-    "total_full_scripts": 1,
-    "total_scene_sectors": 3,
-    "total_asset_blueprints": 6,
-    "total_fx_presets": 3,
-    "total_keywords": 106
+    "total_full_scripts": 2,
+    "total_scene_sectors": 5,
+    "total_asset_blueprints": 11,
+    "total_fx_presets": 5,
+    "total_keywords": 166
   },
   "keyword_index": {
     "india": [
@@ -89,7 +89,8 @@
     ],
     "of": [
       "sec_7f2c4ef328",
-      "asset_58820b99f4"
+      "asset_58820b99f4",
+      "sec_ff44f7da1f"
     ],
     "giant": [
       "sec_7f2c4ef328"
@@ -126,17 +127,25 @@
     ],
     "dolly": [
       "sec_7f2c4ef328",
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "sec_ff44f7da1f",
+      "fx_aa308fb9c5"
     ],
     "push": [
       "sec_7f2c4ef328",
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "sec_ff44f7da1f",
+      "fx_aa308fb9c5"
     ],
     "in": [
       "sec_7f2c4ef328",
       "fx_b9e7a87816",
       "sec_5da7dd49f0",
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "sec_ff44f7da1f",
+      "fx_aa308fb9c5",
+      "sec_94a1cfb710",
+      "script_8dd6114b59"
     ],
     "american": [
       "sec_7f2c4ef328",
@@ -171,7 +180,8 @@
       "asset_99925bce3c",
       "sec_5da7dd49f0",
       "asset_baa60dc6b1",
-      "asset_a76b6f66a7"
+      "asset_a76b6f66a7",
+      "fx_aa308fb9c5"
     ],
     "figure": [
       "sec_7f2c4ef328",
@@ -179,25 +189,34 @@
     ],
     "bg": [
       "asset_58820b99f4",
-      "asset_e9efdea251"
+      "asset_e9efdea251",
+      "asset_3fa7d8c68f",
+      "asset_a89a58622c"
     ],
     "media": [
       "asset_58820b99f4",
-      "asset_e9efdea251"
+      "asset_e9efdea251",
+      "asset_3fa7d8c68f",
+      "asset_a89a58622c"
     ],
     "hero": [
       "asset_99925bce3c",
       "asset_bc4a2d772a",
-      "asset_baa60dc6b1"
+      "asset_baa60dc6b1",
+      "asset_83ee3f33d4",
+      "asset_6646ad265f"
     ],
     "geopolitics": [
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "fx_4b859527c7"
     ],
     "comparison": [
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "fx_4b859527c7"
     ],
     "slide": [
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "fx_4b859527c7"
     ],
     "left": [
       "fx_b9e7a87816"
@@ -255,23 +274,32 @@
       "asset_e9efdea251"
     ],
     "mission": [
-      "sec_b4d2efa363"
+      "sec_b4d2efa363",
+      "sec_94a1cfb710"
     ],
     "dark": [
       "sec_b4d2efa363",
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "sec_ff44f7da1f",
+      "fx_aa308fb9c5"
     ],
     "cosmic": [
       "sec_b4d2efa363",
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "sec_ff44f7da1f",
+      "fx_aa308fb9c5"
     ],
     "teal": [
       "sec_b4d2efa363",
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "sec_ff44f7da1f",
+      "fx_aa308fb9c5"
     ],
     "orange": [
       "sec_b4d2efa363",
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "sec_ff44f7da1f",
+      "fx_aa308fb9c5"
     ],
     "slow": [
       "sec_b4d2efa363",
@@ -292,7 +320,15 @@
     ],
     "rocket": [
       "sec_b4d2efa363",
-      "asset_e9efdea251"
+      "asset_e9efdea251",
+      "sec_ff44f7da1f",
+      "asset_3fa7d8c68f",
+      "asset_83ee3f33d4",
+      "sec_94a1cfb710",
+      "asset_a89a58622c",
+      "asset_0888b99ad6",
+      "asset_6646ad265f",
+      "script_8dd6114b59"
     ],
     "launch": [
       "sec_b4d2efa363",
@@ -329,7 +365,9 @@
       "asset_bc4a2d772a"
     ],
     "glowing": [
-      "asset_bc4a2d772a"
+      "asset_bc4a2d772a",
+      "sec_ff44f7da1f",
+      "asset_83ee3f33d4"
     ],
     "blue": [
       "asset_bc4a2d772a"
@@ -342,17 +380,21 @@
       "fx_9c668000b2"
     ],
     "space": [
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "sec_94a1cfb710",
+      "asset_a89a58622c"
     ],
     "pop": [
       "fx_9c668000b2",
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "fx_aa308fb9c5"
     ],
     "bottom": [
       "fx_9c668000b2"
     ],
     "whoosh": [
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "fx_4b859527c7"
     ],
     "सवाल": [
       "sec_5da7dd49f0",
@@ -436,16 +478,262 @@
       "asset_a76b6f66a7"
     ],
     "secondary": [
-      "asset_a76b6f66a7"
+      "asset_a76b6f66a7",
+      "asset_0888b99ad6"
     ],
     "climax": [
       "fx_ac2ba745b1"
     ],
     "scale": [
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "fx_aa308fb9c5"
     ],
     "riser": [
       "fx_ac2ba745b1"
+    ],
+    "nuclear": [
+      "sec_ff44f7da1f",
+      "asset_3fa7d8c68f",
+      "asset_83ee3f33d4",
+      "sec_94a1cfb710",
+      "asset_a89a58622c",
+      "asset_0888b99ad6",
+      "asset_6646ad265f",
+      "script_8dd6114b59"
+    ],
+    "fusion": [
+      "sec_ff44f7da1f",
+      "asset_3fa7d8c68f",
+      "asset_83ee3f33d4",
+      "sec_94a1cfb710",
+      "asset_a89a58622c",
+      "asset_0888b99ad6",
+      "asset_6646ad265f",
+      "script_8dd6114b59"
+    ],
+    "engine": [
+      "sec_ff44f7da1f",
+      "asset_3fa7d8c68f",
+      "asset_83ee3f33d4",
+      "sec_94a1cfb710",
+      "asset_a89a58622c",
+      "asset_0888b99ad6",
+      "asset_6646ad265f",
+      "script_8dd6114b59"
+    ],
+    "plasma": [
+      "sec_ff44f7da1f",
+      "asset_83ee3f33d4",
+      "script_8dd6114b59"
+    ],
+    "inside": [
+      "sec_ff44f7da1f",
+      "script_8dd6114b59"
+    ],
+    "magnetic": [
+      "sec_ff44f7da1f",
+      "script_8dd6114b59"
+    ],
+    "coils": [
+      "sec_ff44f7da1f",
+      "script_8dd6114b59"
+    ],
+    "releases": [
+      "sec_ff44f7da1f",
+      "script_8dd6114b59"
+    ],
+    "immense": [
+      "sec_ff44f7da1f",
+      "script_8dd6114b59"
+    ],
+    "clean": [
+      "sec_ff44f7da1f",
+      "script_8dd6114b59"
+    ],
+    "thrust": [
+      "sec_ff44f7da1f",
+      "script_8dd6114b59"
+    ],
+    "power": [
+      "sec_ff44f7da1f"
+    ],
+    "stars": [
+      "sec_ff44f7da1f",
+      "sec_94a1cfb710",
+      "asset_a89a58622c"
+    ],
+    "propulsion": [
+      "sec_ff44f7da1f"
+    ],
+    "2024": [
+      "sec_ff44f7da1f"
+    ],
+    "core": [
+      "sec_ff44f7da1f",
+      "asset_83ee3f33d4"
+    ],
+    "futuristic": [
+      "sec_ff44f7da1f",
+      "asset_3fa7d8c68f",
+      "asset_6646ad265f"
+    ],
+    "reactor": [
+      "sec_ff44f7da1f",
+      "asset_3fa7d8c68f"
+    ],
+    "laboratory": [
+      "sec_ff44f7da1f",
+      "asset_3fa7d8c68f"
+    ],
+    "interior": [
+      "sec_ff44f7da1f",
+      "asset_3fa7d8c68f"
+    ],
+    "4k": [
+      "sec_ff44f7da1f",
+      "asset_3fa7d8c68f"
+    ],
+    "energy": [
+      "sec_ff44f7da1f",
+      "asset_83ee3f33d4"
+    ],
+    "lab": [
+      "asset_3fa7d8c68f"
+    ],
+    "ball": [
+      "asset_83ee3f33d4"
+    ],
+    "biography": [
+      "fx_aa308fb9c5"
+    ],
+    "glitch": [
+      "fx_aa308fb9c5"
+    ],
+    "spacecraft": [
+      "sec_94a1cfb710",
+      "asset_6646ad265f",
+      "script_8dd6114b59"
+    ],
+    "can": [
+      "sec_94a1cfb710",
+      "script_8dd6114b59"
+    ],
+    "reach": [
+      "sec_94a1cfb710",
+      "script_8dd6114b59"
+    ],
+    "mars": [
+      "sec_94a1cfb710",
+      "asset_0888b99ad6",
+      "script_8dd6114b59"
+    ],
+    "half": [
+      "sec_94a1cfb710",
+      "script_8dd6114b59"
+    ],
+    "usual": [
+      "sec_94a1cfb710",
+      "script_8dd6114b59"
+    ],
+    "time": [
+      "sec_94a1cfb710",
+      "script_8dd6114b59"
+    ],
+    "interplanetary": [
+      "sec_94a1cfb710"
+    ],
+    "speed": [
+      "sec_94a1cfb710"
+    ],
+    "to": [
+      "sec_94a1cfb710"
+    ],
+    "months": [
+      "sec_94a1cfb710"
+    ],
+    "drive": [
+      "sec_94a1cfb710"
+    ],
+    "ambient": [
+      "sec_94a1cfb710",
+      "fx_4b859527c7"
+    ],
+    "mirror": [
+      "sec_94a1cfb710",
+      "fx_4b859527c7"
+    ],
+    "warm": [
+      "sec_94a1cfb710",
+      "fx_4b859527c7"
+    ],
+    "epic": [
+      "sec_94a1cfb710",
+      "fx_4b859527c7"
+    ],
+    "parallax": [
+      "sec_94a1cfb710",
+      "fx_4b859527c7"
+    ],
+    "pan": [
+      "sec_94a1cfb710",
+      "fx_4b859527c7"
+    ],
+    "right": [
+      "sec_94a1cfb710",
+      "fx_4b859527c7"
+    ],
+    "deep": [
+      "sec_94a1cfb710",
+      "asset_a89a58622c"
+    ],
+    "nebula": [
+      "sec_94a1cfb710",
+      "asset_a89a58622c"
+    ],
+    "photography": [
+      "sec_94a1cfb710",
+      "asset_a89a58622c"
+    ],
+    "8k": [
+      "sec_94a1cfb710",
+      "asset_a89a58622c"
+    ],
+    "planet": [
+      "sec_94a1cfb710",
+      "asset_0888b99ad6"
+    ],
+    "surface": [
+      "sec_94a1cfb710",
+      "asset_0888b99ad6"
+    ],
+    "on": [
+      "sec_94a1cfb710",
+      "asset_0888b99ad6"
+    ],
+    "white": [
+      "sec_94a1cfb710",
+      "asset_0888b99ad6"
+    ],
+    "galaxy": [
+      "asset_a89a58622c"
+    ],
+    "powered": [
+      "asset_6646ad265f"
+    ],
+    "concept": [
+      "asset_6646ad265f"
+    ],
+    "art": [
+      "asset_6646ad265f"
+    ],
+    "sci": [
+      "asset_6646ad265f"
+    ],
+    "fi": [
+      "asset_6646ad265f"
+    ],
+    "ship": [
+      "asset_6646ad265f"
     ]
   },
   "sectors": {
@@ -648,9 +936,219 @@
         ],
         "reusable_python_snippet": "# PURPOSE: [geopolitics_comparison] parchment_paper canvas + vintage_sepia grade + dolly_push_in camera + slide_left (cutout+photo) + paper_rustle SFX\n# KEYWORDS: india, vs, usa, superpower, 1776, अमेरिका, आज़ादी, हासिल, महाशक्ति, बना, birth, of\nSCENE_ASSETS = [\n  {\n    \"id\": \"a0_bg\",\n    \"scene_index\": 0,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"1776 American declaration of independence historical oil painting\",\n    \"fallback_query\": \"1776 painting\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_0_1776_painting.jpg\"\n  },\n  {\n    \"id\": \"a0_hero\",\n    \"scene_index\": 0,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"George Washington portrait historical figure isolated cutout\",\n    \"fallback_query\": \"George Washington cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_0_washington.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 8.86,\n  \"narration_text\": \"1776 में अमेरिका ने अपनी आज़ादी हासिल की और महाशक्ति बना\",\n  \"bg_style\": \"parchment_paper\",\n  \"filter\": \"vintage_sepia\",\n  \"camera_motion\": \"dolly_push_in\",\n  \"zoom_range\": [\n    1.0,\n    1.15\n  ],\n  \"bg_text\": \"1776\",\n  \"headline\": \"THE BIRTH OF A GIANT\",\n  \"kicker\": \"HISTORICAL TURNING POINT\",\n  \"highlight_word\": \"GIANT\",\n  \"year_badge\": \"1776\",\n  \"callout_label\": \"LIBERTY\",\n  \"entrance\": \"slide_left\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"paper_rustle\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a0_bg\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    },\n    {\n      \"id\": \"a0_hero\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
         "created_at": "2026-12-02T15:28:06.616058+00:00"
+      },
+      {
+        "block_id": "sec_94a1cfb710",
+        "sector": "geopolitics_comparison",
+        "purpose": "[geopolitics_comparison] ambient_mirror canvas + warm_epic grade + parallax_pan_right camera + slide_right (cutout+photo) + whoosh SFX",
+        "topic": "Nuclear Fusion Rocket Engine",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "nuclear",
+          "fusion",
+          "rocket",
+          "engine",
+          "spacecraft",
+          "can",
+          "reach",
+          "mars",
+          "in",
+          "half",
+          "usual",
+          "time",
+          "interplanetary",
+          "speed",
+          "mission",
+          "to",
+          "months",
+          "drive",
+          "ambient",
+          "mirror",
+          "warm",
+          "epic",
+          "parallax",
+          "pan",
+          "right",
+          "deep",
+          "space",
+          "stars",
+          "nebula",
+          "photography",
+          "8k",
+          "planet",
+          "surface",
+          "on",
+          "white"
+        ],
+        "scene_choreography": {
+          "duration": 3.816,
+          "narration_text": "Spacecraft can reach Mars in half the usual time.",
+          "bg_style": "ambient_mirror",
+          "filter": "warm_epic",
+          "camera_motion": "parallax_pan_right",
+          "zoom_range": [
+            1.1,
+            1.0
+          ],
+          "bg_text": "MARS",
+          "headline": "INTERPLANETARY SPEED",
+          "kicker": "MISSION TO MARS",
+          "highlight_word": "SPEED",
+          "year_badge": "3 MONTHS",
+          "callout_label": "FUSION DRIVE",
+          "entrance": "slide_right",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "zoom_cut",
+          "assets": [
+            {
+              "id": "a1_mars_bg",
+              "position": "center",
+              "scale": 1.2
+            },
+            {
+              "id": "a1_mars_planet",
+              "position": "left",
+              "scale": 0.7
+            },
+            {
+              "id": "a1_rocket_cutout",
+              "position": "right",
+              "scale": 0.9
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a1_mars_bg",
+            "scene_index": 1,
+            "media_type": "photo",
+            "pinterest_query": "deep space stars and nebula cinematic photography 8k",
+            "fallback_query": "galaxy stars background",
+            "role": "bg_media",
+            "path_template": "MEDIA/scene_1_mars_space_bg.jpg"
+          },
+          {
+            "id": "a1_mars_planet",
+            "scene_index": 1,
+            "media_type": "cutout",
+            "pinterest_query": "planet mars high resolution surface isolated on white",
+            "fallback_query": "mars planet cutout",
+            "role": "secondary_cutout",
+            "path_template": "MEDIA/scene_1_mars_planet.png"
+          },
+          {
+            "id": "a1_rocket_cutout",
+            "scene_index": 1,
+            "media_type": "cutout",
+            "pinterest_query": "futuristic fusion powered spacecraft concept art isolated png",
+            "fallback_query": "sci-fi rocket ship",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_1_fusion_rocket.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [geopolitics_comparison] ambient_mirror canvas + warm_epic grade + parallax_pan_right camera + slide_right (cutout+photo) + whoosh SFX\n# KEYWORDS: nuclear, fusion, rocket, engine, spacecraft, can, reach, mars, in, half, usual, time\nSCENE_ASSETS = [\n  {\n    \"id\": \"a1_mars_bg\",\n    \"scene_index\": 1,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"deep space stars and nebula cinematic photography 8k\",\n    \"fallback_query\": \"galaxy stars background\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_1_mars_space_bg.jpg\"\n  },\n  {\n    \"id\": \"a1_mars_planet\",\n    \"scene_index\": 1,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"planet mars high resolution surface isolated on white\",\n    \"fallback_query\": \"mars planet cutout\",\n    \"role\": \"secondary_cutout\",\n    \"path_template\": \"MEDIA/scene_1_mars_planet.png\"\n  },\n  {\n    \"id\": \"a1_rocket_cutout\",\n    \"scene_index\": 1,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"futuristic fusion powered spacecraft concept art isolated png\",\n    \"fallback_query\": \"sci-fi rocket ship\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_1_fusion_rocket.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 3.816,\n  \"narration_text\": \"Spacecraft can reach Mars in half the usual time.\",\n  \"bg_style\": \"ambient_mirror\",\n  \"filter\": \"warm_epic\",\n  \"camera_motion\": \"parallax_pan_right\",\n  \"zoom_range\": [\n    1.1,\n    1.0\n  ],\n  \"bg_text\": \"MARS\",\n  \"headline\": \"INTERPLANETARY SPEED\",\n  \"kicker\": \"MISSION TO MARS\",\n  \"highlight_word\": \"SPEED\",\n  \"year_badge\": \"3 MONTHS\",\n  \"callout_label\": \"FUSION DRIVE\",\n  \"entrance\": \"slide_right\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"zoom_cut\",\n  \"assets\": [\n    {\n      \"id\": \"a1_mars_bg\",\n      \"position\": \"center\",\n      \"scale\": 1.2\n    },\n    {\n      \"id\": \"a1_mars_planet\",\n      \"position\": \"left\",\n      \"scale\": 0.7\n    },\n    {\n      \"id\": \"a1_rocket_cutout\",\n      \"position\": \"right\",\n      \"scale\": 0.9\n    }\n  ]\n}\n",
+        "created_at": "2026-12-09T02:29:17.509668+00:00"
       }
     ],
-    "biography_portrait": [],
+    "biography_portrait": [
+      {
+        "block_id": "sec_ff44f7da1f",
+        "sector": "biography_portrait",
+        "purpose": "[biography_portrait] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + scale_pop (cutout+video) + glitch SFX",
+        "topic": "Nuclear Fusion Rocket Engine",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "nuclear",
+          "fusion",
+          "rocket",
+          "engine",
+          "plasma",
+          "inside",
+          "magnetic",
+          "coils",
+          "releases",
+          "immense",
+          "clean",
+          "thrust",
+          "power",
+          "of",
+          "stars",
+          "propulsion",
+          "2024",
+          "core",
+          "dark",
+          "cosmic",
+          "teal",
+          "orange",
+          "dolly",
+          "push",
+          "in",
+          "futuristic",
+          "reactor",
+          "laboratory",
+          "interior",
+          "4k",
+          "energy",
+          "glowing"
+        ],
+        "scene_choreography": {
+          "duration": 4.824,
+          "narration_text": "Fusion plasma inside magnetic coils releases immense clean thrust.",
+          "bg_style": "dark_cosmic",
+          "filter": "teal_orange",
+          "camera_motion": "dolly_push_in",
+          "zoom_range": [
+            1.0,
+            1.15
+          ],
+          "bg_text": "FUSION",
+          "headline": "THE POWER OF STARS",
+          "kicker": "NUCLEAR PROPULSION",
+          "highlight_word": "FUSION",
+          "year_badge": "2024",
+          "callout_label": "PLASMA CORE",
+          "entrance": "scale_pop",
+          "frame_style": "none",
+          "sfx": "glitch",
+          "transition_out": "whip_pan",
+          "assets": [
+            {
+              "id": "a0_bg_fusion",
+              "position": "center",
+              "scale": 1.0
+            },
+            {
+              "id": "a0_plasma_cutout",
+              "position": "center",
+              "scale": 0.85
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a0_bg_fusion",
+            "scene_index": 0,
+            "media_type": "video",
+            "pinterest_query": "futuristic nuclear fusion reactor laboratory interior cinematic 4k",
+            "fallback_query": "fusion reactor lab",
+            "role": "bg_media",
+            "path_template": "MEDIA/scene_0_fusion_lab_bg.mp4"
+          },
+          {
+            "id": "a0_plasma_cutout",
+            "scene_index": 0,
+            "media_type": "cutout",
+            "pinterest_query": "nuclear fusion plasma energy core glowing isolated transparent",
+            "fallback_query": "plasma ball energy",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_0_plasma_core.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [biography_portrait] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + scale_pop (cutout+video) + glitch SFX\n# KEYWORDS: nuclear, fusion, rocket, engine, plasma, inside, magnetic, coils, releases, immense, clean, thrust\nSCENE_ASSETS = [\n  {\n    \"id\": \"a0_bg_fusion\",\n    \"scene_index\": 0,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"futuristic nuclear fusion reactor laboratory interior cinematic 4k\",\n    \"fallback_query\": \"fusion reactor lab\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_0_fusion_lab_bg.mp4\"\n  },\n  {\n    \"id\": \"a0_plasma_cutout\",\n    \"scene_index\": 0,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"nuclear fusion plasma energy core glowing isolated transparent\",\n    \"fallback_query\": \"plasma ball energy\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_0_plasma_core.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 4.824,\n  \"narration_text\": \"Fusion plasma inside magnetic coils releases immense clean thrust.\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"teal_orange\",\n  \"camera_motion\": \"dolly_push_in\",\n  \"zoom_range\": [\n    1.0,\n    1.15\n  ],\n  \"bg_text\": \"FUSION\",\n  \"headline\": \"THE POWER OF STARS\",\n  \"kicker\": \"NUCLEAR PROPULSION\",\n  \"highlight_word\": \"FUSION\",\n  \"year_badge\": \"2024\",\n  \"callout_label\": \"PLASMA CORE\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"glitch\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a0_bg_fusion\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    },\n    {\n      \"id\": \"a0_plasma_cutout\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
+        "created_at": "2026-12-09T02:29:17.509366+00:00"
+      }
+    ],
     "question_climax": [
       {
         "block_id": "sec_5da7dd49f0",
@@ -876,6 +1374,114 @@
         "suit",
         "secondary"
       ]
+    },
+    {
+      "blueprint_id": "asset_3fa7d8c68f",
+      "purpose": "Pinterest VIDEO blueprint (bg_media)",
+      "media_type": "video",
+      "role": "bg_media",
+      "pinterest_query": "futuristic nuclear fusion reactor laboratory interior cinematic 4k",
+      "fallback_query": "fusion reactor lab",
+      "keywords": [
+        "nuclear",
+        "fusion",
+        "rocket",
+        "engine",
+        "futuristic",
+        "reactor",
+        "laboratory",
+        "interior",
+        "4k",
+        "lab",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_83ee3f33d4",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "nuclear fusion plasma energy core glowing isolated transparent",
+      "fallback_query": "plasma ball energy",
+      "keywords": [
+        "nuclear",
+        "fusion",
+        "rocket",
+        "engine",
+        "plasma",
+        "energy",
+        "core",
+        "glowing",
+        "ball",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_a89a58622c",
+      "purpose": "Pinterest PHOTO blueprint (bg_media)",
+      "media_type": "photo",
+      "role": "bg_media",
+      "pinterest_query": "deep space stars and nebula cinematic photography 8k",
+      "fallback_query": "galaxy stars background",
+      "keywords": [
+        "nuclear",
+        "fusion",
+        "rocket",
+        "engine",
+        "deep",
+        "space",
+        "stars",
+        "nebula",
+        "photography",
+        "8k",
+        "galaxy",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_0888b99ad6",
+      "purpose": "Pinterest CUTOUT blueprint (secondary_cutout)",
+      "media_type": "cutout",
+      "role": "secondary_cutout",
+      "pinterest_query": "planet mars high resolution surface isolated on white",
+      "fallback_query": "mars planet cutout",
+      "keywords": [
+        "nuclear",
+        "fusion",
+        "rocket",
+        "engine",
+        "planet",
+        "mars",
+        "surface",
+        "on",
+        "white",
+        "secondary"
+      ]
+    },
+    {
+      "blueprint_id": "asset_6646ad265f",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "futuristic fusion powered spacecraft concept art isolated png",
+      "fallback_query": "sci-fi rocket ship",
+      "keywords": [
+        "nuclear",
+        "fusion",
+        "rocket",
+        "engine",
+        "futuristic",
+        "powered",
+        "spacecraft",
+        "concept",
+        "art",
+        "sci",
+        "fi",
+        "ship",
+        "hero"
+      ]
     }
   ],
   "fx_motion_presets": [
@@ -965,6 +1571,63 @@
         "pop",
         "riser"
       ]
+    },
+    {
+      "preset_id": "fx_aa308fb9c5",
+      "purpose": "After Effects preset for biography_portrait: dark_cosmic + dolly_push_in + teal_orange",
+      "bg_style": "dark_cosmic",
+      "filter": "teal_orange",
+      "camera_motion": "dolly_push_in",
+      "zoom_range": [
+        1.0,
+        1.15
+      ],
+      "entrance": "scale_pop",
+      "frame_style": "none",
+      "sfx": "glitch",
+      "transition_out": "whip_pan",
+      "keywords": [
+        "biography",
+        "portrait",
+        "dark",
+        "cosmic",
+        "teal",
+        "orange",
+        "dolly",
+        "push",
+        "in",
+        "scale",
+        "pop",
+        "glitch"
+      ]
+    },
+    {
+      "preset_id": "fx_4b859527c7",
+      "purpose": "After Effects preset for geopolitics_comparison: ambient_mirror + parallax_pan_right + warm_epic",
+      "bg_style": "ambient_mirror",
+      "filter": "warm_epic",
+      "camera_motion": "parallax_pan_right",
+      "zoom_range": [
+        1.1,
+        1.0
+      ],
+      "entrance": "slide_right",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "zoom_cut",
+      "keywords": [
+        "geopolitics",
+        "comparison",
+        "ambient",
+        "mirror",
+        "warm",
+        "epic",
+        "parallax",
+        "pan",
+        "right",
+        "slide",
+        "whoosh"
+      ]
     }
   ],
   "full_scripts": [
@@ -1004,6 +1667,39 @@
       ],
       "python_code": "from motion_ae_runtime import render_documentary_from_plan\nASSETS = [\n  {\n    \"id\": \"a0_bg\",\n    \"scene_index\": 0,\n    \"media_type\": \"photo\",\n    \"path\": \"MEDIA/scene_0_1776_painting.jpg\",\n    \"pinterest_query\": \"1776 American declaration of independence historical oil painting\",\n    \"fallback_query\": \"1776 painting\",\n    \"role\": \"bg_media\"\n  },\n  {\n    \"id\": \"a0_hero\",\n    \"scene_index\": 0,\n    \"media_type\": \"cutout\",\n    \"path\": \"MEDIA/scene_0_washington.png\",\n    \"pinterest_query\": \"George Washington portrait historical figure isolated cutout\",\n    \"fallback_query\": \"George Washington cutout\",\n    \"role\": \"hero_cutout\"\n  },\n  {\n    \"id\": \"a1_space\",\n    \"scene_index\": 1,\n    \"media_type\": \"video\",\n    \"path\": \"MEDIA/scene_1_isro_launch.mp4\",\n    \"pinterest_query\": \"ISRO Chandrayaan rocket launch pad night fire slow motion\",\n    \"fallback_query\": \"rocket launch video\",\n    \"role\": \"bg_media\"\n  },\n  {\n    \"id\": \"a1_ai\",\n    \"scene_index\": 1,\n    \"media_type\": \"cutout\",\n    \"path\": \"MEDIA/scene_1_ai_brain.png\",\n    \"pinterest_query\": \"Artificial intelligence digital brain glowing blue circuits isolated cutout\",\n    \"fallback_query\": \"AI brain cutout\",\n    \"role\": \"hero_cutout\"\n  },\n  {\n    \"id\": \"a2_modi\",\n    \"scene_index\": 2,\n    \"media_type\": \"cutout\",\n    \"path\": \"MEDIA/scene_2_modi.png\",\n    \"pinterest_query\": \"Narendra Modi portrait suit isolated cutout\",\n    \"fallback_query\": \"Narendra Modi cutout\",\n    \"role\": \"hero_cutout\"\n  },\n  {\n    \"id\": \"a2_biden\",\n    \"scene_index\": 2,\n    \"media_type\": \"cutout\",\n    \"path\": \"MEDIA/scene_2_biden.png\",\n    \"pinterest_query\": \"Joe Biden portrait suit isolated cutout\",\n    \"fallback_query\": \"Joe Biden cutout\",\n    \"role\": \"secondary_cutout\"\n  }\n]\nSCENES = [\n  {\n    \"scene_index\": 0,\n    \"duration\": 8.86,\n    \"narration_text\": \"1776 में अमेरिका ने अपनी आज़ादी हासिल की और महाशक्ति बना\",\n    \"bg_style\": \"parchment_paper\",\n    \"filter\": \"vintage_sepia\",\n    \"camera_motion\": \"dolly_push_in\",\n    \"zoom_range\": [\n      1.0,\n      1.15\n    ],\n    \"bg_text\": \"1776\",\n    \"headline\": \"THE BIRTH OF A GIANT\",\n    \"kicker\": \"HISTORICAL TURNING POINT\",\n    \"highlight_word\": \"GIANT\",\n    \"year_badge\": \"1776\",\n    \"callout_label\": \"LIBERTY\",\n    \"entrance\": \"slide_left\",\n    \"frame_style\": \"none\",\n    \"sfx\": \"paper_rustle\",\n    \"transition_out\": \"crossfade\",\n    \"assets\": [\n      {\n        \"id\": \"a0_bg\",\n        \"position\": \"center\",\n        \"scale\": 1.0\n      },\n      {\n        \"id\": \"a0_hero\",\n        \"position\": \"center\",\n        \"scale\": 0.85\n      }\n    ]\n  },\n  {\n    \"scene_index\": 1,\n    \"duration\": 7.94,\n    \"narration_text\": \"वहीं 1947 में भारत ने आज़ादी के बाद अंतरिक्ष और एआई में नई क्रांति शुरू की\",\n    \"bg_style\": \"dark_cosmic\",\n    \"filter\": \"teal_orange\",\n    \"camera_motion\": \"slow_zoom_out\",\n    \"zoom_range\": [\n      1.2,\n      1.0\n    ],\n    \"bg_text\": \"1947\",\n    \"headline\": \"THE TECH REVOLUTION\",\n    \"kicker\": \"MODERN ERA\",\n    \"highlight_word\": \"REVOLUTION\",\n    \"year_badge\": \"1947\",\n    \"callout_label\": \"ISRO MISSION\",\n    \"entrance\": \"pop_bottom\",\n    \"frame_style\": \"none\",\n    \"sfx\": \"whoosh\",\n    \"transition_out\": \"whip_pan\",\n    \"assets\": [\n      {\n        \"id\": \"a1_space\",\n        \"position\": \"center\",\n        \"scale\": 1.0\n      },\n      {\n        \"id\": \"a1_ai\",\n        \"position\": \"center\",\n        \"scale\": 0.8\n      }\n    ]\n  },\n  {\n    \"scene_index\": 2,\n    \"duration\": 6.6,\n    \"narration_text\": \"सवाल सिर्फ इतना है—आने वाले भविष्य में कौन बनेगा दुनिया का असली सुपरपावर?\",\n    \"bg_style\": \"editorial_red\",\n    \"filter\": \"dramatic_noir\",\n    \"camera_motion\": \"punch_snap_in\",\n    \"zoom_range\": [\n      1.0,\n      1.25\n    ],\n    \"bg_text\": \"FUTURE\",\n    \"headline\": \"WHO WILL LEAD?\",\n    \"kicker\": \"THE FINAL QUESTION\",\n    \"highlight_word\": \"LEAD\",\n    \"year_badge\": \"2026+\",\n    \"callout_label\": \"SUPERPOWER\",\n    \"entrance\": \"scale_pop\",\n    \"frame_style\": \"none\",\n    \"sfx\": \"riser\",\n    \"transition_out\": \"light_burn\",\n    \"assets\": [\n      {\n        \"id\": \"a2_modi\",\n        \"position\": \"left\",\n        \"scale\": 0.8\n      },\n      {\n        \"id\": \"a2_biden\",\n        \"position\": \"right\",\n        \"scale\": 0.8\n      }\n    ]\n  }\n]\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_documentary_from_plan(assets=ASSETS, scenes=SCENES, output_mp4=output_mp4, job_dir=job_dir, audio_paths=audio_paths, target_size=target_size, bg_music=bg_music, font_path=font_path, font_color=font_color, font_size=font_size)\n",
       "created_at": "2026-12-02T15:28:06.619092+00:00"
+    },
+    {
+      "script_id": "script_8dd6114b59",
+      "code_hash": "8dd6114b591c7b7e",
+      "topic": "Nuclear Fusion Rocket Engine",
+      "aspect_ratio": "16:9",
+      "model": "gemini-3-flash-preview",
+      "scene_count": 2,
+      "asset_count": 5,
+      "keywords": [
+        "nuclear",
+        "fusion",
+        "rocket",
+        "engine",
+        "plasma",
+        "inside",
+        "magnetic",
+        "coils",
+        "releases",
+        "immense",
+        "clean",
+        "thrust",
+        "spacecraft",
+        "can",
+        "reach",
+        "mars",
+        "in",
+        "half",
+        "usual",
+        "time"
+      ],
+      "python_code": "from motion_ae_runtime import render_documentary_from_plan\n\nASSETS = [\n    {\n        \"id\": \"a0_bg_fusion\",\n        \"scene_index\": 0,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_0_fusion_lab_bg.mp4\",\n        \"pinterest_query\": \"futuristic nuclear fusion reactor laboratory interior cinematic 4k\",\n        \"fallback_query\": \"fusion reactor lab\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a0_plasma_cutout\",\n        \"scene_index\": 0,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_0_plasma_core.png\",\n        \"pinterest_query\": \"nuclear fusion plasma energy core glowing isolated transparent\",\n        \"fallback_query\": \"plasma ball energy\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a1_mars_bg\",\n        \"scene_index\": 1,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_1_mars_space_bg.jpg\",\n        \"pinterest_query\": \"deep space stars and nebula cinematic photography 8k\",\n        \"fallback_query\": \"galaxy stars background\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a1_mars_planet\",\n        \"scene_index\": 1,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_1_mars_planet.png\",\n        \"pinterest_query\": \"planet mars high resolution surface isolated on white\",\n        \"fallback_query\": \"mars planet cutout\",\n        \"role\": \"secondary_cutout\"\n    },\n    {\n        \"id\": \"a1_rocket_cutout\",\n        \"scene_index\": 1,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_1_fusion_rocket.png\",\n        \"pinterest_query\": \"futuristic fusion powered spacecraft concept art isolated png\",\n        \"fallback_query\": \"sci-fi rocket ship\",\n        \"role\": \"hero_cutout\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 4.82,\n        \"narration_text\": \"Fusion plasma inside magnetic coils releases immense clean thrust.\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"FUSION\",\n        \"headline\": \"THE POWER OF STARS\",\n        \"kicker\": \"NUCLEAR PROPULSION\",\n        \"highlight_word\": \"FUSION\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"PLASMA CORE\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"glitch\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [\n            {\"id\": \"a0_bg_fusion\", \"position\": \"center\", \"scale\": 1.0},\n            {\"id\": \"a0_plasma_cutout\", \"position\": \"center\", \"scale\": 0.85}\n        ]\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 3.82,\n        \"narration_text\": \"Spacecraft can reach Mars in half the usual time.\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"MARS\",\n        \"headline\": \"INTERPLANETARY SPEED\",\n        \"kicker\": \"MISSION TO MARS\",\n        \"highlight_word\": \"SPEED\",\n        \"year_badge\": \"3 MONTHS\",\n        \"callout_label\": \"FUSION DRIVE\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"zoom_cut\",\n        \"assets\": [\n            {\"id\": \"a1_mars_bg\", \"position\": \"center\", \"scale\": 1.2},\n            {\"id\": \"a1_mars_planet\", \"position\": \"left\", \"scale\": 0.7},\n            {\"id\": \"a1_rocket_cutout\", \"position\": \"right\", \"scale\": 0.9}\n        ]\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_documentary_from_plan(\n        assets=ASSETS,\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
+      "created_at": "2026-12-09T02:29:17.510136+00:00"
     }
   ]
 }
