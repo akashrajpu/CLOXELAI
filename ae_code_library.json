@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-09T02:29:17.510160+00:00",
+  "updated_at": "2026-12-10T14:34:49.300303+00:00",
   "stats": {
-    "total_full_scripts": 2,
-    "total_scene_sectors": 5,
-    "total_asset_blueprints": 11,
-    "total_fx_presets": 5,
-    "total_keywords": 166
+    "total_full_scripts": 3,
+    "total_scene_sectors": 23,
+    "total_asset_blueprints": 29,
+    "total_fx_presets": 22,
+    "total_keywords": 417
   },
   "keyword_index": {
     "india": [
@@ -90,7 +90,13 @@
     "of": [
       "sec_7f2c4ef328",
       "asset_58820b99f4",
-      "sec_ff44f7da1f"
+      "sec_ff44f7da1f",
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb",
+      "sec_d237c910be",
+      "asset_0efb1da7f4",
+      "sec_acd85c3731",
+      "asset_e411763610"
     ],
     "giant": [
       "sec_7f2c4ef328"
@@ -111,31 +117,59 @@
     ],
     "parchment": [
       "sec_7f2c4ef328",
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "sec_5a12feccea",
+      "fx_e44a965c15"
     ],
     "paper": [
       "sec_7f2c4ef328",
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "sec_5a12feccea",
+      "fx_e44a965c15"
     ],
     "vintage": [
       "sec_7f2c4ef328",
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "sec_5a12feccea",
+      "fx_e44a965c15"
     ],
     "sepia": [
       "sec_7f2c4ef328",
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "sec_5a12feccea",
+      "fx_e44a965c15"
     ],
     "dolly": [
       "sec_7f2c4ef328",
       "fx_b9e7a87816",
       "sec_ff44f7da1f",
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "sec_3ecd69a047",
+      "fx_69e371370c",
+      "sec_77988a0e74",
+      "fx_5d6784648a",
+      "sec_426af47153",
+      "fx_79c7110fc2",
+      "sec_b76a8bc5d5",
+      "fx_f1d8ebd675",
+      "sec_52188669f2",
+      "fx_80a171ae21"
     ],
     "push": [
       "sec_7f2c4ef328",
       "fx_b9e7a87816",
       "sec_ff44f7da1f",
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "sec_3ecd69a047",
+      "fx_69e371370c",
+      "sec_77988a0e74",
+      "fx_5d6784648a",
+      "sec_426af47153",
+      "fx_79c7110fc2",
+      "sec_b76a8bc5d5",
+      "fx_f1d8ebd675",
+      "sec_52188669f2",
+      "fx_80a171ae21"
     ],
     "in": [
       "sec_7f2c4ef328",
@@ -145,7 +179,25 @@
       "sec_ff44f7da1f",
       "fx_aa308fb9c5",
       "sec_94a1cfb710",
-      "script_8dd6114b59"
+      "script_8dd6114b59",
+      "sec_3ecd69a047",
+      "fx_69e371370c",
+      "sec_7baa9a9c47",
+      "fx_816682145d",
+      "sec_77988a0e74",
+      "fx_5d6784648a",
+      "sec_93f56bfa54",
+      "fx_4d3004dd3d",
+      "sec_426af47153",
+      "fx_79c7110fc2",
+      "sec_b76a8bc5d5",
+      "fx_f1d8ebd675",
+      "sec_3feb8f39e9",
+      "fx_aca2f53f13",
+      "sec_2e30138f38",
+      "asset_24c855d04d",
+      "sec_52188669f2",
+      "fx_80a171ae21"
     ],
     "american": [
       "sec_7f2c4ef328",
@@ -181,7 +233,14 @@
       "sec_5da7dd49f0",
       "asset_baa60dc6b1",
       "asset_a76b6f66a7",
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "fx_aadedcce6f",
+      "fx_816682145d",
+      "fx_5d6784648a",
+      "fx_4d3004dd3d",
+      "fx_79c7110fc2",
+      "fx_3927d87c3e",
+      "fx_aca2f53f13"
     ],
     "figure": [
       "sec_7f2c4ef328",
@@ -191,20 +250,42 @@
       "asset_58820b99f4",
       "asset_e9efdea251",
       "asset_3fa7d8c68f",
-      "asset_a89a58622c"
+      "asset_a89a58622c",
+      "asset_ad722829f7",
+      "asset_4514863aa2",
+      "asset_e411763610",
+      "asset_02f9c2001d",
+      "asset_d60890d35e",
+      "asset_24c855d04d"
     ],
     "media": [
       "asset_58820b99f4",
       "asset_e9efdea251",
       "asset_3fa7d8c68f",
-      "asset_a89a58622c"
+      "asset_a89a58622c",
+      "asset_ad722829f7",
+      "asset_4514863aa2",
+      "asset_e411763610",
+      "asset_02f9c2001d",
+      "asset_d60890d35e",
+      "asset_24c855d04d"
     ],
     "hero": [
       "asset_99925bce3c",
       "asset_bc4a2d772a",
       "asset_baa60dc6b1",
       "asset_83ee3f33d4",
-      "asset_6646ad265f"
+      "asset_6646ad265f",
+      "asset_2a2d821fbb",
+      "asset_e4faced393",
+      "asset_b8380ac86f",
+      "asset_d304dfe2c5",
+      "asset_3c68363609",
+      "asset_969cd1e68b",
+      "asset_42f6ba6922",
+      "asset_0efb1da7f4",
+      "asset_f5bc9ddf1a",
+      "asset_9a597b35a5"
     ],
     "geopolitics": [
       "fx_b9e7a87816",
@@ -216,13 +297,26 @@
     ],
     "slide": [
       "fx_b9e7a87816",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "fx_aadedcce6f",
+      "fx_2a5b16e45a",
+      "fx_e44a965c15",
+      "fx_27c010d417"
     ],
     "left": [
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "fx_aadedcce6f",
+      "sec_0fb7ec9633",
+      "fx_2a5b16e45a",
+      "fx_4c498fc44e",
+      "fx_e44a965c15",
+      "sec_d237c910be",
+      "fx_3927d87c3e",
+      "fx_f1d8ebd675"
     ],
     "rustle": [
-      "fx_b9e7a87816"
+      "fx_b9e7a87816",
+      "fx_e44a965c15"
     ],
     "वहीं": [
       "sec_b4d2efa363",
@@ -258,7 +352,17 @@
     ],
     "tech": [
       "sec_b4d2efa363",
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "fx_2a5b16e45a",
+      "fx_4c498fc44e",
+      "sec_93f56bfa54",
+      "fx_e44a965c15",
+      "asset_0efb1da7f4",
+      "asset_02f9c2001d",
+      "fx_313e62cb46",
+      "fx_f1d8ebd675",
+      "asset_9a597b35a5",
+      "fx_80a171ae21"
     ],
     "revolution": [
       "sec_b4d2efa363"
@@ -281,38 +385,115 @@
       "sec_b4d2efa363",
       "fx_9c668000b2",
       "sec_ff44f7da1f",
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "sec_3ecd69a047",
+      "asset_ad722829f7",
+      "fx_69e371370c",
+      "sec_7baa9a9c47",
+      "fx_816682145d",
+      "sec_77988a0e74",
+      "fx_5d6784648a",
+      "sec_93f56bfa54",
+      "fx_4d3004dd3d",
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc",
+      "sec_426af47153",
+      "fx_79c7110fc2",
+      "sec_acd85c3731",
+      "fx_27c010d417",
+      "sec_3feb8f39e9",
+      "fx_aca2f53f13",
+      "sec_52188669f2",
+      "fx_80a171ae21"
     ],
     "cosmic": [
       "sec_b4d2efa363",
       "fx_9c668000b2",
       "sec_ff44f7da1f",
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "sec_3ecd69a047",
+      "fx_69e371370c",
+      "sec_7baa9a9c47",
+      "fx_816682145d",
+      "sec_77988a0e74",
+      "fx_5d6784648a",
+      "sec_93f56bfa54",
+      "fx_4d3004dd3d",
+      "sec_426af47153",
+      "fx_79c7110fc2",
+      "sec_acd85c3731",
+      "fx_27c010d417",
+      "sec_3feb8f39e9",
+      "fx_aca2f53f13",
+      "sec_52188669f2",
+      "fx_80a171ae21"
     ],
     "teal": [
       "sec_b4d2efa363",
       "fx_9c668000b2",
       "sec_ff44f7da1f",
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "sec_3ecd69a047",
+      "fx_69e371370c",
+      "sec_77988a0e74",
+      "fx_5d6784648a",
+      "sec_426af47153",
+      "fx_79c7110fc2",
+      "sec_b76a8bc5d5",
+      "fx_f1d8ebd675",
+      "sec_52188669f2",
+      "fx_80a171ae21"
     ],
     "orange": [
       "sec_b4d2efa363",
       "fx_9c668000b2",
       "sec_ff44f7da1f",
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "sec_3ecd69a047",
+      "fx_69e371370c",
+      "sec_77988a0e74",
+      "fx_5d6784648a",
+      "sec_93f56bfa54",
+      "asset_3c68363609",
+      "sec_426af47153",
+      "fx_79c7110fc2",
+      "sec_b76a8bc5d5",
+      "fx_f1d8ebd675",
+      "sec_52188669f2",
+      "fx_80a171ae21"
     ],
     "slow": [
       "sec_b4d2efa363",
       "asset_e9efdea251",
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "sec_608aaf4f28",
+      "fx_ed5340edf0",
+      "sec_dc9dfc29e7",
+      "fx_28db6f133c",
+      "sec_12265f4234",
+      "fx_313e62cb46"
     ],
     "zoom": [
       "sec_b4d2efa363",
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "sec_608aaf4f28",
+      "fx_ed5340edf0",
+      "sec_dc9dfc29e7",
+      "fx_28db6f133c",
+      "sec_12265f4234",
+      "fx_313e62cb46"
     ],
     "out": [
       "sec_b4d2efa363",
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "sec_608aaf4f28",
+      "fx_ed5340edf0",
+      "sec_77988a0e74",
+      "asset_d304dfe2c5",
+      "sec_dc9dfc29e7",
+      "fx_28db6f133c",
+      "sec_12265f4234",
+      "fx_313e62cb46"
     ],
     "chandrayaan": [
       "sec_b4d2efa363",
@@ -359,42 +540,93 @@
       "asset_bc4a2d772a"
     ],
     "digital": [
-      "asset_bc4a2d772a"
+      "asset_bc4a2d772a",
+      "sec_0fb7ec9633",
+      "sec_e4e3b432c5",
+      "asset_4514863aa2",
+      "sec_5a12feccea",
+      "asset_969cd1e68b",
+      "sec_12265f4234",
+      "asset_02f9c2001d",
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e"
     ],
     "brain": [
-      "asset_bc4a2d772a"
+      "asset_bc4a2d772a",
+      "sec_52188669f2",
+      "asset_9a597b35a5"
     ],
     "glowing": [
       "asset_bc4a2d772a",
       "sec_ff44f7da1f",
-      "asset_83ee3f33d4"
+      "asset_83ee3f33d4",
+      "sec_608aaf4f28",
+      "asset_b8380ac86f",
+      "sec_426af47153",
+      "asset_42f6ba6922"
     ],
     "blue": [
-      "asset_bc4a2d772a"
+      "asset_bc4a2d772a",
+      "sec_608aaf4f28",
+      "asset_b8380ac86f"
     ],
     "circuits": [
       "asset_bc4a2d772a"
     ],
     "ai": [
       "asset_bc4a2d772a",
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "fx_2a5b16e45a",
+      "fx_4c498fc44e",
+      "fx_e44a965c15",
+      "fx_313e62cb46",
+      "fx_f1d8ebd675",
+      "sec_52188669f2",
+      "asset_9a597b35a5",
+      "fx_80a171ae21"
     ],
     "space": [
       "fx_9c668000b2",
       "sec_94a1cfb710",
-      "asset_a89a58622c"
+      "asset_a89a58622c",
+      "fx_2a5b16e45a",
+      "fx_4c498fc44e",
+      "fx_e44a965c15",
+      "fx_313e62cb46",
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e",
+      "fx_f1d8ebd675",
+      "fx_80a171ae21"
     ],
     "pop": [
       "fx_9c668000b2",
       "fx_ac2ba745b1",
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "fx_69e371370c",
+      "fx_816682145d",
+      "fx_5d6784648a",
+      "fx_4d3004dd3d",
+      "fx_3927d87c3e",
+      "fx_aca2f53f13",
+      "fx_80a171ae21"
     ],
     "bottom": [
-      "fx_9c668000b2"
+      "fx_9c668000b2",
+      "fx_69e371370c",
+      "fx_5d6784648a",
+      "fx_3927d87c3e",
+      "fx_80a171ae21"
     ],
     "whoosh": [
       "fx_9c668000b2",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "fx_69e371370c",
+      "fx_aadedcce6f",
+      "fx_5d6784648a",
+      "fx_4c498fc44e",
+      "fx_79c7110fc2",
+      "fx_3927d87c3e",
+      "fx_f1d8ebd675"
     ],
     "सवाल": [
       "sec_5da7dd49f0",
@@ -406,7 +638,10 @@
     ],
     "भविष्य": [
       "sec_5da7dd49f0",
-      "script_4866c0ac86"
+      "script_4866c0ac86",
+      "sec_5dfcd46a68",
+      "sec_52188669f2",
+      "script_910ea0531b"
     ],
     "कौन": [
       "sec_5da7dd49f0",
@@ -414,7 +649,8 @@
     ],
     "असली": [
       "sec_5da7dd49f0",
-      "script_4866c0ac86"
+      "script_4866c0ac86",
+      "sec_3feb8f39e9"
     ],
     "सुपरपावर": [
       "sec_5da7dd49f0",
@@ -428,33 +664,70 @@
     ],
     "question": [
       "sec_5da7dd49f0",
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "sec_608aaf4f28",
+      "asset_b8380ac86f",
+      "fx_ed5340edf0"
     ],
     "future": [
-      "sec_5da7dd49f0"
+      "sec_5da7dd49f0",
+      "sec_5dfcd46a68",
+      "sec_52188669f2",
+      "asset_9a597b35a5"
     ],
     "2026": [
       "sec_5da7dd49f0"
     ],
     "editorial": [
       "sec_5da7dd49f0",
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "sec_5dfcd46a68",
+      "fx_aadedcce6f",
+      "sec_0fb7ec9633",
+      "fx_2a5b16e45a",
+      "sec_e4e3b432c5",
+      "fx_4c498fc44e",
+      "sec_dc9dfc29e7",
+      "fx_28db6f133c",
+      "sec_d237c910be",
+      "fx_3927d87c3e",
+      "sec_2e30138f38"
     ],
     "red": [
       "sec_5da7dd49f0",
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "sec_dc9dfc29e7",
+      "fx_28db6f133c"
     ],
     "noir": [
       "sec_5da7dd49f0",
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "sec_608aaf4f28",
+      "fx_ed5340edf0",
+      "sec_dc9dfc29e7",
+      "fx_28db6f133c",
+      "sec_12265f4234",
+      "fx_313e62cb46"
     ],
     "punch": [
       "sec_5da7dd49f0",
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "sec_7baa9a9c47",
+      "fx_816682145d",
+      "sec_93f56bfa54",
+      "fx_4d3004dd3d",
+      "sec_3feb8f39e9",
+      "fx_aca2f53f13"
     ],
     "snap": [
       "sec_5da7dd49f0",
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "sec_7baa9a9c47",
+      "fx_816682145d",
+      "sec_93f56bfa54",
+      "fx_4d3004dd3d",
+      "sec_3feb8f39e9",
+      "fx_aca2f53f13"
     ],
     "narendra": [
       "sec_5da7dd49f0",
@@ -482,14 +755,20 @@
       "asset_0888b99ad6"
     ],
     "climax": [
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "fx_ed5340edf0"
     ],
     "scale": [
       "fx_ac2ba745b1",
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "fx_816682145d",
+      "fx_4d3004dd3d",
+      "fx_aca2f53f13"
     ],
     "riser": [
-      "fx_ac2ba745b1"
+      "fx_ac2ba745b1",
+      "fx_ed5340edf0",
+      "fx_80a171ae21"
     ],
     "nuclear": [
       "sec_ff44f7da1f",
@@ -509,7 +788,9 @@
       "asset_a89a58622c",
       "asset_0888b99ad6",
       "asset_6646ad265f",
-      "script_8dd6114b59"
+      "script_8dd6114b59",
+      "sec_12265f4234",
+      "asset_02f9c2001d"
     ],
     "engine": [
       "sec_ff44f7da1f",
@@ -519,7 +800,8 @@
       "asset_a89a58622c",
       "asset_0888b99ad6",
       "asset_6646ad265f",
-      "script_8dd6114b59"
+      "script_8dd6114b59",
+      "sec_93f56bfa54"
     ],
     "plasma": [
       "sec_ff44f7da1f",
@@ -528,7 +810,9 @@
     ],
     "inside": [
       "sec_ff44f7da1f",
-      "script_8dd6114b59"
+      "script_8dd6114b59",
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a"
     ],
     "magnetic": [
       "sec_ff44f7da1f",
@@ -548,7 +832,17 @@
     ],
     "clean": [
       "sec_ff44f7da1f",
-      "script_8dd6114b59"
+      "script_8dd6114b59",
+      "sec_5dfcd46a68",
+      "fx_aadedcce6f",
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1",
+      "fx_2a5b16e45a",
+      "sec_e4e3b432c5",
+      "fx_4c498fc44e",
+      "sec_d237c910be",
+      "fx_3927d87c3e",
+      "sec_2e30138f38"
     ],
     "thrust": [
       "sec_ff44f7da1f",
@@ -566,16 +860,22 @@
       "sec_ff44f7da1f"
     ],
     "2024": [
-      "sec_ff44f7da1f"
+      "sec_ff44f7da1f",
+      "sec_3ecd69a047"
     ],
     "core": [
       "sec_ff44f7da1f",
-      "asset_83ee3f33d4"
+      "asset_83ee3f33d4",
+      "sec_93f56bfa54"
     ],
     "futuristic": [
       "sec_ff44f7da1f",
       "asset_3fa7d8c68f",
-      "asset_6646ad265f"
+      "asset_6646ad265f",
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a",
+      "sec_52188669f2",
+      "asset_9a597b35a5"
     ],
     "reactor": [
       "sec_ff44f7da1f",
@@ -604,10 +904,21 @@
       "asset_83ee3f33d4"
     ],
     "biography": [
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "fx_aadedcce6f",
+      "fx_816682145d",
+      "fx_5d6784648a",
+      "fx_4d3004dd3d",
+      "fx_79c7110fc2",
+      "fx_3927d87c3e",
+      "fx_aca2f53f13"
     ],
     "glitch": [
-      "fx_aa308fb9c5"
+      "fx_aa308fb9c5",
+      "fx_4d3004dd3d",
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc",
+      "fx_28db6f133c"
     ],
     "spacecraft": [
       "sec_94a1cfb710",
@@ -637,7 +948,9 @@
     ],
     "time": [
       "sec_94a1cfb710",
-      "script_8dd6114b59"
+      "script_8dd6114b59",
+      "sec_426af47153",
+      "asset_42f6ba6922"
     ],
     "interplanetary": [
       "sec_94a1cfb710"
@@ -646,7 +959,8 @@
       "sec_94a1cfb710"
     ],
     "to": [
-      "sec_94a1cfb710"
+      "sec_94a1cfb710",
+      "sec_3feb8f39e9"
     ],
     "months": [
       "sec_94a1cfb710"
@@ -656,31 +970,95 @@
     ],
     "ambient": [
       "sec_94a1cfb710",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "sec_5dfcd46a68",
+      "fx_aadedcce6f",
+      "sec_608aaf4f28",
+      "fx_ed5340edf0",
+      "sec_e4e3b432c5",
+      "fx_4c498fc44e",
+      "sec_d237c910be",
+      "fx_3927d87c3e",
+      "sec_b76a8bc5d5",
+      "fx_f1d8ebd675",
+      "sec_2e30138f38"
     ],
     "mirror": [
       "sec_94a1cfb710",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "sec_5dfcd46a68",
+      "fx_aadedcce6f",
+      "sec_608aaf4f28",
+      "fx_ed5340edf0",
+      "sec_e4e3b432c5",
+      "fx_4c498fc44e",
+      "sec_d237c910be",
+      "fx_3927d87c3e",
+      "sec_b76a8bc5d5",
+      "fx_f1d8ebd675",
+      "sec_2e30138f38"
     ],
     "warm": [
       "sec_94a1cfb710",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "sec_7baa9a9c47",
+      "fx_816682145d",
+      "sec_93f56bfa54",
+      "fx_4d3004dd3d",
+      "sec_acd85c3731",
+      "fx_27c010d417",
+      "sec_3feb8f39e9",
+      "fx_aca2f53f13"
     ],
     "epic": [
       "sec_94a1cfb710",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "sec_7baa9a9c47",
+      "fx_816682145d",
+      "sec_93f56bfa54",
+      "fx_4d3004dd3d",
+      "sec_acd85c3731",
+      "fx_27c010d417",
+      "sec_3feb8f39e9",
+      "fx_aca2f53f13"
     ],
     "parallax": [
       "sec_94a1cfb710",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "sec_5dfcd46a68",
+      "fx_aadedcce6f",
+      "sec_0fb7ec9633",
+      "fx_2a5b16e45a",
+      "sec_5a12feccea",
+      "fx_e44a965c15",
+      "sec_d237c910be",
+      "fx_3927d87c3e",
+      "sec_2e30138f38"
     ],
     "pan": [
       "sec_94a1cfb710",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "sec_5dfcd46a68",
+      "fx_aadedcce6f",
+      "sec_0fb7ec9633",
+      "fx_2a5b16e45a",
+      "sec_5a12feccea",
+      "fx_e44a965c15",
+      "sec_d237c910be",
+      "fx_3927d87c3e",
+      "sec_2e30138f38"
     ],
     "right": [
       "sec_94a1cfb710",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "sec_5dfcd46a68",
+      "fx_aadedcce6f",
+      "fx_2a5b16e45a",
+      "sec_5a12feccea",
+      "fx_e44a965c15",
+      "fx_79c7110fc2",
+      "fx_27c010d417",
+      "sec_2e30138f38"
     ],
     "deep": [
       "sec_94a1cfb710",
@@ -708,11 +1086,19 @@
     ],
     "on": [
       "sec_94a1cfb710",
-      "asset_0888b99ad6"
+      "asset_0888b99ad6",
+      "sec_3ecd69a047",
+      "asset_ad722829f7",
+      "sec_acd85c3731",
+      "asset_e411763610",
+      "sec_2e30138f38",
+      "asset_24c855d04d"
     ],
     "white": [
       "sec_94a1cfb710",
-      "asset_0888b99ad6"
+      "asset_0888b99ad6",
+      "sec_7baa9a9c47",
+      "asset_e4faced393"
     ],
     "galaxy": [
       "asset_a89a58622c"
@@ -724,7 +1110,9 @@
       "asset_6646ad265f"
     ],
     "art": [
-      "asset_6646ad265f"
+      "asset_6646ad265f",
+      "sec_12265f4234",
+      "asset_02f9c2001d"
     ],
     "sci": [
       "asset_6646ad265f"
@@ -734,6 +1122,1115 @@
     ],
     "ship": [
       "asset_6646ad265f"
+    ],
+    "github": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7",
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb",
+      "sec_7baa9a9c47",
+      "asset_e4faced393",
+      "sec_608aaf4f28",
+      "asset_b8380ac86f",
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1",
+      "sec_77988a0e74",
+      "asset_d304dfe2c5",
+      "sec_e4e3b432c5",
+      "asset_4514863aa2",
+      "sec_93f56bfa54",
+      "asset_3c68363609",
+      "sec_5a12feccea",
+      "asset_969cd1e68b",
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc",
+      "sec_426af47153",
+      "asset_42f6ba6922",
+      "sec_d237c910be",
+      "asset_0efb1da7f4",
+      "sec_acd85c3731",
+      "asset_e411763610",
+      "sec_12265f4234",
+      "asset_02f9c2001d",
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e",
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a",
+      "sec_2e30138f38",
+      "asset_24c855d04d",
+      "sec_52188669f2",
+      "asset_9a597b35a5",
+      "script_910ea0531b"
+    ],
+    "git": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7",
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb",
+      "sec_7baa9a9c47",
+      "asset_e4faced393",
+      "sec_608aaf4f28",
+      "asset_b8380ac86f",
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1",
+      "sec_77988a0e74",
+      "asset_d304dfe2c5",
+      "sec_e4e3b432c5",
+      "asset_4514863aa2",
+      "sec_93f56bfa54",
+      "asset_3c68363609",
+      "sec_5a12feccea",
+      "asset_969cd1e68b",
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc",
+      "sec_426af47153",
+      "asset_42f6ba6922",
+      "sec_d237c910be",
+      "asset_0efb1da7f4",
+      "sec_acd85c3731",
+      "asset_e411763610",
+      "sec_12265f4234",
+      "asset_02f9c2001d",
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e",
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a",
+      "sec_2e30138f38",
+      "asset_24c855d04d",
+      "sec_52188669f2",
+      "asset_9a597b35a5",
+      "script_910ea0531b"
+    ],
+    "version": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7",
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb",
+      "sec_7baa9a9c47",
+      "asset_e4faced393",
+      "sec_608aaf4f28",
+      "asset_b8380ac86f",
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1",
+      "sec_77988a0e74",
+      "asset_d304dfe2c5",
+      "sec_e4e3b432c5",
+      "asset_4514863aa2",
+      "sec_93f56bfa54",
+      "asset_3c68363609",
+      "sec_5a12feccea",
+      "asset_969cd1e68b",
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc",
+      "sec_426af47153",
+      "asset_42f6ba6922",
+      "sec_d237c910be",
+      "asset_0efb1da7f4",
+      "sec_acd85c3731",
+      "asset_e411763610",
+      "sec_12265f4234",
+      "asset_02f9c2001d",
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e",
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a",
+      "sec_2e30138f38",
+      "asset_24c855d04d",
+      "sec_52188669f2",
+      "asset_9a597b35a5",
+      "script_910ea0531b"
+    ],
+    "control": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7",
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb",
+      "sec_7baa9a9c47",
+      "asset_e4faced393",
+      "sec_608aaf4f28",
+      "asset_b8380ac86f",
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1",
+      "sec_77988a0e74",
+      "asset_d304dfe2c5",
+      "sec_e4e3b432c5",
+      "asset_4514863aa2",
+      "sec_93f56bfa54",
+      "asset_3c68363609",
+      "sec_5a12feccea",
+      "asset_969cd1e68b",
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc",
+      "sec_426af47153",
+      "asset_42f6ba6922",
+      "sec_d237c910be",
+      "asset_0efb1da7f4",
+      "sec_acd85c3731",
+      "asset_e411763610",
+      "sec_12265f4234",
+      "asset_02f9c2001d",
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e",
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a",
+      "sec_2e30138f38",
+      "asset_24c855d04d",
+      "sec_52188669f2",
+      "asset_9a597b35a5",
+      "script_910ea0531b"
+    ],
+    "ऐसी": [
+      "sec_3ecd69a047",
+      "script_910ea0531b"
+    ],
+    "जगह": [
+      "sec_3ecd69a047",
+      "sec_7baa9a9c47",
+      "sec_12265f4234",
+      "script_910ea0531b"
+    ],
+    "जहाँ": [
+      "sec_3ecd69a047",
+      "sec_77988a0e74",
+      "sec_3feb8f39e9",
+      "script_910ea0531b"
+    ],
+    "लाखों": [
+      "sec_3ecd69a047",
+      "sec_d237c910be",
+      "script_910ea0531b"
+    ],
+    "डेवलपर्स": [
+      "sec_3ecd69a047",
+      "sec_77988a0e74",
+      "sec_e4e3b432c5",
+      "sec_b76a8bc5d5",
+      "script_910ea0531b"
+    ],
+    "अपना": [
+      "sec_3ecd69a047",
+      "sec_acd85c3731",
+      "script_910ea0531b"
+    ],
+    "कोड": [
+      "sec_3ecd69a047",
+      "sec_77988a0e74",
+      "sec_5a12feccea",
+      "sec_12265f4234",
+      "sec_2e30138f38",
+      "script_910ea0531b"
+    ],
+    "लिखते": [
+      "sec_3ecd69a047",
+      "script_910ea0531b"
+    ],
+    "developer": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7"
+    ],
+    "hub": [
+      "sec_3ecd69a047"
+    ],
+    "global": [
+      "sec_3ecd69a047",
+      "sec_e4e3b432c5",
+      "asset_4514863aa2",
+      "sec_b76a8bc5d5"
+    ],
+    "network": [
+      "sec_3ecd69a047",
+      "sec_e4e3b432c5",
+      "asset_4514863aa2",
+      "sec_52188669f2",
+      "asset_9a597b35a5"
+    ],
+    "code": [
+      "sec_3ecd69a047",
+      "sec_77988a0e74",
+      "asset_d304dfe2c5",
+      "sec_acd85c3731",
+      "asset_e411763610",
+      "sec_12265f4234",
+      "sec_2e30138f38",
+      "asset_24c855d04d"
+    ],
+    "software": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7"
+    ],
+    "coding": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7"
+    ],
+    "multiple": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7"
+    ],
+    "monitors": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7"
+    ],
+    "room": [
+      "sec_3ecd69a047",
+      "asset_ad722829f7"
+    ],
+    "general": [
+      "fx_69e371370c",
+      "fx_28db6f133c",
+      "fx_27c010d417"
+    ],
+    "documentary": [
+      "fx_69e371370c",
+      "fx_28db6f133c",
+      "fx_27c010d417"
+    ],
+    "अपने": [
+      "sec_5dfcd46a68",
+      "sec_77988a0e74",
+      "script_910ea0531b"
+    ],
+    "प्रोजेक्ट्स": [
+      "sec_5dfcd46a68",
+      "sec_3feb8f39e9",
+      "script_910ea0531b"
+    ],
+    "शेयर": [
+      "sec_5dfcd46a68",
+      "script_910ea0531b"
+    ],
+    "करते": [
+      "sec_5dfcd46a68",
+      "script_910ea0531b"
+    ],
+    "मिलकर": [
+      "sec_5dfcd46a68",
+      "sec_e4e3b432c5",
+      "script_910ea0531b"
+    ],
+    "टेक्नोलॉजी": [
+      "sec_5dfcd46a68",
+      "script_910ea0531b"
+    ],
+    "बनाते": [
+      "sec_5dfcd46a68",
+      "script_910ea0531b"
+    ],
+    "हैं।": [
+      "sec_5dfcd46a68",
+      "sec_e4e3b432c5",
+      "sec_426af47153",
+      "sec_acd85c3731",
+      "sec_3feb8f39e9",
+      "script_910ea0531b"
+    ],
+    "building": [
+      "sec_5dfcd46a68"
+    ],
+    "collaboration": [
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb"
+    ],
+    "share": [
+      "sec_5dfcd46a68"
+    ],
+    "teamwork": [
+      "sec_5dfcd46a68"
+    ],
+    "team": [
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb"
+    ],
+    "developers": [
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb"
+    ],
+    "fiving": [
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb"
+    ],
+    "or": [
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb",
+      "sec_426af47153",
+      "asset_42f6ba6922",
+      "sec_52188669f2",
+      "asset_9a597b35a5"
+    ],
+    "collaborating": [
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb"
+    ],
+    "office": [
+      "sec_5dfcd46a68",
+      "asset_2a2d821fbb"
+    ],
+    "इस": [
+      "sec_7baa9a9c47",
+      "script_910ea0531b"
+    ],
+    "नाम": [
+      "sec_7baa9a9c47",
+      "sec_93f56bfa54",
+      "script_910ea0531b"
+    ],
+    "platform": [
+      "sec_7baa9a9c47"
+    ],
+    "revealed": [
+      "sec_7baa9a9c47"
+    ],
+    "octocat": [
+      "sec_7baa9a9c47",
+      "asset_e4faced393"
+    ],
+    "logo": [
+      "sec_7baa9a9c47",
+      "asset_e4faced393",
+      "sec_93f56bfa54",
+      "asset_3c68363609"
+    ],
+    "3d": [
+      "sec_7baa9a9c47",
+      "asset_e4faced393",
+      "sec_608aaf4f28",
+      "asset_b8380ac86f",
+      "sec_93f56bfa54",
+      "asset_3c68363609"
+    ],
+    "render": [
+      "sec_7baa9a9c47",
+      "asset_e4faced393",
+      "sec_93f56bfa54",
+      "asset_3c68363609"
+    ],
+    "quality": [
+      "sec_7baa9a9c47",
+      "asset_e4faced393"
+    ],
+    "thud": [
+      "fx_816682145d",
+      "fx_aca2f53f13"
+    ],
+    "लेकिन": [
+      "sec_608aaf4f28",
+      "script_910ea0531b"
+    ],
+    "आखिर": [
+      "sec_608aaf4f28",
+      "script_910ea0531b"
+    ],
+    "क्या": [
+      "sec_608aaf4f28",
+      "script_910ea0531b"
+    ],
+    "big": [
+      "sec_608aaf4f28"
+    ],
+    "explained": [
+      "sec_608aaf4f28"
+    ],
+    "curiosity": [
+      "sec_608aaf4f28"
+    ],
+    "mark": [
+      "sec_608aaf4f28",
+      "asset_b8380ac86f"
+    ],
+    "floating": [
+      "sec_608aaf4f28",
+      "asset_b8380ac86f"
+    ],
+    "aesthetic": [
+      "sec_608aaf4f28",
+      "asset_b8380ac86f",
+      "sec_5a12feccea",
+      "asset_969cd1e68b",
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc",
+      "sec_d237c910be",
+      "asset_0efb1da7f4"
+    ],
+    "drop": [
+      "fx_ed5340edf0",
+      "fx_28db6f133c",
+      "fx_313e62cb46"
+    ],
+    "top": [
+      "fx_ed5340edf0",
+      "fx_28db6f133c",
+      "fx_313e62cb46"
+    ],
+    "ऐसा": [
+      "sec_0fb7ec9633",
+      "sec_b76a8bc5d5",
+      "script_910ea0531b"
+    ],
+    "प्लेटफॉर्म": [
+      "sec_0fb7ec9633",
+      "sec_b76a8bc5d5",
+      "script_910ea0531b"
+    ],
+    "home": [
+      "sec_0fb7ec9633"
+    ],
+    "overview": [
+      "sec_0fb7ec9633"
+    ],
+    "web": [
+      "sec_0fb7ec9633"
+    ],
+    "museum": [
+      "sec_0fb7ec9633",
+      "fx_2a5b16e45a",
+      "sec_12265f4234",
+      "fx_313e62cb46"
+    ],
+    "gallery": [
+      "sec_0fb7ec9633",
+      "fx_2a5b16e45a",
+      "sec_12265f4234",
+      "fx_313e62cb46"
+    ],
+    "website": [
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1",
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc"
+    ],
+    "interface": [
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1"
+    ],
+    "dashboard": [
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1"
+    ],
+    "professional": [
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1"
+    ],
+    "screenshot": [
+      "sec_0fb7ec9633",
+      "asset_a28969f5b1"
+    ],
+    "card": [
+      "asset_a28969f5b1",
+      "asset_ac54fb16fc"
+    ],
+    "camera": [
+      "fx_2a5b16e45a",
+      "fx_313e62cb46"
+    ],
+    "click": [
+      "fx_2a5b16e45a",
+      "fx_313e62cb46"
+    ],
+    "ऑनलाइन": [
+      "sec_77988a0e74",
+      "script_910ea0531b"
+    ],
+    "स्टोर": [
+      "sec_77988a0e74",
+      "script_910ea0531b"
+    ],
+    "सकते": [
+      "sec_77988a0e74",
+      "sec_e4e3b432c5",
+      "sec_426af47153",
+      "sec_acd85c3731",
+      "script_910ea0531b"
+    ],
+    "cloud": [
+      "sec_77988a0e74",
+      "asset_d304dfe2c5"
+    ],
+    "storage": [
+      "sec_77988a0e74",
+      "asset_d304dfe2c5"
+    ],
+    "safe": [
+      "sec_77988a0e74"
+    ],
+    "secure": [
+      "sec_77988a0e74"
+    ],
+    "store": [
+      "sec_77988a0e74"
+    ],
+    "binary": [
+      "sec_77988a0e74",
+      "asset_d304dfe2c5"
+    ],
+    "data": [
+      "sec_77988a0e74",
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e"
+    ],
+    "computing": [
+      "sec_77988a0e74",
+      "asset_d304dfe2c5"
+    ],
+    "icon": [
+      "sec_77988a0e74",
+      "asset_d304dfe2c5",
+      "sec_426af47153",
+      "asset_42f6ba6922"
+    ],
+    "flowing": [
+      "sec_77988a0e74",
+      "asset_d304dfe2c5"
+    ],
+    "उसे": [
+      "sec_e4e3b432c5",
+      "script_910ea0531b"
+    ],
+    "मैनेज": [
+      "sec_e4e3b432c5",
+      "script_910ea0531b"
+    ],
+    "दूसरे": [
+      "sec_e4e3b432c5",
+      "script_910ea0531b"
+    ],
+    "साथ": [
+      "sec_e4e3b432c5",
+      "script_910ea0531b"
+    ],
+    "काम": [
+      "sec_e4e3b432c5"
+    ],
+    "sync": [
+      "sec_e4e3b432c5"
+    ],
+    "co": [
+      "sec_e4e3b432c5"
+    ],
+    "working": [
+      "sec_e4e3b432c5"
+    ],
+    "world": [
+      "sec_e4e3b432c5",
+      "asset_4514863aa2"
+    ],
+    "orbital": [
+      "sec_e4e3b432c5",
+      "fx_4c498fc44e",
+      "sec_acd85c3731",
+      "fx_27c010d417"
+    ],
+    "drift": [
+      "sec_e4e3b432c5",
+      "fx_4c498fc44e",
+      "sec_acd85c3731",
+      "fx_27c010d417"
+    ],
+    "connection": [
+      "sec_e4e3b432c5",
+      "asset_4514863aa2",
+      "sec_5a12feccea",
+      "asset_969cd1e68b"
+    ],
+    "dots": [
+      "sec_e4e3b432c5",
+      "asset_4514863aa2"
+    ],
+    "lines": [
+      "sec_e4e3b432c5",
+      "asset_4514863aa2"
+    ],
+    "map": [
+      "sec_e4e3b432c5",
+      "asset_4514863aa2"
+    ],
+    "diagonal": [
+      "fx_4c498fc44e",
+      "fx_79c7110fc2",
+      "fx_f1d8ebd675"
+    ],
+    "यहाँ": [
+      "sec_93f56bfa54",
+      "sec_52188669f2"
+    ],
+    "system": [
+      "sec_93f56bfa54"
+    ],
+    "इस्तेमाल": [
+      "sec_93f56bfa54"
+    ],
+    "होता": [
+      "sec_93f56bfa54"
+    ],
+    "vcs": [
+      "sec_93f56bfa54"
+    ],
+    "जो": [
+      "sec_5a12feccea"
+    ],
+    "आपके": [
+      "sec_5a12feccea"
+    ],
+    "होने": [
+      "sec_5a12feccea"
+    ],
+    "हर": [
+      "sec_5a12feccea"
+    ],
+    "बदलाव": [
+      "sec_5a12feccea"
+    ],
+    "रिकॉर्ड": [
+      "sec_5a12feccea"
+    ],
+    "रखता": [
+      "sec_5a12feccea"
+    ],
+    "है।": [
+      "sec_5a12feccea"
+    ],
+    "ledger": [
+      "sec_5a12feccea"
+    ],
+    "tracking": [
+      "sec_5a12feccea"
+    ],
+    "changes": [
+      "sec_5a12feccea"
+    ],
+    "history": [
+      "sec_5a12feccea",
+      "asset_969cd1e68b"
+    ],
+    "log": [
+      "sec_5a12feccea"
+    ],
+    "every": [
+      "sec_5a12feccea"
+    ],
+    "commit": [
+      "sec_5a12feccea"
+    ],
+    "timeline": [
+      "sec_5a12feccea",
+      "asset_969cd1e68b"
+    ],
+    "nodes": [
+      "sec_5a12feccea",
+      "asset_969cd1e68b"
+    ],
+    "points": [
+      "sec_5a12feccea",
+      "asset_969cd1e68b"
+    ],
+    "graphic": [
+      "asset_969cd1e68b"
+    ],
+    "मान": [
+      "sec_dc9dfc29e7"
+    ],
+    "लीजिए": [
+      "sec_dc9dfc29e7"
+    ],
+    "आपने": [
+      "sec_dc9dfc29e7"
+    ],
+    "कोई": [
+      "sec_dc9dfc29e7"
+    ],
+    "वेबसाइट": [
+      "sec_dc9dfc29e7"
+    ],
+    "बनाई": [
+      "sec_dc9dfc29e7"
+    ],
+    "उसमें": [
+      "sec_dc9dfc29e7"
+    ],
+    "गलती": [
+      "sec_dc9dfc29e7"
+    ],
+    "हो": [
+      "sec_dc9dfc29e7"
+    ],
+    "गई": [
+      "sec_dc9dfc29e7"
+    ],
+    "critical": [
+      "sec_dc9dfc29e7"
+    ],
+    "mistake": [
+      "sec_dc9dfc29e7"
+    ],
+    "problem": [
+      "sec_dc9dfc29e7"
+    ],
+    "error": [
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc"
+    ],
+    "404": [
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc"
+    ],
+    "page": [
+      "sec_dc9dfc29e7",
+      "asset_ac54fb16fc"
+    ],
+    "broken": [
+      "asset_ac54fb16fc"
+    ],
+    "तो": [
+      "sec_426af47153"
+    ],
+    "मदद": [
+      "sec_426af47153"
+    ],
+    "आप": [
+      "sec_426af47153",
+      "sec_acd85c3731"
+    ],
+    "पुराने": [
+      "sec_426af47153"
+    ],
+    "वर्जन": [
+      "sec_426af47153"
+    ],
+    "वापस": [
+      "sec_426af47153"
+    ],
+    "जा": [
+      "sec_426af47153"
+    ],
+    "travel": [
+      "sec_426af47153",
+      "asset_42f6ba6922"
+    ],
+    "solution": [
+      "sec_426af47153"
+    ],
+    "undo": [
+      "sec_426af47153",
+      "asset_42f6ba6922"
+    ],
+    "back": [
+      "sec_426af47153"
+    ],
+    "restore": [
+      "sec_426af47153"
+    ],
+    "neon": [
+      "sec_426af47153",
+      "asset_42f6ba6922"
+    ],
+    "arrow": [
+      "sec_426af47153",
+      "asset_42f6ba6922"
+    ],
+    "clock": [
+      "sec_426af47153",
+      "asset_42f6ba6922"
+    ],
+    "आपको": [
+      "sec_d237c910be"
+    ],
+    "हजारों": [
+      "sec_d237c910be"
+    ],
+    "नहीं": [
+      "sec_d237c910be",
+      "sec_12265f4234",
+      "sec_2e30138f38"
+    ],
+    "बल्कि": [
+      "sec_d237c910be",
+      "sec_b76a8bc5d5"
+    ],
+    "open": [
+      "sec_d237c910be",
+      "asset_0efb1da7f4"
+    ],
+    "source": [
+      "sec_d237c910be",
+      "asset_0efb1da7f4"
+    ],
+    "projects": [
+      "sec_d237c910be"
+    ],
+    "मिलेंगे": [
+      "sec_d237c910be"
+    ],
+    "millions": [
+      "sec_d237c910be"
+    ],
+    "free": [
+      "sec_d237c910be"
+    ],
+    "community": [
+      "sec_d237c910be"
+    ],
+    "collection": [
+      "sec_d237c910be",
+      "asset_0efb1da7f4"
+    ],
+    "logos": [
+      "sec_d237c910be",
+      "asset_0efb1da7f4"
+    ],
+    "linux": [
+      "sec_d237c910be",
+      "asset_0efb1da7f4"
+    ],
+    "python": [
+      "sec_d237c910be",
+      "asset_0efb1da7f4"
+    ],
+    "android": [
+      "sec_d237c910be",
+      "asset_0efb1da7f4"
+    ],
+    "जिनसे": [
+      "sec_acd85c3731"
+    ],
+    "सीख": [
+      "sec_acd85c3731"
+    ],
+    "योगदान": [
+      "sec_acd85c3731"
+    ],
+    "भी": [
+      "sec_acd85c3731"
+    ],
+    "दे": [
+      "sec_acd85c3731"
+    ],
+    "contribute": [
+      "sec_acd85c3731"
+    ],
+    "grow": [
+      "sec_acd85c3731"
+    ],
+    "education": [
+      "sec_acd85c3731"
+    ],
+    "learn": [
+      "sec_acd85c3731"
+    ],
+    "close": [
+      "sec_acd85c3731",
+      "asset_e411763610"
+    ],
+    "up": [
+      "sec_acd85c3731",
+      "asset_e411763610"
+    ],
+    "hands": [
+      "sec_acd85c3731",
+      "asset_e411763610"
+    ],
+    "typing": [
+      "sec_acd85c3731",
+      "asset_e411763610"
+    ],
+    "fast": [
+      "sec_acd85c3731",
+      "asset_e411763610"
+    ],
+    "mechanical": [
+      "sec_acd85c3731",
+      "asset_e411763610"
+    ],
+    "keyboard": [
+      "sec_acd85c3731",
+      "asset_e411763610"
+    ],
+    "typewriter": [
+      "fx_27c010d417"
+    ],
+    "आज": [
+      "sec_12265f4234"
+    ],
+    "रखने": [
+      "sec_12265f4234"
+    ],
+    "more": [
+      "sec_12265f4234"
+    ],
+    "than": [
+      "sec_12265f4234"
+    ],
+    "evolution": [
+      "sec_12265f4234"
+    ],
+    "beyond": [
+      "sec_12265f4234",
+      "sec_2e30138f38"
+    ],
+    "abstract": [
+      "sec_12265f4234",
+      "asset_02f9c2001d"
+    ],
+    "representing": [
+      "sec_12265f4234",
+      "asset_02f9c2001d"
+    ],
+    "creativity": [
+      "sec_12265f4234",
+      "asset_02f9c2001d"
+    ],
+    "logic": [
+      "sec_12265f4234",
+      "asset_02f9c2001d"
+    ],
+    "भर": [
+      "sec_b76a8bc5d5"
+    ],
+    "बन": [
+      "sec_b76a8bc5d5"
+    ],
+    "चुका": [
+      "sec_b76a8bc5d5"
+    ],
+    "worldwide": [
+      "sec_b76a8bc5d5"
+    ],
+    "stage": [
+      "sec_b76a8bc5d5"
+    ],
+    "connecting": [
+      "sec_b76a8bc5d5"
+    ],
+    "minds": [
+      "sec_b76a8bc5d5"
+    ],
+    "earth": [
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e"
+    ],
+    "spinning": [
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e"
+    ],
+    "overlays": [
+      "sec_b76a8bc5d5",
+      "asset_d60890d35e"
+    ],
+    "नए": [
+      "sec_3feb8f39e9"
+    ],
+    "आइडियाज": [
+      "sec_3feb8f39e9"
+    ],
+    "बदलते": [
+      "sec_3feb8f39e9"
+    ],
+    "ideas": [
+      "sec_3feb8f39e9"
+    ],
+    "reality": [
+      "sec_3feb8f39e9"
+    ],
+    "innovation": [
+      "sec_3feb8f39e9"
+    ],
+    "new": [
+      "sec_3feb8f39e9"
+    ],
+    "invent": [
+      "sec_3feb8f39e9"
+    ],
+    "lightbulb": [
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a"
+    ],
+    "circuit": [
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a"
+    ],
+    "board": [
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a"
+    ],
+    "patterns": [
+      "sec_3feb8f39e9",
+      "asset_f5bc9ddf1a"
+    ],
+    "idea": [
+      "asset_f5bc9ddf1a"
+    ],
+    "याद": [
+      "sec_2e30138f38"
+    ],
+    "रखिए": [
+      "sec_2e30138f38"
+    ],
+    "लिखा": [
+      "sec_2e30138f38"
+    ],
+    "जाता": [
+      "sec_2e30138f38",
+      "sec_52188669f2"
+    ],
+    "syntax": [
+      "sec_2e30138f38"
+    ],
+    "craft": [
+      "sec_2e30138f38"
+    ],
+    "matrix": [
+      "sec_2e30138f38",
+      "asset_24c855d04d"
+    ],
+    "style": [
+      "sec_2e30138f38",
+      "asset_24c855d04d"
+    ],
+    "falling": [
+      "sec_2e30138f38",
+      "asset_24c855d04d"
+    ],
+    "screen": [
+      "sec_2e30138f38",
+      "asset_24c855d04d"
+    ],
+    "reflection": [
+      "sec_2e30138f38",
+      "asset_24c855d04d"
+    ],
+    "glasses": [
+      "sec_2e30138f38",
+      "asset_24c855d04d"
+    ],
+    "बनाया": [
+      "sec_52188669f2"
+    ],
+    "shaping": [
+      "sec_52188669f2"
+    ],
+    "tomorrow": [
+      "sec_52188669f2"
+    ],
+    "end": [
+      "sec_52188669f2"
+    ],
+    "2030": [
+      "sec_52188669f2"
+    ],
+    "next": [
+      "sec_52188669f2"
+    ],
+    "gen": [
+      "sec_52188669f2"
+    ],
+    "city": [
+      "sec_52188669f2",
+      "asset_9a597b35a5"
+    ],
+    "silhouette": [
+      "sec_52188669f2",
+      "asset_9a597b35a5"
+    ],
+    "neural": [
+      "sec_52188669f2",
+      "asset_9a597b35a5"
     ]
   },
   "sectors": {
@@ -837,6 +2334,477 @@
         ],
         "reusable_python_snippet": "# PURPOSE: [tech_ai_space] dark_cosmic canvas + teal_orange grade + slow_zoom_out camera + pop_bottom (cutout+video) + whoosh SFX\n# KEYWORDS: india, vs, usa, superpower, वहीं, 1947, भारत, आज़ादी, अंतरिक्ष, एआई, नई, क्रांति\nSCENE_ASSETS = [\n  {\n    \"id\": \"a1_space\",\n    \"scene_index\": 1,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"ISRO Chandrayaan rocket launch pad night fire slow motion\",\n    \"fallback_query\": \"rocket launch video\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_1_isro_launch.mp4\"\n  },\n  {\n    \"id\": \"a1_ai\",\n    \"scene_index\": 1,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Artificial intelligence digital brain glowing blue circuits isolated cutout\",\n    \"fallback_query\": \"AI brain cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_1_ai_brain.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 7.94,\n  \"narration_text\": \"वहीं 1947 में भारत ने आज़ादी के बाद अंतरिक्ष और एआई में नई क्रांति शुरू की\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"teal_orange\",\n  \"camera_motion\": \"slow_zoom_out\",\n  \"zoom_range\": [\n    1.2,\n    1.0\n  ],\n  \"bg_text\": \"1947\",\n  \"headline\": \"THE TECH REVOLUTION\",\n  \"kicker\": \"MODERN ERA\",\n  \"highlight_word\": \"REVOLUTION\",\n  \"year_badge\": \"1947\",\n  \"callout_label\": \"ISRO MISSION\",\n  \"entrance\": \"pop_bottom\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a1_space\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    },\n    {\n      \"id\": \"a1_ai\",\n      \"position\": \"center\",\n      \"scale\": 0.8\n    }\n  ]\n}\n",
         "created_at": "2026-12-02T15:28:06.617145+00:00"
+      },
+      {
+        "block_id": "sec_0fb7ec9633",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] museum_gallery canvas + clean_editorial grade + parallax_pan_left camera + slide_right (photo) + camera_click SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "ऐसा",
+          "प्लेटफॉर्म",
+          "digital",
+          "home",
+          "overview",
+          "web",
+          "museum",
+          "gallery",
+          "clean",
+          "editorial",
+          "parallax",
+          "pan",
+          "left",
+          "website",
+          "interface",
+          "dashboard",
+          "professional",
+          "screenshot"
+        ],
+        "scene_choreography": {
+          "duration": 3.72,
+          "narration_text": "GitHub एक ऐसा प्लेटफॉर्म है",
+          "bg_style": "museum_gallery",
+          "filter": "clean_editorial",
+          "camera_motion": "parallax_pan_left",
+          "zoom_range": [
+            1.0,
+            1.08
+          ],
+          "bg_text": "WEB",
+          "headline": "A DIGITAL HOME",
+          "kicker": "OVERVIEW",
+          "highlight_word": "DIGITAL",
+          "year_badge": "",
+          "callout_label": "",
+          "entrance": "slide_right",
+          "frame_style": "polaroid",
+          "sfx": "camera_click",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a4_platform_shot",
+              "position": "center",
+              "scale": 0.7
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a4_platform_shot",
+            "scene_index": 4,
+            "media_type": "photo",
+            "pinterest_query": "GitHub website interface dashboard clean professional screenshot",
+            "fallback_query": "github interface",
+            "role": "card_photo",
+            "path_template": "MEDIA/scene_04_platform.jpg"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] museum_gallery canvas + clean_editorial grade + parallax_pan_left camera + slide_right (photo) + camera_click SFX\n# KEYWORDS: github, git, version, control, ऐसा, प्लेटफॉर्म, digital, home, overview, web, museum, gallery\nSCENE_ASSETS = [\n  {\n    \"id\": \"a4_platform_shot\",\n    \"scene_index\": 4,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"GitHub website interface dashboard clean professional screenshot\",\n    \"fallback_query\": \"github interface\",\n    \"role\": \"card_photo\",\n    \"path_template\": \"MEDIA/scene_04_platform.jpg\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 3.72,\n  \"narration_text\": \"GitHub एक ऐसा प्लेटफॉर्म है\",\n  \"bg_style\": \"museum_gallery\",\n  \"filter\": \"clean_editorial\",\n  \"camera_motion\": \"parallax_pan_left\",\n  \"zoom_range\": [\n    1.0,\n    1.08\n  ],\n  \"bg_text\": \"WEB\",\n  \"headline\": \"A DIGITAL HOME\",\n  \"kicker\": \"OVERVIEW\",\n  \"highlight_word\": \"DIGITAL\",\n  \"year_badge\": \"\",\n  \"callout_label\": \"\",\n  \"entrance\": \"slide_right\",\n  \"frame_style\": \"polaroid\",\n  \"sfx\": \"camera_click\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a4_platform_shot\",\n      \"position\": \"center\",\n      \"scale\": 0.7\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.296845+00:00"
+      },
+      {
+        "block_id": "sec_e4e3b432c5",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] ambient_mirror canvas + clean_editorial grade + orbital_drift camera + diagonal_left (video) + whoosh SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "उसे",
+          "मैनेज",
+          "सकते",
+          "दूसरे",
+          "डेवलपर्स",
+          "साथ",
+          "मिलकर",
+          "काम",
+          "हैं।",
+          "global",
+          "sync",
+          "co",
+          "working",
+          "world",
+          "ambient",
+          "mirror",
+          "clean",
+          "editorial",
+          "orbital",
+          "drift",
+          "digital",
+          "network",
+          "connection",
+          "dots",
+          "lines",
+          "map"
+        ],
+        "scene_choreography": {
+          "duration": 7.416,
+          "narration_text": "उसे मैनेज कर सकते हैं और दुनिया के दूसरे डेवलपर्स के साथ मिलकर काम कर सकते हैं।",
+          "bg_style": "ambient_mirror",
+          "filter": "clean_editorial",
+          "camera_motion": "orbital_drift",
+          "zoom_range": [
+            1.1,
+            1.0
+          ],
+          "bg_text": "WORLD",
+          "headline": "GLOBAL SYNC",
+          "kicker": "CO-WORKING",
+          "highlight_word": "GLOBAL",
+          "year_badge": "",
+          "callout_label": "",
+          "entrance": "diagonal_left",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a6_global_network",
+              "position": "center",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a6_global_network",
+            "scene_index": 6,
+            "media_type": "video",
+            "pinterest_query": "Global digital network connection dots and lines world map",
+            "fallback_query": "digital network video",
+            "role": "bg_media",
+            "path_template": "MEDIA/scene_06_network.mp4"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] ambient_mirror canvas + clean_editorial grade + orbital_drift camera + diagonal_left (video) + whoosh SFX\n# KEYWORDS: github, git, version, control, उसे, मैनेज, सकते, दूसरे, डेवलपर्स, साथ, मिलकर, काम\nSCENE_ASSETS = [\n  {\n    \"id\": \"a6_global_network\",\n    \"scene_index\": 6,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"Global digital network connection dots and lines world map\",\n    \"fallback_query\": \"digital network video\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_06_network.mp4\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 7.416,\n  \"narration_text\": \"उसे मैनेज कर सकते हैं और दुनिया के दूसरे डेवलपर्स के साथ मिलकर काम कर सकते हैं।\",\n  \"bg_style\": \"ambient_mirror\",\n  \"filter\": \"clean_editorial\",\n  \"camera_motion\": \"orbital_drift\",\n  \"zoom_range\": [\n    1.1,\n    1.0\n  ],\n  \"bg_text\": \"WORLD\",\n  \"headline\": \"GLOBAL SYNC\",\n  \"kicker\": \"CO-WORKING\",\n  \"highlight_word\": \"GLOBAL\",\n  \"year_badge\": \"\",\n  \"callout_label\": \"\",\n  \"entrance\": \"diagonal_left\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a6_global_network\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.297176+00:00"
+      },
+      {
+        "block_id": "sec_5a12feccea",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] parchment_paper canvas + vintage_sepia grade + parallax_pan_right camera + slide_left (cutout) + paper_rustle SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "जो",
+          "आपके",
+          "कोड",
+          "होने",
+          "हर",
+          "बदलाव",
+          "रिकॉर्ड",
+          "रखता",
+          "है।",
+          "ledger",
+          "tracking",
+          "changes",
+          "history",
+          "log",
+          "every",
+          "commit",
+          "parchment",
+          "paper",
+          "vintage",
+          "sepia",
+          "parallax",
+          "pan",
+          "right",
+          "digital",
+          "timeline",
+          "nodes",
+          "connection",
+          "points",
+          "aesthetic"
+        ],
+        "scene_choreography": {
+          "duration": 5.52,
+          "narration_text": "जो आपके कोड में होने वाले हर बदलाव का रिकॉर्ड रखता है।",
+          "bg_style": "parchment_paper",
+          "filter": "vintage_sepia",
+          "camera_motion": "parallax_pan_right",
+          "zoom_range": [
+            1.0,
+            1.1
+          ],
+          "bg_text": "HISTORY",
+          "headline": "THE LEDGER",
+          "kicker": "TRACKING CHANGES",
+          "highlight_word": "LEDGER",
+          "year_badge": "LOG",
+          "callout_label": "EVERY COMMIT",
+          "entrance": "slide_left",
+          "frame_style": "none",
+          "sfx": "paper_rustle",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a8_timeline_cutout",
+              "position": "center",
+              "scale": 0.9
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a8_timeline_cutout",
+            "scene_index": 8,
+            "media_type": "cutout",
+            "pinterest_query": "Digital timeline history nodes connection points aesthetic",
+            "fallback_query": "timeline graphic png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_08_timeline.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] parchment_paper canvas + vintage_sepia grade + parallax_pan_right camera + slide_left (cutout) + paper_rustle SFX\n# KEYWORDS: github, git, version, control, जो, आपके, कोड, होने, हर, बदलाव, रिकॉर्ड, रखता\nSCENE_ASSETS = [\n  {\n    \"id\": \"a8_timeline_cutout\",\n    \"scene_index\": 8,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Digital timeline history nodes connection points aesthetic\",\n    \"fallback_query\": \"timeline graphic png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_08_timeline.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 5.52,\n  \"narration_text\": \"जो आपके कोड में होने वाले हर बदलाव का रिकॉर्ड रखता है।\",\n  \"bg_style\": \"parchment_paper\",\n  \"filter\": \"vintage_sepia\",\n  \"camera_motion\": \"parallax_pan_right\",\n  \"zoom_range\": [\n    1.0,\n    1.1\n  ],\n  \"bg_text\": \"HISTORY\",\n  \"headline\": \"THE LEDGER\",\n  \"kicker\": \"TRACKING CHANGES\",\n  \"highlight_word\": \"LEDGER\",\n  \"year_badge\": \"LOG\",\n  \"callout_label\": \"EVERY COMMIT\",\n  \"entrance\": \"slide_left\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"paper_rustle\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a8_timeline_cutout\",\n      \"position\": \"center\",\n      \"scale\": 0.9\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.297511+00:00"
+      },
+      {
+        "block_id": "sec_12265f4234",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] museum_gallery canvas + dramatic_noir grade + slow_zoom_out camera + drop_top (photo) + camera_click SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "आज",
+          "कोड",
+          "रखने",
+          "जगह",
+          "नहीं",
+          "more",
+          "than",
+          "code",
+          "evolution",
+          "beyond",
+          "museum",
+          "gallery",
+          "noir",
+          "slow",
+          "zoom",
+          "out",
+          "abstract",
+          "digital",
+          "art",
+          "representing",
+          "creativity",
+          "logic",
+          "fusion"
+        ],
+        "scene_choreography": {
+          "duration": 3.912,
+          "narration_text": "आज GitHub सिर्फ कोड रखने की जगह नहीं",
+          "bg_style": "museum_gallery",
+          "filter": "dramatic_noir",
+          "camera_motion": "slow_zoom_out",
+          "zoom_range": [
+            1.1,
+            1.0
+          ],
+          "bg_text": "BEYOND",
+          "headline": "MORE THAN CODE",
+          "kicker": "EVOLUTION",
+          "highlight_word": "BEYOND",
+          "year_badge": "",
+          "callout_label": "",
+          "entrance": "drop_top",
+          "frame_style": "polaroid",
+          "sfx": "camera_click",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a13_not_just_code",
+              "position": "center",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a13_not_just_code",
+            "scene_index": 13,
+            "media_type": "photo",
+            "pinterest_query": "Abstract digital art representing creativity and logic fusion",
+            "fallback_query": "abstract tech photo",
+            "role": "bg_media",
+            "path_template": "MEDIA/scene_13_abstract.jpg"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] museum_gallery canvas + dramatic_noir grade + slow_zoom_out camera + drop_top (photo) + camera_click SFX\n# KEYWORDS: github, git, version, control, आज, कोड, रखने, जगह, नहीं, more, than, code\nSCENE_ASSETS = [\n  {\n    \"id\": \"a13_not_just_code\",\n    \"scene_index\": 13,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"Abstract digital art representing creativity and logic fusion\",\n    \"fallback_query\": \"abstract tech photo\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_13_abstract.jpg\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 3.912,\n  \"narration_text\": \"आज GitHub सिर्फ कोड रखने की जगह नहीं\",\n  \"bg_style\": \"museum_gallery\",\n  \"filter\": \"dramatic_noir\",\n  \"camera_motion\": \"slow_zoom_out\",\n  \"zoom_range\": [\n    1.1,\n    1.0\n  ],\n  \"bg_text\": \"BEYOND\",\n  \"headline\": \"MORE THAN CODE\",\n  \"kicker\": \"EVOLUTION\",\n  \"highlight_word\": \"BEYOND\",\n  \"year_badge\": \"\",\n  \"callout_label\": \"\",\n  \"entrance\": \"drop_top\",\n  \"frame_style\": \"polaroid\",\n  \"sfx\": \"camera_click\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a13_not_just_code\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.298488+00:00"
+      },
+      {
+        "block_id": "sec_b76a8bc5d5",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] ambient_mirror canvas + teal_orange grade + dolly_push_in camera + diagonal_left (video) + whoosh SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "बल्कि",
+          "भर",
+          "डेवलपर्स",
+          "ऐसा",
+          "प्लेटफॉर्म",
+          "बन",
+          "चुका",
+          "worldwide",
+          "stage",
+          "connecting",
+          "minds",
+          "global",
+          "earth",
+          "ambient",
+          "mirror",
+          "teal",
+          "orange",
+          "dolly",
+          "push",
+          "in",
+          "spinning",
+          "space",
+          "digital",
+          "data",
+          "overlays"
+        ],
+        "scene_choreography": {
+          "duration": 6.192,
+          "narration_text": "बल्कि दुनिया भर के डेवलपर्स के लिए एक ऐसा प्लेटफॉर्म बन चुका है",
+          "bg_style": "ambient_mirror",
+          "filter": "teal_orange",
+          "camera_motion": "dolly_push_in",
+          "zoom_range": [
+            1.0,
+            1.15
+          ],
+          "bg_text": "GLOBAL",
+          "headline": "A WORLDWIDE STAGE",
+          "kicker": "CONNECTING MINDS",
+          "highlight_word": "WORLDWIDE",
+          "year_badge": "EARTH",
+          "callout_label": "",
+          "entrance": "diagonal_left",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "whip_pan",
+          "assets": [
+            {
+              "id": "a14_global_platform",
+              "position": "center",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a14_global_platform",
+            "scene_index": 14,
+            "media_type": "video",
+            "pinterest_query": "Earth spinning from space with digital data overlays",
+            "fallback_query": "earth data video",
+            "role": "bg_media",
+            "path_template": "MEDIA/scene_14_earth.mp4"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] ambient_mirror canvas + teal_orange grade + dolly_push_in camera + diagonal_left (video) + whoosh SFX\n# KEYWORDS: github, git, version, control, बल्कि, भर, डेवलपर्स, ऐसा, प्लेटफॉर्म, बन, चुका, worldwide\nSCENE_ASSETS = [\n  {\n    \"id\": \"a14_global_platform\",\n    \"scene_index\": 14,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"Earth spinning from space with digital data overlays\",\n    \"fallback_query\": \"earth data video\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_14_earth.mp4\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 6.192,\n  \"narration_text\": \"बल्कि दुनिया भर के डेवलपर्स के लिए एक ऐसा प्लेटफॉर्म बन चुका है\",\n  \"bg_style\": \"ambient_mirror\",\n  \"filter\": \"teal_orange\",\n  \"camera_motion\": \"dolly_push_in\",\n  \"zoom_range\": [\n    1.0,\n    1.15\n  ],\n  \"bg_text\": \"GLOBAL\",\n  \"headline\": \"A WORLDWIDE STAGE\",\n  \"kicker\": \"CONNECTING MINDS\",\n  \"highlight_word\": \"WORLDWIDE\",\n  \"year_badge\": \"EARTH\",\n  \"callout_label\": \"\",\n  \"entrance\": \"diagonal_left\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a14_global_platform\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.298701+00:00"
+      },
+      {
+        "block_id": "sec_52188669f2",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + pop_bottom (cutout) + riser SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "यहाँ",
+          "भविष्य",
+          "बनाया",
+          "जाता",
+          "shaping",
+          "tomorrow",
+          "end",
+          "future",
+          "2030",
+          "next",
+          "gen",
+          "dark",
+          "cosmic",
+          "teal",
+          "orange",
+          "dolly",
+          "push",
+          "in",
+          "futuristic",
+          "city",
+          "silhouette",
+          "or",
+          "ai",
+          "brain",
+          "neural",
+          "network"
+        ],
+        "scene_choreography": {
+          "duration": 3.432,
+          "narration_text": "यहाँ भविष्य बनाया जाता है!",
+          "bg_style": "dark_cosmic",
+          "filter": "teal_orange",
+          "camera_motion": "dolly_push_in",
+          "zoom_range": [
+            1.0,
+            1.25
+          ],
+          "bg_text": "FUTURE",
+          "headline": "SHAPING TOMORROW",
+          "kicker": "THE END",
+          "highlight_word": "TOMORROW",
+          "year_badge": "2030",
+          "callout_label": "NEXT GEN",
+          "entrance": "pop_bottom",
+          "frame_style": "none",
+          "sfx": "riser",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a17_future_tech",
+              "position": "center",
+              "scale": 0.9
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a17_future_tech",
+            "scene_index": 17,
+            "media_type": "cutout",
+            "pinterest_query": "Futuristic city silhouette or AI brain neural network cutout",
+            "fallback_query": "future tech png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_17_future.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + pop_bottom (cutout) + riser SFX\n# KEYWORDS: github, git, version, control, यहाँ, भविष्य, बनाया, जाता, shaping, tomorrow, end, future\nSCENE_ASSETS = [\n  {\n    \"id\": \"a17_future_tech\",\n    \"scene_index\": 17,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Futuristic city silhouette or AI brain neural network cutout\",\n    \"fallback_query\": \"future tech png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_17_future.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 3.432,\n  \"narration_text\": \"यहाँ भविष्य बनाया जाता है!\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"teal_orange\",\n  \"camera_motion\": \"dolly_push_in\",\n  \"zoom_range\": [\n    1.0,\n    1.25\n  ],\n  \"bg_text\": \"FUTURE\",\n  \"headline\": \"SHAPING TOMORROW\",\n  \"kicker\": \"THE END\",\n  \"highlight_word\": \"TOMORROW\",\n  \"year_badge\": \"2030\",\n  \"callout_label\": \"NEXT GEN\",\n  \"entrance\": \"pop_bottom\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"riser\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a17_future_tech\",\n      \"position\": \"center\",\n      \"scale\": 0.9\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.299328+00:00"
       }
     ],
     "geopolitics_comparison": [
@@ -1147,6 +3115,556 @@
         ],
         "reusable_python_snippet": "# PURPOSE: [biography_portrait] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + scale_pop (cutout+video) + glitch SFX\n# KEYWORDS: nuclear, fusion, rocket, engine, plasma, inside, magnetic, coils, releases, immense, clean, thrust\nSCENE_ASSETS = [\n  {\n    \"id\": \"a0_bg_fusion\",\n    \"scene_index\": 0,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"futuristic nuclear fusion reactor laboratory interior cinematic 4k\",\n    \"fallback_query\": \"fusion reactor lab\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_0_fusion_lab_bg.mp4\"\n  },\n  {\n    \"id\": \"a0_plasma_cutout\",\n    \"scene_index\": 0,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"nuclear fusion plasma energy core glowing isolated transparent\",\n    \"fallback_query\": \"plasma ball energy\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_0_plasma_core.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 4.824,\n  \"narration_text\": \"Fusion plasma inside magnetic coils releases immense clean thrust.\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"teal_orange\",\n  \"camera_motion\": \"dolly_push_in\",\n  \"zoom_range\": [\n    1.0,\n    1.15\n  ],\n  \"bg_text\": \"FUSION\",\n  \"headline\": \"THE POWER OF STARS\",\n  \"kicker\": \"NUCLEAR PROPULSION\",\n  \"highlight_word\": \"FUSION\",\n  \"year_badge\": \"2024\",\n  \"callout_label\": \"PLASMA CORE\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"glitch\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a0_bg_fusion\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    },\n    {\n      \"id\": \"a0_plasma_cutout\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
         "created_at": "2026-12-09T02:29:17.509366+00:00"
+      },
+      {
+        "block_id": "sec_5dfcd46a68",
+        "sector": "biography_portrait",
+        "purpose": "[biography_portrait] ambient_mirror canvas + clean_editorial grade + parallax_pan_right camera + slide_left (cutout) + whoosh SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "अपने",
+          "प्रोजेक्ट्स",
+          "शेयर",
+          "करते",
+          "मिलकर",
+          "भविष्य",
+          "टेक्नोलॉजी",
+          "बनाते",
+          "हैं।",
+          "building",
+          "future",
+          "collaboration",
+          "share",
+          "teamwork",
+          "ambient",
+          "mirror",
+          "clean",
+          "editorial",
+          "parallax",
+          "pan",
+          "right",
+          "team",
+          "of",
+          "developers",
+          "fiving",
+          "or",
+          "collaborating",
+          "office"
+        ],
+        "scene_choreography": {
+          "duration": 6.48,
+          "narration_text": "अपने प्रोजेक्ट्स शेयर करते हैं और मिलकर भविष्य की टेक्नोलॉजी बनाते हैं।",
+          "bg_style": "ambient_mirror",
+          "filter": "clean_editorial",
+          "camera_motion": "parallax_pan_right",
+          "zoom_range": [
+            1.05,
+            1.0
+          ],
+          "bg_text": "SHARE",
+          "headline": "BUILDING THE FUTURE",
+          "kicker": "COLLABORATION",
+          "highlight_word": "FUTURE",
+          "year_badge": "",
+          "callout_label": "TEAMWORK",
+          "entrance": "slide_left",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "whip_pan",
+          "assets": [
+            {
+              "id": "a1_collab_cutout",
+              "position": "center",
+              "scale": 0.85
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a1_collab_cutout",
+            "scene_index": 1,
+            "media_type": "cutout",
+            "pinterest_query": "Team of developers high fiving or collaborating office cutout",
+            "fallback_query": "team collaboration png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_01_collaboration.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [biography_portrait] ambient_mirror canvas + clean_editorial grade + parallax_pan_right camera + slide_left (cutout) + whoosh SFX\n# KEYWORDS: github, git, version, control, अपने, प्रोजेक्ट्स, शेयर, करते, मिलकर, भविष्य, टेक्नोलॉजी, बनाते\nSCENE_ASSETS = [\n  {\n    \"id\": \"a1_collab_cutout\",\n    \"scene_index\": 1,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Team of developers high fiving or collaborating office cutout\",\n    \"fallback_query\": \"team collaboration png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_01_collaboration.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 6.48,\n  \"narration_text\": \"अपने प्रोजेक्ट्स शेयर करते हैं और मिलकर भविष्य की टेक्नोलॉजी बनाते हैं।\",\n  \"bg_style\": \"ambient_mirror\",\n  \"filter\": \"clean_editorial\",\n  \"camera_motion\": \"parallax_pan_right\",\n  \"zoom_range\": [\n    1.05,\n    1.0\n  ],\n  \"bg_text\": \"SHARE\",\n  \"headline\": \"BUILDING THE FUTURE\",\n  \"kicker\": \"COLLABORATION\",\n  \"highlight_word\": \"FUTURE\",\n  \"year_badge\": \"\",\n  \"callout_label\": \"TEAMWORK\",\n  \"entrance\": \"slide_left\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a1_collab_cutout\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.296365+00:00"
+      },
+      {
+        "block_id": "sec_7baa9a9c47",
+        "sector": "biography_portrait",
+        "purpose": "[biography_portrait] dark_cosmic canvas + warm_epic grade + punch_snap_in camera + scale_pop (cutout) + thud SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "इस",
+          "जगह",
+          "नाम",
+          "platform",
+          "revealed",
+          "dark",
+          "cosmic",
+          "warm",
+          "epic",
+          "punch",
+          "snap",
+          "in",
+          "octocat",
+          "logo",
+          "3d",
+          "render",
+          "quality",
+          "white"
+        ],
+        "scene_choreography": {
+          "duration": 2.808,
+          "narration_text": "इस जगह का नाम है GitHub!",
+          "bg_style": "dark_cosmic",
+          "filter": "warm_epic",
+          "camera_motion": "punch_snap_in",
+          "zoom_range": [
+            1.0,
+            1.2
+          ],
+          "bg_text": "GITHUB",
+          "headline": "THE PLATFORM",
+          "kicker": "REVEALED",
+          "highlight_word": "GITHUB",
+          "year_badge": "#1",
+          "callout_label": "",
+          "entrance": "scale_pop",
+          "frame_style": "none",
+          "sfx": "thud",
+          "transition_out": "zoom_cut",
+          "assets": [
+            {
+              "id": "a2_github_logo",
+              "position": "center",
+              "scale": 0.9
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a2_github_logo",
+            "scene_index": 2,
+            "media_type": "cutout",
+            "pinterest_query": "GitHub Octocat logo 3D render high quality white background",
+            "fallback_query": "github logo png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_02_github_logo.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [biography_portrait] dark_cosmic canvas + warm_epic grade + punch_snap_in camera + scale_pop (cutout) + thud SFX\n# KEYWORDS: github, git, version, control, इस, जगह, नाम, platform, revealed, dark, cosmic, warm\nSCENE_ASSETS = [\n  {\n    \"id\": \"a2_github_logo\",\n    \"scene_index\": 2,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"GitHub Octocat logo 3D render high quality white background\",\n    \"fallback_query\": \"github logo png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_02_github_logo.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 2.808,\n  \"narration_text\": \"इस जगह का नाम है GitHub!\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"warm_epic\",\n  \"camera_motion\": \"punch_snap_in\",\n  \"zoom_range\": [\n    1.0,\n    1.2\n  ],\n  \"bg_text\": \"GITHUB\",\n  \"headline\": \"THE PLATFORM\",\n  \"kicker\": \"REVEALED\",\n  \"highlight_word\": \"GITHUB\",\n  \"year_badge\": \"#1\",\n  \"callout_label\": \"\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"thud\",\n  \"transition_out\": \"zoom_cut\",\n  \"assets\": [\n    {\n      \"id\": \"a2_github_logo\",\n      \"position\": \"center\",\n      \"scale\": 0.9\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.296538+00:00"
+      },
+      {
+        "block_id": "sec_77988a0e74",
+        "sector": "biography_portrait",
+        "purpose": "[biography_portrait] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + pop_bottom (cutout) + whoosh SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "जहाँ",
+          "डेवलपर्स",
+          "अपने",
+          "कोड",
+          "ऑनलाइन",
+          "स्टोर",
+          "सकते",
+          "cloud",
+          "storage",
+          "safe",
+          "secure",
+          "store",
+          "binary",
+          "data",
+          "dark",
+          "cosmic",
+          "teal",
+          "orange",
+          "dolly",
+          "push",
+          "in",
+          "computing",
+          "icon",
+          "code",
+          "flowing",
+          "out"
+        ],
+        "scene_choreography": {
+          "duration": 5.4,
+          "narration_text": "जहाँ डेवलपर्स अपने कोड को ऑनलाइन स्टोर कर सकते हैं",
+          "bg_style": "dark_cosmic",
+          "filter": "teal_orange",
+          "camera_motion": "dolly_push_in",
+          "zoom_range": [
+            1.0,
+            1.12
+          ],
+          "bg_text": "STORE",
+          "headline": "CLOUD STORAGE",
+          "kicker": "SAFE & SECURE",
+          "highlight_word": "STORAGE",
+          "year_badge": "CLOUD",
+          "callout_label": "BINARY DATA",
+          "entrance": "pop_bottom",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "whip_pan",
+          "assets": [
+            {
+              "id": "a5_cloud_code",
+              "position": "center",
+              "scale": 0.85
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a5_cloud_code",
+            "scene_index": 5,
+            "media_type": "cutout",
+            "pinterest_query": "Cloud computing icon with binary code flowing out cutout",
+            "fallback_query": "cloud storage png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_05_cloud.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [biography_portrait] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + pop_bottom (cutout) + whoosh SFX\n# KEYWORDS: github, git, version, control, जहाँ, डेवलपर्स, अपने, कोड, ऑनलाइन, स्टोर, सकते, cloud\nSCENE_ASSETS = [\n  {\n    \"id\": \"a5_cloud_code\",\n    \"scene_index\": 5,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Cloud computing icon with binary code flowing out cutout\",\n    \"fallback_query\": \"cloud storage png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_05_cloud.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 5.4,\n  \"narration_text\": \"जहाँ डेवलपर्स अपने कोड को ऑनलाइन स्टोर कर सकते हैं\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"teal_orange\",\n  \"camera_motion\": \"dolly_push_in\",\n  \"zoom_range\": [\n    1.0,\n    1.12\n  ],\n  \"bg_text\": \"STORE\",\n  \"headline\": \"CLOUD STORAGE\",\n  \"kicker\": \"SAFE & SECURE\",\n  \"highlight_word\": \"STORAGE\",\n  \"year_badge\": \"CLOUD\",\n  \"callout_label\": \"BINARY DATA\",\n  \"entrance\": \"pop_bottom\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a5_cloud_code\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.297011+00:00"
+      },
+      {
+        "block_id": "sec_93f56bfa54",
+        "sector": "biography_portrait",
+        "purpose": "[biography_portrait] dark_cosmic canvas + warm_epic grade + punch_snap_in camera + scale_pop (cutout) + glitch SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "यहाँ",
+          "नाम",
+          "system",
+          "इस्तेमाल",
+          "होता",
+          "engine",
+          "vcs",
+          "core",
+          "tech",
+          "dark",
+          "cosmic",
+          "warm",
+          "epic",
+          "punch",
+          "snap",
+          "in",
+          "logo",
+          "orange",
+          "3d",
+          "render"
+        ],
+        "scene_choreography": {
+          "duration": 5.688,
+          "narration_text": "यहाँ Git नाम का एक Version Control System इस्तेमाल होता है",
+          "bg_style": "dark_cosmic",
+          "filter": "warm_epic",
+          "camera_motion": "punch_snap_in",
+          "zoom_range": [
+            1.0,
+            1.15
+          ],
+          "bg_text": "GIT",
+          "headline": "THE ENGINE",
+          "kicker": "VERSION CONTROL",
+          "highlight_word": "ENGINE",
+          "year_badge": "VCS",
+          "callout_label": "CORE TECH",
+          "entrance": "scale_pop",
+          "frame_style": "none",
+          "sfx": "glitch",
+          "transition_out": "zoom_cut",
+          "assets": [
+            {
+              "id": "a7_git_logo",
+              "position": "center",
+              "scale": 0.8
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a7_git_logo",
+            "scene_index": 7,
+            "media_type": "cutout",
+            "pinterest_query": "Git version control logo orange 3D render",
+            "fallback_query": "git logo png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_07_git_logo.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [biography_portrait] dark_cosmic canvas + warm_epic grade + punch_snap_in camera + scale_pop (cutout) + glitch SFX\n# KEYWORDS: github, git, version, control, यहाँ, नाम, system, इस्तेमाल, होता, engine, vcs, core\nSCENE_ASSETS = [\n  {\n    \"id\": \"a7_git_logo\",\n    \"scene_index\": 7,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Git version control logo orange 3D render\",\n    \"fallback_query\": \"git logo png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_07_git_logo.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 5.688,\n  \"narration_text\": \"यहाँ Git नाम का एक Version Control System इस्तेमाल होता है\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"warm_epic\",\n  \"camera_motion\": \"punch_snap_in\",\n  \"zoom_range\": [\n    1.0,\n    1.15\n  ],\n  \"bg_text\": \"GIT\",\n  \"headline\": \"THE ENGINE\",\n  \"kicker\": \"VERSION CONTROL\",\n  \"highlight_word\": \"ENGINE\",\n  \"year_badge\": \"VCS\",\n  \"callout_label\": \"CORE TECH\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"glitch\",\n  \"transition_out\": \"zoom_cut\",\n  \"assets\": [\n    {\n      \"id\": \"a7_git_logo\",\n      \"position\": \"center\",\n      \"scale\": 0.8\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.297345+00:00"
+      },
+      {
+        "block_id": "sec_426af47153",
+        "sector": "biography_portrait",
+        "purpose": "[biography_portrait] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + diagonal_right (cutout) + whoosh SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "तो",
+          "मदद",
+          "आप",
+          "पुराने",
+          "वर्जन",
+          "वापस",
+          "जा",
+          "सकते",
+          "हैं।",
+          "time",
+          "travel",
+          "solution",
+          "undo",
+          "back",
+          "restore",
+          "dark",
+          "cosmic",
+          "teal",
+          "orange",
+          "dolly",
+          "push",
+          "in",
+          "glowing",
+          "neon",
+          "arrow",
+          "or",
+          "clock",
+          "icon"
+        ],
+        "scene_choreography": {
+          "duration": 5.544,
+          "narration_text": "तो Git की मदद से आप पुराने वर्जन पर वापस जा सकते हैं।",
+          "bg_style": "dark_cosmic",
+          "filter": "teal_orange",
+          "camera_motion": "dolly_push_in",
+          "zoom_range": [
+            1.0,
+            1.12
+          ],
+          "bg_text": "UNDO",
+          "headline": "TIME TRAVEL",
+          "kicker": "THE SOLUTION",
+          "highlight_word": "TRAVEL",
+          "year_badge": "BACK",
+          "callout_label": "RESTORE",
+          "entrance": "diagonal_right",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a10_restore_icon",
+              "position": "center",
+              "scale": 0.85
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a10_restore_icon",
+            "scene_index": 10,
+            "media_type": "cutout",
+            "pinterest_query": "Glowing neon undo arrow or time travel clock icon",
+            "fallback_query": "undo icon png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_10_undo.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [biography_portrait] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + diagonal_right (cutout) + whoosh SFX\n# KEYWORDS: github, git, version, control, तो, मदद, आप, पुराने, वर्जन, वापस, जा, सकते\nSCENE_ASSETS = [\n  {\n    \"id\": \"a10_restore_icon\",\n    \"scene_index\": 10,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Glowing neon undo arrow or time travel clock icon\",\n    \"fallback_query\": \"undo icon png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_10_undo.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 5.544,\n  \"narration_text\": \"तो Git की मदद से आप पुराने वर्जन पर वापस जा सकते हैं।\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"teal_orange\",\n  \"camera_motion\": \"dolly_push_in\",\n  \"zoom_range\": [\n    1.0,\n    1.12\n  ],\n  \"bg_text\": \"UNDO\",\n  \"headline\": \"TIME TRAVEL\",\n  \"kicker\": \"THE SOLUTION\",\n  \"highlight_word\": \"TRAVEL\",\n  \"year_badge\": \"BACK\",\n  \"callout_label\": \"RESTORE\",\n  \"entrance\": \"diagonal_right\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a10_restore_icon\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.297846+00:00"
+      },
+      {
+        "block_id": "sec_d237c910be",
+        "sector": "biography_portrait",
+        "purpose": "[biography_portrait] ambient_mirror canvas + clean_editorial grade + parallax_pan_left camera + pop_bottom (cutout) + whoosh SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "आपको",
+          "हजारों",
+          "नहीं",
+          "बल्कि",
+          "लाखों",
+          "open",
+          "source",
+          "projects",
+          "मिलेंगे",
+          "millions",
+          "of",
+          "free",
+          "community",
+          "ambient",
+          "mirror",
+          "clean",
+          "editorial",
+          "parallax",
+          "pan",
+          "left",
+          "collection",
+          "logos",
+          "linux",
+          "python",
+          "android",
+          "aesthetic"
+        ],
+        "scene_choreography": {
+          "duration": 6.168,
+          "narration_text": "GitHub पर आपको हजारों नहीं, बल्कि लाखों Open Source Projects मिलेंगे",
+          "bg_style": "ambient_mirror",
+          "filter": "clean_editorial",
+          "camera_motion": "parallax_pan_left",
+          "zoom_range": [
+            1.0,
+            1.1
+          ],
+          "bg_text": "OPEN",
+          "headline": "MILLIONS OF PROJECTS",
+          "kicker": "OPEN SOURCE",
+          "highlight_word": "MILLIONS",
+          "year_badge": "FREE",
+          "callout_label": "COMMUNITY",
+          "entrance": "pop_bottom",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "whip_pan",
+          "assets": [
+            {
+              "id": "a11_open_source",
+              "position": "center",
+              "scale": 0.9
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a11_open_source",
+            "scene_index": 11,
+            "media_type": "cutout",
+            "pinterest_query": "Collection of open source logos Linux Python Android aesthetic",
+            "fallback_query": "tech logos png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_11_logos.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [biography_portrait] ambient_mirror canvas + clean_editorial grade + parallax_pan_left camera + pop_bottom (cutout) + whoosh SFX\n# KEYWORDS: github, git, version, control, आपको, हजारों, नहीं, बल्कि, लाखों, open, source, projects\nSCENE_ASSETS = [\n  {\n    \"id\": \"a11_open_source\",\n    \"scene_index\": 11,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Collection of open source logos Linux Python Android aesthetic\",\n    \"fallback_query\": \"tech logos png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_11_logos.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 6.168,\n  \"narration_text\": \"GitHub पर आपको हजारों नहीं, बल्कि लाखों Open Source Projects मिलेंगे\",\n  \"bg_style\": \"ambient_mirror\",\n  \"filter\": \"clean_editorial\",\n  \"camera_motion\": \"parallax_pan_left\",\n  \"zoom_range\": [\n    1.0,\n    1.1\n  ],\n  \"bg_text\": \"OPEN\",\n  \"headline\": \"MILLIONS OF PROJECTS\",\n  \"kicker\": \"OPEN SOURCE\",\n  \"highlight_word\": \"MILLIONS\",\n  \"year_badge\": \"FREE\",\n  \"callout_label\": \"COMMUNITY\",\n  \"entrance\": \"pop_bottom\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a11_open_source\",\n      \"position\": \"center\",\n      \"scale\": 0.9\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.298030+00:00"
+      },
+      {
+        "block_id": "sec_3feb8f39e9",
+        "sector": "biography_portrait",
+        "purpose": "[biography_portrait] dark_cosmic canvas + warm_epic grade + punch_snap_in camera + scale_pop (cutout) + thud SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "जहाँ",
+          "नए",
+          "आइडियाज",
+          "असली",
+          "प्रोजेक्ट्स",
+          "बदलते",
+          "हैं।",
+          "ideas",
+          "to",
+          "reality",
+          "innovation",
+          "new",
+          "invent",
+          "dark",
+          "cosmic",
+          "warm",
+          "epic",
+          "punch",
+          "snap",
+          "in",
+          "futuristic",
+          "lightbulb",
+          "circuit",
+          "board",
+          "patterns",
+          "inside"
+        ],
+        "scene_choreography": {
+          "duration": 5.04,
+          "narration_text": "जहाँ से नए आइडियाज असली प्रोजेक्ट्स में बदलते हैं।",
+          "bg_style": "dark_cosmic",
+          "filter": "warm_epic",
+          "camera_motion": "punch_snap_in",
+          "zoom_range": [
+            1.0,
+            1.2
+          ],
+          "bg_text": "IDEAS",
+          "headline": "IDEAS TO REALITY",
+          "kicker": "INNOVATION",
+          "highlight_word": "REALITY",
+          "year_badge": "NEW",
+          "callout_label": "INVENT",
+          "entrance": "scale_pop",
+          "frame_style": "none",
+          "sfx": "thud",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a15_idea_to_reality",
+              "position": "center",
+              "scale": 0.85
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a15_idea_to_reality",
+            "scene_index": 15,
+            "media_type": "cutout",
+            "pinterest_query": "Futuristic lightbulb with circuit board patterns inside cutout",
+            "fallback_query": "idea lightbulb png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_15_lightbulb.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [biography_portrait] dark_cosmic canvas + warm_epic grade + punch_snap_in camera + scale_pop (cutout) + thud SFX\n# KEYWORDS: github, git, version, control, जहाँ, नए, आइडियाज, असली, प्रोजेक्ट्स, बदलते, हैं।, ideas\nSCENE_ASSETS = [\n  {\n    \"id\": \"a15_idea_to_reality\",\n    \"scene_index\": 15,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Futuristic lightbulb with circuit board patterns inside cutout\",\n    \"fallback_query\": \"idea lightbulb png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_15_lightbulb.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 5.04,\n  \"narration_text\": \"जहाँ से नए आइडियाज असली प्रोजेक्ट्स में बदलते हैं।\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"warm_epic\",\n  \"camera_motion\": \"punch_snap_in\",\n  \"zoom_range\": [\n    1.0,\n    1.2\n  ],\n  \"bg_text\": \"IDEAS\",\n  \"headline\": \"IDEAS TO REALITY\",\n  \"kicker\": \"INNOVATION\",\n  \"highlight_word\": \"REALITY\",\n  \"year_badge\": \"NEW\",\n  \"callout_label\": \"INVENT\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"thud\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a15_idea_to_reality\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.298887+00:00"
       }
     ],
     "question_climax": [
@@ -1240,9 +3758,406 @@
         ],
         "reusable_python_snippet": "# PURPOSE: [question_climax] editorial_red canvas + dramatic_noir grade + punch_snap_in camera + scale_pop (cutout) + riser SFX\n# KEYWORDS: india, vs, usa, superpower, सवाल, आने, भविष्य, कौन, असली, सुपरपावर, lead, final\nSCENE_ASSETS = [\n  {\n    \"id\": \"a2_modi\",\n    \"scene_index\": 2,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Narendra Modi portrait suit isolated cutout\",\n    \"fallback_query\": \"Narendra Modi cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_2_modi.png\"\n  },\n  {\n    \"id\": \"a2_biden\",\n    \"scene_index\": 2,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Joe Biden portrait suit isolated cutout\",\n    \"fallback_query\": \"Joe Biden cutout\",\n    \"role\": \"secondary_cutout\",\n    \"path_template\": \"MEDIA/scene_2_biden.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 6.6,\n  \"narration_text\": \"सवाल सिर्फ इतना है—आने वाले भविष्य में कौन बनेगा दुनिया का असली सुपरपावर?\",\n  \"bg_style\": \"editorial_red\",\n  \"filter\": \"dramatic_noir\",\n  \"camera_motion\": \"punch_snap_in\",\n  \"zoom_range\": [\n    1.0,\n    1.25\n  ],\n  \"bg_text\": \"FUTURE\",\n  \"headline\": \"WHO WILL LEAD?\",\n  \"kicker\": \"THE FINAL QUESTION\",\n  \"highlight_word\": \"LEAD\",\n  \"year_badge\": \"2026+\",\n  \"callout_label\": \"SUPERPOWER\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"riser\",\n  \"transition_out\": \"light_burn\",\n  \"assets\": [\n    {\n      \"id\": \"a2_modi\",\n      \"position\": \"left\",\n      \"scale\": 0.8\n    },\n    {\n      \"id\": \"a2_biden\",\n      \"position\": \"right\",\n      \"scale\": 0.8\n    }\n  ]\n}\n",
         "created_at": "2026-12-02T15:28:06.617625+00:00"
+      },
+      {
+        "block_id": "sec_608aaf4f28",
+        "sector": "question_climax",
+        "purpose": "[question_climax] ambient_mirror canvas + dramatic_noir grade + slow_zoom_out camera + drop_top (cutout) + riser SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "लेकिन",
+          "आखिर",
+          "क्या",
+          "big",
+          "question",
+          "explained",
+          "curiosity",
+          "ambient",
+          "mirror",
+          "noir",
+          "slow",
+          "zoom",
+          "out",
+          "3d",
+          "glowing",
+          "blue",
+          "mark",
+          "floating",
+          "aesthetic"
+        ],
+        "scene_choreography": {
+          "duration": 3.096,
+          "narration_text": "लेकिन आखिर GitHub है क्या?",
+          "bg_style": "ambient_mirror",
+          "filter": "dramatic_noir",
+          "camera_motion": "slow_zoom_out",
+          "zoom_range": [
+            1.1,
+            1.0
+          ],
+          "bg_text": "WHAT?",
+          "headline": "THE BIG QUESTION",
+          "kicker": "EXPLAINED",
+          "highlight_word": "QUESTION",
+          "year_badge": "",
+          "callout_label": "CURIOSITY",
+          "entrance": "drop_top",
+          "frame_style": "none",
+          "sfx": "riser",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a3_question_mark",
+              "position": "center",
+              "scale": 0.8
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a3_question_mark",
+            "scene_index": 3,
+            "media_type": "cutout",
+            "pinterest_query": "3D glowing blue question mark floating aesthetic",
+            "fallback_query": "question mark png",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_03_question.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [question_climax] ambient_mirror canvas + dramatic_noir grade + slow_zoom_out camera + drop_top (cutout) + riser SFX\n# KEYWORDS: github, git, version, control, लेकिन, आखिर, क्या, big, question, explained, curiosity, ambient\nSCENE_ASSETS = [\n  {\n    \"id\": \"a3_question_mark\",\n    \"scene_index\": 3,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"3D glowing blue question mark floating aesthetic\",\n    \"fallback_query\": \"question mark png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_03_question.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 3.096,\n  \"narration_text\": \"लेकिन आखिर GitHub है क्या?\",\n  \"bg_style\": \"ambient_mirror\",\n  \"filter\": \"dramatic_noir\",\n  \"camera_motion\": \"slow_zoom_out\",\n  \"zoom_range\": [\n    1.1,\n    1.0\n  ],\n  \"bg_text\": \"WHAT?\",\n  \"headline\": \"THE BIG QUESTION\",\n  \"kicker\": \"EXPLAINED\",\n  \"highlight_word\": \"QUESTION\",\n  \"year_badge\": \"\",\n  \"callout_label\": \"CURIOSITY\",\n  \"entrance\": \"drop_top\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"riser\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a3_question_mark\",\n      \"position\": \"center\",\n      \"scale\": 0.8\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.296687+00:00"
       }
     ],
-    "general_documentary": []
+    "general_documentary": [
+      {
+        "block_id": "sec_3ecd69a047",
+        "sector": "general_documentary",
+        "purpose": "[general_documentary] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + pop_bottom (video) + whoosh SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "ऐसी",
+          "जगह",
+          "जहाँ",
+          "लाखों",
+          "डेवलपर्स",
+          "अपना",
+          "कोड",
+          "लिखते",
+          "developer",
+          "hub",
+          "global",
+          "network",
+          "code",
+          "2024",
+          "dark",
+          "cosmic",
+          "teal",
+          "orange",
+          "dolly",
+          "push",
+          "in",
+          "software",
+          "coding",
+          "on",
+          "multiple",
+          "monitors",
+          "room"
+        ],
+        "scene_choreography": {
+          "duration": 6.336,
+          "narration_text": "एक ऐसी जगह, जहाँ दुनिया के लाखों डेवलपर्स अपना कोड लिखते हैं",
+          "bg_style": "dark_cosmic",
+          "filter": "teal_orange",
+          "camera_motion": "dolly_push_in",
+          "zoom_range": [
+            1.0,
+            1.1
+          ],
+          "bg_text": "CODE",
+          "headline": "THE DEVELOPER'S HUB",
+          "kicker": "GLOBAL NETWORK",
+          "highlight_word": "DEVELOPER'S",
+          "year_badge": "2024",
+          "callout_label": "",
+          "entrance": "pop_bottom",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a0_bg_dev",
+              "position": "center",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a0_bg_dev",
+            "scene_index": 0,
+            "media_type": "video",
+            "pinterest_query": "Software developer coding on multiple monitors cinematic dark room",
+            "fallback_query": "coding background video",
+            "role": "bg_media",
+            "path_template": "MEDIA/scene_00_dev_coding.mp4"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [general_documentary] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + pop_bottom (video) + whoosh SFX\n# KEYWORDS: github, git, version, control, ऐसी, जगह, जहाँ, लाखों, डेवलपर्स, अपना, कोड, लिखते\nSCENE_ASSETS = [\n  {\n    \"id\": \"a0_bg_dev\",\n    \"scene_index\": 0,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"Software developer coding on multiple monitors cinematic dark room\",\n    \"fallback_query\": \"coding background video\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_00_dev_coding.mp4\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 6.336,\n  \"narration_text\": \"एक ऐसी जगह, जहाँ दुनिया के लाखों डेवलपर्स अपना कोड लिखते हैं\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"teal_orange\",\n  \"camera_motion\": \"dolly_push_in\",\n  \"zoom_range\": [\n    1.0,\n    1.1\n  ],\n  \"bg_text\": \"CODE\",\n  \"headline\": \"THE DEVELOPER'S HUB\",\n  \"kicker\": \"GLOBAL NETWORK\",\n  \"highlight_word\": \"DEVELOPER'S\",\n  \"year_badge\": \"2024\",\n  \"callout_label\": \"\",\n  \"entrance\": \"pop_bottom\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a0_bg_dev\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.296152+00:00"
+      },
+      {
+        "block_id": "sec_dc9dfc29e7",
+        "sector": "general_documentary",
+        "purpose": "[general_documentary] editorial_red canvas + dramatic_noir grade + slow_zoom_out camera + drop_top (photo) + glitch SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "मान",
+          "लीजिए",
+          "आपने",
+          "कोई",
+          "वेबसाइट",
+          "बनाई",
+          "उसमें",
+          "गलती",
+          "हो",
+          "गई",
+          "critical",
+          "mistake",
+          "problem",
+          "error",
+          "404",
+          "editorial",
+          "red",
+          "noir",
+          "slow",
+          "zoom",
+          "out",
+          "website",
+          "page",
+          "glitch",
+          "aesthetic",
+          "dark"
+        ],
+        "scene_choreography": {
+          "duration": 5.52,
+          "narration_text": "मान लीजिए आपने कोई वेबसाइट बनाई और उसमें गलती हो गई",
+          "bg_style": "editorial_red",
+          "filter": "dramatic_noir",
+          "camera_motion": "slow_zoom_out",
+          "zoom_range": [
+            1.15,
+            1.0
+          ],
+          "bg_text": "ERROR",
+          "headline": "CRITICAL MISTAKE",
+          "kicker": "THE PROBLEM",
+          "highlight_word": "MISTAKE",
+          "year_badge": "404",
+          "callout_label": "",
+          "entrance": "drop_top",
+          "frame_style": "torn_paper",
+          "sfx": "glitch",
+          "transition_out": "whip_pan",
+          "assets": [
+            {
+              "id": "a9_broken_web",
+              "position": "center",
+              "scale": 0.75
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a9_broken_web",
+            "scene_index": 9,
+            "media_type": "photo",
+            "pinterest_query": "Website 404 error page glitch aesthetic dark",
+            "fallback_query": "broken website photo",
+            "role": "card_photo",
+            "path_template": "MEDIA/scene_09_error.jpg"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [general_documentary] editorial_red canvas + dramatic_noir grade + slow_zoom_out camera + drop_top (photo) + glitch SFX\n# KEYWORDS: github, git, version, control, मान, लीजिए, आपने, कोई, वेबसाइट, बनाई, उसमें, गलती\nSCENE_ASSETS = [\n  {\n    \"id\": \"a9_broken_web\",\n    \"scene_index\": 9,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"Website 404 error page glitch aesthetic dark\",\n    \"fallback_query\": \"broken website photo\",\n    \"role\": \"card_photo\",\n    \"path_template\": \"MEDIA/scene_09_error.jpg\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 5.52,\n  \"narration_text\": \"मान लीजिए आपने कोई वेबसाइट बनाई और उसमें गलती हो गई\",\n  \"bg_style\": \"editorial_red\",\n  \"filter\": \"dramatic_noir\",\n  \"camera_motion\": \"slow_zoom_out\",\n  \"zoom_range\": [\n    1.15,\n    1.0\n  ],\n  \"bg_text\": \"ERROR\",\n  \"headline\": \"CRITICAL MISTAKE\",\n  \"kicker\": \"THE PROBLEM\",\n  \"highlight_word\": \"MISTAKE\",\n  \"year_badge\": \"404\",\n  \"callout_label\": \"\",\n  \"entrance\": \"drop_top\",\n  \"frame_style\": \"torn_paper\",\n  \"sfx\": \"glitch\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a9_broken_web\",\n      \"position\": \"center\",\n      \"scale\": 0.75\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.297678+00:00"
+      },
+      {
+        "block_id": "sec_acd85c3731",
+        "sector": "general_documentary",
+        "purpose": "[general_documentary] dark_cosmic canvas + warm_epic grade + orbital_drift camera + slide_right (video) + typewriter SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "जिनसे",
+          "आप",
+          "सीख",
+          "सकते",
+          "अपना",
+          "योगदान",
+          "भी",
+          "दे",
+          "हैं।",
+          "contribute",
+          "grow",
+          "education",
+          "learn",
+          "dark",
+          "cosmic",
+          "warm",
+          "epic",
+          "orbital",
+          "drift",
+          "close",
+          "up",
+          "of",
+          "hands",
+          "typing",
+          "code",
+          "fast",
+          "on",
+          "mechanical",
+          "keyboard"
+        ],
+        "scene_choreography": {
+          "duration": 6.0,
+          "narration_text": "जिनसे आप सीख सकते हैं और अपना योगदान भी दे सकते हैं।",
+          "bg_style": "dark_cosmic",
+          "filter": "warm_epic",
+          "camera_motion": "orbital_drift",
+          "zoom_range": [
+            1.1,
+            1.0
+          ],
+          "bg_text": "LEARN",
+          "headline": "CONTRIBUTE & GROW",
+          "kicker": "EDUCATION",
+          "highlight_word": "CONTRIBUTE",
+          "year_badge": "",
+          "callout_label": "",
+          "entrance": "slide_right",
+          "frame_style": "none",
+          "sfx": "typewriter",
+          "transition_out": "crossfade",
+          "assets": [
+            {
+              "id": "a12_contribution",
+              "position": "center",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a12_contribution",
+            "scene_index": 12,
+            "media_type": "video",
+            "pinterest_query": "Close up of hands typing code fast on mechanical keyboard",
+            "fallback_query": "typing code video",
+            "role": "bg_media",
+            "path_template": "MEDIA/scene_12_typing.mp4"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [general_documentary] dark_cosmic canvas + warm_epic grade + orbital_drift camera + slide_right (video) + typewriter SFX\n# KEYWORDS: github, git, version, control, जिनसे, आप, सीख, सकते, अपना, योगदान, भी, दे\nSCENE_ASSETS = [\n  {\n    \"id\": \"a12_contribution\",\n    \"scene_index\": 12,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"Close up of hands typing code fast on mechanical keyboard\",\n    \"fallback_query\": \"typing code video\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_12_typing.mp4\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 6.0,\n  \"narration_text\": \"जिनसे आप सीख सकते हैं और अपना योगदान भी दे सकते हैं।\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"warm_epic\",\n  \"camera_motion\": \"orbital_drift\",\n  \"zoom_range\": [\n    1.1,\n    1.0\n  ],\n  \"bg_text\": \"LEARN\",\n  \"headline\": \"CONTRIBUTE & GROW\",\n  \"kicker\": \"EDUCATION\",\n  \"highlight_word\": \"CONTRIBUTE\",\n  \"year_badge\": \"\",\n  \"callout_label\": \"\",\n  \"entrance\": \"slide_right\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"typewriter\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a12_contribution\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.298253+00:00"
+      },
+      {
+        "block_id": "sec_2e30138f38",
+        "sector": "general_documentary",
+        "purpose": "[general_documentary] ambient_mirror canvas + clean_editorial grade + parallax_pan_right camera + slide_left (video) + whoosh SFX",
+        "topic": "GitHub and Git Version Control",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "github",
+          "git",
+          "version",
+          "control",
+          "याद",
+          "रखिए",
+          "कोड",
+          "नहीं",
+          "लिखा",
+          "जाता",
+          "beyond",
+          "syntax",
+          "craft",
+          "ambient",
+          "mirror",
+          "clean",
+          "editorial",
+          "parallax",
+          "pan",
+          "right",
+          "matrix",
+          "style",
+          "code",
+          "falling",
+          "on",
+          "screen",
+          "reflection",
+          "in",
+          "glasses"
+        ],
+        "scene_choreography": {
+          "duration": 4.512,
+          "narration_text": "याद रखिए, GitHub पर सिर्फ कोड नहीं लिखा जाता",
+          "bg_style": "ambient_mirror",
+          "filter": "clean_editorial",
+          "camera_motion": "parallax_pan_right",
+          "zoom_range": [
+            1.05,
+            1.0
+          ],
+          "bg_text": "CRAFT",
+          "headline": "BEYOND THE SYNTAX",
+          "kicker": "THE CRAFT",
+          "highlight_word": "SYNTAX",
+          "year_badge": "",
+          "callout_label": "",
+          "entrance": "slide_left",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "whip_pan",
+          "assets": [
+            {
+              "id": "a16_coding_hands",
+              "position": "center",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a16_coding_hands",
+            "scene_index": 16,
+            "media_type": "video",
+            "pinterest_query": "Matrix style code falling on screen reflection in glasses",
+            "fallback_query": "code falling video",
+            "role": "bg_media",
+            "path_template": "MEDIA/scene_16_monitor.mp4"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [general_documentary] ambient_mirror canvas + clean_editorial grade + parallax_pan_right camera + slide_left (video) + whoosh SFX\n# KEYWORDS: github, git, version, control, याद, रखिए, कोड, नहीं, लिखा, जाता, beyond, syntax\nSCENE_ASSETS = [\n  {\n    \"id\": \"a16_coding_hands\",\n    \"scene_index\": 16,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"Matrix style code falling on screen reflection in glasses\",\n    \"fallback_query\": \"code falling video\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_16_monitor.mp4\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 4.512,\n  \"narration_text\": \"याद रखिए, GitHub पर सिर्फ कोड नहीं लिखा जाता\",\n  \"bg_style\": \"ambient_mirror\",\n  \"filter\": \"clean_editorial\",\n  \"camera_motion\": \"parallax_pan_right\",\n  \"zoom_range\": [\n    1.05,\n    1.0\n  ],\n  \"bg_text\": \"CRAFT\",\n  \"headline\": \"BEYOND THE SYNTAX\",\n  \"kicker\": \"THE CRAFT\",\n  \"highlight_word\": \"SYNTAX\",\n  \"year_badge\": \"\",\n  \"callout_label\": \"\",\n  \"entrance\": \"slide_left\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a16_coding_hands\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-10T14:34:49.299065+00:00"
+      }
+    ]
   },
   "asset_search_blueprints": [
     {
@@ -1482,6 +4397,422 @@
         "ship",
         "hero"
       ]
+    },
+    {
+      "blueprint_id": "asset_ad722829f7",
+      "purpose": "Pinterest VIDEO blueprint (bg_media)",
+      "media_type": "video",
+      "role": "bg_media",
+      "pinterest_query": "Software developer coding on multiple monitors cinematic dark room",
+      "fallback_query": "coding background video",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "software",
+        "developer",
+        "coding",
+        "on",
+        "multiple",
+        "monitors",
+        "dark",
+        "room",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_2a2d821fbb",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Team of developers high fiving or collaborating office cutout",
+      "fallback_query": "team collaboration png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "team",
+        "of",
+        "developers",
+        "fiving",
+        "or",
+        "collaborating",
+        "office",
+        "collaboration",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_e4faced393",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "GitHub Octocat logo 3D render high quality white background",
+      "fallback_query": "github logo png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "octocat",
+        "logo",
+        "3d",
+        "render",
+        "quality",
+        "white",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_b8380ac86f",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "3D glowing blue question mark floating aesthetic",
+      "fallback_query": "question mark png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "3d",
+        "glowing",
+        "blue",
+        "question",
+        "mark",
+        "floating",
+        "aesthetic",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_a28969f5b1",
+      "purpose": "Pinterest PHOTO blueprint (card_photo)",
+      "media_type": "photo",
+      "role": "card_photo",
+      "pinterest_query": "GitHub website interface dashboard clean professional screenshot",
+      "fallback_query": "github interface",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "website",
+        "interface",
+        "dashboard",
+        "clean",
+        "professional",
+        "screenshot",
+        "card"
+      ]
+    },
+    {
+      "blueprint_id": "asset_d304dfe2c5",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Cloud computing icon with binary code flowing out cutout",
+      "fallback_query": "cloud storage png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "cloud",
+        "computing",
+        "icon",
+        "binary",
+        "code",
+        "flowing",
+        "out",
+        "storage",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_4514863aa2",
+      "purpose": "Pinterest VIDEO blueprint (bg_media)",
+      "media_type": "video",
+      "role": "bg_media",
+      "pinterest_query": "Global digital network connection dots and lines world map",
+      "fallback_query": "digital network video",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "global",
+        "digital",
+        "network",
+        "connection",
+        "dots",
+        "lines",
+        "world",
+        "map",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_3c68363609",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Git version control logo orange 3D render",
+      "fallback_query": "git logo png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "logo",
+        "orange",
+        "3d",
+        "render",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_969cd1e68b",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Digital timeline history nodes connection points aesthetic",
+      "fallback_query": "timeline graphic png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "digital",
+        "timeline",
+        "history",
+        "nodes",
+        "connection",
+        "points",
+        "aesthetic",
+        "graphic",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_ac54fb16fc",
+      "purpose": "Pinterest PHOTO blueprint (card_photo)",
+      "media_type": "photo",
+      "role": "card_photo",
+      "pinterest_query": "Website 404 error page glitch aesthetic dark",
+      "fallback_query": "broken website photo",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "website",
+        "404",
+        "error",
+        "page",
+        "glitch",
+        "aesthetic",
+        "dark",
+        "broken",
+        "card"
+      ]
+    },
+    {
+      "blueprint_id": "asset_42f6ba6922",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Glowing neon undo arrow or time travel clock icon",
+      "fallback_query": "undo icon png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "glowing",
+        "neon",
+        "undo",
+        "arrow",
+        "or",
+        "time",
+        "travel",
+        "clock",
+        "icon",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_0efb1da7f4",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Collection of open source logos Linux Python Android aesthetic",
+      "fallback_query": "tech logos png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "collection",
+        "of",
+        "open",
+        "source",
+        "logos",
+        "linux",
+        "python",
+        "android",
+        "aesthetic",
+        "tech",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_e411763610",
+      "purpose": "Pinterest VIDEO blueprint (bg_media)",
+      "media_type": "video",
+      "role": "bg_media",
+      "pinterest_query": "Close up of hands typing code fast on mechanical keyboard",
+      "fallback_query": "typing code video",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "close",
+        "up",
+        "of",
+        "hands",
+        "typing",
+        "code",
+        "fast",
+        "on",
+        "mechanical",
+        "keyboard",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_02f9c2001d",
+      "purpose": "Pinterest PHOTO blueprint (bg_media)",
+      "media_type": "photo",
+      "role": "bg_media",
+      "pinterest_query": "Abstract digital art representing creativity and logic fusion",
+      "fallback_query": "abstract tech photo",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "abstract",
+        "digital",
+        "art",
+        "representing",
+        "creativity",
+        "logic",
+        "fusion",
+        "tech",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_d60890d35e",
+      "purpose": "Pinterest VIDEO blueprint (bg_media)",
+      "media_type": "video",
+      "role": "bg_media",
+      "pinterest_query": "Earth spinning from space with digital data overlays",
+      "fallback_query": "earth data video",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "earth",
+        "spinning",
+        "space",
+        "digital",
+        "data",
+        "overlays",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_f5bc9ddf1a",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Futuristic lightbulb with circuit board patterns inside cutout",
+      "fallback_query": "idea lightbulb png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "futuristic",
+        "lightbulb",
+        "circuit",
+        "board",
+        "patterns",
+        "inside",
+        "idea",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_24c855d04d",
+      "purpose": "Pinterest VIDEO blueprint (bg_media)",
+      "media_type": "video",
+      "role": "bg_media",
+      "pinterest_query": "Matrix style code falling on screen reflection in glasses",
+      "fallback_query": "code falling video",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "matrix",
+        "style",
+        "code",
+        "falling",
+        "on",
+        "screen",
+        "reflection",
+        "in",
+        "glasses",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_9a597b35a5",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Futuristic city silhouette or AI brain neural network cutout",
+      "fallback_query": "future tech png",
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "futuristic",
+        "city",
+        "silhouette",
+        "or",
+        "ai",
+        "brain",
+        "neural",
+        "network",
+        "future",
+        "tech",
+        "hero"
+      ]
     }
   ],
   "fx_motion_presets": [
@@ -1628,6 +4959,502 @@
         "slide",
         "whoosh"
       ]
+    },
+    {
+      "preset_id": "fx_69e371370c",
+      "purpose": "After Effects preset for general_documentary: dark_cosmic + dolly_push_in + teal_orange",
+      "bg_style": "dark_cosmic",
+      "filter": "teal_orange",
+      "camera_motion": "dolly_push_in",
+      "zoom_range": [
+        1.0,
+        1.1
+      ],
+      "entrance": "pop_bottom",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "crossfade",
+      "keywords": [
+        "general",
+        "documentary",
+        "dark",
+        "cosmic",
+        "teal",
+        "orange",
+        "dolly",
+        "push",
+        "in",
+        "pop",
+        "bottom",
+        "whoosh"
+      ]
+    },
+    {
+      "preset_id": "fx_aadedcce6f",
+      "purpose": "After Effects preset for biography_portrait: ambient_mirror + parallax_pan_right + clean_editorial",
+      "bg_style": "ambient_mirror",
+      "filter": "clean_editorial",
+      "camera_motion": "parallax_pan_right",
+      "zoom_range": [
+        1.05,
+        1.0
+      ],
+      "entrance": "slide_left",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "whip_pan",
+      "keywords": [
+        "biography",
+        "portrait",
+        "ambient",
+        "mirror",
+        "clean",
+        "editorial",
+        "parallax",
+        "pan",
+        "right",
+        "slide",
+        "left",
+        "whoosh"
+      ]
+    },
+    {
+      "preset_id": "fx_816682145d",
+      "purpose": "After Effects preset for biography_portrait: dark_cosmic + punch_snap_in + warm_epic",
+      "bg_style": "dark_cosmic",
+      "filter": "warm_epic",
+      "camera_motion": "punch_snap_in",
+      "zoom_range": [
+        1.0,
+        1.2
+      ],
+      "entrance": "scale_pop",
+      "frame_style": "none",
+      "sfx": "thud",
+      "transition_out": "zoom_cut",
+      "keywords": [
+        "biography",
+        "portrait",
+        "dark",
+        "cosmic",
+        "warm",
+        "epic",
+        "punch",
+        "snap",
+        "in",
+        "scale",
+        "pop",
+        "thud"
+      ]
+    },
+    {
+      "preset_id": "fx_ed5340edf0",
+      "purpose": "After Effects preset for question_climax: ambient_mirror + slow_zoom_out + dramatic_noir",
+      "bg_style": "ambient_mirror",
+      "filter": "dramatic_noir",
+      "camera_motion": "slow_zoom_out",
+      "zoom_range": [
+        1.1,
+        1.0
+      ],
+      "entrance": "drop_top",
+      "frame_style": "none",
+      "sfx": "riser",
+      "transition_out": "crossfade",
+      "keywords": [
+        "question",
+        "climax",
+        "ambient",
+        "mirror",
+        "noir",
+        "slow",
+        "zoom",
+        "out",
+        "drop",
+        "top",
+        "riser"
+      ]
+    },
+    {
+      "preset_id": "fx_2a5b16e45a",
+      "purpose": "After Effects preset for tech_ai_space: museum_gallery + parallax_pan_left + clean_editorial",
+      "bg_style": "museum_gallery",
+      "filter": "clean_editorial",
+      "camera_motion": "parallax_pan_left",
+      "zoom_range": [
+        1.0,
+        1.08
+      ],
+      "entrance": "slide_right",
+      "frame_style": "polaroid",
+      "sfx": "camera_click",
+      "transition_out": "crossfade",
+      "keywords": [
+        "tech",
+        "ai",
+        "space",
+        "museum",
+        "gallery",
+        "clean",
+        "editorial",
+        "parallax",
+        "pan",
+        "left",
+        "slide",
+        "right",
+        "camera",
+        "click"
+      ]
+    },
+    {
+      "preset_id": "fx_5d6784648a",
+      "purpose": "After Effects preset for biography_portrait: dark_cosmic + dolly_push_in + teal_orange",
+      "bg_style": "dark_cosmic",
+      "filter": "teal_orange",
+      "camera_motion": "dolly_push_in",
+      "zoom_range": [
+        1.0,
+        1.12
+      ],
+      "entrance": "pop_bottom",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "whip_pan",
+      "keywords": [
+        "biography",
+        "portrait",
+        "dark",
+        "cosmic",
+        "teal",
+        "orange",
+        "dolly",
+        "push",
+        "in",
+        "pop",
+        "bottom",
+        "whoosh"
+      ]
+    },
+    {
+      "preset_id": "fx_4c498fc44e",
+      "purpose": "After Effects preset for tech_ai_space: ambient_mirror + orbital_drift + clean_editorial",
+      "bg_style": "ambient_mirror",
+      "filter": "clean_editorial",
+      "camera_motion": "orbital_drift",
+      "zoom_range": [
+        1.1,
+        1.0
+      ],
+      "entrance": "diagonal_left",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "crossfade",
+      "keywords": [
+        "tech",
+        "ai",
+        "space",
+        "ambient",
+        "mirror",
+        "clean",
+        "editorial",
+        "orbital",
+        "drift",
+        "diagonal",
+        "left",
+        "whoosh"
+      ]
+    },
+    {
+      "preset_id": "fx_4d3004dd3d",
+      "purpose": "After Effects preset for biography_portrait: dark_cosmic + punch_snap_in + warm_epic",
+      "bg_style": "dark_cosmic",
+      "filter": "warm_epic",
+      "camera_motion": "punch_snap_in",
+      "zoom_range": [
+        1.0,
+        1.15
+      ],
+      "entrance": "scale_pop",
+      "frame_style": "none",
+      "sfx": "glitch",
+      "transition_out": "zoom_cut",
+      "keywords": [
+        "biography",
+        "portrait",
+        "dark",
+        "cosmic",
+        "warm",
+        "epic",
+        "punch",
+        "snap",
+        "in",
+        "scale",
+        "pop",
+        "glitch"
+      ]
+    },
+    {
+      "preset_id": "fx_e44a965c15",
+      "purpose": "After Effects preset for tech_ai_space: parchment_paper + parallax_pan_right + vintage_sepia",
+      "bg_style": "parchment_paper",
+      "filter": "vintage_sepia",
+      "camera_motion": "parallax_pan_right",
+      "zoom_range": [
+        1.0,
+        1.1
+      ],
+      "entrance": "slide_left",
+      "frame_style": "none",
+      "sfx": "paper_rustle",
+      "transition_out": "crossfade",
+      "keywords": [
+        "tech",
+        "ai",
+        "space",
+        "parchment",
+        "paper",
+        "vintage",
+        "sepia",
+        "parallax",
+        "pan",
+        "right",
+        "slide",
+        "left",
+        "rustle"
+      ]
+    },
+    {
+      "preset_id": "fx_28db6f133c",
+      "purpose": "After Effects preset for general_documentary: editorial_red + slow_zoom_out + dramatic_noir",
+      "bg_style": "editorial_red",
+      "filter": "dramatic_noir",
+      "camera_motion": "slow_zoom_out",
+      "zoom_range": [
+        1.15,
+        1.0
+      ],
+      "entrance": "drop_top",
+      "frame_style": "torn_paper",
+      "sfx": "glitch",
+      "transition_out": "whip_pan",
+      "keywords": [
+        "general",
+        "documentary",
+        "editorial",
+        "red",
+        "noir",
+        "slow",
+        "zoom",
+        "out",
+        "drop",
+        "top",
+        "glitch"
+      ]
+    },
+    {
+      "preset_id": "fx_79c7110fc2",
+      "purpose": "After Effects preset for biography_portrait: dark_cosmic + dolly_push_in + teal_orange",
+      "bg_style": "dark_cosmic",
+      "filter": "teal_orange",
+      "camera_motion": "dolly_push_in",
+      "zoom_range": [
+        1.0,
+        1.12
+      ],
+      "entrance": "diagonal_right",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "crossfade",
+      "keywords": [
+        "biography",
+        "portrait",
+        "dark",
+        "cosmic",
+        "teal",
+        "orange",
+        "dolly",
+        "push",
+        "in",
+        "diagonal",
+        "right",
+        "whoosh"
+      ]
+    },
+    {
+      "preset_id": "fx_3927d87c3e",
+      "purpose": "After Effects preset for biography_portrait: ambient_mirror + parallax_pan_left + clean_editorial",
+      "bg_style": "ambient_mirror",
+      "filter": "clean_editorial",
+      "camera_motion": "parallax_pan_left",
+      "zoom_range": [
+        1.0,
+        1.1
+      ],
+      "entrance": "pop_bottom",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "whip_pan",
+      "keywords": [
+        "biography",
+        "portrait",
+        "ambient",
+        "mirror",
+        "clean",
+        "editorial",
+        "parallax",
+        "pan",
+        "left",
+        "pop",
+        "bottom",
+        "whoosh"
+      ]
+    },
+    {
+      "preset_id": "fx_27c010d417",
+      "purpose": "After Effects preset for general_documentary: dark_cosmic + orbital_drift + warm_epic",
+      "bg_style": "dark_cosmic",
+      "filter": "warm_epic",
+      "camera_motion": "orbital_drift",
+      "zoom_range": [
+        1.1,
+        1.0
+      ],
+      "entrance": "slide_right",
+      "frame_style": "none",
+      "sfx": "typewriter",
+      "transition_out": "crossfade",
+      "keywords": [
+        "general",
+        "documentary",
+        "dark",
+        "cosmic",
+        "warm",
+        "epic",
+        "orbital",
+        "drift",
+        "slide",
+        "right",
+        "typewriter"
+      ]
+    },
+    {
+      "preset_id": "fx_313e62cb46",
+      "purpose": "After Effects preset for tech_ai_space: museum_gallery + slow_zoom_out + dramatic_noir",
+      "bg_style": "museum_gallery",
+      "filter": "dramatic_noir",
+      "camera_motion": "slow_zoom_out",
+      "zoom_range": [
+        1.1,
+        1.0
+      ],
+      "entrance": "drop_top",
+      "frame_style": "polaroid",
+      "sfx": "camera_click",
+      "transition_out": "crossfade",
+      "keywords": [
+        "tech",
+        "ai",
+        "space",
+        "museum",
+        "gallery",
+        "noir",
+        "slow",
+        "zoom",
+        "out",
+        "drop",
+        "top",
+        "camera",
+        "click"
+      ]
+    },
+    {
+      "preset_id": "fx_f1d8ebd675",
+      "purpose": "After Effects preset for tech_ai_space: ambient_mirror + dolly_push_in + teal_orange",
+      "bg_style": "ambient_mirror",
+      "filter": "teal_orange",
+      "camera_motion": "dolly_push_in",
+      "zoom_range": [
+        1.0,
+        1.15
+      ],
+      "entrance": "diagonal_left",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "whip_pan",
+      "keywords": [
+        "tech",
+        "ai",
+        "space",
+        "ambient",
+        "mirror",
+        "teal",
+        "orange",
+        "dolly",
+        "push",
+        "in",
+        "diagonal",
+        "left",
+        "whoosh"
+      ]
+    },
+    {
+      "preset_id": "fx_aca2f53f13",
+      "purpose": "After Effects preset for biography_portrait: dark_cosmic + punch_snap_in + warm_epic",
+      "bg_style": "dark_cosmic",
+      "filter": "warm_epic",
+      "camera_motion": "punch_snap_in",
+      "zoom_range": [
+        1.0,
+        1.2
+      ],
+      "entrance": "scale_pop",
+      "frame_style": "none",
+      "sfx": "thud",
+      "transition_out": "crossfade",
+      "keywords": [
+        "biography",
+        "portrait",
+        "dark",
+        "cosmic",
+        "warm",
+        "epic",
+        "punch",
+        "snap",
+        "in",
+        "scale",
+        "pop",
+        "thud"
+      ]
+    },
+    {
+      "preset_id": "fx_80a171ae21",
+      "purpose": "After Effects preset for tech_ai_space: dark_cosmic + dolly_push_in + teal_orange",
+      "bg_style": "dark_cosmic",
+      "filter": "teal_orange",
+      "camera_motion": "dolly_push_in",
+      "zoom_range": [
+        1.0,
+        1.25
+      ],
+      "entrance": "pop_bottom",
+      "frame_style": "none",
+      "sfx": "riser",
+      "transition_out": "crossfade",
+      "keywords": [
+        "tech",
+        "ai",
+        "space",
+        "dark",
+        "cosmic",
+        "teal",
+        "orange",
+        "dolly",
+        "push",
+        "in",
+        "pop",
+        "bottom",
+        "riser"
+      ]
     }
   ],
   "full_scripts": [
@@ -1700,6 +5527,54 @@
       ],
       "python_code": "from motion_ae_runtime import render_documentary_from_plan\n\nASSETS = [\n    {\n        \"id\": \"a0_bg_fusion\",\n        \"scene_index\": 0,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_0_fusion_lab_bg.mp4\",\n        \"pinterest_query\": \"futuristic nuclear fusion reactor laboratory interior cinematic 4k\",\n        \"fallback_query\": \"fusion reactor lab\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a0_plasma_cutout\",\n        \"scene_index\": 0,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_0_plasma_core.png\",\n        \"pinterest_query\": \"nuclear fusion plasma energy core glowing isolated transparent\",\n        \"fallback_query\": \"plasma ball energy\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a1_mars_bg\",\n        \"scene_index\": 1,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_1_mars_space_bg.jpg\",\n        \"pinterest_query\": \"deep space stars and nebula cinematic photography 8k\",\n        \"fallback_query\": \"galaxy stars background\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a1_mars_planet\",\n        \"scene_index\": 1,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_1_mars_planet.png\",\n        \"pinterest_query\": \"planet mars high resolution surface isolated on white\",\n        \"fallback_query\": \"mars planet cutout\",\n        \"role\": \"secondary_cutout\"\n    },\n    {\n        \"id\": \"a1_rocket_cutout\",\n        \"scene_index\": 1,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_1_fusion_rocket.png\",\n        \"pinterest_query\": \"futuristic fusion powered spacecraft concept art isolated png\",\n        \"fallback_query\": \"sci-fi rocket ship\",\n        \"role\": \"hero_cutout\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 4.82,\n        \"narration_text\": \"Fusion plasma inside magnetic coils releases immense clean thrust.\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"FUSION\",\n        \"headline\": \"THE POWER OF STARS\",\n        \"kicker\": \"NUCLEAR PROPULSION\",\n        \"highlight_word\": \"FUSION\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"PLASMA CORE\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"glitch\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [\n            {\"id\": \"a0_bg_fusion\", \"position\": \"center\", \"scale\": 1.0},\n            {\"id\": \"a0_plasma_cutout\", \"position\": \"center\", \"scale\": 0.85}\n        ]\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 3.82,\n        \"narration_text\": \"Spacecraft can reach Mars in half the usual time.\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"MARS\",\n        \"headline\": \"INTERPLANETARY SPEED\",\n        \"kicker\": \"MISSION TO MARS\",\n        \"highlight_word\": \"SPEED\",\n        \"year_badge\": \"3 MONTHS\",\n        \"callout_label\": \"FUSION DRIVE\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"zoom_cut\",\n        \"assets\": [\n            {\"id\": \"a1_mars_bg\", \"position\": \"center\", \"scale\": 1.2},\n            {\"id\": \"a1_mars_planet\", \"position\": \"left\", \"scale\": 0.7},\n            {\"id\": \"a1_rocket_cutout\", \"position\": \"right\", \"scale\": 0.9}\n        ]\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_documentary_from_plan(\n        assets=ASSETS,\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
       "created_at": "2026-12-09T02:29:17.510136+00:00"
+    },
+    {
+      "script_id": "script_910ea0531b",
+      "code_hash": "910ea0531b071a99",
+      "topic": "GitHub and Git Version Control",
+      "aspect_ratio": "16:9",
+      "model": "gemini-3-flash-preview",
+      "scene_count": 18,
+      "asset_count": 18,
+      "keywords": [
+        "github",
+        "git",
+        "version",
+        "control",
+        "ऐसी",
+        "जगह",
+        "जहाँ",
+        "लाखों",
+        "डेवलपर्स",
+        "अपना",
+        "कोड",
+        "लिखते",
+        "अपने",
+        "प्रोजेक्ट्स",
+        "शेयर",
+        "करते",
+        "मिलकर",
+        "भविष्य",
+        "टेक्नोलॉजी",
+        "बनाते",
+        "हैं।",
+        "इस",
+        "नाम",
+        "लेकिन",
+        "आखिर",
+        "क्या",
+        "ऐसा",
+        "प्लेटफॉर्म",
+        "ऑनलाइन",
+        "स्टोर",
+        "सकते",
+        "उसे",
+        "मैनेज",
+        "दूसरे",
+        "साथ"
+      ],
+      "python_code": "from motion_ae_runtime import render_documentary_from_plan\n\nASSETS = [\n    {\n        \"id\": \"a0_bg_dev\",\n        \"scene_index\": 0,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_00_dev_coding.mp4\",\n        \"pinterest_query\": \"Software developer coding on multiple monitors cinematic dark room\",\n        \"fallback_query\": \"coding background video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a1_collab_cutout\",\n        \"scene_index\": 1,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_01_collaboration.png\",\n        \"pinterest_query\": \"Team of developers high fiving or collaborating office cutout\",\n        \"fallback_query\": \"team collaboration png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a2_github_logo\",\n        \"scene_index\": 2,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_02_github_logo.png\",\n        \"pinterest_query\": \"GitHub Octocat logo 3D render high quality white background\",\n        \"fallback_query\": \"github logo png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a3_question_mark\",\n        \"scene_index\": 3,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_03_question.png\",\n        \"pinterest_query\": \"3D glowing blue question mark floating aesthetic\",\n        \"fallback_query\": \"question mark png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a4_platform_shot\",\n        \"scene_index\": 4,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_04_platform.jpg\",\n        \"pinterest_query\": \"GitHub website interface dashboard clean professional screenshot\",\n        \"fallback_query\": \"github interface\",\n        \"role\": \"card_photo\"\n    },\n    {\n        \"id\": \"a5_cloud_code\",\n        \"scene_index\": 5,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_05_cloud.png\",\n        \"pinterest_query\": \"Cloud computing icon with binary code flowing out cutout\",\n        \"fallback_query\": \"cloud storage png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a6_global_network\",\n        \"scene_index\": 6,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_06_network.mp4\",\n        \"pinterest_query\": \"Global digital network connection dots and lines world map\",\n        \"fallback_query\": \"digital network video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a7_git_logo\",\n        \"scene_index\": 7,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_07_git_logo.png\",\n        \"pinterest_query\": \"Git version control logo orange 3D render\",\n        \"fallback_query\": \"git logo png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a8_timeline_cutout\",\n        \"scene_index\": 8,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_08_timeline.png\",\n        \"pinterest_query\": \"Digital timeline history nodes connection points aesthetic\",\n        \"fallback_query\": \"timeline graphic png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a9_broken_web\",\n        \"scene_index\": 9,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_09_error.jpg\",\n        \"pinterest_query\": \"Website 404 error page glitch aesthetic dark\",\n        \"fallback_query\": \"broken website photo\",\n        \"role\": \"card_photo\"\n    },\n    {\n        \"id\": \"a10_restore_icon\",\n        \"scene_index\": 10,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_10_undo.png\",\n        \"pinterest_query\": \"Glowing neon undo arrow or time travel clock icon\",\n        \"fallback_query\": \"undo icon png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a11_open_source\",\n        \"scene_index\": 11,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_11_logos.png\",\n        \"pinterest_query\": \"Collection of open source logos Linux Python Android aesthetic\",\n        \"fallback_query\": \"tech logos png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a12_contribution\",\n        \"scene_index\": 12,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_12_typing.mp4\",\n        \"pinterest_query\": \"Close up of hands typing code fast on mechanical keyboard\",\n        \"fallback_query\": \"typing code video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a13_not_just_code\",\n        \"scene_index\": 13,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_13_abstract.jpg\",\n        \"pinterest_query\": \"Abstract digital art representing creativity and logic fusion\",\n        \"fallback_query\": \"abstract tech photo\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a14_global_platform\",\n        \"scene_index\": 14,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_14_earth.mp4\",\n        \"pinterest_query\": \"Earth spinning from space with digital data overlays\",\n        \"fallback_query\": \"earth data video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a15_idea_to_reality\",\n        \"scene_index\": 15,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_15_lightbulb.png\",\n        \"pinterest_query\": \"Futuristic lightbulb with circuit board patterns inside cutout\",\n        \"fallback_query\": \"idea lightbulb png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a16_coding_hands\",\n        \"scene_index\": 16,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_16_monitor.mp4\",\n        \"pinterest_query\": \"Matrix style code falling on screen reflection in glasses\",\n        \"fallback_query\": \"code falling video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a17_future_tech\",\n        \"scene_index\": 17,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_17_future.png\",\n        \"pinterest_query\": \"Futuristic city silhouette or AI brain neural network cutout\",\n        \"fallback_query\": \"future tech png\",\n        \"role\": \"hero_cutout\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 6.34,\n        \"narration_text\": \"एक ऐसी जगह, जहाँ दुनिया के लाखों डेवलपर्स अपना कोड लिखते हैं\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.1),\n        \"bg_text\": \"CODE\",\n        \"headline\": \"THE DEVELOPER'S HUB\",\n        \"kicker\": \"GLOBAL NETWORK\",\n        \"highlight_word\": \"DEVELOPER'S\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a0_bg_dev\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 6.48,\n        \"narration_text\": \"अपने प्रोजेक्ट्स शेयर करते हैं और मिलकर भविष्य की टेक्नोलॉजी बनाते हैं।\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.05, 1.0),\n        \"bg_text\": \"SHARE\",\n        \"headline\": \"BUILDING THE FUTURE\",\n        \"kicker\": \"COLLABORATION\",\n        \"highlight_word\": \"FUTURE\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"TEAMWORK\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a1_collab_cutout\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 2,\n        \"duration\": 2.81,\n        \"narration_text\": \"इस जगह का नाम है GitHub!\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"punch_snap_in\",\n        \"zoom_range\": (1.0, 1.2),\n        \"bg_text\": \"GITHUB\",\n        \"headline\": \"THE PLATFORM\",\n        \"kicker\": \"REVEALED\",\n        \"highlight_word\": \"GITHUB\",\n        \"year_badge\": \"#1\",\n        \"callout_label\": \"\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"zoom_cut\",\n        \"assets\": [{\"id\": \"a2_github_logo\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 3,\n        \"duration\": 3.1,\n        \"narration_text\": \"लेकिन आखिर GitHub है क्या?\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"dramatic_noir\",\n        \"camera_motion\": \"slow_zoom_out\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"WHAT?\",\n        \"headline\": \"THE BIG QUESTION\",\n        \"kicker\": \"EXPLAINED\",\n        \"highlight_word\": \"QUESTION\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"CURIOSITY\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a3_question_mark\", \"position\": \"center\", \"scale\": 0.8}]\n    },\n    {\n        \"scene_index\": 4,\n        \"duration\": 3.72,\n        \"narration_text\": \"GitHub एक ऐसा प्लेटफॉर्म है\",\n        \"bg_style\": \"museum_gallery\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_left\",\n        \"zoom_range\": (1.0, 1.08),\n        \"bg_text\": \"WEB\",\n        \"headline\": \"A DIGITAL HOME\",\n        \"kicker\": \"OVERVIEW\",\n        \"highlight_word\": \"DIGITAL\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"polaroid\",\n        \"sfx\": \"camera_click\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a4_platform_shot\", \"position\": \"center\", \"scale\": 0.7}]\n    },\n    {\n        \"scene_index\": 5,\n        \"duration\": 5.4,\n        \"narration_text\": \"जहाँ डेवलपर्स अपने कोड को ऑनलाइन स्टोर कर सकते हैं\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.12),\n        \"bg_text\": \"STORE\",\n        \"headline\": \"CLOUD STORAGE\",\n        \"kicker\": \"SAFE & SECURE\",\n        \"highlight_word\": \"STORAGE\",\n        \"year_badge\": \"CLOUD\",\n        \"callout_label\": \"BINARY DATA\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a5_cloud_code\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 6,\n        \"duration\": 7.42,\n        \"narration_text\": \"उसे मैनेज कर सकते हैं और दुनिया के दूसरे डेवलपर्स के साथ मिलकर काम कर सकते हैं।\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"orbital_drift\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"WORLD\",\n        \"headline\": \"GLOBAL SYNC\",\n        \"kicker\": \"CO-WORKING\",\n        \"highlight_word\": \"GLOBAL\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"diagonal_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a6_global_network\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 7,\n        \"duration\": 5.69,\n        \"narration_text\": \"यहाँ Git नाम का एक Version Control System इस्तेमाल होता है\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"punch_snap_in\",\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"GIT\",\n        \"headline\": \"THE ENGINE\",\n        \"kicker\": \"VERSION CONTROL\",\n        \"highlight_word\": \"ENGINE\",\n        \"year_badge\": \"VCS\",\n        \"callout_label\": \"CORE TECH\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"glitch\",\n        \"transition_out\": \"zoom_cut\",\n        \"assets\": [{\"id\": \"a7_git_logo\", \"position\": \"center\", \"scale\": 0.8}]\n    },\n    {\n        \"scene_index\": 8,\n        \"duration\": 5.52,\n        \"narration_text\": \"जो आपके कोड में होने वाले हर बदलाव का रिकॉर्ड रखता है।\",\n        \"bg_style\": \"parchment_paper\",\n        \"filter\": \"vintage_sepia\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.0, 1.1),\n        \"bg_text\": \"HISTORY\",\n        \"headline\": \"THE LEDGER\",\n        \"kicker\": \"TRACKING CHANGES\",\n        \"highlight_word\": \"LEDGER\",\n        \"year_badge\": \"LOG\",\n        \"callout_label\": \"EVERY COMMIT\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"paper_rustle\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a8_timeline_cutout\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 9,\n        \"duration\": 5.52,\n        \"narration_text\": \"मान लीजिए आपने कोई वेबसाइट बनाई और उसमें गलती हो गई\",\n        \"bg_style\": \"editorial_red\",\n        \"filter\": \"dramatic_noir\",\n        \"camera_motion\": \"slow_zoom_out\",\n        \"zoom_range\": (1.15, 1.0),\n        \"bg_text\": \"ERROR\",\n        \"headline\": \"CRITICAL MISTAKE\",\n        \"kicker\": \"THE PROBLEM\",\n        \"highlight_word\": \"MISTAKE\",\n        \"year_badge\": \"404\",\n        \"callout_label\": \"\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"torn_paper\",\n        \"sfx\": \"glitch\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a9_broken_web\", \"position\": \"center\", \"scale\": 0.75}]\n    },\n    {\n        \"scene_index\": 10,\n        \"duration\": 5.54,\n        \"narration_text\": \"तो Git की मदद से आप पुराने वर्जन पर वापस जा सकते हैं।\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.12),\n        \"bg_text\": \"UNDO\",\n        \"headline\": \"TIME TRAVEL\",\n        \"kicker\": \"THE SOLUTION\",\n        \"highlight_word\": \"TRAVEL\",\n        \"year_badge\": \"BACK\",\n        \"callout_label\": \"RESTORE\",\n        \"entrance\": \"diagonal_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a10_restore_icon\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 11,\n        \"duration\": 6.17,\n        \"narration_text\": \"GitHub पर आपको हजारों नहीं, बल्कि लाखों Open Source Projects मिलेंगे\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_left\",\n        \"zoom_range\": (1.0, 1.1),\n        \"bg_text\": \"OPEN\",\n        \"headline\": \"MILLIONS OF PROJECTS\",\n        \"kicker\": \"OPEN SOURCE\",\n        \"highlight_word\": \"MILLIONS\",\n        \"year_badge\": \"FREE\",\n        \"callout_label\": \"COMMUNITY\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a11_open_source\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 12,\n        \"duration\": 6.0,\n        \"narration_text\": \"जिनसे आप सीख सकते हैं और अपना योगदान भी दे सकते हैं।\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"orbital_drift\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"LEARN\",\n        \"headline\": \"CONTRIBUTE & GROW\",\n        \"kicker\": \"EDUCATION\",\n        \"highlight_word\": \"CONTRIBUTE\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"typewriter\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a12_contribution\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 13,\n        \"duration\": 3.91,\n        \"narration_text\": \"आज GitHub सिर्फ कोड रखने की जगह नहीं\",\n        \"bg_style\": \"museum_gallery\",\n        \"filter\": \"dramatic_noir\",\n        \"camera_motion\": \"slow_zoom_out\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"BEYOND\",\n        \"headline\": \"MORE THAN CODE\",\n        \"kicker\": \"EVOLUTION\",\n        \"highlight_word\": \"BEYOND\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"polaroid\",\n        \"sfx\": \"camera_click\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a13_not_just_code\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 14,\n        \"duration\": 6.19,\n        \"narration_text\": \"बल्कि दुनिया भर के डेवलपर्स के लिए एक ऐसा प्लेटफॉर्म बन चुका है\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"GLOBAL\",\n        \"headline\": \"A WORLDWIDE STAGE\",\n        \"kicker\": \"CONNECTING MINDS\",\n        \"highlight_word\": \"WORLDWIDE\",\n        \"year_badge\": \"EARTH\",\n        \"callout_label\": \"\",\n        \"entrance\": \"diagonal_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a14_global_platform\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 15,\n        \"duration\": 5.04,\n        \"narration_text\": \"जहाँ से नए आइडियाज असली प्रोजेक्ट्स में बदलते हैं।\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"punch_snap_in\",\n        \"zoom_range\": (1.0, 1.2),\n        \"bg_text\": \"IDEAS\",\n        \"headline\": \"IDEAS TO REALITY\",\n        \"kicker\": \"INNOVATION\",\n        \"highlight_word\": \"REALITY\",\n        \"year_badge\": \"NEW\",\n        \"callout_label\": \"INVENT\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a15_idea_to_reality\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 16,\n        \"duration\": 4.51,\n        \"narration_text\": \"याद रखिए, GitHub पर सिर्फ कोड नहीं लिखा जाता\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.05, 1.0),\n        \"bg_text\": \"CRAFT\",\n        \"headline\": \"BEYOND THE SYNTAX\",\n        \"kicker\": \"THE CRAFT\",\n        \"highlight_word\": \"SYNTAX\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a16_coding_hands\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 17,\n        \"duration\": 3.43,\n        \"narration_text\": \"यहाँ भविष्य बनाया जाता है!\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.25),\n        \"bg_text\": \"FUTURE\",\n        \"headline\": \"SHAPING TOMORROW\",\n        \"kicker\": \"THE END\",\n        \"highlight_word\": \"TOMORROW\",\n        \"year_badge\": \"2030\",\n        \"callout_label\": \"NEXT GEN\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a17_future_tech\", \"position\": \"center\", \"scale\": 0.9}]\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_documentary_from_plan(\n        assets=ASSETS,\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
+      "created_at": "2026-12-10T14:34:49.300283+00:00"
     }
   ]
 }
