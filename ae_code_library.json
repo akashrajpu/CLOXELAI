@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-10T14:34:49.300303+00:00",
+  "updated_at": "2026-12-16T06:23:37.546929+00:00",
   "stats": {
     "total_full_scripts": 3,
     "total_scene_sectors": 23,
     "total_asset_blueprints": 29,
     "total_fx_presets": 22,
-    "total_keywords": 417
+    "total_sentiment_fx": 9,
+    "total_keywords": 550
   },
   "keyword_index": {
     "india": [
@@ -119,19 +120,23 @@
       "sec_7f2c4ef328",
       "fx_b9e7a87816",
       "sec_5a12feccea",
-      "fx_e44a965c15"
+      "fx_e44a965c15",
+      "sfx_fx_faded_letters_sandook_46f5d91f"
     ],
     "paper": [
       "sec_7f2c4ef328",
       "fx_b9e7a87816",
       "sec_5a12feccea",
-      "fx_e44a965c15"
+      "fx_e44a965c15",
+      "sfx_fx_moose_newspaper_41c562f5"
     ],
     "vintage": [
       "sec_7f2c4ef328",
       "fx_b9e7a87816",
       "sec_5a12feccea",
-      "fx_e44a965c15"
+      "fx_e44a965c15",
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_faded_letters_sandook_46f5d91f"
     ],
     "sepia": [
       "sec_7f2c4ef328",
@@ -404,7 +409,8 @@
       "sec_3feb8f39e9",
       "fx_aca2f53f13",
       "sec_52188669f2",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "sfx_fx_neon_crt_aura_031093d9"
     ],
     "cosmic": [
       "sec_b4d2efa363",
@@ -521,7 +527,8 @@
     ],
     "night": [
       "sec_b4d2efa363",
-      "asset_e9efdea251"
+      "asset_e9efdea251",
+      "sfx_fx_neon_crt_aura_031093d9"
     ],
     "fire": [
       "sec_b4d2efa363",
@@ -691,7 +698,8 @@
       "fx_28db6f133c",
       "sec_d237c910be",
       "fx_3927d87c3e",
-      "sec_2e30138f38"
+      "sec_2e30138f38",
+      "sfx_fx_moose_newspaper_41c562f5"
     ],
     "red": [
       "sec_5da7dd49f0",
@@ -717,7 +725,8 @@
       "sec_93f56bfa54",
       "fx_4d3004dd3d",
       "sec_3feb8f39e9",
-      "fx_aca2f53f13"
+      "fx_aca2f53f13",
+      "sfx_fx_comic_halftone_4bc48b8c"
     ],
     "snap": [
       "sec_5da7dd49f0",
@@ -911,14 +920,16 @@
       "fx_4d3004dd3d",
       "fx_79c7110fc2",
       "fx_3927d87c3e",
-      "fx_aca2f53f13"
+      "fx_aca2f53f13",
+      "sfx_fx_moose_newspaper_41c562f5"
     ],
     "glitch": [
       "fx_aa308fb9c5",
       "fx_4d3004dd3d",
       "sec_dc9dfc29e7",
       "asset_ac54fb16fc",
-      "fx_28db6f133c"
+      "fx_28db6f133c",
+      "sfx_fx_prism_rgb_clone_cee753a2"
     ],
     "spacecraft": [
       "sec_94a1cfb710",
@@ -956,7 +967,8 @@
       "sec_94a1cfb710"
     ],
     "speed": [
-      "sec_94a1cfb710"
+      "sec_94a1cfb710",
+      "sfx_fx_supercar_hud_0731ce60"
     ],
     "to": [
       "sec_94a1cfb710",
@@ -966,7 +978,8 @@
       "sec_94a1cfb710"
     ],
     "drive": [
-      "sec_94a1cfb710"
+      "sec_94a1cfb710",
+      "sfx_fx_supercar_hud_0731ce60"
     ],
     "ambient": [
       "sec_94a1cfb710",
@@ -1008,7 +1021,8 @@
       "sec_acd85c3731",
       "fx_27c010d417",
       "sec_3feb8f39e9",
-      "fx_aca2f53f13"
+      "fx_aca2f53f13",
+      "sfx_fx_polaroid_trio_4d12b685"
     ],
     "epic": [
       "sec_94a1cfb710",
@@ -1589,7 +1603,8 @@
       "sec_0fb7ec9633",
       "fx_2a5b16e45a",
       "sec_12265f4234",
-      "fx_313e62cb46"
+      "fx_313e62cb46",
+      "sfx_fx_crown_gallery_7f496b7d"
     ],
     "website": [
       "sec_0fb7ec9633",
@@ -1732,11 +1747,13 @@
     ],
     "dots": [
       "sec_e4e3b432c5",
-      "asset_4514863aa2"
+      "asset_4514863aa2",
+      "sfx_fx_comic_halftone_4bc48b8c"
     ],
     "lines": [
       "sec_e4e3b432c5",
-      "asset_4514863aa2"
+      "asset_4514863aa2",
+      "sfx_fx_supercar_hud_0731ce60"
     ],
     "map": [
       "sec_e4e3b432c5",
@@ -1798,7 +1815,8 @@
     ],
     "history": [
       "sec_5a12feccea",
-      "asset_969cd1e68b"
+      "asset_969cd1e68b",
+      "sfx_fx_moose_newspaper_41c562f5"
     ],
     "log": [
       "sec_5a12feccea"
@@ -1919,11 +1937,13 @@
     ],
     "neon": [
       "sec_426af47153",
-      "asset_42f6ba6922"
+      "asset_42f6ba6922",
+      "sfx_fx_neon_crt_aura_031093d9"
     ],
     "arrow": [
       "sec_426af47153",
-      "asset_42f6ba6922"
+      "asset_42f6ba6922",
+      "sfx_fx_polaroid_trio_4d12b685"
     ],
     "clock": [
       "sec_426af47153",
@@ -2032,7 +2052,8 @@
     ],
     "fast": [
       "sec_acd85c3731",
-      "asset_e411763610"
+      "asset_e411763610",
+      "sfx_fx_supercar_hud_0731ce60"
     ],
     "mechanical": [
       "sec_acd85c3731",
@@ -2231,6 +2252,470 @@
     "neural": [
       "sec_52188669f2",
       "asset_9a597b35a5"
+    ],
+    "invincible": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "sidhu": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "moose": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "wala": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "ft": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "stefflon": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "don": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "legacy": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "tribute": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "fx": [
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "newspaper": [
+      "sfx_fx_moose_newspaper_41c562f5"
+    ],
+    "chronicle": [
+      "sfx_fx_moose_newspaper_41c562f5"
+    ],
+    "archive": [
+      "sfx_fx_moose_newspaper_41c562f5"
+    ],
+    "torn": [
+      "sfx_fx_moose_newspaper_41c562f5"
+    ],
+    "callout": [
+      "sfx_fx_moose_newspaper_41c562f5"
+    ],
+    "pointer": [
+      "sfx_fx_moose_newspaper_41c562f5"
+    ],
+    "year": [
+      "sfx_fx_moose_newspaper_41c562f5"
+    ],
+    "badge": [
+      "sfx_fx_moose_newspaper_41c562f5"
+    ],
+    "press": [
+      "sfx_fx_moose_newspaper_41c562f5"
+    ],
+    "cassette": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "vinyl": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "album": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "music": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "rotating": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "disc": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "audio": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "spectrum": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "bars": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "highlighter": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "headline": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "spin": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "retro": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "equalizer": [
+      "sfx_fx_cassette_vinyl_4b95557d"
+    ],
+    "aggressive": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "hiphop": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "comic": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "halftone": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "split": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "panel": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "panels": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "yellow": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "outline": [
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "fighter": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "intense": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "action": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "gun": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "heater": [
+      "sfx_fx_comic_halftone_4bc48b8c"
+    ],
+    "uk": [
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "drill": [
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "street": [
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "prism": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "rgb": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "clone": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "ghost": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "cyan": [
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "amber": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "clones": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "viewfinder": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "reticles": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "stylish": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "flex": [
+      "sfx_fx_prism_rgb_clone_cee753a2"
+    ],
+    "romantic": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "love": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "polaroid": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "trio": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "memories": [
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "scrapbook": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "tape": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "tilted": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "polaroids": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "washi": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "curved": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "collage": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "story": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "sweet": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "flash": [
+      "sfx_fx_polaroid_trio_4d12b685"
+    ],
+    "hustle": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "motivational": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "supercar": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "hud": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "car": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "race": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "highway": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "tachometer": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "arc": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "rim": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "glow": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "telemetry": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "295": [
+      "sfx_fx_supercar_hud_0731ce60"
+    ],
+    "crt": [
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "aura": [
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "camcorder": [
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "scanlines": [
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "planetary": [
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "halo": [
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "rec": [
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "underground": [
+      "sfx_fx_neon_crt_aura_031093d9"
+    ],
+    "royal": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "warrior": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "crown": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "king": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "queen": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "volumetric": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "rays": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "bauhaus": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "arcs": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "antique": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "gold": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "frame": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "pedestal": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "luxury": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "legend": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "victory": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "immortal": [
+      "sfx_fx_crown_gallery_7f496b7d"
+    ],
+    "channa": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "mereya": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "arijit": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "singh": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "sad": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "heartbreak": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "faded": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "letters": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "sandook": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "nostalgia": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "keepsake": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "dil": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "ke": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "sandookon": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "treasured": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "past": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "swaad": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "relic": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "farewell": [
+      "sfx_fx_faded_letters_sandook_46f5d91f"
     ]
   },
   "sectors": {
@@ -5576,5 +6061,502 @@
       "python_code": "from motion_ae_runtime import render_documentary_from_plan\n\nASSETS = [\n    {\n        \"id\": \"a0_bg_dev\",\n        \"scene_index\": 0,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_00_dev_coding.mp4\",\n        \"pinterest_query\": \"Software developer coding on multiple monitors cinematic dark room\",\n        \"fallback_query\": \"coding background video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a1_collab_cutout\",\n        \"scene_index\": 1,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_01_collaboration.png\",\n        \"pinterest_query\": \"Team of developers high fiving or collaborating office cutout\",\n        \"fallback_query\": \"team collaboration png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a2_github_logo\",\n        \"scene_index\": 2,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_02_github_logo.png\",\n        \"pinterest_query\": \"GitHub Octocat logo 3D render high quality white background\",\n        \"fallback_query\": \"github logo png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a3_question_mark\",\n        \"scene_index\": 3,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_03_question.png\",\n        \"pinterest_query\": \"3D glowing blue question mark floating aesthetic\",\n        \"fallback_query\": \"question mark png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a4_platform_shot\",\n        \"scene_index\": 4,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_04_platform.jpg\",\n        \"pinterest_query\": \"GitHub website interface dashboard clean professional screenshot\",\n        \"fallback_query\": \"github interface\",\n        \"role\": \"card_photo\"\n    },\n    {\n        \"id\": \"a5_cloud_code\",\n        \"scene_index\": 5,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_05_cloud.png\",\n        \"pinterest_query\": \"Cloud computing icon with binary code flowing out cutout\",\n        \"fallback_query\": \"cloud storage png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a6_global_network\",\n        \"scene_index\": 6,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_06_network.mp4\",\n        \"pinterest_query\": \"Global digital network connection dots and lines world map\",\n        \"fallback_query\": \"digital network video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a7_git_logo\",\n        \"scene_index\": 7,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_07_git_logo.png\",\n        \"pinterest_query\": \"Git version control logo orange 3D render\",\n        \"fallback_query\": \"git logo png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a8_timeline_cutout\",\n        \"scene_index\": 8,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_08_timeline.png\",\n        \"pinterest_query\": \"Digital timeline history nodes connection points aesthetic\",\n        \"fallback_query\": \"timeline graphic png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a9_broken_web\",\n        \"scene_index\": 9,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_09_error.jpg\",\n        \"pinterest_query\": \"Website 404 error page glitch aesthetic dark\",\n        \"fallback_query\": \"broken website photo\",\n        \"role\": \"card_photo\"\n    },\n    {\n        \"id\": \"a10_restore_icon\",\n        \"scene_index\": 10,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_10_undo.png\",\n        \"pinterest_query\": \"Glowing neon undo arrow or time travel clock icon\",\n        \"fallback_query\": \"undo icon png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a11_open_source\",\n        \"scene_index\": 11,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_11_logos.png\",\n        \"pinterest_query\": \"Collection of open source logos Linux Python Android aesthetic\",\n        \"fallback_query\": \"tech logos png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a12_contribution\",\n        \"scene_index\": 12,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_12_typing.mp4\",\n        \"pinterest_query\": \"Close up of hands typing code fast on mechanical keyboard\",\n        \"fallback_query\": \"typing code video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a13_not_just_code\",\n        \"scene_index\": 13,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_13_abstract.jpg\",\n        \"pinterest_query\": \"Abstract digital art representing creativity and logic fusion\",\n        \"fallback_query\": \"abstract tech photo\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a14_global_platform\",\n        \"scene_index\": 14,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_14_earth.mp4\",\n        \"pinterest_query\": \"Earth spinning from space with digital data overlays\",\n        \"fallback_query\": \"earth data video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a15_idea_to_reality\",\n        \"scene_index\": 15,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_15_lightbulb.png\",\n        \"pinterest_query\": \"Futuristic lightbulb with circuit board patterns inside cutout\",\n        \"fallback_query\": \"idea lightbulb png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a16_coding_hands\",\n        \"scene_index\": 16,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_16_monitor.mp4\",\n        \"pinterest_query\": \"Matrix style code falling on screen reflection in glasses\",\n        \"fallback_query\": \"code falling video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a17_future_tech\",\n        \"scene_index\": 17,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_17_future.png\",\n        \"pinterest_query\": \"Futuristic city silhouette or AI brain neural network cutout\",\n        \"fallback_query\": \"future tech png\",\n        \"role\": \"hero_cutout\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 6.34,\n        \"narration_text\": \"एक ऐसी जगह, जहाँ दुनिया के लाखों डेवलपर्स अपना कोड लिखते हैं\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.1),\n        \"bg_text\": \"CODE\",\n        \"headline\": \"THE DEVELOPER'S HUB\",\n        \"kicker\": \"GLOBAL NETWORK\",\n        \"highlight_word\": \"DEVELOPER'S\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a0_bg_dev\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 6.48,\n        \"narration_text\": \"अपने प्रोजेक्ट्स शेयर करते हैं और मिलकर भविष्य की टेक्नोलॉजी बनाते हैं।\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.05, 1.0),\n        \"bg_text\": \"SHARE\",\n        \"headline\": \"BUILDING THE FUTURE\",\n        \"kicker\": \"COLLABORATION\",\n        \"highlight_word\": \"FUTURE\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"TEAMWORK\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a1_collab_cutout\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 2,\n        \"duration\": 2.81,\n        \"narration_text\": \"इस जगह का नाम है GitHub!\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"punch_snap_in\",\n        \"zoom_range\": (1.0, 1.2),\n        \"bg_text\": \"GITHUB\",\n        \"headline\": \"THE PLATFORM\",\n        \"kicker\": \"REVEALED\",\n        \"highlight_word\": \"GITHUB\",\n        \"year_badge\": \"#1\",\n        \"callout_label\": \"\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"zoom_cut\",\n        \"assets\": [{\"id\": \"a2_github_logo\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 3,\n        \"duration\": 3.1,\n        \"narration_text\": \"लेकिन आखिर GitHub है क्या?\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"dramatic_noir\",\n        \"camera_motion\": \"slow_zoom_out\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"WHAT?\",\n        \"headline\": \"THE BIG QUESTION\",\n        \"kicker\": \"EXPLAINED\",\n        \"highlight_word\": \"QUESTION\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"CURIOSITY\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a3_question_mark\", \"position\": \"center\", \"scale\": 0.8}]\n    },\n    {\n        \"scene_index\": 4,\n        \"duration\": 3.72,\n        \"narration_text\": \"GitHub एक ऐसा प्लेटफॉर्म है\",\n        \"bg_style\": \"museum_gallery\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_left\",\n        \"zoom_range\": (1.0, 1.08),\n        \"bg_text\": \"WEB\",\n        \"headline\": \"A DIGITAL HOME\",\n        \"kicker\": \"OVERVIEW\",\n        \"highlight_word\": \"DIGITAL\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"polaroid\",\n        \"sfx\": \"camera_click\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a4_platform_shot\", \"position\": \"center\", \"scale\": 0.7}]\n    },\n    {\n        \"scene_index\": 5,\n        \"duration\": 5.4,\n        \"narration_text\": \"जहाँ डेवलपर्स अपने कोड को ऑनलाइन स्टोर कर सकते हैं\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.12),\n        \"bg_text\": \"STORE\",\n        \"headline\": \"CLOUD STORAGE\",\n        \"kicker\": \"SAFE & SECURE\",\n        \"highlight_word\": \"STORAGE\",\n        \"year_badge\": \"CLOUD\",\n        \"callout_label\": \"BINARY DATA\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a5_cloud_code\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 6,\n        \"duration\": 7.42,\n        \"narration_text\": \"उसे मैनेज कर सकते हैं और दुनिया के दूसरे डेवलपर्स के साथ मिलकर काम कर सकते हैं।\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"orbital_drift\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"WORLD\",\n        \"headline\": \"GLOBAL SYNC\",\n        \"kicker\": \"CO-WORKING\",\n        \"highlight_word\": \"GLOBAL\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"diagonal_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a6_global_network\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 7,\n        \"duration\": 5.69,\n        \"narration_text\": \"यहाँ Git नाम का एक Version Control System इस्तेमाल होता है\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"punch_snap_in\",\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"GIT\",\n        \"headline\": \"THE ENGINE\",\n        \"kicker\": \"VERSION CONTROL\",\n        \"highlight_word\": \"ENGINE\",\n        \"year_badge\": \"VCS\",\n        \"callout_label\": \"CORE TECH\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"glitch\",\n        \"transition_out\": \"zoom_cut\",\n        \"assets\": [{\"id\": \"a7_git_logo\", \"position\": \"center\", \"scale\": 0.8}]\n    },\n    {\n        \"scene_index\": 8,\n        \"duration\": 5.52,\n        \"narration_text\": \"जो आपके कोड में होने वाले हर बदलाव का रिकॉर्ड रखता है।\",\n        \"bg_style\": \"parchment_paper\",\n        \"filter\": \"vintage_sepia\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.0, 1.1),\n        \"bg_text\": \"HISTORY\",\n        \"headline\": \"THE LEDGER\",\n        \"kicker\": \"TRACKING CHANGES\",\n        \"highlight_word\": \"LEDGER\",\n        \"year_badge\": \"LOG\",\n        \"callout_label\": \"EVERY COMMIT\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"paper_rustle\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a8_timeline_cutout\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 9,\n        \"duration\": 5.52,\n        \"narration_text\": \"मान लीजिए आपने कोई वेबसाइट बनाई और उसमें गलती हो गई\",\n        \"bg_style\": \"editorial_red\",\n        \"filter\": \"dramatic_noir\",\n        \"camera_motion\": \"slow_zoom_out\",\n        \"zoom_range\": (1.15, 1.0),\n        \"bg_text\": \"ERROR\",\n        \"headline\": \"CRITICAL MISTAKE\",\n        \"kicker\": \"THE PROBLEM\",\n        \"highlight_word\": \"MISTAKE\",\n        \"year_badge\": \"404\",\n        \"callout_label\": \"\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"torn_paper\",\n        \"sfx\": \"glitch\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a9_broken_web\", \"position\": \"center\", \"scale\": 0.75}]\n    },\n    {\n        \"scene_index\": 10,\n        \"duration\": 5.54,\n        \"narration_text\": \"तो Git की मदद से आप पुराने वर्जन पर वापस जा सकते हैं।\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.12),\n        \"bg_text\": \"UNDO\",\n        \"headline\": \"TIME TRAVEL\",\n        \"kicker\": \"THE SOLUTION\",\n        \"highlight_word\": \"TRAVEL\",\n        \"year_badge\": \"BACK\",\n        \"callout_label\": \"RESTORE\",\n        \"entrance\": \"diagonal_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a10_restore_icon\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 11,\n        \"duration\": 6.17,\n        \"narration_text\": \"GitHub पर आपको हजारों नहीं, बल्कि लाखों Open Source Projects मिलेंगे\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_left\",\n        \"zoom_range\": (1.0, 1.1),\n        \"bg_text\": \"OPEN\",\n        \"headline\": \"MILLIONS OF PROJECTS\",\n        \"kicker\": \"OPEN SOURCE\",\n        \"highlight_word\": \"MILLIONS\",\n        \"year_badge\": \"FREE\",\n        \"callout_label\": \"COMMUNITY\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a11_open_source\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 12,\n        \"duration\": 6.0,\n        \"narration_text\": \"जिनसे आप सीख सकते हैं और अपना योगदान भी दे सकते हैं।\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"orbital_drift\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"LEARN\",\n        \"headline\": \"CONTRIBUTE & GROW\",\n        \"kicker\": \"EDUCATION\",\n        \"highlight_word\": \"CONTRIBUTE\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"typewriter\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a12_contribution\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 13,\n        \"duration\": 3.91,\n        \"narration_text\": \"आज GitHub सिर्फ कोड रखने की जगह नहीं\",\n        \"bg_style\": \"museum_gallery\",\n        \"filter\": \"dramatic_noir\",\n        \"camera_motion\": \"slow_zoom_out\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"BEYOND\",\n        \"headline\": \"MORE THAN CODE\",\n        \"kicker\": \"EVOLUTION\",\n        \"highlight_word\": \"BEYOND\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"polaroid\",\n        \"sfx\": \"camera_click\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a13_not_just_code\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 14,\n        \"duration\": 6.19,\n        \"narration_text\": \"बल्कि दुनिया भर के डेवलपर्स के लिए एक ऐसा प्लेटफॉर्म बन चुका है\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"GLOBAL\",\n        \"headline\": \"A WORLDWIDE STAGE\",\n        \"kicker\": \"CONNECTING MINDS\",\n        \"highlight_word\": \"WORLDWIDE\",\n        \"year_badge\": \"EARTH\",\n        \"callout_label\": \"\",\n        \"entrance\": \"diagonal_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a14_global_platform\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 15,\n        \"duration\": 5.04,\n        \"narration_text\": \"जहाँ से नए आइडियाज असली प्रोजेक्ट्स में बदलते हैं।\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"punch_snap_in\",\n        \"zoom_range\": (1.0, 1.2),\n        \"bg_text\": \"IDEAS\",\n        \"headline\": \"IDEAS TO REALITY\",\n        \"kicker\": \"INNOVATION\",\n        \"highlight_word\": \"REALITY\",\n        \"year_badge\": \"NEW\",\n        \"callout_label\": \"INVENT\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a15_idea_to_reality\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 16,\n        \"duration\": 4.51,\n        \"narration_text\": \"याद रखिए, GitHub पर सिर्फ कोड नहीं लिखा जाता\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.05, 1.0),\n        \"bg_text\": \"CRAFT\",\n        \"headline\": \"BEYOND THE SYNTAX\",\n        \"kicker\": \"THE CRAFT\",\n        \"highlight_word\": \"SYNTAX\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a16_coding_hands\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 17,\n        \"duration\": 3.43,\n        \"narration_text\": \"यहाँ भविष्य बनाया जाता है!\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.25),\n        \"bg_text\": \"FUTURE\",\n        \"headline\": \"SHAPING TOMORROW\",\n        \"kicker\": \"THE END\",\n        \"highlight_word\": \"TOMORROW\",\n        \"year_badge\": \"2030\",\n        \"callout_label\": \"NEXT GEN\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a17_future_tech\", \"position\": \"center\", \"scale\": 0.9}]\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_documentary_from_plan(\n        assets=ASSETS,\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
       "created_at": "2026-12-10T14:34:49.300283+00:00"
     }
-  ]
+  ],
+  "sentiment_fx_library": {
+    "legacy_tribute": [
+      {
+        "fx_id": "sfx_fx_moose_newspaper_41c562f5",
+        "fn_name": "fx_moose_newspaper",
+        "code_hash": "41c562f59209",
+        "sentiment": "legacy_tribute",
+        "purpose": "legacy_tribute hybrid AE scene renderer (fx_moose_newspaper)",
+        "mood_tags": [
+          "legacy_tribute",
+          "newspaper",
+          "chronicle",
+          "archive",
+          "biography"
+        ],
+        "scene_cues": [
+          "vintage_newspaper",
+          "torn_paper",
+          "callout_pointer",
+          "year_badge"
+        ],
+        "repo_primitives_used": [
+          "create_bg_canvas",
+          "frame_photo_card",
+          "draw_callout_pointer",
+          "draw_year_badge"
+        ],
+        "learned_from_song": "INVINCIBLE - Sidhu Moose Wala ft. Stefflon Don",
+        "keywords": [
+          "invincible",
+          "sidhu",
+          "moose",
+          "wala",
+          "ft",
+          "stefflon",
+          "don",
+          "legacy",
+          "tribute",
+          "fx",
+          "newspaper",
+          "chronicle",
+          "archive",
+          "biography",
+          "vintage",
+          "torn",
+          "paper",
+          "callout",
+          "pointer",
+          "year",
+          "badge",
+          "editorial",
+          "press",
+          "history"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_moose_newspaper(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    ease = 1 - (1 - min(1.0, p * 1.8)) ** 3\n    accent = (205, 28, 52)\n    bg_key = (\"news_bg\", w, h, id(raw_rgb), seed)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"create_bg_canvas\"](w, h, \"vintage_newspaper\", accent)\n        draw = ImageDraw.Draw(canvas)\n        # Clean parchment masthead header strip so \"THE MOOSE CHRONICLE\" never collides with built-in header text\n        draw.rectangle([0, 0, w, 108], fill=(232, 224, 206, 255))\n        font_mast = repo[\"load_font\"](68, condensed=True)\n        draw.text((w // 2, 52), \"THE MOOSE CHRONICLE  •  SPECIAL EDITION\", fill=(22, 20, 18, 255), font=font_mast, anchor=\"mm\")\n        draw.line([int(w * 0.04), 98, int(w * 0.96), 98], fill=(22, 20, 18, 255), width=3)\n        draw.line([int(w * 0.04), 104, int(w * 0.96), 104], fill=(22, 20, 18, 175), width=1)\n        # Framed torn paper live snippet pinned left\n        raw_fit = ImageOps.fit(raw_rgb.convert(\"RGB\"), (380, 240))\n        photo_card = repo[\"frame_photo_card\"](raw_fit, \"torn_paper\", 400, 260)\n        _paste_rgba(canvas, photo_card, 58, 195)\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    # Moving BG Text Band (L->R or R->L behind hero cutout)\n    drift = (p - 0.5) * 280 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](150, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.56)), bg_text.upper(), fill=(18, 18, 18, 42), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.88))\n    hero_w, hero_h = hero.size\n    hero_x = int(w * 0.68 - hero_w // 2)\n    hero_y = int(h - hero_h + (1.0 - ease) * 140)\n    sh_key = (\"sh\", id(hero))\n    hero_shadow = _STATIC_CACHE.get(sh_key)\n    if hero_shadow is None:\n        hero_shadow = repo[\"create_shadow\"](hero, offset=(12, 16), blur=14, opacity=0.45)\n        _STATIC_CACHE[sh_key] = hero_shadow\n    _paste_rgba(canvas, hero_shadow, hero_x - 8, hero_y - 4)\n    _paste_rgba(canvas, hero, hero_x, hero_y)\n\n    repo[\"draw_callout_pointer\"](canvas, \"INVINCIBLE\", (min(w - 90, max(90, hero_x + hero_w // 2)), max(150, hero_y + hero_h // 3)), accent, t, False)\n    # Clean sub-headline banner placed BELOW the 104px newspaper masthead line so zero text collision occurs\n    sub_f = repo[\"load_font\"](34, condensed=True)\n    h_txt = str(headline).strip().upper()[:38]\n    hb = draw.textbbox((0, 0), h_txt, font=sub_f)\n    hw, hh = hb[2] - hb[0], hb[3] - hb[1]\n    draw.rounded_rectangle([54, 118, 54 + hw + 28, 118 + hh + 16], radius=6, fill=(255, 224, 30, 235))\n    draw.text((68, 124), h_txt, font=sub_f, fill=(18, 18, 20, 255))\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:15:36.101377+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_cassette_vinyl_4b95557d",
+        "fn_name": "fx_cassette_vinyl",
+        "code_hash": "4b95557da5cd",
+        "sentiment": "legacy_tribute",
+        "purpose": "legacy_tribute hybrid AE scene renderer (fx_cassette_vinyl)",
+        "mood_tags": [
+          "legacy_tribute",
+          "vinyl",
+          "cassette",
+          "album",
+          "music"
+        ],
+        "scene_cues": [
+          "rotating_vinyl_disc",
+          "audio_spectrum_bars",
+          "highlighter_headline"
+        ],
+        "repo_primitives_used": [
+          "draw_highlighter_headline",
+          "draw_year_badge"
+        ],
+        "learned_from_song": "INVINCIBLE - Sidhu Moose Wala ft. Stefflon Don",
+        "keywords": [
+          "invincible",
+          "sidhu",
+          "moose",
+          "wala",
+          "ft",
+          "stefflon",
+          "don",
+          "legacy",
+          "tribute",
+          "fx",
+          "cassette",
+          "vinyl",
+          "album",
+          "music",
+          "rotating",
+          "disc",
+          "audio",
+          "spectrum",
+          "bars",
+          "highlighter",
+          "headline",
+          "spin",
+          "retro",
+          "equalizer"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_cassette_vinyl(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (255, 191, 0)\n    bg_key = (\"vinyl_bg\", w, h)\n    if bg_key in _STATIC_CACHE:\n        canvas, vinyl_base = _STATIC_CACHE[bg_key][0].copy(), _STATIC_CACHE[bg_key][1]\n    else:\n        canvas = Image.new(\"RGBA\", (w, h), (16, 11, 13, 255))\n        draw = ImageDraw.Draw(canvas)\n        for i in range(0, w, 48):\n            draw.line([i, 0, i, h], fill=(38, 30, 34, 255), width=1)\n        for i in range(0, h, 48):\n            draw.line([0, i, w, i], fill=(38, 30, 34, 255), width=1)\n\n        vinyl_size = 540\n        vinyl = Image.new(\"RGBA\", (vinyl_size, vinyl_size), (0, 0, 0, 0))\n        v_draw = ImageDraw.Draw(vinyl)\n        v_draw.ellipse([10, 10, vinyl_size - 10, vinyl_size - 10], fill=(18, 18, 20, 255), outline=(80, 75, 70, 255), width=3)\n        for r in range(72, vinyl_size // 2 - 26, 12):\n            v_draw.ellipse([vinyl_size // 2 - r, vinyl_size // 2 - r, vinyl_size // 2 + r, vinyl_size // 2 + r], outline=(45, 45, 50, 255), width=1)\n        v_draw.pieslice([22, 22, vinyl_size - 22, vinyl_size - 22], start=20, end=52, fill=(255, 255, 255, 20))\n        v_draw.pieslice([22, 22, vinyl_size - 22, vinyl_size - 22], start=200, end=232, fill=(255, 255, 255, 20))\n        v_draw.ellipse([vinyl_size // 2 - 84, vinyl_size // 2 - 84, vinyl_size // 2 + 84, vinyl_size // 2 + 84], fill=(*accent, 255))\n        v_draw.ellipse([vinyl_size // 2 - 14, vinyl_size // 2 - 14, vinyl_size // 2 + 14, vinyl_size // 2 + 14], fill=(15, 15, 15, 255))\n        f_lbl = repo[\"load_font\"](24, condensed=True)\n        v_draw.text((vinyl_size // 2, vinyl_size // 2 - 42), \"MOOSETAPE\", fill=(18, 14, 12, 255), font=f_lbl, anchor=\"mm\")\n        v_draw.text((vinyl_size // 2, vinyl_size // 2 + 42), \"SIDE A // 2021\", fill=(18, 14, 12, 255), font=f_lbl, anchor=\"mm\")\n        _STATIC_CACHE[bg_key] = (canvas.copy(), vinyl)\n        vinyl_base = vinyl\n\n    # Moving BG Text Ticker (L->R or R->L) behind vinyl & cutout\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 320 * (1 if seed % 2 == 0 else -1)\n    font_bg = repo[\"load_font\"](200, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.50)), bg_text.upper(), fill=(255, 215, 120, 34), font=font_bg, anchor=\"mm\")\n\n    rotated_vinyl = vinyl_base.rotate(t * 48, resample=Image.Resampling.BICUBIC)\n    _paste_rgba(canvas, rotated_vinyl, int(w * 0.28) - rotated_vinyl.size[0] // 2, h // 2 - rotated_vinyl.size[1] // 2)\n\n    draw = ImageDraw.Draw(canvas)\n    for i in range(22):\n        v_h = int(28 + 38 * (0.5 + 0.5 * math.sin(t * 3.8 + i * 0.55)))\n        bx = 64 + i * 16\n        draw.rectangle([bx, h - 108 - v_h, bx + 9, h - 108], fill=(*accent, 215))\n\n    hero = _fit_hero(cut_rgba, int(h * 0.90))\n    hx = int(w * 0.72 - hero.size[0] // 2)\n    hy = h - hero.size[1]\n    _paste_rgba(canvas, hero, hx, hy)\n\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"ANALOGUE SPIN\", \"INVINCIBLE\", accent, t, True)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:15:36.101754+00:00"
+      }
+    ],
+    "aggressive_hiphop": [
+      {
+        "fx_id": "sfx_fx_comic_halftone_4bc48b8c",
+        "fn_name": "fx_comic_halftone",
+        "code_hash": "4bc48b8cd450",
+        "sentiment": "aggressive_hiphop",
+        "purpose": "aggressive_hiphop hybrid AE scene renderer (fx_comic_halftone)",
+        "mood_tags": [
+          "aggressive_hiphop",
+          "comic",
+          "halftone",
+          "split",
+          "panel"
+        ],
+        "scene_cues": [
+          "split_comic_panels",
+          "halftone_dots",
+          "yellow_outline"
+        ],
+        "repo_primitives_used": [
+          "apply_color_filter",
+          "draw_highlighter_headline"
+        ],
+        "learned_from_song": "INVINCIBLE - Sidhu Moose Wala ft. Stefflon Don",
+        "keywords": [
+          "invincible",
+          "sidhu",
+          "moose",
+          "wala",
+          "ft",
+          "stefflon",
+          "don",
+          "aggressive",
+          "hiphop",
+          "fx",
+          "comic",
+          "halftone",
+          "split",
+          "panel",
+          "panels",
+          "dots",
+          "yellow",
+          "outline",
+          "punch",
+          "fighter",
+          "intense",
+          "action",
+          "gun",
+          "heater"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_comic_halftone(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    panel_key = (\"comic_bg\", w, h, id(raw_rgb))\n    if panel_key in _STATIC_CACHE:\n        panels = _STATIC_CACHE[panel_key]\n    else:\n        raw_fit = ImageOps.fit(raw_rgb.convert(\"RGB\"), (w, h))\n        panel_w = w // 3\n        panels = []\n        filters = [\"teal_orange\", \"dramatic_noir\", \"warm_epic\"]\n        for i in range(3):\n            x0 = i * panel_w\n            x1 = (i + 1) * panel_w if i < 2 else w\n            slice_img = raw_fit.crop((x0, 0, x1, h))\n            slice_img = ImageEnhance.Contrast(slice_img).enhance(1.30)\n            slice_np = repo[\"apply_color_filter\"](np.array(slice_img), filters[i])\n            slice_np[4::10, 4::10] = np.clip(slice_np[4::10, 4::10].astype(np.int16) + 34, 0, 255).astype(np.uint8)\n            panels.append((x0, Image.fromarray(slice_np)))\n        _STATIC_CACHE[panel_key] = panels\n\n    canvas = Image.new(\"RGBA\", (w, h), (16, 18, 24, 255))\n    draw = ImageDraw.Draw(canvas)\n    for i, (x0, sp) in enumerate(panels):\n        y_shift = int(12 * math.sin(p * math.pi + i * 1.1))\n        canvas.paste(sp, (x0, y_shift))\n        draw.line([(x0, 0), (x0, h)], fill=(12, 12, 16, 255), width=8)\n\n    wash = Image.new(\"RGBA\", (w, h), (8, 10, 16, 95))\n    canvas = Image.alpha_composite(canvas, wash)\n    draw = ImageDraw.Draw(canvas)\n\n    drift = (p - 0.5) * 300 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](180, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.48)), bg_text.upper(), fill=(255, 225, 45, 88), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.87))\n    out_key = (\"comic_out\", id(hero))\n    outline_img = _STATIC_CACHE.get(out_key)\n    if outline_img is None:\n        mask = hero.split()[3].point(lambda x: 255 if x > 90 else 0)\n        outline = mask.filter(ImageFilter.MaxFilter(11))\n        outline_img = Image.new(\"RGBA\", hero.size, (255, 215, 25, 245))\n        outline_img.putalpha(outline)\n        _STATIC_CACHE[out_key] = outline_img\n\n    hx, hy = w // 2 - hero.size[0] // 2, h - hero.size[1]\n    _paste_rgba(canvas, outline_img, hx, hy)\n    _paste_rgba(canvas, hero, hx, hy)\n\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"GRAPHIC NOVEL\", \"INVINCIBLE\", (255, 215, 25), t, True)\n    repo[\"draw_year_badge\"](canvas, year, (255, 215, 25), t)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:15:36.101809+00:00"
+      }
+    ],
+    "uk_drill_street": [
+      {
+        "fx_id": "sfx_fx_prism_rgb_clone_cee753a2",
+        "fn_name": "fx_prism_rgb_clone",
+        "code_hash": "cee753a24478",
+        "sentiment": "uk_drill_street",
+        "purpose": "uk_drill_street hybrid AE scene renderer (fx_prism_rgb_clone)",
+        "mood_tags": [
+          "uk_drill_street",
+          "prism",
+          "rgb",
+          "clone",
+          "ghost"
+        ],
+        "scene_cues": [
+          "cyan_amber_clones",
+          "viewfinder_reticles"
+        ],
+        "repo_primitives_used": [
+          "draw_dynamic_viewfinder_reticles",
+          "draw_highlighter_headline"
+        ],
+        "learned_from_song": "INVINCIBLE - Sidhu Moose Wala ft. Stefflon Don",
+        "keywords": [
+          "invincible",
+          "sidhu",
+          "moose",
+          "wala",
+          "ft",
+          "stefflon",
+          "don",
+          "uk",
+          "drill",
+          "street",
+          "fx",
+          "prism",
+          "rgb",
+          "clone",
+          "ghost",
+          "cyan",
+          "amber",
+          "clones",
+          "viewfinder",
+          "reticles",
+          "glitch",
+          "stylish",
+          "flex"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_prism_rgb_clone(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    bg_key = (\"prism_bg\", w, h)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = Image.new(\"RGBA\", (w, h), (10, 11, 16, 255))\n        draw = ImageDraw.Draw(canvas)\n        for i in range(0, w, 64):\n            draw.line([i, 0, i, h], fill=(28, 30, 42, 255), width=1)\n        for i in range(0, h, 64):\n            draw.line([0, i, w, i], fill=(28, 30, 42, 255), width=1)\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 380 * (1 if seed % 2 == 0 else -1)\n    font_bg = repo[\"load_font\"](195, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.50)), bg_text.upper(), fill=(255, 255, 255, 32), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.88))\n    hx, hy = w // 2 - hero.size[0] // 2, h - hero.size[1]\n\n    clone_key = (\"prism_clones\", id(hero))\n    if clone_key in _STATIC_CACHE:\n        cyan_clone, amber_clone = _STATIC_CACHE[clone_key]\n    else:\n        r, g, b, a = hero.split()\n        zero = Image.new(\"L\", hero.size, 0)\n        ghost_a = a.point(lambda x: int(x * 0.45))\n        cyan_clone = Image.merge(\"RGBA\", (zero, g, b, ghost_a))\n        amber_clone = Image.merge(\"RGBA\", (r, g, zero, ghost_a))\n        _STATIC_CACHE[clone_key] = (cyan_clone, amber_clone)\n\n    spread = int(45 + 35 * math.sin(p * math.pi))\n    _paste_rgba(canvas, cyan_clone, hx - spread, hy)\n    _paste_rgba(canvas, amber_clone, hx + spread, hy)\n    _paste_rgba(canvas, hero, hx, hy)\n\n    repo[\"draw_dynamic_viewfinder_reticles\"](canvas, w // 2, h // 2, 300, (0, 240, 255), t)\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"PRISM OPTICS\", \"LEGEND\", (0, 240, 255), t, True)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:15:36.101859+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_neon_crt_aura_031093d9",
+        "fn_name": "fx_neon_crt_aura",
+        "code_hash": "031093d92400",
+        "sentiment": "uk_drill_street",
+        "purpose": "uk_drill_street hybrid AE scene renderer (fx_neon_crt_aura)",
+        "mood_tags": [
+          "uk_drill_street",
+          "crt",
+          "neon",
+          "night",
+          "camcorder"
+        ],
+        "scene_cues": [
+          "neon_outline_aura",
+          "crt_scanlines",
+          "planetary_halo"
+        ],
+        "repo_primitives_used": [
+          "create_bg_canvas",
+          "draw_planetary_halo_ring"
+        ],
+        "learned_from_song": "INVINCIBLE - Sidhu Moose Wala ft. Stefflon Don",
+        "keywords": [
+          "invincible",
+          "sidhu",
+          "moose",
+          "wala",
+          "ft",
+          "stefflon",
+          "don",
+          "uk",
+          "drill",
+          "street",
+          "fx",
+          "neon",
+          "crt",
+          "aura",
+          "night",
+          "camcorder",
+          "outline",
+          "scanlines",
+          "planetary",
+          "halo",
+          "rec",
+          "underground",
+          "dark"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_neon_crt_aura(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    bg_key = (\"crt_bg\", w, h)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"create_bg_canvas\"](w, h, \"dark_cosmic\", (0, 255, 140))\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 310 * (1 if seed % 2 == 0 else -1)\n    font_bg = repo[\"load_font\"](175, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.48)), bg_text.upper(), fill=(0, 255, 130, 38), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.88))\n    hx, hy = w // 2 - hero.size[0] // 2, h - hero.size[1]\n    repo[\"draw_planetary_halo_ring\"](canvas, hx + hero.size[0] // 2, hy + int(hero.size[1] * 0.36), 270, (0, 255, 140), t)\n\n    au_key = (\"crt_aura\", id(hero))\n    aura_comp = _STATIC_CACHE.get(au_key)\n    if aura_comp is None:\n        aura_mask = hero.split()[3].filter(ImageFilter.GaussianBlur(18))\n        aura_img = Image.new(\"RGBA\", hero.size, (0, 255, 145, 185))\n        aura_comp = Image.composite(aura_img, Image.new(\"RGBA\", hero.size, (0, 0, 0, 0)), aura_mask)\n        _STATIC_CACHE[au_key] = aura_comp\n    _paste_rgba(canvas, aura_comp, hx, hy)\n    _paste_rgba(canvas, hero, hx, hy)\n\n    arr = np.array(canvas)\n    arr[::4, :, :3] = (arr[::4, :, :3] * 0.65).astype(np.uint8)\n    canvas = Image.fromarray(arr)\n\n    draw = ImageDraw.Draw(canvas)\n    draw.text((54, 48), \"[REC ●] INVINCIBLE\", fill=(255, 70, 70, 255), font=repo[\"load_font\"](30, condensed=True))\n    draw.rectangle([w - 96, 46, w - 48, 72], outline=(255, 255, 255, 235), width=2)\n    draw.rectangle([w - 92, 50, w - 62, 68], fill=(0, 255, 145, 255))\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:15:36.102015+00:00"
+      }
+    ],
+    "romantic_love": [
+      {
+        "fx_id": "sfx_fx_polaroid_trio_4d12b685",
+        "fn_name": "fx_polaroid_trio",
+        "code_hash": "4d12b6850dec",
+        "sentiment": "romantic_love",
+        "purpose": "romantic_love hybrid AE scene renderer (fx_polaroid_trio)",
+        "mood_tags": [
+          "romantic_love",
+          "polaroid",
+          "memories",
+          "scrapbook",
+          "tape"
+        ],
+        "scene_cues": [
+          "tilted_polaroids",
+          "washi_tape",
+          "curved_arrow"
+        ],
+        "repo_primitives_used": [
+          "create_collage_canvas",
+          "frame_photo_card",
+          "get_paper_tape_sprite",
+          "draw_curved_callout_arrow"
+        ],
+        "learned_from_song": "INVINCIBLE - Sidhu Moose Wala ft. Stefflon Don",
+        "keywords": [
+          "invincible",
+          "sidhu",
+          "moose",
+          "wala",
+          "ft",
+          "stefflon",
+          "don",
+          "romantic",
+          "love",
+          "fx",
+          "polaroid",
+          "trio",
+          "memories",
+          "scrapbook",
+          "tape",
+          "tilted",
+          "polaroids",
+          "washi",
+          "curved",
+          "arrow",
+          "warm",
+          "collage",
+          "story",
+          "sweet",
+          "flash"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_polaroid_trio(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (210, 45, 45)\n    bg_key = (\"pol_bg\", w, h, id(raw_rgb), seed)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas, _ = repo[\"create_collage_canvas\"](w, h, \"warm_parchment\")\n        card_img = ImageOps.fit(raw_rgb.convert(\"RGB\"), (300, 260))\n        p1 = repo[\"frame_photo_card\"](card_img, \"polaroid\", 320, 340).rotate(9, expand=True, resample=Image.Resampling.BICUBIC)\n        p2 = repo[\"frame_photo_card\"](ImageOps.mirror(card_img), \"polaroid\", 320, 340).rotate(-11, expand=True, resample=Image.Resampling.BICUBIC)\n        p1x, p1y = 48, 195\n        p2x, p2y = w - p2.size[0] - 48, 155\n        _paste_rgba(canvas, p1, p1x, p1y)\n        _paste_rgba(canvas, p2, p2x, p2y)\n        tape_r = repo[\"get_paper_tape_sprite\"](126, 34, \"red\").rotate(-6, expand=True)\n        tape_y = repo[\"get_paper_tape_sprite\"](126, 34, \"yellow\").rotate(8, expand=True)\n        _paste_rgba(canvas, tape_r, p1x + p1.size[0] // 2 - tape_r.size[0] // 2, p1y - 8)\n        _paste_rgba(canvas, tape_y, p2x + p2.size[0] // 2 - tape_y.size[0] // 2, p2y - 6)\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 260 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](160, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.44)), bg_text.upper(), fill=(35, 30, 28, 38), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.86))\n    hx, hy = w // 2 - hero.size[0] // 2 + 20, h - hero.size[1]\n    sh_key = (\"sh\", id(hero))\n    hero_shadow = _STATIC_CACHE.get(sh_key)\n    if hero_shadow is None:\n        hero_shadow = repo[\"create_shadow\"](hero, offset=(12, 16), blur=16, opacity=0.45)\n        _STATIC_CACHE[sh_key] = hero_shadow\n    _paste_rgba(canvas, hero_shadow, hx - 10, hy - 6)\n    _paste_rgba(canvas, hero, hx, hy)\n\n    draw = ImageDraw.Draw(canvas)\n    repo[\"draw_curved_callout_arrow\"](draw, (w - 220, 440), (hx + hero.size[0] // 2, hy + 180), (*accent, 235), width=4, curvature=0.25, has_head=True, has_bead=True)\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"ARCHIVAL CUTS\", \"INVINCIBLE\", accent, t, False)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:15:36.101910+00:00"
+      }
+    ],
+    "hustle_motivational": [
+      {
+        "fx_id": "sfx_fx_supercar_hud_0731ce60",
+        "fn_name": "fx_supercar_hud",
+        "code_hash": "0731ce60b030",
+        "sentiment": "hustle_motivational",
+        "purpose": "hustle_motivational hybrid AE scene renderer (fx_supercar_hud)",
+        "mood_tags": [
+          "hustle_motivational",
+          "car",
+          "race",
+          "speed",
+          "highway"
+        ],
+        "scene_cues": [
+          "speed_lines",
+          "tachometer_arc",
+          "cyan_rim_glow"
+        ],
+        "repo_primitives_used": [
+          "apply_color_filter"
+        ],
+        "learned_from_song": "INVINCIBLE - Sidhu Moose Wala ft. Stefflon Don",
+        "keywords": [
+          "invincible",
+          "sidhu",
+          "moose",
+          "wala",
+          "ft",
+          "stefflon",
+          "don",
+          "hustle",
+          "motivational",
+          "fx",
+          "supercar",
+          "hud",
+          "car",
+          "race",
+          "speed",
+          "highway",
+          "lines",
+          "tachometer",
+          "arc",
+          "cyan",
+          "rim",
+          "glow",
+          "telemetry",
+          "drive",
+          "295",
+          "fast"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_supercar_hud(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    bg_key = (\"hud_bg\", w, h, id(raw_rgb))\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        raw_fit = ImageOps.fit(raw_rgb.convert(\"RGB\"), (w, h))\n        bg_np = repo[\"apply_color_filter\"](np.array(raw_fit), \"teal_orange\")\n        bg = Image.fromarray(bg_np).filter(ImageFilter.GaussianBlur(9))\n        bg = ImageEnhance.Brightness(bg).enhance(0.40)\n        canvas = bg.convert(\"RGBA\")\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    for i in range(16):\n        y_line = int(((seed * 31 + i * 47) % (h - 140)) + 50)\n        length = int(140 + ((p * 650 + i * 80) % 480))\n        x_start = int(w - ((p * 900 + i * 190) % (w + 300)))\n        draw.line([x_start, y_line, x_start + length, y_line], fill=(0, 235, 255, 75), width=2)\n\n    drift = (p - 0.5) * 340 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](180, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.45)), bg_text.upper(), fill=(0, 240, 255, 42), font=font_bg, anchor=\"mm\")\n\n    draw.arc([48, h - 310, 288, h - 70], start=180, end=180 + int(35 + p * 145), fill=(0, 245, 255, 235), width=9)\n    font_hud = repo[\"load_font\"](36, condensed=True)\n    draw.text((108, h - 185), f\"{int(215 + p * 80)} KM/H\", fill=(255, 255, 255, 245), font=font_hud)\n    draw.text((w - 280, 48), \"LOC // MOOSA 295\", fill=(0, 245, 255, 235), font=font_hud)\n\n    hero = _fit_hero(cut_rgba, int(h * 0.90))\n    hx, hy = w // 2 - hero.size[0] // 2, h - hero.size[1]\n    gl_key = (\"hud_glow\", id(hero))\n    glow_comp = _STATIC_CACHE.get(gl_key)\n    if glow_comp is None:\n        glow = hero.split()[3].filter(ImageFilter.GaussianBlur(14))\n        glow_img = Image.new(\"RGBA\", hero.size, (0, 240, 255, 140))\n        glow_comp = Image.composite(glow_img, Image.new(\"RGBA\", hero.size, (0, 0, 0, 0)), glow)\n        _STATIC_CACHE[gl_key] = glow_comp\n    _paste_rgba(canvas, glow_comp, hx, hy)\n    _paste_rgba(canvas, hero, hx, hy)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:15:36.101961+00:00"
+      }
+    ],
+    "royal_warrior": [
+      {
+        "fx_id": "sfx_fx_crown_gallery_7f496b7d",
+        "fn_name": "fx_crown_gallery",
+        "code_hash": "7f496b7daa6b",
+        "sentiment": "royal_warrior",
+        "purpose": "royal_warrior hybrid AE scene renderer (fx_crown_gallery)",
+        "mood_tags": [
+          "royal_warrior",
+          "king",
+          "queen",
+          "crown",
+          "royal"
+        ],
+        "scene_cues": [
+          "volumetric_rays",
+          "bauhaus_arcs",
+          "antique_gold_frame"
+        ],
+        "repo_primitives_used": [
+          "draw_heritage_pedestal_bg",
+          "draw_concentric_framing_arcs",
+          "frame_photo_card"
+        ],
+        "learned_from_song": "INVINCIBLE - Sidhu Moose Wala ft. Stefflon Don",
+        "keywords": [
+          "invincible",
+          "sidhu",
+          "moose",
+          "wala",
+          "ft",
+          "stefflon",
+          "don",
+          "royal",
+          "warrior",
+          "fx",
+          "crown",
+          "gallery",
+          "king",
+          "queen",
+          "volumetric",
+          "rays",
+          "bauhaus",
+          "arcs",
+          "antique",
+          "gold",
+          "frame",
+          "pedestal",
+          "luxury",
+          "legend",
+          "victory",
+          "immortal"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_crown_gallery(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (212, 175, 55)\n    bg_key = (\"crown_bg\", w, h, id(raw_rgb))\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"draw_heritage_pedestal_bg\"](w, h, accent)\n        inset = ImageOps.fit(raw_rgb.convert(\"RGB\"), (200, 240))\n        framed_inset = repo[\"frame_photo_card\"](inset, \"antique_gold\", 220, 260)\n        _paste_rgba(canvas, framed_inset, 68, h - 355)\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    ray_overlay = Image.new(\"RGBA\", (w, h), (0, 0, 0, 0))\n    r_draw = ImageDraw.Draw(ray_overlay)\n    for i in range(5):\n        ang = -0.45 + i * 0.22 + math.sin(t * 0.6) * 0.06\n        pts = [(w // 2, -60), (w // 2 + int(math.sin(ang - 0.09) * 1200), h), (w // 2 + int(math.sin(ang + 0.09) * 1200), h)]\n        r_draw.polygon(pts, fill=(255, 232, 160, 26))\n    canvas.alpha_composite(ray_overlay)\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 260 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](195, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.42)), bg_text.upper(), fill=(255, 220, 120, 48), font=font_bg, anchor=\"mm\")\n\n    repo[\"draw_concentric_framing_arcs\"](draw, (w // 2, int(h * 0.72)), 255, 0.92 + p * 0.14, True)\n\n    hero = _fit_hero(cut_rgba, int(h * 0.78))\n    hx, hy = w // 2 - hero.size[0] // 2, h - hero.size[1] - 8\n    sh_key = (\"sh\", id(hero))\n    hero_shadow = _STATIC_CACHE.get(sh_key)\n    if hero_shadow is None:\n        hero_shadow = repo[\"create_shadow\"](hero, offset=(0, 18), blur=18, opacity=0.55)\n        _STATIC_CACHE[sh_key] = hero_shadow\n    _paste_rgba(canvas, hero_shadow, hx - 14, hy - 6)\n    _paste_rgba(canvas, hero, hx, hy)\n\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"ROYAL LEGACY\", \"CROWN\", accent, t, True)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:15:36.102065+00:00"
+      }
+    ],
+    "sad_heartbreak": [
+      {
+        "fx_id": "sfx_fx_faded_letters_sandook_46f5d91f",
+        "fn_name": "fx_faded_letters_sandook",
+        "code_hash": "46f5d91f62ff",
+        "sentiment": "sad_heartbreak",
+        "purpose": "sad_heartbreak AE scene renderer (fx_faded_letters_sandook)",
+        "mood_tags": [
+          "sad_heartbreak",
+          "vintage_nostalgia",
+          "faded_memories",
+          "keepsake"
+        ],
+        "scene_cues": [
+          "dil ke sandookon",
+          "letters",
+          "parchment",
+          "treasured_past",
+          "swaad"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Channa Mereya - Arijit Singh",
+        "keywords": [
+          "channa",
+          "mereya",
+          "arijit",
+          "singh",
+          "sad",
+          "heartbreak",
+          "fx",
+          "faded",
+          "letters",
+          "sandook",
+          "vintage",
+          "nostalgia",
+          "memories",
+          "keepsake",
+          "dil",
+          "ke",
+          "sandookon",
+          "parchment",
+          "treasured",
+          "past",
+          "swaad",
+          "relic",
+          "farewell"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_faded_letters_sandook(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    import math\n    from PIL import Image, ImageDraw, ImageOps\n\n    accent = (195, 115, 85)\n    cache_key = (\"sandook_bg\", w, h, id(raw_rgb), seed)\n    if cache_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[cache_key].copy()\n    else:\n        # Antique keepsake chest / parchment atmosphere (\"Dil ke sandookon mein\")\n        canvas = repo[\"create_bg_canvas\"](w, h, \"parchment_paper\", accent)\n        draw = ImageDraw.Draw(canvas)\n        \n        # Deep vignette borders to suggest dark nostalgic memories\n        draw.rectangle([0, 0, w, 35], fill=(22, 16, 18, 220))\n        draw.rectangle([0, h - 45, w, h], fill=(22, 16, 18, 240))\n        draw.line([int(w * 0.05), 35, int(w * 0.95), 35], fill=accent, width=2)\n        draw.line([int(w * 0.05), h - 45, int(w * 0.95), h - 45], fill=accent, width=2)\n        \n        # Left vintage torn photo card (treasured relic)\n        if raw_rgb is not None:\n            raw_fit = ImageOps.fit(raw_rgb.convert(\"RGB\"), (int(w * 0.36), int(h * 0.30)))\n            torn_card = repo[\"frame_photo_card\"](raw_fit, \"torn_paper\", int(w * 0.38), int(h * 0.32))\n            torn_card = torn_card.rotate(-3.2, resample=Image.BICUBIC, expand=True)\n            _paste_rgba(canvas, torn_card, int(w * 0.07), int(h * 0.48))\n            # Tape strip anchoring photo\n            tape = repo[\"get_paper_tape_sprite\"](120, 36, \"red\")\n            tape_rot = tape.rotate(12, expand=True)\n            _paste_rgba(canvas, tape_rot, int(w * 0.09), int(h * 0.46))\n\n        # Keepsake filigree chest corner brackets\n        for bx, by in [(24, 46), (w - 56, 46), (24, h - 76), (w - 56, h - 76)]:\n            draw.rectangle([bx, by, bx + 32, by + 4], fill=accent)\n            draw.rectangle([bx, by, bx + 4, by + 32], fill=accent)\n            \n        _STATIC_CACHE[cache_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    \n    # Giant drifting bg_text behind hero: \"DIL KE SANDOOK\"\n    drift = (p - 0.5) * 280 * (-1 if seed % 2 == 0 else 1)\n    disp_text = (bg_text or \"DIL KE SANDOOK\").upper()\n    font_bg = repo[\"load_font\"](int(w * 0.115), condensed=True)\n    draw.text((int(w * 0.50 + drift), int(h * 0.32)), disp_text, fill=(160, 110, 80, 50), font=font_bg, anchor=\"mm\")\n    \n    # Floating fading memory specks (\"ujla sitaara\" dying embers)\n    for i in range(24):\n        ember_x = int((seed * 31 + i * 47 + t * 45) % w)\n        ember_y = int((h * 0.88 - (seed * 17 + i * 61 + t * 75) % (h * 0.65)))\n        ember_rad = 2 + (i % 3)\n        alpha = int(120 + 80 * math.sin(t * 2.5 + i))\n        draw.ellipse([ember_x - ember_rad, ember_y - ember_rad, ember_x + ember_rad, ember_y + ember_rad], \n                     fill=(240, 185, 120, alpha))\n\n    # Hero cutout placement (center-right, emerging from nostalgic haze)\n    if cut_rgba is not None:\n        hero_h = int(h * 0.74)\n        hero = _fit_hero(cut_rgba, hero_h, \"sandook_hero\")\n        hero_shadow = repo[\"create_shadow\"](hero, offset=(14, 18), blur=16, opacity=0.55)\n        hero_x = int(w * 0.46 + math.sin(t * 0.7) * 5)\n        hero_y = int(h * 0.22)\n        _paste_rgba(canvas, hero_shadow, hero_x, hero_y)\n        _paste_rgba(canvas, hero, hero_x, hero_y)\n\n    # Nostalgic lyric highlight headline\n    repo[\"draw_highlighter_headline\"](canvas, headline or \"DIL KE SANDOOKON MEIN\", \"MEMORIES LOCKED AWAY\", \"SANDOOKON\", accent, t, is_dark=False)\n    repo[\"draw_year_badge\"](canvas, year or \"REMEMBER\", accent, t)\n\n    # Curved melancholic arrow pointing to heart chest area\n    arrow_start = (int(w * 0.28), int(h * 0.42))\n    arrow_end = (int(w * 0.54), int(h * 0.38))\n    repo[\"draw_curved_callout_arrow\"](draw, arrow_start, arrow_end, (195, 115, 85, 200), width=3, curvature=-0.22, has_head=True, has_bead=True)\n\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:23:37.546883+00:00"
+      }
+    ]
+  }
 }
