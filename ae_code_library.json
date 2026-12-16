@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-16T13:05:04.494372+00:00",
+  "updated_at": "2026-12-16T15:06:16.931455+00:00",
   "stats": {
-    "total_full_scripts": 3,
-    "total_scene_sectors": 23,
-    "total_asset_blueprints": 29,
-    "total_fx_presets": 22,
-    "total_sentiment_fx": 31,
-    "total_keywords": 703
+    "total_full_scripts": 4,
+    "total_scene_sectors": 28,
+    "total_asset_blueprints": 34,
+    "total_fx_presets": 27,
+    "total_sentiment_fx": 48,
+    "total_keywords": 838
   },
   "keyword_index": {
     "india": [
@@ -21,7 +21,16 @@
       "sec_5da7dd49f0",
       "asset_baa60dc6b1",
       "asset_a76b6f66a7",
-      "script_4866c0ac86"
+      "script_4866c0ac86",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sec_38d59b26ce",
+      "asset_17959dd06a"
     ],
     "vs": [
       "sec_7f2c4ef328",
@@ -33,7 +42,18 @@
       "sec_5da7dd49f0",
       "asset_baa60dc6b1",
       "asset_a76b6f66a7",
-      "script_4866c0ac86"
+      "script_4866c0ac86",
+      "sec_38d59b26ce",
+      "asset_17959dd06a",
+      "sec_003aed3c76",
+      "asset_97ceebdc0e",
+      "sec_293c92d82d",
+      "asset_c0f653052c",
+      "sec_77b06080bf",
+      "asset_91a026949f",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f",
+      "script_b6faa24edf"
     ],
     "usa": [
       "sec_7f2c4ef328",
@@ -106,7 +126,14 @@
     "historical": [
       "sec_7f2c4ef328",
       "asset_58820b99f4",
-      "asset_99925bce3c"
+      "asset_99925bce3c",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "fx_498b737a1a"
     ],
     "turning": [
       "sec_7f2c4ef328"
@@ -123,7 +150,8 @@
       "sec_5a12feccea",
       "fx_e44a965c15",
       "sfx_fx_faded_letters_sandook_46f5d91f",
-      "sfx_fx_golden_scrapbook_5415f661"
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_bl_archival_dossier_dof_b6f4b871"
     ],
     "paper": [
       "sec_7f2c4ef328",
@@ -131,7 +159,10 @@
       "sec_5a12feccea",
       "fx_e44a965c15",
       "sfx_fx_moose_newspaper_41c562f5",
-      "sfx_fx_golden_scrapbook_5415f661"
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef",
+      "asset_c0f653052c"
     ],
     "vintage": [
       "sec_7f2c4ef328",
@@ -163,7 +194,13 @@
       "sec_b76a8bc5d5",
       "fx_f1d8ebd675",
       "sec_52188669f2",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "sec_38d59b26ce",
+      "fx_2e998059e1",
+      "sec_003aed3c76",
+      "fx_cdf1d1d002",
+      "sec_293c92d82d",
+      "fx_498b737a1a"
     ],
     "push": [
       "sec_7f2c4ef328",
@@ -179,7 +216,15 @@
       "sec_b76a8bc5d5",
       "fx_f1d8ebd675",
       "sec_52188669f2",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "sec_38d59b26ce",
+      "fx_2e998059e1",
+      "sec_003aed3c76",
+      "fx_cdf1d1d002",
+      "sec_293c92d82d",
+      "fx_498b737a1a",
+      "sec_77b06080bf",
+      "fx_e885c66f84"
     ],
     "in": [
       "sec_7f2c4ef328",
@@ -219,7 +264,8 @@
     ],
     "independence": [
       "sec_7f2c4ef328",
-      "asset_58820b99f4"
+      "asset_58820b99f4",
+      "asset_c0f653052c"
     ],
     "oil": [
       "sec_7f2c4ef328",
@@ -250,7 +296,9 @@
       "fx_4d3004dd3d",
       "fx_79c7110fc2",
       "fx_3927d87c3e",
-      "fx_aca2f53f13"
+      "fx_aca2f53f13",
+      "fx_2e998059e1",
+      "asset_91a026949f"
     ],
     "figure": [
       "sec_7f2c4ef328",
@@ -266,7 +314,8 @@
       "asset_e411763610",
       "asset_02f9c2001d",
       "asset_d60890d35e",
-      "asset_24c855d04d"
+      "asset_24c855d04d",
+      "asset_c0f653052c"
     ],
     "media": [
       "asset_58820b99f4",
@@ -278,7 +327,8 @@
       "asset_e411763610",
       "asset_02f9c2001d",
       "asset_d60890d35e",
-      "asset_24c855d04d"
+      "asset_24c855d04d",
+      "asset_c0f653052c"
     ],
     "hero": [
       "asset_99925bce3c",
@@ -295,15 +345,24 @@
       "asset_42f6ba6922",
       "asset_0efb1da7f4",
       "asset_f5bc9ddf1a",
-      "asset_9a597b35a5"
+      "asset_9a597b35a5",
+      "asset_17959dd06a",
+      "asset_91a026949f",
+      "asset_88ead4261f"
     ],
     "geopolitics": [
       "fx_b9e7a87816",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "sfx_bl_tactical_map_stage_00c7da37"
     ],
     "comparison": [
       "fx_b9e7a87816",
-      "fx_4b859527c7"
+      "fx_4b859527c7",
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
     ],
     "slide": [
       "fx_b9e7a87816",
@@ -311,7 +370,9 @@
       "fx_aadedcce6f",
       "fx_2a5b16e45a",
       "fx_e44a965c15",
-      "fx_27c010d417"
+      "fx_27c010d417",
+      "fx_2e998059e1",
+      "fx_e885c66f84"
     ],
     "left": [
       "fx_b9e7a87816",
@@ -322,7 +383,8 @@
       "fx_e44a965c15",
       "sec_d237c910be",
       "fx_3927d87c3e",
-      "fx_f1d8ebd675"
+      "fx_f1d8ebd675",
+      "fx_2e998059e1"
     ],
     "rustle": [
       "fx_b9e7a87816",
@@ -334,11 +396,17 @@
     ],
     "1947": [
       "sec_b4d2efa363",
-      "script_4866c0ac86"
+      "script_4866c0ac86",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sec_293c92d82d",
+      "asset_c0f653052c"
     ],
     "भारत": [
       "sec_b4d2efa363",
-      "script_4866c0ac86"
+      "script_4866c0ac86",
+      "sec_38d59b26ce",
+      "sec_6ee8d5b532",
+      "script_b6faa24edf"
     ],
     "अंतरिक्ष": [
       "sec_b4d2efa363",
@@ -375,10 +443,15 @@
       "fx_80a171ae21",
       "sfx_fx_tactical_blueprint_9e7077fe",
       "sfx_fx_tactical_precision_99284eed",
-      "sfx_fx_global_strike_halo_2504bd8c"
+      "sfx_fx_global_strike_halo_2504bd8c",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "fx_e885c66f84",
+      "sec_6ee8d5b532",
+      "fx_5f6723f1b9"
     ],
     "revolution": [
-      "sec_b4d2efa363"
+      "sec_b4d2efa363",
+      "sec_6ee8d5b532"
     ],
     "modern": [
       "sec_b4d2efa363"
@@ -418,7 +491,8 @@
       "fx_aca2f53f13",
       "sec_52188669f2",
       "fx_80a171ae21",
-      "sfx_fx_neon_crt_aura_031093d9"
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_bl_3d_parallax_stage_01021506"
     ],
     "cosmic": [
       "sec_b4d2efa363",
@@ -456,7 +530,8 @@
       "sec_b76a8bc5d5",
       "fx_f1d8ebd675",
       "sec_52188669f2",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "sfx_bl_tactical_map_stage_00c7da37"
     ],
     "orange": [
       "sec_b4d2efa363",
@@ -489,7 +564,9 @@
       "sec_dc9dfc29e7",
       "fx_28db6f133c",
       "sec_12265f4234",
-      "fx_313e62cb46"
+      "fx_313e62cb46",
+      "sec_77b06080bf",
+      "fx_e885c66f84"
     ],
     "zoom": [
       "sec_b4d2efa363",
@@ -549,15 +626,21 @@
     ],
     "motion": [
       "sec_b4d2efa363",
-      "asset_e9efdea251"
+      "asset_e9efdea251",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
     ],
     "artificial": [
       "sec_b4d2efa363",
-      "asset_bc4a2d772a"
+      "asset_bc4a2d772a",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f"
     ],
     "intelligence": [
       "sec_b4d2efa363",
-      "asset_bc4a2d772a"
+      "asset_bc4a2d772a",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f"
     ],
     "digital": [
       "asset_bc4a2d772a",
@@ -570,12 +653,16 @@
       "asset_02f9c2001d",
       "sec_b76a8bc5d5",
       "asset_d60890d35e",
-      "sfx_fx_cyber_focus_5331bbce"
+      "sfx_fx_cyber_focus_5331bbce",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f"
     ],
     "brain": [
       "asset_bc4a2d772a",
       "sec_52188669f2",
-      "asset_9a597b35a5"
+      "asset_9a597b35a5",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f"
     ],
     "glowing": [
       "asset_bc4a2d772a",
@@ -585,7 +672,9 @@
       "asset_b8380ac86f",
       "sec_426af47153",
       "asset_42f6ba6922",
-      "sfx_fx_ethereal_halo_7c615bef"
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f"
     ],
     "blue": [
       "asset_bc4a2d772a",
@@ -607,7 +696,21 @@
       "fx_f1d8ebd675",
       "sec_52188669f2",
       "asset_9a597b35a5",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sec_38d59b26ce",
+      "asset_17959dd06a",
+      "sec_003aed3c76",
+      "asset_97ceebdc0e",
+      "sec_293c92d82d",
+      "asset_c0f653052c",
+      "sec_77b06080bf",
+      "asset_91a026949f",
+      "fx_e885c66f84",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f",
+      "fx_5f6723f1b9",
+      "script_b6faa24edf"
     ],
     "space": [
       "fx_9c668000b2",
@@ -620,7 +723,9 @@
       "sec_b76a8bc5d5",
       "asset_d60890d35e",
       "fx_f1d8ebd675",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "fx_e885c66f84",
+      "fx_5f6723f1b9"
     ],
     "pop": [
       "fx_9c668000b2",
@@ -632,14 +737,17 @@
       "fx_4d3004dd3d",
       "fx_3927d87c3e",
       "fx_aca2f53f13",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "fx_cdf1d1d002",
+      "fx_498b737a1a"
     ],
     "bottom": [
       "fx_9c668000b2",
       "fx_69e371370c",
       "fx_5d6784648a",
       "fx_3927d87c3e",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "fx_cdf1d1d002"
     ],
     "whoosh": [
       "fx_9c668000b2",
@@ -650,7 +758,8 @@
       "fx_4c498fc44e",
       "fx_79c7110fc2",
       "fx_3927d87c3e",
-      "fx_f1d8ebd675"
+      "fx_f1d8ebd675",
+      "fx_e885c66f84"
     ],
     "सवाल": [
       "sec_5da7dd49f0",
@@ -665,7 +774,8 @@
       "script_4866c0ac86",
       "sec_5dfcd46a68",
       "sec_52188669f2",
-      "script_910ea0531b"
+      "script_910ea0531b",
+      "sec_6ee8d5b532"
     ],
     "कौन": [
       "sec_5da7dd49f0",
@@ -674,7 +784,8 @@
     "असली": [
       "sec_5da7dd49f0",
       "script_4866c0ac86",
-      "sec_3feb8f39e9"
+      "sec_3feb8f39e9",
+      "sec_293c92d82d"
     ],
     "सुपरपावर": [
       "sec_5da7dd49f0",
@@ -700,7 +811,19 @@
       "asset_9a597b35a5",
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_cyber_rebel_2c1784b2",
-      "sfx_fx_global_strike_halo_2504bd8c"
+      "sfx_fx_global_strike_halo_2504bd8c",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sec_38d59b26ce",
+      "asset_17959dd06a",
+      "sec_003aed3c76",
+      "asset_97ceebdc0e",
+      "sec_293c92d82d",
+      "asset_c0f653052c",
+      "sec_77b06080bf",
+      "asset_91a026949f",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f",
+      "script_b6faa24edf"
     ],
     "2026": [
       "sec_5da7dd49f0"
@@ -719,7 +842,8 @@
       "sec_d237c910be",
       "fx_3927d87c3e",
       "sec_2e30138f38",
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_edu_editorial_photo_742665d9"
     ],
     "red": [
       "sec_5da7dd49f0",
@@ -727,7 +851,8 @@
       "sec_dc9dfc29e7",
       "fx_28db6f133c",
       "sfx_fx_grit_rebel_0406c4df",
-      "sfx_fx_street_manifesto_848ea105"
+      "sfx_fx_street_manifesto_848ea105",
+      "asset_97ceebdc0e"
     ],
     "noir": [
       "sec_5da7dd49f0",
@@ -738,7 +863,13 @@
       "fx_28db6f133c",
       "sec_12265f4234",
       "fx_313e62cb46",
-      "sfx_fx_crimson_noir_fe21919e"
+      "sfx_fx_crimson_noir_fe21919e",
+      "sec_38d59b26ce",
+      "fx_2e998059e1",
+      "sec_003aed3c76",
+      "fx_cdf1d1d002",
+      "sec_293c92d82d",
+      "fx_498b737a1a"
     ],
     "punch": [
       "sec_5da7dd49f0",
@@ -795,12 +926,14 @@
       "fx_aa308fb9c5",
       "fx_816682145d",
       "fx_4d3004dd3d",
-      "fx_aca2f53f13"
+      "fx_aca2f53f13",
+      "fx_498b737a1a"
     ],
     "riser": [
       "fx_ac2ba745b1",
       "fx_ed5340edf0",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "fx_5f6723f1b9"
     ],
     "nuclear": [
       "sec_ff44f7da1f",
@@ -888,7 +1021,8 @@
       "sfx_fx_brutalist_hustle_52ef75b3",
       "sfx_fx_industrial_grit_0add582d",
       "sfx_fx_sonic_afterburner_8e489e40",
-      "sfx_fx_kinetic_overdrive_1c7a2401"
+      "sfx_fx_kinetic_overdrive_1c7a2401",
+      "sec_6ee8d5b532"
     ],
     "stars": [
       "sec_ff44f7da1f",
@@ -900,7 +1034,9 @@
     ],
     "2024": [
       "sec_ff44f7da1f",
-      "sec_3ecd69a047"
+      "sec_3ecd69a047",
+      "sec_38d59b26ce",
+      "sec_293c92d82d"
     ],
     "core": [
       "sec_ff44f7da1f",
@@ -915,7 +1051,8 @@
       "asset_f5bc9ddf1a",
       "sec_52188669f2",
       "asset_9a597b35a5",
-      "sfx_fx_global_strike_halo_2504bd8c"
+      "sfx_fx_global_strike_halo_2504bd8c",
+      "sfx_bl_volumetric_cyber_stage_1a664a06"
     ],
     "reactor": [
       "sec_ff44f7da1f",
@@ -952,7 +1089,8 @@
       "fx_79c7110fc2",
       "fx_3927d87c3e",
       "fx_aca2f53f13",
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "fx_2e998059e1"
     ],
     "glitch": [
       "fx_aa308fb9c5",
@@ -1057,7 +1195,11 @@
       "sec_3feb8f39e9",
       "fx_aca2f53f13",
       "sfx_fx_polaroid_trio_4d12b685",
-      "sfx_fx_golden_scrapbook_5415f661"
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sec_77b06080bf",
+      "fx_e885c66f84"
     ],
     "epic": [
       "sec_94a1cfb710",
@@ -1077,7 +1219,10 @@
       "sfx_fx_tactical_precision_99284eed",
       "sfx_fx_kinetic_overdrive_1c7a2401",
       "sfx_fx_titanium_dominance_cfe8881e",
-      "sfx_fx_global_strike_halo_2504bd8c"
+      "sfx_fx_global_strike_halo_2504bd8c",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sec_77b06080bf",
+      "fx_e885c66f84"
     ],
     "parallax": [
       "sec_94a1cfb710",
@@ -1090,7 +1235,8 @@
       "fx_e44a965c15",
       "sec_d237c910be",
       "fx_3927d87c3e",
-      "sec_2e30138f38"
+      "sec_2e30138f38",
+      "sfx_bl_3d_parallax_stage_01021506"
     ],
     "pan": [
       "sec_94a1cfb710",
@@ -1115,7 +1261,8 @@
       "fx_e44a965c15",
       "fx_79c7110fc2",
       "fx_27c010d417",
-      "sec_2e30138f38"
+      "sec_2e30138f38",
+      "fx_e885c66f84"
     ],
     "deep": [
       "sec_94a1cfb710",
@@ -1156,7 +1303,8 @@
       "sec_94a1cfb710",
       "asset_0888b99ad6",
       "sec_7baa9a9c47",
-      "asset_e4faced393"
+      "asset_e4faced393",
+      "asset_17959dd06a"
     ],
     "galaxy": [
       "asset_a89a58622c"
@@ -1165,7 +1313,8 @@
       "asset_6646ad265f"
     ],
     "concept": [
-      "asset_6646ad265f"
+      "asset_6646ad265f",
+      "sfx_edu_concept_diagram_83501e8a"
     ],
     "art": [
       "asset_6646ad265f",
@@ -1394,7 +1543,8 @@
       "sec_e4e3b432c5",
       "asset_4514863aa2",
       "sec_b76a8bc5d5",
-      "sfx_fx_global_strike_halo_2504bd8c"
+      "sfx_fx_global_strike_halo_2504bd8c",
+      "sec_38d59b26ce"
     ],
     "network": [
       "sec_3ecd69a047",
@@ -1411,7 +1561,12 @@
       "asset_e411763610",
       "sec_12265f4234",
       "sec_2e30138f38",
-      "asset_24c855d04d"
+      "asset_24c855d04d",
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
     ],
     "software": [
       "sec_3ecd69a047",
@@ -1419,7 +1574,12 @@
     ],
     "coding": [
       "sec_3ecd69a047",
-      "asset_ad722829f7"
+      "asset_ad722829f7",
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
     ],
     "multiple": [
       "sec_3ecd69a047",
@@ -1436,12 +1596,31 @@
     "general": [
       "fx_69e371370c",
       "fx_28db6f133c",
-      "fx_27c010d417"
+      "fx_27c010d417",
+      "fx_cdf1d1d002"
     ],
     "documentary": [
       "fx_69e371370c",
       "fx_28db6f133c",
-      "fx_27c010d417"
+      "fx_27c010d417",
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef",
+      "fx_cdf1d1d002"
     ],
     "अपने": [
       "sec_5dfcd46a68",
@@ -1459,7 +1638,8 @@
     ],
     "करते": [
       "sec_5dfcd46a68",
-      "script_910ea0531b"
+      "script_910ea0531b",
+      "sec_77b06080bf"
     ],
     "मिलकर": [
       "sec_5dfcd46a68",
@@ -1554,13 +1734,23 @@
       "sec_608aaf4f28",
       "asset_b8380ac86f",
       "sec_93f56bfa54",
-      "asset_3c68363609"
+      "asset_3c68363609",
+      "sfx_bl_3d_parallax_stage_01021506",
+      "asset_17959dd06a",
+      "sec_6ee8d5b532",
+      "fx_5f6723f1b9"
     ],
     "render": [
       "sec_7baa9a9c47",
       "asset_e4faced393",
       "sec_93f56bfa54",
-      "asset_3c68363609"
+      "asset_3c68363609",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda"
     ],
     "quality": [
       "sec_7baa9a9c47",
@@ -1568,11 +1758,15 @@
     ],
     "thud": [
       "fx_816682145d",
-      "fx_aca2f53f13"
+      "fx_aca2f53f13",
+      "fx_2e998059e1",
+      "fx_cdf1d1d002",
+      "fx_498b737a1a"
     ],
     "लेकिन": [
       "sec_608aaf4f28",
-      "script_910ea0531b"
+      "script_910ea0531b",
+      "sec_6ee8d5b532"
     ],
     "आखिर": [
       "sec_608aaf4f28",
@@ -1612,12 +1806,14 @@
     "drop": [
       "fx_ed5340edf0",
       "fx_28db6f133c",
-      "fx_313e62cb46"
+      "fx_313e62cb46",
+      "fx_5f6723f1b9"
     ],
     "top": [
       "fx_ed5340edf0",
       "fx_28db6f133c",
-      "fx_313e62cb46"
+      "fx_313e62cb46",
+      "fx_5f6723f1b9"
     ],
     "ऐसा": [
       "sec_0fb7ec9633",
@@ -1676,7 +1872,8 @@
     ],
     "card": [
       "asset_a28969f5b1",
-      "asset_ac54fb16fc"
+      "asset_ac54fb16fc",
+      "asset_97ceebdc0e"
     ],
     "camera": [
       "fx_2a5b16e45a",
@@ -1725,7 +1922,9 @@
     "data": [
       "sec_77988a0e74",
       "sec_b76a8bc5d5",
-      "asset_d60890d35e"
+      "asset_d60890d35e",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sec_003aed3c76"
     ],
     "computing": [
       "sec_77988a0e74",
@@ -1758,7 +1957,8 @@
       "script_910ea0531b"
     ],
     "काम": [
-      "sec_e4e3b432c5"
+      "sec_e4e3b432c5",
+      "sec_77b06080bf"
     ],
     "sync": [
       "sec_e4e3b432c5"
@@ -1778,13 +1978,17 @@
       "fx_4c498fc44e",
       "sec_acd85c3731",
       "fx_27c010d417",
-      "sfx_fx_global_strike_halo_2504bd8c"
+      "sfx_fx_global_strike_halo_2504bd8c",
+      "sec_6ee8d5b532",
+      "fx_5f6723f1b9"
     ],
     "drift": [
       "sec_e4e3b432c5",
       "fx_4c498fc44e",
       "sec_acd85c3731",
-      "fx_27c010d417"
+      "fx_27c010d417",
+      "sec_6ee8d5b532",
+      "fx_5f6723f1b9"
     ],
     "connection": [
       "sec_e4e3b432c5",
@@ -1805,7 +2009,16 @@
     ],
     "map": [
       "sec_e4e3b432c5",
-      "asset_4514863aa2"
+      "asset_4514863aa2",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "asset_17959dd06a",
+      "asset_97ceebdc0e"
     ],
     "diagonal": [
       "fx_4c498fc44e",
@@ -1829,7 +2042,9 @@
       "sec_93f56bfa54"
     ],
     "जो": [
-      "sec_5a12feccea"
+      "sec_5a12feccea",
+      "sec_38d59b26ce",
+      "script_b6faa24edf"
     ],
     "आपके": [
       "sec_5a12feccea"
@@ -1850,7 +2065,13 @@
       "sec_5a12feccea"
     ],
     "है।": [
-      "sec_5a12feccea"
+      "sec_5a12feccea",
+      "sec_38d59b26ce",
+      "sec_003aed3c76",
+      "sec_293c92d82d",
+      "sec_77b06080bf",
+      "sec_6ee8d5b532",
+      "script_b6faa24edf"
     ],
     "ledger": [
       "sec_5a12feccea"
@@ -1864,7 +2085,15 @@
     "history": [
       "sec_5a12feccea",
       "asset_969cd1e68b",
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sec_293c92d82d"
     ],
     "log": [
       "sec_5a12feccea"
@@ -1921,7 +2150,8 @@
       "sec_dc9dfc29e7"
     ],
     "critical": [
-      "sec_dc9dfc29e7"
+      "sec_dc9dfc29e7",
+      "sec_38d59b26ce"
     ],
     "mistake": [
       "sec_dc9dfc29e7"
@@ -2065,7 +2295,12 @@
     ],
     "python": [
       "sec_d237c910be",
-      "asset_0efb1da7f4"
+      "asset_0efb1da7f4",
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
     ],
     "android": [
       "sec_d237c910be",
@@ -2081,7 +2316,9 @@
       "sec_acd85c3731"
     ],
     "भी": [
-      "sec_acd85c3731"
+      "sec_acd85c3731",
+      "sec_003aed3c76",
+      "script_b6faa24edf"
     ],
     "दे": [
       "sec_acd85c3731"
@@ -2093,7 +2330,12 @@
       "sec_acd85c3731"
     ],
     "education": [
-      "sec_acd85c3731"
+      "sec_acd85c3731",
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
     ],
     "learn": [
       "sec_acd85c3731"
@@ -2104,7 +2346,9 @@
     ],
     "up": [
       "sec_acd85c3731",
-      "asset_e411763610"
+      "asset_e411763610",
+      "sec_003aed3c76",
+      "asset_97ceebdc0e"
     ],
     "hands": [
       "sec_acd85c3731",
@@ -2133,7 +2377,10 @@
       "fx_27c010d417"
     ],
     "आज": [
-      "sec_12265f4234"
+      "sec_12265f4234",
+      "sec_38d59b26ce",
+      "sec_77b06080bf",
+      "script_b6faa24edf"
     ],
     "रखने": [
       "sec_12265f4234"
@@ -2171,16 +2418,28 @@
       "sec_b76a8bc5d5"
     ],
     "बन": [
-      "sec_b76a8bc5d5"
+      "sec_b76a8bc5d5",
+      "sec_38d59b26ce",
+      "sec_77b06080bf",
+      "sec_6ee8d5b532",
+      "script_b6faa24edf"
     ],
     "चुका": [
-      "sec_b76a8bc5d5"
+      "sec_b76a8bc5d5",
+      "sec_38d59b26ce",
+      "sec_77b06080bf",
+      "script_b6faa24edf"
     ],
     "worldwide": [
       "sec_b76a8bc5d5"
     ],
     "stage": [
-      "sec_b76a8bc5d5"
+      "sec_b76a8bc5d5",
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sec_6ee8d5b532",
+      "fx_5f6723f1b9"
     ],
     "connecting": [
       "sec_b76a8bc5d5"
@@ -2234,7 +2493,8 @@
     ],
     "board": [
       "sec_3feb8f39e9",
-      "asset_f5bc9ddf1a"
+      "asset_f5bc9ddf1a",
+      "sfx_render_tactical_war_board_dc56e424"
     ],
     "patterns": [
       "sec_3feb8f39e9",
@@ -2257,7 +2517,12 @@
       "sec_52188669f2"
     ],
     "syntax": [
-      "sec_2e30138f38"
+      "sec_2e30138f38",
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
     ],
     "craft": [
       "sec_2e30138f38"
@@ -2299,7 +2564,8 @@
       "sec_52188669f2"
     ],
     "2030": [
-      "sec_52188669f2"
+      "sec_52188669f2",
+      "sec_6ee8d5b532"
     ],
     "next": [
       "sec_52188669f2",
@@ -2311,11 +2577,19 @@
     ],
     "city": [
       "sec_52188669f2",
-      "asset_9a597b35a5"
+      "asset_9a597b35a5",
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sec_38d59b26ce",
+      "fx_2e998059e1",
+      "sec_003aed3c76",
+      "fx_cdf1d1d002",
+      "sec_293c92d82d",
+      "fx_498b737a1a"
     ],
     "silhouette": [
       "sec_52188669f2",
-      "asset_9a597b35a5"
+      "asset_9a597b35a5",
+      "sfx_bl_3d_parallax_stage_01021506"
     ],
     "neural": [
       "sec_52188669f2",
@@ -2436,13 +2710,30 @@
       "sfx_fx_global_strike_halo_2504bd8c"
     ],
     "newspaper": [
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "asset_c0f653052c"
     ],
     "chronicle": [
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_render_war_chronicle_news_9df48065"
     ],
     "archive": [
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sec_293c92d82d",
+      "fx_498b737a1a"
     ],
     "torn": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -2451,7 +2742,8 @@
     "callout": [
       "sfx_fx_moose_newspaper_41c562f5",
       "sfx_fx_ethereal_halo_7c615bef",
-      "sfx_fx_tactical_blueprint_9e7077fe"
+      "sfx_fx_tactical_blueprint_9e7077fe",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
     ],
     "pointer": [
       "sfx_fx_moose_newspaper_41c562f5"
@@ -2528,7 +2820,9 @@
       "sfx_fx_grit_rebel_0406c4df"
     ],
     "split": [
-      "sfx_fx_comic_halftone_4bc48b8c"
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_render_prism_split_compare_6bb63fda"
     ],
     "panel": [
       "sfx_fx_comic_halftone_4bc48b8c"
@@ -2581,7 +2875,8 @@
       "sfx_fx_street_manifesto_848ea105"
     ],
     "prism": [
-      "sfx_fx_prism_rgb_clone_cee753a2"
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_render_prism_split_compare_6bb63fda"
     ],
     "rgb": [
       "sfx_fx_prism_rgb_clone_cee753a2"
@@ -2597,11 +2892,14 @@
       "sfx_fx_supercar_hud_0731ce60",
       "sfx_fx_tactical_blueprint_9e7077fe",
       "sfx_fx_cyber_rebel_2c1784b2",
-      "sfx_fx_blueprint_dominance_725b1b2d"
+      "sfx_fx_blueprint_dominance_725b1b2d",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "asset_88ead4261f"
     ],
     "amber": [
       "sfx_fx_prism_rgb_clone_cee753a2",
-      "sfx_fx_ethereal_halo_7c615bef"
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_bl_tactical_map_stage_00c7da37"
     ],
     "clones": [
       "sfx_fx_prism_rgb_clone_cee753a2"
@@ -2635,7 +2933,8 @@
       "sfx_fx_crimson_noir_fe21919e"
     ],
     "polaroid": [
-      "sfx_fx_polaroid_trio_4d12b685"
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_render_polaroid_evidence_71ea242e"
     ],
     "trio": [
       "sfx_fx_polaroid_trio_4d12b685"
@@ -2733,7 +3032,13 @@
       "sfx_fx_supercar_hud_0731ce60",
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_tactical_intercept_03075897",
-      "sfx_fx_tactical_precision_99284eed"
+      "sfx_fx_tactical_precision_99284eed",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda"
     ],
     "car": [
       "sfx_fx_supercar_hud_0731ce60"
@@ -2751,7 +3056,8 @@
       "sfx_fx_supercar_hud_0731ce60"
     ],
     "rim": [
-      "sfx_fx_supercar_hud_0731ce60"
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1"
     ],
     "glow": [
       "sfx_fx_supercar_hud_0731ce60",
@@ -2797,13 +3103,26 @@
     "royal": [
       "sfx_fx_crown_gallery_7f496b7d",
       "sfx_fx_champion_pedestal_cb9358f0",
-      "sfx_fx_executive_gold_3910ee3c"
+      "sfx_fx_executive_gold_3910ee3c",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda"
     ],
     "warrior": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda"
     ],
     "crown": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_render_crown_heritage_archive_5bfd19fb"
     ],
     "king": [
       "sfx_fx_crown_gallery_7f496b7d"
@@ -2812,7 +3131,8 @@
       "sfx_fx_crown_gallery_7f496b7d"
     ],
     "volumetric": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_bl_volumetric_cyber_stage_1a664a06"
     ],
     "rays": [
       "sfx_fx_crown_gallery_7f496b7d"
@@ -2837,7 +3157,8 @@
       "sfx_fx_crimson_noir_fe21919e",
       "sfx_fx_champion_pedestal_cb9358f0",
       "sfx_fx_executive_gold_3910ee3c",
-      "sfx_fx_stratosphere_hustle_3c0971b7"
+      "sfx_fx_stratosphere_hustle_3c0971b7",
+      "asset_17959dd06a"
     ],
     "frame": [
       "sfx_fx_crown_gallery_7f496b7d",
@@ -2950,7 +3271,8 @@
       "sfx_fx_midnight_bloom_9b1f3681"
     ],
     "bloom": [
-      "sfx_fx_midnight_bloom_9b1f3681"
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1"
     ],
     "nocturnal": [
       "sfx_fx_midnight_bloom_9b1f3681"
@@ -2963,7 +3285,8 @@
     ],
     "horizon": [
       "sfx_fx_midnight_bloom_9b1f3681",
-      "sfx_fx_stratosphere_hustle_3c0971b7"
+      "sfx_fx_stratosphere_hustle_3c0971b7",
+      "asset_91a026949f"
     ],
     "concentric": [
       "sfx_fx_midnight_bloom_9b1f3681"
@@ -2988,7 +3311,8 @@
       "sfx_fx_golden_scrapbook_5415f661"
     ],
     "texture": [
-      "sfx_fx_golden_scrapbook_5415f661"
+      "sfx_fx_golden_scrapbook_5415f661",
+      "asset_17959dd06a"
     ],
     "frames": [
       "sfx_fx_golden_scrapbook_5415f661"
@@ -2999,7 +3323,13 @@
     "heritage": [
       "sfx_fx_golden_scrapbook_5415f661",
       "sfx_fx_champion_pedestal_cb9358f0",
-      "sfx_fx_stratosphere_hustle_3c0971b7"
+      "sfx_fx_stratosphere_hustle_3c0971b7",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda"
     ],
     "warmth": [
       "sfx_fx_golden_scrapbook_5415f661"
@@ -3018,7 +3348,11 @@
     ],
     "spotlight": [
       "sfx_fx_ethereal_halo_7c615bef",
-      "sfx_fx_neon_underground_457f920f"
+      "sfx_fx_neon_underground_457f920f",
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sec_77b06080bf",
+      "fx_e885c66f84"
     ],
     "pointers": [
       "sfx_fx_ethereal_halo_7c615bef"
@@ -3027,16 +3361,29 @@
       "sfx_fx_ethereal_halo_7c615bef"
     ],
     "light": [
-      "sfx_fx_ethereal_halo_7c615bef"
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
     ],
     "crimson": [
-      "sfx_fx_crimson_noir_fe21919e"
+      "sfx_fx_crimson_noir_fe21919e",
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sec_38d59b26ce",
+      "fx_2e998059e1",
+      "sec_003aed3c76",
+      "fx_cdf1d1d002",
+      "sec_293c92d82d",
+      "fx_498b737a1a"
     ],
     "passionate": [
       "sfx_fx_crimson_noir_fe21919e"
     ],
     "blur": [
-      "sfx_fx_crimson_noir_fe21919e"
+      "sfx_fx_crimson_noir_fe21919e",
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
     ],
     "passion": [
       "sfx_fx_crimson_noir_fe21919e"
@@ -3105,15 +3452,22 @@
       "sfx_fx_industrial_grit_0add582d"
     ],
     "danger": [
-      "sfx_fx_brutalist_hustle_52ef75b3"
+      "sfx_fx_brutalist_hustle_52ef75b3",
+      "sfx_bl_3d_parallax_stage_01021506"
     ],
     "cyber": [
       "sfx_fx_cyber_focus_5331bbce",
-      "sfx_fx_cyber_rebel_2c1784b2"
+      "sfx_fx_cyber_rebel_2c1784b2",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sec_6ee8d5b532",
+      "fx_5f6723f1b9"
     ],
     "focus": [
       "sfx_fx_cyber_focus_5331bbce",
-      "sfx_fx_cyber_rebel_2c1784b2"
+      "sfx_fx_cyber_rebel_2c1784b2",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sec_77b06080bf",
+      "fx_e885c66f84"
     ],
     "focused": [
       "sfx_fx_cyber_focus_5331bbce"
@@ -3219,7 +3573,14 @@
     "tactical": [
       "sfx_fx_tactical_blueprint_9e7077fe",
       "sfx_fx_tactical_intercept_03075897",
-      "sfx_fx_tactical_precision_99284eed"
+      "sfx_fx_tactical_precision_99284eed",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_tactical_map_stage_00c7da37"
     ],
     "phase": [
       "sfx_fx_tactical_blueprint_9e7077fe"
@@ -3231,7 +3592,14 @@
       "sfx_fx_tactical_blueprint_9e7077fe",
       "sfx_fx_cyber_rebel_2c1784b2",
       "sfx_fx_tactical_intercept_03075897",
-      "sfx_fx_tactical_precision_99284eed"
+      "sfx_fx_tactical_precision_99284eed",
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_tactical_map_stage_00c7da37"
     ],
     "champion": [
       "sfx_fx_champion_pedestal_cb9358f0"
@@ -3256,7 +3624,11 @@
       "sfx_fx_neon_underground_457f920f"
     ],
     "magenta": [
-      "sfx_fx_neon_underground_457f920f"
+      "sfx_fx_neon_underground_457f920f",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f",
+      "fx_5f6723f1b9"
     ],
     "monochrome": [
       "sfx_fx_industrial_grit_0add582d"
@@ -3463,7 +3835,8 @@
       "sfx_fx_stratosphere_hustle_3c0971b7"
     ],
     "sunset": [
-      "sfx_fx_stratosphere_hustle_3c0971b7"
+      "sfx_fx_stratosphere_hustle_3c0971b7",
+      "asset_91a026949f"
     ],
     "flight": [
       "sfx_fx_stratosphere_hustle_3c0971b7"
@@ -3499,11 +3872,697 @@
       "sfx_fx_titanium_dominance_cfe8881e"
     ],
     "strike": [
-      "sfx_fx_global_strike_halo_2504bd8c"
+      "sfx_fx_global_strike_halo_2504bd8c",
+      "sfx_render_radar_hud_strike_8f3ce951"
+    ],
+    "chapter": [
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
+    ],
+    "educational": [
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
+    ],
+    "course": [
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
+    ],
+    "edu": [
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
+    ],
+    "terminal": [
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
+    ],
+    "highlight": [
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed",
+      "sfx_bl_archival_dossier_dof_b6f4b871"
+    ],
+    "flowchart": [
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
+    ],
+    "tutorial": [
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
+    ],
+    "diagram": [
+      "sfx_edu_code_terminal_cd39f171",
+      "sfx_edu_concept_diagram_83501e8a",
+      "sfx_edu_comparison_split_29d57c33",
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_edu_archival_cutout_6e9301ed"
+    ],
+    "archival": [
+      "sfx_edu_archival_cutout_6e9301ed",
+      "sfx_bl_archival_dossier_dof_b6f4b871"
+    ],
+    "1971": [
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_archival_dossier_dof_b6f4b871"
+    ],
+    "pakistan": [
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_tactical_map_stage_00c7da37"
+    ],
+    "war": [
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_bl_tactical_map_stage_00c7da37"
+    ],
+    "news": [
+      "sfx_render_war_chronicle_news_9df48065"
+    ],
+    "army": [
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda"
+    ],
+    "surrender": [
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda"
+    ],
+    "manekshaw": [
+      "sfx_render_war_chronicle_news_9df48065",
+      "sfx_render_tactical_war_board_dc56e424",
+      "sfx_render_crown_heritage_archive_5bfd19fb",
+      "sfx_render_radar_hud_strike_8f3ce951",
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sfx_render_prism_split_compare_6bb63fda"
+    ],
+    "evidence": [
+      "sfx_render_polaroid_evidence_71ea242e"
+    ],
+    "compare": [
+      "sfx_render_prism_split_compare_6bb63fda"
+    ],
+    "blender": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef",
+      "sec_38d59b26ce",
+      "fx_2e998059e1",
+      "sec_003aed3c76",
+      "fx_cdf1d1d002",
+      "sec_293c92d82d",
+      "fx_498b737a1a",
+      "sec_77b06080bf",
+      "fx_e885c66f84",
+      "sec_6ee8d5b532",
+      "fx_5f6723f1b9"
+    ],
+    "playbook": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "dhruvrathee": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "profofhow": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "crisis": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sec_38d59b26ce",
+      "asset_17959dd06a",
+      "sec_003aed3c76",
+      "asset_97ceebdc0e",
+      "sec_293c92d82d",
+      "asset_c0f653052c",
+      "sec_77b06080bf",
+      "asset_91a026949f",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f",
+      "script_b6faa24edf"
+    ],
+    "alarm": [
+      "sfx_bl_3d_parallax_stage_01021506"
+    ],
+    "bl": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "overpopulation": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sec_38d59b26ce",
+      "asset_17959dd06a",
+      "sec_003aed3c76",
+      "asset_97ceebdc0e",
+      "sec_293c92d82d",
+      "asset_c0f653052c",
+      "sec_77b06080bf",
+      "asset_91a026949f",
+      "sec_6ee8d5b532",
+      "asset_88ead4261f",
+      "script_b6faa24edf"
+    ],
+    "dhruv": [
+      "sfx_bl_3d_parallax_stage_01021506"
+    ],
+    "rathee": [
+      "sfx_bl_3d_parallax_stage_01021506"
+    ],
+    "dof": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_archival_dossier_dof_b6f4b871"
+    ],
+    "anamorphic": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "leak": [
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "dossier": [
+      "sfx_bl_archival_dossier_dof_b6f4b871"
+    ],
+    "document": [
+      "sfx_bl_archival_dossier_dof_b6f4b871"
+    ],
+    "proof": [
+      "sfx_bl_archival_dossier_dof_b6f4b871"
+    ],
+    "radial": [
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "wipe": [
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "border": [
+      "sfx_bl_tactical_map_stage_00c7da37"
+    ],
+    "trajectory": [
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sec_293c92d82d"
+    ],
+    "whip": [
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "strategy": [
+      "sfx_bl_tactical_map_stage_00c7da37"
+    ],
+    "economy": [
+      "sfx_bl_volumetric_cyber_stage_1a664a06"
+    ],
+    "hologram": [
+      "sfx_bl_volumetric_cyber_stage_1a664a06"
+    ],
+    "depth": [
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sec_6ee8d5b532",
+      "fx_5f6723f1b9"
+    ],
+    "stat": [
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "glassmorphic": [
+      "sfx_bl_volumetric_cyber_stage_1a664a06"
+    ],
+    "bokeh": [
+      "sfx_bl_volumetric_cyber_stage_1a664a06"
+    ],
+    "emotional": [
+      "sfx_bl_dusk_rim_spotlight_7f7989d1"
+    ],
+    "human": [
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sec_77b06080bf"
+    ],
+    "tragedy": [
+      "sfx_bl_dusk_rim_spotlight_7f7989d1"
+    ],
+    "dusk": [
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sec_77b06080bf",
+      "fx_e885c66f84"
+    ],
+    "dust": [
+      "sfx_bl_dusk_rim_spotlight_7f7989d1"
+    ],
+    "cinema": [
+      "sfx_bl_dusk_rim_spotlight_7f7989d1"
+    ],
+    "dissolve": [
+      "sfx_bl_dusk_rim_spotlight_7f7989d1"
+    ],
+    "tungsten": [
+      "sfx_bl_dusk_rim_spotlight_7f7989d1"
+    ],
+    "rack": [
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sec_77b06080bf",
+      "fx_e885c66f84"
+    ],
+    "explainer": [
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "transition": [
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "smooth": [
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "cut": [
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "easing": [
+      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+    ],
+    "चौदह": [
+      "sec_38d59b26ce",
+      "script_b6faa24edf"
+    ],
+    "प्रतिशत": [
+      "sec_38d59b26ce",
+      "script_b6faa24edf"
+    ],
+    "आबादी": [
+      "sec_38d59b26ce",
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "वाला": [
+      "sec_38d59b26ce",
+      "script_b6faa24edf"
+    ],
+    "देश": [
+      "sec_38d59b26ce",
+      "script_b6faa24edf"
+    ],
+    "बड़ा": [
+      "sec_38d59b26ce",
+      "sec_77b06080bf",
+      "script_b6faa24edf"
+    ],
+    "संकट": [
+      "sec_38d59b26ce",
+      "script_b6faa24edf"
+    ],
+    "सकता": [
+      "sec_38d59b26ce",
+      "sec_6ee8d5b532",
+      "script_b6faa24edf"
+    ],
+    "population": [
+      "sec_38d59b26ce",
+      "asset_97ceebdc0e"
+    ],
+    "explosion": [
+      "sec_38d59b26ce"
+    ],
+    "14": [
+      "sec_38d59b26ce"
+    ],
+    "level": [
+      "sec_38d59b26ce"
+    ],
+    "fog": [
+      "sec_38d59b26ce",
+      "fx_2e998059e1",
+      "sec_003aed3c76",
+      "fx_cdf1d1d002",
+      "sec_293c92d82d",
+      "fx_498b737a1a"
+    ],
+    "bezier": [
+      "sec_38d59b26ce",
+      "fx_2e998059e1",
+      "sec_003aed3c76",
+      "fx_cdf1d1d002",
+      "sec_293c92d82d",
+      "fx_498b737a1a"
+    ],
+    "नक्शे": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "उत्तर": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "प्रदेश": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "बिहार": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "घनी": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "कई": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "बड़े": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "देशों": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "ज्यादा": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "दिखाई": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "देती": [
+      "sec_003aed3c76",
+      "script_b6faa24edf"
+    ],
+    "density": [
+      "sec_003aed3c76",
+      "asset_97ceebdc0e"
+    ],
+    "overload": [
+      "sec_003aed3c76"
+    ],
+    "regional": [
+      "sec_003aed3c76"
+    ],
+    "bihar": [
+      "sec_003aed3c76",
+      "asset_97ceebdc0e"
+    ],
+    "uttar": [
+      "sec_003aed3c76",
+      "asset_97ceebdc0e"
+    ],
+    "pradesh": [
+      "sec_003aed3c76",
+      "asset_97ceebdc0e"
+    ],
+    "highlighted": [
+      "asset_97ceebdc0e"
+    ],
+    "उन्नीस": [
+      "sec_293c92d82d",
+      "script_b6faa24edf"
+    ],
+    "सौ": [
+      "sec_293c92d82d",
+      "script_b6faa24edf"
+    ],
+    "सैंतालीस": [
+      "sec_293c92d82d",
+      "script_b6faa24edf"
+    ],
+    "दो": [
+      "sec_293c92d82d",
+      "script_b6faa24edf"
+    ],
+    "हजार": [
+      "sec_293c92d82d"
+    ],
+    "चौबीस": [
+      "sec_293c92d82d"
+    ],
+    "ऐतिहासिक": [
+      "sec_293c92d82d"
+    ],
+    "दस्तावेजों": [
+      "sec_293c92d82d"
+    ],
+    "रिपोर्ट्स": [
+      "sec_293c92d82d"
+    ],
+    "इसकी": [
+      "sec_293c92d82d"
+    ],
+    "वजह": [
+      "sec_293c92d82d"
+    ],
+    "साफ": [
+      "sec_293c92d82d"
+    ],
+    "दिखती": [
+      "sec_293c92d82d"
+    ],
+    "historic": [
+      "sec_293c92d82d"
+    ],
+    "reports": [
+      "sec_293c92d82d"
+    ],
+    "indian": [
+      "asset_c0f653052c",
+      "sec_77b06080bf",
+      "asset_91a026949f"
+    ],
+    "old": [
+      "asset_c0f653052c"
+    ],
+    "archives": [
+      "asset_c0f653052c"
+    ],
+    "yellowed": [
+      "asset_c0f653052c"
+    ],
+    "सड़क": [
+      "sec_77b06080bf"
+    ],
+    "करोड़ों": [
+      "sec_77b06080bf"
+    ],
+    "लोगों": [
+      "sec_77b06080bf"
+    ],
+    "किसानों": [
+      "sec_77b06080bf"
+    ],
+    "रोजगार": [
+      "sec_77b06080bf"
+    ],
+    "सबसे": [
+      "sec_77b06080bf",
+      "sec_6ee8d5b532"
+    ],
+    "संघर्ष": [
+      "sec_77b06080bf"
+    ],
+    "struggle": [
+      "sec_77b06080bf"
+    ],
+    "jobs": [
+      "sec_77b06080bf"
+    ],
+    "cost": [
+      "sec_77b06080bf"
+    ],
+    "today": [
+      "sec_77b06080bf"
+    ],
+    "labor": [
+      "sec_77b06080bf"
+    ],
+    "farmer": [
+      "asset_91a026949f"
+    ],
+    "looking": [
+      "asset_91a026949f"
+    ],
+    "at": [
+      "asset_91a026949f"
+    ],
+    "lighting": [
+      "asset_91a026949f"
+    ],
+    "आर्टिफिशियल": [
+      "sec_6ee8d5b532"
+    ],
+    "इंटेलिजेंस": [
+      "sec_6ee8d5b532"
+    ],
+    "आधुनिक": [
+      "sec_6ee8d5b532"
+    ],
+    "तकनीक": [
+      "sec_6ee8d5b532"
+    ],
+    "बड़ी": [
+      "sec_6ee8d5b532"
+    ],
+    "ताकत": [
+      "sec_6ee8d5b532"
+    ],
+    "holographic": [
+      "asset_88ead4261f"
     ]
   },
   "sectors": {
-    "historical_archive": [],
+    "historical_archive": [
+      {
+        "block_id": "sec_293c92d82d",
+        "sector": "historical_archive",
+        "purpose": "[historical_archive] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + scale_pop (photo) + thud SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "उन्नीस",
+          "सौ",
+          "सैंतालीस",
+          "दो",
+          "हजार",
+          "चौबीस",
+          "ऐतिहासिक",
+          "दस्तावेजों",
+          "रिपोर्ट्स",
+          "इसकी",
+          "असली",
+          "वजह",
+          "साफ",
+          "दिखती",
+          "है।",
+          "historic",
+          "trajectory",
+          "1947",
+          "2024",
+          "history",
+          "archive",
+          "reports",
+          "blender",
+          "city",
+          "fog",
+          "crimson",
+          "noir",
+          "bezier",
+          "dolly",
+          "push"
+        ],
+        "scene_choreography": {
+          "duration": 9.36,
+          "narration_text": "उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।",
+          "bg_style": "blender_city_fog",
+          "filter": "blender_crimson_noir",
+          "camera_motion": "bezier_dolly_push",
+          "dof_bg_blur": 15,
+          "rim_light": [
+            255,
+            30,
+            30
+          ],
+          "zoom_range": [
+            1.0,
+            1.12
+          ],
+          "bg_text": "HISTORY",
+          "headline": "THE HISTORIC TRAJECTORY",
+          "kicker": "1947 - 2024",
+          "highlight_word": "TRAJECTORY",
+          "year_badge": "ARCHIVE",
+          "callout_label": "REPORTS",
+          "entrance": "scale_pop",
+          "frame_style": "none",
+          "sfx": "thud",
+          "transition_out": "light_leak_anamorphic",
+          "assets": [
+            {
+              "id": "a2_historical_docs",
+              "position": "center",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a2_historical_docs",
+            "scene_index": 2,
+            "media_type": "photo",
+            "pinterest_query": "1947 indian independence old newspaper archives yellowed paper",
+            "fallback_query": "old indian newspaper",
+            "role": "bg_media",
+            "path_template": "MEDIA/scene_02_historical_report.jpg"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [historical_archive] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + scale_pop (photo) + thud SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, उन्नीस, सौ, सैंतालीस, दो, हजार, चौबीस, ऐतिहासिक\nSCENE_ASSETS = [\n  {\n    \"id\": \"a2_historical_docs\",\n    \"scene_index\": 2,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"1947 indian independence old newspaper archives yellowed paper\",\n    \"fallback_query\": \"old indian newspaper\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_02_historical_report.jpg\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 9.36,\n  \"narration_text\": \"उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।\",\n  \"bg_style\": \"blender_city_fog\",\n  \"filter\": \"blender_crimson_noir\",\n  \"camera_motion\": \"bezier_dolly_push\",\n  \"dof_bg_blur\": 15,\n  \"rim_light\": [\n    255,\n    30,\n    30\n  ],\n  \"zoom_range\": [\n    1.0,\n    1.12\n  ],\n  \"bg_text\": \"HISTORY\",\n  \"headline\": \"THE HISTORIC TRAJECTORY\",\n  \"kicker\": \"1947 - 2024\",\n  \"highlight_word\": \"TRAJECTORY\",\n  \"year_badge\": \"ARCHIVE\",\n  \"callout_label\": \"REPORTS\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"thud\",\n  \"transition_out\": \"light_leak_anamorphic\",\n  \"assets\": [\n    {\n      \"id\": \"a2_historical_docs\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:06:16.930191+00:00"
+      }
+    ],
     "tech_ai_space": [
       {
         "block_id": "sec_b4d2efa363",
@@ -4074,6 +5133,188 @@
         ],
         "reusable_python_snippet": "# PURPOSE: [tech_ai_space] dark_cosmic canvas + teal_orange grade + dolly_push_in camera + pop_bottom (cutout) + riser SFX\n# KEYWORDS: github, git, version, control, यहाँ, भविष्य, बनाया, जाता, shaping, tomorrow, end, future\nSCENE_ASSETS = [\n  {\n    \"id\": \"a17_future_tech\",\n    \"scene_index\": 17,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Futuristic city silhouette or AI brain neural network cutout\",\n    \"fallback_query\": \"future tech png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_17_future.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 3.432,\n  \"narration_text\": \"यहाँ भविष्य बनाया जाता है!\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"teal_orange\",\n  \"camera_motion\": \"dolly_push_in\",\n  \"zoom_range\": [\n    1.0,\n    1.25\n  ],\n  \"bg_text\": \"FUTURE\",\n  \"headline\": \"SHAPING TOMORROW\",\n  \"kicker\": \"THE END\",\n  \"highlight_word\": \"TOMORROW\",\n  \"year_badge\": \"2030\",\n  \"callout_label\": \"NEXT GEN\",\n  \"entrance\": \"pop_bottom\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"riser\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a17_future_tech\",\n      \"position\": \"center\",\n      \"scale\": 0.9\n    }\n  ]\n}\n",
         "created_at": "2026-12-10T14:34:49.299328+00:00"
+      },
+      {
+        "block_id": "sec_77b06080bf",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] blender_dusk_spotlight canvas + warm_epic grade + slow_push_rack_focus camera + slide_right (cutout) + whoosh SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "सड़क",
+          "काम",
+          "करते",
+          "करोड़ों",
+          "लोगों",
+          "किसानों",
+          "रोजगार",
+          "आज",
+          "सबसे",
+          "बड़ा",
+          "संघर्ष",
+          "बन",
+          "चुका",
+          "है।",
+          "struggle",
+          "jobs",
+          "human",
+          "cost",
+          "today",
+          "labor",
+          "blender",
+          "dusk",
+          "spotlight",
+          "warm",
+          "epic",
+          "slow",
+          "push",
+          "rack",
+          "focus",
+          "indian"
+        ],
+        "scene_choreography": {
+          "duration": 8.088,
+          "narration_text": "सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।",
+          "bg_style": "blender_dusk_spotlight",
+          "filter": "warm_epic",
+          "camera_motion": "slow_push_rack_focus",
+          "dof_bg_blur": 8,
+          "rim_light": [
+            255,
+            180,
+            50
+          ],
+          "zoom_range": [
+            1.05,
+            1.15
+          ],
+          "bg_text": "STRUGGLE",
+          "headline": "THE STRUGGLE FOR JOBS",
+          "kicker": "HUMAN COST",
+          "highlight_word": "STRUGGLE",
+          "year_badge": "TODAY",
+          "callout_label": "LABOR CRISIS",
+          "entrance": "slide_right",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "cinema_dissolve_bloom",
+          "assets": [
+            {
+              "id": "a3_farmer_hero",
+              "position": "center",
+              "scale": 0.95
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a3_farmer_hero",
+            "scene_index": 3,
+            "media_type": "cutout",
+            "pinterest_query": "indian farmer portrait looking at horizon dramatic sunset lighting",
+            "fallback_query": "indian farmer cutout",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_03_indian_farmer_cutout.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] blender_dusk_spotlight canvas + warm_epic grade + slow_push_rack_focus camera + slide_right (cutout) + whoosh SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, सड़क, काम, करते, करोड़ों, लोगों, किसानों, रोजगार\nSCENE_ASSETS = [\n  {\n    \"id\": \"a3_farmer_hero\",\n    \"scene_index\": 3,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"indian farmer portrait looking at horizon dramatic sunset lighting\",\n    \"fallback_query\": \"indian farmer cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_03_indian_farmer_cutout.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 8.088,\n  \"narration_text\": \"सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।\",\n  \"bg_style\": \"blender_dusk_spotlight\",\n  \"filter\": \"warm_epic\",\n  \"camera_motion\": \"slow_push_rack_focus\",\n  \"dof_bg_blur\": 8,\n  \"rim_light\": [\n    255,\n    180,\n    50\n  ],\n  \"zoom_range\": [\n    1.05,\n    1.15\n  ],\n  \"bg_text\": \"STRUGGLE\",\n  \"headline\": \"THE STRUGGLE FOR JOBS\",\n  \"kicker\": \"HUMAN COST\",\n  \"highlight_word\": \"STRUGGLE\",\n  \"year_badge\": \"TODAY\",\n  \"callout_label\": \"LABOR CRISIS\",\n  \"entrance\": \"slide_right\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"cinema_dissolve_bloom\",\n  \"assets\": [\n    {\n      \"id\": \"a3_farmer_hero\",\n      \"position\": \"center\",\n      \"scale\": 0.95\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:06:16.930451+00:00"
+      },
+      {
+        "block_id": "sec_6ee8d5b532",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] blender_cyber_stage canvas + magenta_tech_depth grade + orbital_3d_drift camera + drop_top (cutout) + riser SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "लेकिन",
+          "आर्टिफिशियल",
+          "इंटेलिजेंस",
+          "आधुनिक",
+          "तकनीक",
+          "भारत",
+          "भविष्य",
+          "सबसे",
+          "बड़ी",
+          "ताकत",
+          "बन",
+          "सकता",
+          "है।",
+          "revolution",
+          "power",
+          "2030",
+          "tech",
+          "blender",
+          "cyber",
+          "stage",
+          "magenta",
+          "depth",
+          "orbital",
+          "3d",
+          "drift",
+          "artificial",
+          "intelligence",
+          "digital",
+          "brain",
+          "glowing"
+        ],
+        "scene_choreography": {
+          "duration": 8.448,
+          "narration_text": "लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।",
+          "bg_style": "blender_cyber_stage",
+          "filter": "magenta_tech_depth",
+          "camera_motion": "orbital_3d_drift",
+          "dof_bg_blur": 12,
+          "rim_light": [
+            72,
+            218,
+            255
+          ],
+          "zoom_range": [
+            1.0,
+            1.2
+          ],
+          "bg_text": "AI FUTURE",
+          "headline": "THE AI REVOLUTION",
+          "kicker": "FUTURE POWER",
+          "highlight_word": "REVOLUTION",
+          "year_badge": "2030",
+          "callout_label": "TECH POWER",
+          "entrance": "drop_top",
+          "frame_style": "none",
+          "sfx": "riser",
+          "transition_out": "light_leak_cyan",
+          "assets": [
+            {
+              "id": "a4_ai_brain",
+              "position": "center",
+              "scale": 0.88
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a4_ai_brain",
+            "scene_index": 4,
+            "media_type": "cutout",
+            "pinterest_query": "artificial intelligence digital brain glowing cyan magenta holographic",
+            "fallback_query": "ai brain cutout",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_04_ai_brain_cutout.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] blender_cyber_stage canvas + magenta_tech_depth grade + orbital_3d_drift camera + drop_top (cutout) + riser SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, लेकिन, आर्टिफिशियल, इंटेलिजेंस, आधुनिक, तकनीक, भारत, भविष्य\nSCENE_ASSETS = [\n  {\n    \"id\": \"a4_ai_brain\",\n    \"scene_index\": 4,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"artificial intelligence digital brain glowing cyan magenta holographic\",\n    \"fallback_query\": \"ai brain cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_04_ai_brain_cutout.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 8.448,\n  \"narration_text\": \"लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।\",\n  \"bg_style\": \"blender_cyber_stage\",\n  \"filter\": \"magenta_tech_depth\",\n  \"camera_motion\": \"orbital_3d_drift\",\n  \"dof_bg_blur\": 12,\n  \"rim_light\": [\n    72,\n    218,\n    255\n  ],\n  \"zoom_range\": [\n    1.0,\n    1.2\n  ],\n  \"bg_text\": \"AI FUTURE\",\n  \"headline\": \"THE AI REVOLUTION\",\n  \"kicker\": \"FUTURE POWER\",\n  \"highlight_word\": \"REVOLUTION\",\n  \"year_badge\": \"2030\",\n  \"callout_label\": \"TECH POWER\",\n  \"entrance\": \"drop_top\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"riser\",\n  \"transition_out\": \"light_leak_cyan\",\n  \"assets\": [\n    {\n      \"id\": \"a4_ai_brain\",\n      \"position\": \"center\",\n      \"scale\": 0.88\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:06:16.930711+00:00"
       }
     ],
     "geopolitics_comparison": [
@@ -4934,6 +6175,97 @@
         ],
         "reusable_python_snippet": "# PURPOSE: [biography_portrait] dark_cosmic canvas + warm_epic grade + punch_snap_in camera + scale_pop (cutout) + thud SFX\n# KEYWORDS: github, git, version, control, जहाँ, नए, आइडियाज, असली, प्रोजेक्ट्स, बदलते, हैं।, ideas\nSCENE_ASSETS = [\n  {\n    \"id\": \"a15_idea_to_reality\",\n    \"scene_index\": 15,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Futuristic lightbulb with circuit board patterns inside cutout\",\n    \"fallback_query\": \"idea lightbulb png\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_15_lightbulb.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 5.04,\n  \"narration_text\": \"जहाँ से नए आइडियाज असली प्रोजेक्ट्स में बदलते हैं।\",\n  \"bg_style\": \"dark_cosmic\",\n  \"filter\": \"warm_epic\",\n  \"camera_motion\": \"punch_snap_in\",\n  \"zoom_range\": [\n    1.0,\n    1.2\n  ],\n  \"bg_text\": \"IDEAS\",\n  \"headline\": \"IDEAS TO REALITY\",\n  \"kicker\": \"INNOVATION\",\n  \"highlight_word\": \"REALITY\",\n  \"year_badge\": \"NEW\",\n  \"callout_label\": \"INVENT\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"thud\",\n  \"transition_out\": \"crossfade\",\n  \"assets\": [\n    {\n      \"id\": \"a15_idea_to_reality\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
         "created_at": "2026-12-10T14:34:49.298887+00:00"
+      },
+      {
+        "block_id": "sec_38d59b26ce",
+        "sector": "biography_portrait",
+        "purpose": "[biography_portrait] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + slide_left (cutout) + thud SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "भारत",
+          "आज",
+          "चौदह",
+          "प्रतिशत",
+          "आबादी",
+          "वाला",
+          "देश",
+          "बन",
+          "चुका",
+          "जो",
+          "बड़ा",
+          "संकट",
+          "सकता",
+          "है।",
+          "population",
+          "explosion",
+          "global",
+          "14",
+          "2024",
+          "critical",
+          "level",
+          "blender",
+          "city",
+          "fog",
+          "crimson",
+          "noir",
+          "bezier",
+          "dolly",
+          "push",
+          "india"
+        ],
+        "scene_choreography": {
+          "duration": 8.544,
+          "narration_text": "भारत आज दुनिया की चौदह प्रतिशत आबादी वाला देश बन चुका है, जो एक बड़ा संकट बन सकता है।",
+          "bg_style": "blender_city_fog",
+          "filter": "blender_crimson_noir",
+          "camera_motion": "bezier_dolly_push",
+          "dof_bg_blur": 12,
+          "rim_light": [
+            255,
+            30,
+            30
+          ],
+          "zoom_range": [
+            1.0,
+            1.15
+          ],
+          "bg_text": "14%",
+          "headline": "POPULATION EXPLOSION",
+          "kicker": "GLOBAL CRISIS",
+          "highlight_word": "EXPLOSION",
+          "year_badge": "2024",
+          "callout_label": "CRITICAL LEVEL",
+          "entrance": "slide_left",
+          "frame_style": "none",
+          "sfx": "thud",
+          "transition_out": "light_leak_anamorphic",
+          "assets": [
+            {
+              "id": "a0_india_map",
+              "position": "center",
+              "scale": 0.9
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a0_india_map",
+            "scene_index": 0,
+            "media_type": "cutout",
+            "pinterest_query": "india map 3d gold texture isolated white background",
+            "fallback_query": "india map cutout",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/scene_00_india_map_cutout.png"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [biography_portrait] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + slide_left (cutout) + thud SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, भारत, आज, चौदह, प्रतिशत, आबादी, वाला, देश\nSCENE_ASSETS = [\n  {\n    \"id\": \"a0_india_map\",\n    \"scene_index\": 0,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"india map 3d gold texture isolated white background\",\n    \"fallback_query\": \"india map cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_00_india_map_cutout.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 8.544,\n  \"narration_text\": \"भारत आज दुनिया की चौदह प्रतिशत आबादी वाला देश बन चुका है, जो एक बड़ा संकट बन सकता है।\",\n  \"bg_style\": \"blender_city_fog\",\n  \"filter\": \"blender_crimson_noir\",\n  \"camera_motion\": \"bezier_dolly_push\",\n  \"dof_bg_blur\": 12,\n  \"rim_light\": [\n    255,\n    30,\n    30\n  ],\n  \"zoom_range\": [\n    1.0,\n    1.15\n  ],\n  \"bg_text\": \"14%\",\n  \"headline\": \"POPULATION EXPLOSION\",\n  \"kicker\": \"GLOBAL CRISIS\",\n  \"highlight_word\": \"EXPLOSION\",\n  \"year_badge\": \"2024\",\n  \"callout_label\": \"CRITICAL LEVEL\",\n  \"entrance\": \"slide_left\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"thud\",\n  \"transition_out\": \"light_leak_anamorphic\",\n  \"assets\": [\n    {\n      \"id\": \"a0_india_map\",\n      \"position\": \"center\",\n      \"scale\": 0.9\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:06:16.929582+00:00"
       }
     ],
     "question_climax": [
@@ -5425,6 +6757,97 @@
         ],
         "reusable_python_snippet": "# PURPOSE: [general_documentary] ambient_mirror canvas + clean_editorial grade + parallax_pan_right camera + slide_left (video) + whoosh SFX\n# KEYWORDS: github, git, version, control, याद, रखिए, कोड, नहीं, लिखा, जाता, beyond, syntax\nSCENE_ASSETS = [\n  {\n    \"id\": \"a16_coding_hands\",\n    \"scene_index\": 16,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"Matrix style code falling on screen reflection in glasses\",\n    \"fallback_query\": \"code falling video\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_16_monitor.mp4\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 4.512,\n  \"narration_text\": \"याद रखिए, GitHub पर सिर्फ कोड नहीं लिखा जाता\",\n  \"bg_style\": \"ambient_mirror\",\n  \"filter\": \"clean_editorial\",\n  \"camera_motion\": \"parallax_pan_right\",\n  \"zoom_range\": [\n    1.05,\n    1.0\n  ],\n  \"bg_text\": \"CRAFT\",\n  \"headline\": \"BEYOND THE SYNTAX\",\n  \"kicker\": \"THE CRAFT\",\n  \"highlight_word\": \"SYNTAX\",\n  \"year_badge\": \"\",\n  \"callout_label\": \"\",\n  \"entrance\": \"slide_left\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"whip_pan\",\n  \"assets\": [\n    {\n      \"id\": \"a16_coding_hands\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
         "created_at": "2026-12-10T14:34:49.299065+00:00"
+      },
+      {
+        "block_id": "sec_003aed3c76",
+        "sector": "general_documentary",
+        "purpose": "[general_documentary] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + pop_bottom (photo) + thud SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "नक्शे",
+          "उत्तर",
+          "प्रदेश",
+          "बिहार",
+          "घनी",
+          "आबादी",
+          "कई",
+          "बड़े",
+          "देशों",
+          "भी",
+          "ज्यादा",
+          "दिखाई",
+          "देती",
+          "है।",
+          "density",
+          "overload",
+          "regional",
+          "data",
+          "up",
+          "bihar",
+          "blender",
+          "city",
+          "fog",
+          "crimson",
+          "noir",
+          "bezier",
+          "dolly",
+          "push",
+          "uttar",
+          "pradesh"
+        ],
+        "scene_choreography": {
+          "duration": 7.752,
+          "narration_text": "नक्शे पर उत्तर प्रदेश और बिहार की घनी आबादी कई बड़े देशों से भी ज्यादा दिखाई देती है।",
+          "bg_style": "blender_city_fog",
+          "filter": "blender_crimson_noir",
+          "camera_motion": "bezier_dolly_push",
+          "dof_bg_blur": 10,
+          "rim_light": [
+            255,
+            30,
+            30
+          ],
+          "zoom_range": [
+            1.1,
+            1.0
+          ],
+          "bg_text": "DENSITY",
+          "headline": "DENSITY OVERLOAD",
+          "kicker": "REGIONAL DATA",
+          "highlight_word": "OVERLOAD",
+          "year_badge": "#1",
+          "callout_label": "UP & BIHAR",
+          "entrance": "pop_bottom",
+          "frame_style": "polaroid",
+          "sfx": "thud",
+          "transition_out": "light_leak_anamorphic",
+          "assets": [
+            {
+              "id": "a1_up_bihar_map",
+              "position": "center",
+              "scale": 0.85
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a1_up_bihar_map",
+            "scene_index": 1,
+            "media_type": "photo",
+            "pinterest_query": "uttar pradesh and bihar map highlighted red population density",
+            "fallback_query": "up bihar map",
+            "role": "card_photo",
+            "path_template": "MEDIA/scene_01_up_bihar_map.jpg"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [general_documentary] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + pop_bottom (photo) + thud SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, नक्शे, उत्तर, प्रदेश, बिहार, घनी, आबादी, कई\nSCENE_ASSETS = [\n  {\n    \"id\": \"a1_up_bihar_map\",\n    \"scene_index\": 1,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"uttar pradesh and bihar map highlighted red population density\",\n    \"fallback_query\": \"up bihar map\",\n    \"role\": \"card_photo\",\n    \"path_template\": \"MEDIA/scene_01_up_bihar_map.jpg\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 7.752,\n  \"narration_text\": \"नक्शे पर उत्तर प्रदेश और बिहार की घनी आबादी कई बड़े देशों से भी ज्यादा दिखाई देती है।\",\n  \"bg_style\": \"blender_city_fog\",\n  \"filter\": \"blender_crimson_noir\",\n  \"camera_motion\": \"bezier_dolly_push\",\n  \"dof_bg_blur\": 10,\n  \"rim_light\": [\n    255,\n    30,\n    30\n  ],\n  \"zoom_range\": [\n    1.1,\n    1.0\n  ],\n  \"bg_text\": \"DENSITY\",\n  \"headline\": \"DENSITY OVERLOAD\",\n  \"kicker\": \"REGIONAL DATA\",\n  \"highlight_word\": \"OVERLOAD\",\n  \"year_badge\": \"#1\",\n  \"callout_label\": \"UP & BIHAR\",\n  \"entrance\": \"pop_bottom\",\n  \"frame_style\": \"polaroid\",\n  \"sfx\": \"thud\",\n  \"transition_out\": \"light_leak_anamorphic\",\n  \"assets\": [\n    {\n      \"id\": \"a1_up_bihar_map\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:06:16.929910+00:00"
       }
     ]
   },
@@ -6082,6 +7505,126 @@
         "tech",
         "hero"
       ]
+    },
+    {
+      "blueprint_id": "asset_17959dd06a",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "india map 3d gold texture isolated white background",
+      "fallback_query": "india map cutout",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "india",
+        "map",
+        "3d",
+        "gold",
+        "texture",
+        "white",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_97ceebdc0e",
+      "purpose": "Pinterest PHOTO blueprint (card_photo)",
+      "media_type": "photo",
+      "role": "card_photo",
+      "pinterest_query": "uttar pradesh and bihar map highlighted red population density",
+      "fallback_query": "up bihar map",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "uttar",
+        "pradesh",
+        "bihar",
+        "map",
+        "highlighted",
+        "red",
+        "population",
+        "density",
+        "up",
+        "card"
+      ]
+    },
+    {
+      "blueprint_id": "asset_c0f653052c",
+      "purpose": "Pinterest PHOTO blueprint (bg_media)",
+      "media_type": "photo",
+      "role": "bg_media",
+      "pinterest_query": "1947 indian independence old newspaper archives yellowed paper",
+      "fallback_query": "old indian newspaper",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "1947",
+        "indian",
+        "independence",
+        "old",
+        "newspaper",
+        "archives",
+        "yellowed",
+        "paper",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_91a026949f",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "indian farmer portrait looking at horizon dramatic sunset lighting",
+      "fallback_query": "indian farmer cutout",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "indian",
+        "farmer",
+        "portrait",
+        "looking",
+        "at",
+        "horizon",
+        "sunset",
+        "lighting",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_88ead4261f",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "artificial intelligence digital brain glowing cyan magenta holographic",
+      "fallback_query": "ai brain cutout",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "artificial",
+        "intelligence",
+        "digital",
+        "brain",
+        "glowing",
+        "cyan",
+        "magenta",
+        "holographic",
+        "hero"
+      ]
     }
   ],
   "fx_motion_presets": [
@@ -6724,6 +8267,159 @@
         "bottom",
         "riser"
       ]
+    },
+    {
+      "preset_id": "fx_2e998059e1",
+      "purpose": "After Effects preset for biography_portrait: blender_city_fog + bezier_dolly_push + blender_crimson_noir",
+      "bg_style": "blender_city_fog",
+      "filter": "blender_crimson_noir",
+      "camera_motion": "bezier_dolly_push",
+      "zoom_range": [
+        1.0,
+        1.15
+      ],
+      "entrance": "slide_left",
+      "frame_style": "none",
+      "sfx": "thud",
+      "transition_out": "light_leak_anamorphic",
+      "keywords": [
+        "biography",
+        "portrait",
+        "blender",
+        "city",
+        "fog",
+        "crimson",
+        "noir",
+        "bezier",
+        "dolly",
+        "push",
+        "slide",
+        "left",
+        "thud"
+      ]
+    },
+    {
+      "preset_id": "fx_cdf1d1d002",
+      "purpose": "After Effects preset for general_documentary: blender_city_fog + bezier_dolly_push + blender_crimson_noir",
+      "bg_style": "blender_city_fog",
+      "filter": "blender_crimson_noir",
+      "camera_motion": "bezier_dolly_push",
+      "zoom_range": [
+        1.1,
+        1.0
+      ],
+      "entrance": "pop_bottom",
+      "frame_style": "polaroid",
+      "sfx": "thud",
+      "transition_out": "light_leak_anamorphic",
+      "keywords": [
+        "general",
+        "documentary",
+        "blender",
+        "city",
+        "fog",
+        "crimson",
+        "noir",
+        "bezier",
+        "dolly",
+        "push",
+        "pop",
+        "bottom",
+        "thud"
+      ]
+    },
+    {
+      "preset_id": "fx_498b737a1a",
+      "purpose": "After Effects preset for historical_archive: blender_city_fog + bezier_dolly_push + blender_crimson_noir",
+      "bg_style": "blender_city_fog",
+      "filter": "blender_crimson_noir",
+      "camera_motion": "bezier_dolly_push",
+      "zoom_range": [
+        1.0,
+        1.12
+      ],
+      "entrance": "scale_pop",
+      "frame_style": "none",
+      "sfx": "thud",
+      "transition_out": "light_leak_anamorphic",
+      "keywords": [
+        "historical",
+        "archive",
+        "blender",
+        "city",
+        "fog",
+        "crimson",
+        "noir",
+        "bezier",
+        "dolly",
+        "push",
+        "scale",
+        "pop",
+        "thud"
+      ]
+    },
+    {
+      "preset_id": "fx_e885c66f84",
+      "purpose": "After Effects preset for tech_ai_space: blender_dusk_spotlight + slow_push_rack_focus + warm_epic",
+      "bg_style": "blender_dusk_spotlight",
+      "filter": "warm_epic",
+      "camera_motion": "slow_push_rack_focus",
+      "zoom_range": [
+        1.05,
+        1.15
+      ],
+      "entrance": "slide_right",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "cinema_dissolve_bloom",
+      "keywords": [
+        "tech",
+        "ai",
+        "space",
+        "blender",
+        "dusk",
+        "spotlight",
+        "warm",
+        "epic",
+        "slow",
+        "push",
+        "rack",
+        "focus",
+        "slide",
+        "right",
+        "whoosh"
+      ]
+    },
+    {
+      "preset_id": "fx_5f6723f1b9",
+      "purpose": "After Effects preset for tech_ai_space: blender_cyber_stage + orbital_3d_drift + magenta_tech_depth",
+      "bg_style": "blender_cyber_stage",
+      "filter": "magenta_tech_depth",
+      "camera_motion": "orbital_3d_drift",
+      "zoom_range": [
+        1.0,
+        1.2
+      ],
+      "entrance": "drop_top",
+      "frame_style": "none",
+      "sfx": "riser",
+      "transition_out": "light_leak_cyan",
+      "keywords": [
+        "tech",
+        "ai",
+        "space",
+        "blender",
+        "cyber",
+        "stage",
+        "magenta",
+        "depth",
+        "orbital",
+        "3d",
+        "drift",
+        "drop",
+        "top",
+        "riser"
+      ]
     }
   ],
   "full_scripts": [
@@ -6844,6 +8540,54 @@
       ],
       "python_code": "from motion_ae_runtime import render_documentary_from_plan\n\nASSETS = [\n    {\n        \"id\": \"a0_bg_dev\",\n        \"scene_index\": 0,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_00_dev_coding.mp4\",\n        \"pinterest_query\": \"Software developer coding on multiple monitors cinematic dark room\",\n        \"fallback_query\": \"coding background video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a1_collab_cutout\",\n        \"scene_index\": 1,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_01_collaboration.png\",\n        \"pinterest_query\": \"Team of developers high fiving or collaborating office cutout\",\n        \"fallback_query\": \"team collaboration png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a2_github_logo\",\n        \"scene_index\": 2,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_02_github_logo.png\",\n        \"pinterest_query\": \"GitHub Octocat logo 3D render high quality white background\",\n        \"fallback_query\": \"github logo png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a3_question_mark\",\n        \"scene_index\": 3,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_03_question.png\",\n        \"pinterest_query\": \"3D glowing blue question mark floating aesthetic\",\n        \"fallback_query\": \"question mark png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a4_platform_shot\",\n        \"scene_index\": 4,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_04_platform.jpg\",\n        \"pinterest_query\": \"GitHub website interface dashboard clean professional screenshot\",\n        \"fallback_query\": \"github interface\",\n        \"role\": \"card_photo\"\n    },\n    {\n        \"id\": \"a5_cloud_code\",\n        \"scene_index\": 5,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_05_cloud.png\",\n        \"pinterest_query\": \"Cloud computing icon with binary code flowing out cutout\",\n        \"fallback_query\": \"cloud storage png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a6_global_network\",\n        \"scene_index\": 6,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_06_network.mp4\",\n        \"pinterest_query\": \"Global digital network connection dots and lines world map\",\n        \"fallback_query\": \"digital network video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a7_git_logo\",\n        \"scene_index\": 7,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_07_git_logo.png\",\n        \"pinterest_query\": \"Git version control logo orange 3D render\",\n        \"fallback_query\": \"git logo png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a8_timeline_cutout\",\n        \"scene_index\": 8,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_08_timeline.png\",\n        \"pinterest_query\": \"Digital timeline history nodes connection points aesthetic\",\n        \"fallback_query\": \"timeline graphic png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a9_broken_web\",\n        \"scene_index\": 9,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_09_error.jpg\",\n        \"pinterest_query\": \"Website 404 error page glitch aesthetic dark\",\n        \"fallback_query\": \"broken website photo\",\n        \"role\": \"card_photo\"\n    },\n    {\n        \"id\": \"a10_restore_icon\",\n        \"scene_index\": 10,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_10_undo.png\",\n        \"pinterest_query\": \"Glowing neon undo arrow or time travel clock icon\",\n        \"fallback_query\": \"undo icon png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a11_open_source\",\n        \"scene_index\": 11,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_11_logos.png\",\n        \"pinterest_query\": \"Collection of open source logos Linux Python Android aesthetic\",\n        \"fallback_query\": \"tech logos png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a12_contribution\",\n        \"scene_index\": 12,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_12_typing.mp4\",\n        \"pinterest_query\": \"Close up of hands typing code fast on mechanical keyboard\",\n        \"fallback_query\": \"typing code video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a13_not_just_code\",\n        \"scene_index\": 13,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_13_abstract.jpg\",\n        \"pinterest_query\": \"Abstract digital art representing creativity and logic fusion\",\n        \"fallback_query\": \"abstract tech photo\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a14_global_platform\",\n        \"scene_index\": 14,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_14_earth.mp4\",\n        \"pinterest_query\": \"Earth spinning from space with digital data overlays\",\n        \"fallback_query\": \"earth data video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a15_idea_to_reality\",\n        \"scene_index\": 15,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_15_lightbulb.png\",\n        \"pinterest_query\": \"Futuristic lightbulb with circuit board patterns inside cutout\",\n        \"fallback_query\": \"idea lightbulb png\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a16_coding_hands\",\n        \"scene_index\": 16,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_16_monitor.mp4\",\n        \"pinterest_query\": \"Matrix style code falling on screen reflection in glasses\",\n        \"fallback_query\": \"code falling video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a17_future_tech\",\n        \"scene_index\": 17,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_17_future.png\",\n        \"pinterest_query\": \"Futuristic city silhouette or AI brain neural network cutout\",\n        \"fallback_query\": \"future tech png\",\n        \"role\": \"hero_cutout\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 6.34,\n        \"narration_text\": \"एक ऐसी जगह, जहाँ दुनिया के लाखों डेवलपर्स अपना कोड लिखते हैं\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.1),\n        \"bg_text\": \"CODE\",\n        \"headline\": \"THE DEVELOPER'S HUB\",\n        \"kicker\": \"GLOBAL NETWORK\",\n        \"highlight_word\": \"DEVELOPER'S\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a0_bg_dev\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 6.48,\n        \"narration_text\": \"अपने प्रोजेक्ट्स शेयर करते हैं और मिलकर भविष्य की टेक्नोलॉजी बनाते हैं।\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.05, 1.0),\n        \"bg_text\": \"SHARE\",\n        \"headline\": \"BUILDING THE FUTURE\",\n        \"kicker\": \"COLLABORATION\",\n        \"highlight_word\": \"FUTURE\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"TEAMWORK\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a1_collab_cutout\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 2,\n        \"duration\": 2.81,\n        \"narration_text\": \"इस जगह का नाम है GitHub!\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"punch_snap_in\",\n        \"zoom_range\": (1.0, 1.2),\n        \"bg_text\": \"GITHUB\",\n        \"headline\": \"THE PLATFORM\",\n        \"kicker\": \"REVEALED\",\n        \"highlight_word\": \"GITHUB\",\n        \"year_badge\": \"#1\",\n        \"callout_label\": \"\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"zoom_cut\",\n        \"assets\": [{\"id\": \"a2_github_logo\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 3,\n        \"duration\": 3.1,\n        \"narration_text\": \"लेकिन आखिर GitHub है क्या?\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"dramatic_noir\",\n        \"camera_motion\": \"slow_zoom_out\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"WHAT?\",\n        \"headline\": \"THE BIG QUESTION\",\n        \"kicker\": \"EXPLAINED\",\n        \"highlight_word\": \"QUESTION\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"CURIOSITY\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a3_question_mark\", \"position\": \"center\", \"scale\": 0.8}]\n    },\n    {\n        \"scene_index\": 4,\n        \"duration\": 3.72,\n        \"narration_text\": \"GitHub एक ऐसा प्लेटफॉर्म है\",\n        \"bg_style\": \"museum_gallery\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_left\",\n        \"zoom_range\": (1.0, 1.08),\n        \"bg_text\": \"WEB\",\n        \"headline\": \"A DIGITAL HOME\",\n        \"kicker\": \"OVERVIEW\",\n        \"highlight_word\": \"DIGITAL\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"polaroid\",\n        \"sfx\": \"camera_click\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a4_platform_shot\", \"position\": \"center\", \"scale\": 0.7}]\n    },\n    {\n        \"scene_index\": 5,\n        \"duration\": 5.4,\n        \"narration_text\": \"जहाँ डेवलपर्स अपने कोड को ऑनलाइन स्टोर कर सकते हैं\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.12),\n        \"bg_text\": \"STORE\",\n        \"headline\": \"CLOUD STORAGE\",\n        \"kicker\": \"SAFE & SECURE\",\n        \"highlight_word\": \"STORAGE\",\n        \"year_badge\": \"CLOUD\",\n        \"callout_label\": \"BINARY DATA\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a5_cloud_code\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 6,\n        \"duration\": 7.42,\n        \"narration_text\": \"उसे मैनेज कर सकते हैं और दुनिया के दूसरे डेवलपर्स के साथ मिलकर काम कर सकते हैं।\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"orbital_drift\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"WORLD\",\n        \"headline\": \"GLOBAL SYNC\",\n        \"kicker\": \"CO-WORKING\",\n        \"highlight_word\": \"GLOBAL\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"diagonal_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a6_global_network\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 7,\n        \"duration\": 5.69,\n        \"narration_text\": \"यहाँ Git नाम का एक Version Control System इस्तेमाल होता है\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"punch_snap_in\",\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"GIT\",\n        \"headline\": \"THE ENGINE\",\n        \"kicker\": \"VERSION CONTROL\",\n        \"highlight_word\": \"ENGINE\",\n        \"year_badge\": \"VCS\",\n        \"callout_label\": \"CORE TECH\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"glitch\",\n        \"transition_out\": \"zoom_cut\",\n        \"assets\": [{\"id\": \"a7_git_logo\", \"position\": \"center\", \"scale\": 0.8}]\n    },\n    {\n        \"scene_index\": 8,\n        \"duration\": 5.52,\n        \"narration_text\": \"जो आपके कोड में होने वाले हर बदलाव का रिकॉर्ड रखता है।\",\n        \"bg_style\": \"parchment_paper\",\n        \"filter\": \"vintage_sepia\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.0, 1.1),\n        \"bg_text\": \"HISTORY\",\n        \"headline\": \"THE LEDGER\",\n        \"kicker\": \"TRACKING CHANGES\",\n        \"highlight_word\": \"LEDGER\",\n        \"year_badge\": \"LOG\",\n        \"callout_label\": \"EVERY COMMIT\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"paper_rustle\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a8_timeline_cutout\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 9,\n        \"duration\": 5.52,\n        \"narration_text\": \"मान लीजिए आपने कोई वेबसाइट बनाई और उसमें गलती हो गई\",\n        \"bg_style\": \"editorial_red\",\n        \"filter\": \"dramatic_noir\",\n        \"camera_motion\": \"slow_zoom_out\",\n        \"zoom_range\": (1.15, 1.0),\n        \"bg_text\": \"ERROR\",\n        \"headline\": \"CRITICAL MISTAKE\",\n        \"kicker\": \"THE PROBLEM\",\n        \"highlight_word\": \"MISTAKE\",\n        \"year_badge\": \"404\",\n        \"callout_label\": \"\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"torn_paper\",\n        \"sfx\": \"glitch\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a9_broken_web\", \"position\": \"center\", \"scale\": 0.75}]\n    },\n    {\n        \"scene_index\": 10,\n        \"duration\": 5.54,\n        \"narration_text\": \"तो Git की मदद से आप पुराने वर्जन पर वापस जा सकते हैं।\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.12),\n        \"bg_text\": \"UNDO\",\n        \"headline\": \"TIME TRAVEL\",\n        \"kicker\": \"THE SOLUTION\",\n        \"highlight_word\": \"TRAVEL\",\n        \"year_badge\": \"BACK\",\n        \"callout_label\": \"RESTORE\",\n        \"entrance\": \"diagonal_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a10_restore_icon\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 11,\n        \"duration\": 6.17,\n        \"narration_text\": \"GitHub पर आपको हजारों नहीं, बल्कि लाखों Open Source Projects मिलेंगे\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_left\",\n        \"zoom_range\": (1.0, 1.1),\n        \"bg_text\": \"OPEN\",\n        \"headline\": \"MILLIONS OF PROJECTS\",\n        \"kicker\": \"OPEN SOURCE\",\n        \"highlight_word\": \"MILLIONS\",\n        \"year_badge\": \"FREE\",\n        \"callout_label\": \"COMMUNITY\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a11_open_source\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 12,\n        \"duration\": 6.0,\n        \"narration_text\": \"जिनसे आप सीख सकते हैं और अपना योगदान भी दे सकते हैं।\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"orbital_drift\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"LEARN\",\n        \"headline\": \"CONTRIBUTE & GROW\",\n        \"kicker\": \"EDUCATION\",\n        \"highlight_word\": \"CONTRIBUTE\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"typewriter\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a12_contribution\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 13,\n        \"duration\": 3.91,\n        \"narration_text\": \"आज GitHub सिर्फ कोड रखने की जगह नहीं\",\n        \"bg_style\": \"museum_gallery\",\n        \"filter\": \"dramatic_noir\",\n        \"camera_motion\": \"slow_zoom_out\",\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"BEYOND\",\n        \"headline\": \"MORE THAN CODE\",\n        \"kicker\": \"EVOLUTION\",\n        \"highlight_word\": \"BEYOND\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"polaroid\",\n        \"sfx\": \"camera_click\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a13_not_just_code\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 14,\n        \"duration\": 6.19,\n        \"narration_text\": \"बल्कि दुनिया भर के डेवलपर्स के लिए एक ऐसा प्लेटफॉर्म बन चुका है\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"GLOBAL\",\n        \"headline\": \"A WORLDWIDE STAGE\",\n        \"kicker\": \"CONNECTING MINDS\",\n        \"highlight_word\": \"WORLDWIDE\",\n        \"year_badge\": \"EARTH\",\n        \"callout_label\": \"\",\n        \"entrance\": \"diagonal_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a14_global_platform\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 15,\n        \"duration\": 5.04,\n        \"narration_text\": \"जहाँ से नए आइडियाज असली प्रोजेक्ट्स में बदलते हैं।\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"punch_snap_in\",\n        \"zoom_range\": (1.0, 1.2),\n        \"bg_text\": \"IDEAS\",\n        \"headline\": \"IDEAS TO REALITY\",\n        \"kicker\": \"INNOVATION\",\n        \"highlight_word\": \"REALITY\",\n        \"year_badge\": \"NEW\",\n        \"callout_label\": \"INVENT\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a15_idea_to_reality\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 16,\n        \"duration\": 4.51,\n        \"narration_text\": \"याद रखिए, GitHub पर सिर्फ कोड नहीं लिखा जाता\",\n        \"bg_style\": \"ambient_mirror\",\n        \"filter\": \"clean_editorial\",\n        \"camera_motion\": \"parallax_pan_right\",\n        \"zoom_range\": (1.05, 1.0),\n        \"bg_text\": \"CRAFT\",\n        \"headline\": \"BEYOND THE SYNTAX\",\n        \"kicker\": \"THE CRAFT\",\n        \"highlight_word\": \"SYNTAX\",\n        \"year_badge\": \"\",\n        \"callout_label\": \"\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"whip_pan\",\n        \"assets\": [{\"id\": \"a16_coding_hands\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 17,\n        \"duration\": 3.43,\n        \"narration_text\": \"यहाँ भविष्य बनाया जाता है!\",\n        \"bg_style\": \"dark_cosmic\",\n        \"filter\": \"teal_orange\",\n        \"camera_motion\": \"dolly_push_in\",\n        \"zoom_range\": (1.0, 1.25),\n        \"bg_text\": \"FUTURE\",\n        \"headline\": \"SHAPING TOMORROW\",\n        \"kicker\": \"THE END\",\n        \"highlight_word\": \"TOMORROW\",\n        \"year_badge\": \"2030\",\n        \"callout_label\": \"NEXT GEN\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"crossfade\",\n        \"assets\": [{\"id\": \"a17_future_tech\", \"position\": \"center\", \"scale\": 0.9}]\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_documentary_from_plan(\n        assets=ASSETS,\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
       "created_at": "2026-12-10T14:34:49.300283+00:00"
+    },
+    {
+      "script_id": "script_b6faa24edf",
+      "code_hash": "b6faa24edf908e39",
+      "topic": "Overpopulation Crisis vs AI Future",
+      "aspect_ratio": "16:9",
+      "model": "gemini-3-flash-preview",
+      "scene_count": 5,
+      "asset_count": 8,
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "भारत",
+        "आज",
+        "चौदह",
+        "प्रतिशत",
+        "आबादी",
+        "वाला",
+        "देश",
+        "बन",
+        "चुका",
+        "जो",
+        "बड़ा",
+        "संकट",
+        "सकता",
+        "है।",
+        "नक्शे",
+        "उत्तर",
+        "प्रदेश",
+        "बिहार",
+        "घनी",
+        "कई",
+        "बड़े",
+        "देशों",
+        "भी",
+        "ज्यादा",
+        "दिखाई",
+        "देती",
+        "उन्नीस",
+        "सौ",
+        "सैंतालीस",
+        "दो"
+      ],
+      "python_code": "from motion_ae_runtime import render_documentary_from_plan\n\nASSETS = [\n    {\n        \"id\": \"a0_bg_crowd\",\n        \"scene_index\": 0,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_00_india_crowd.jpg\",\n        \"pinterest_query\": \"overcrowded indian street market top view dramatic lighting\",\n        \"fallback_query\": \"india crowd street\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a0_india_map\",\n        \"scene_index\": 0,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_00_india_map_cutout.png\",\n        \"pinterest_query\": \"india map 3d gold texture isolated white background\",\n        \"fallback_query\": \"india map cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a1_up_bihar_map\",\n        \"scene_index\": 1,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_01_up_bihar_map.jpg\",\n        \"pinterest_query\": \"uttar pradesh and bihar map highlighted red population density\",\n        \"fallback_query\": \"up bihar map\",\n        \"role\": \"card_photo\"\n    },\n    {\n        \"id\": \"a2_historical_docs\",\n        \"scene_index\": 2,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_02_historical_report.jpg\",\n        \"pinterest_query\": \"1947 indian independence old newspaper archives yellowed paper\",\n        \"fallback_query\": \"old indian newspaper\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a3_farmer_hero\",\n        \"scene_index\": 3,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_03_indian_farmer_cutout.png\",\n        \"pinterest_query\": \"indian farmer portrait looking at horizon dramatic sunset lighting\",\n        \"fallback_query\": \"indian farmer cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a3_street_video\",\n        \"scene_index\": 3,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_03_busy_road.mp4\",\n        \"pinterest_query\": \"busy indian city traffic timelapse dusk cinematic\",\n        \"fallback_query\": \"india city traffic video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a4_ai_brain\",\n        \"scene_index\": 4,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_04_ai_brain_cutout.png\",\n        \"pinterest_query\": \"artificial intelligence digital brain glowing cyan magenta holographic\",\n        \"fallback_query\": \"ai brain cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a4_cyber_bg\",\n        \"scene_index\": 4,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_04_cyber_network.mp4\",\n        \"pinterest_query\": \"abstract cyber technology data flow grid background 4k\",\n        \"fallback_query\": \"tech network video\",\n        \"role\": \"bg_media\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 8.54,\n        \"narration_text\": \"भारत आज दुनिया की चौदह प्रतिशत आबादी वाला देश बन चुका है, जो एक बड़ा संकट बन सकता है।\",\n        \"bg_style\": \"blender_city_fog\",\n        \"filter\": \"blender_crimson_noir\",\n        \"camera_motion\": \"bezier_dolly_push\",\n        \"dof_bg_blur\": 12,\n        \"rim_light\": [255, 30, 30],\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"14%\",\n        \"headline\": \"POPULATION EXPLOSION\",\n        \"kicker\": \"GLOBAL CRISIS\",\n        \"highlight_word\": \"EXPLOSION\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"CRITICAL LEVEL\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"assets\": [{\"id\": \"a0_india_map\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 7.75,\n        \"narration_text\": \"नक्शे पर उत्तर प्रदेश और बिहार की घनी आबादी कई बड़े देशों से भी ज्यादा दिखाई देती है।\",\n        \"bg_style\": \"blender_city_fog\",\n        \"filter\": \"blender_crimson_noir\",\n        \"camera_motion\": \"bezier_dolly_push\",\n        \"dof_bg_blur\": 10,\n        \"rim_light\": [255, 30, 30],\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"DENSITY\",\n        \"headline\": \"DENSITY OVERLOAD\",\n        \"kicker\": \"REGIONAL DATA\",\n        \"highlight_word\": \"OVERLOAD\",\n        \"year_badge\": \"#1\",\n        \"callout_label\": \"UP & BIHAR\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"polaroid\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"assets\": [{\"id\": \"a1_up_bihar_map\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 2,\n        \"duration\": 9.36,\n        \"narration_text\": \"उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।\",\n        \"bg_style\": \"blender_city_fog\",\n        \"filter\": \"blender_crimson_noir\",\n        \"camera_motion\": \"bezier_dolly_push\",\n        \"dof_bg_blur\": 15,\n        \"rim_light\": [255, 30, 30],\n        \"zoom_range\": (1.0, 1.12),\n        \"bg_text\": \"HISTORY\",\n        \"headline\": \"THE HISTORIC TRAJECTORY\",\n        \"kicker\": \"1947 - 2024\",\n        \"highlight_word\": \"TRAJECTORY\",\n        \"year_badge\": \"ARCHIVE\",\n        \"callout_label\": \"REPORTS\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"assets\": [{\"id\": \"a2_historical_docs\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 3,\n        \"duration\": 8.09,\n        \"narration_text\": \"सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।\",\n        \"bg_style\": \"blender_dusk_spotlight\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"slow_push_rack_focus\",\n        \"dof_bg_blur\": 8,\n        \"rim_light\": [255, 180, 50],\n        \"zoom_range\": (1.05, 1.15),\n        \"bg_text\": \"STRUGGLE\",\n        \"headline\": \"THE STRUGGLE FOR JOBS\",\n        \"kicker\": \"HUMAN COST\",\n        \"highlight_word\": \"STRUGGLE\",\n        \"year_badge\": \"TODAY\",\n        \"callout_label\": \"LABOR CRISIS\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"cinema_dissolve_bloom\",\n        \"assets\": [{\"id\": \"a3_farmer_hero\", \"position\": \"center\", \"scale\": 0.95}]\n    },\n    {\n        \"scene_index\": 4,\n        \"duration\": 8.45,\n        \"narration_text\": \"लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।\",\n        \"bg_style\": \"blender_cyber_stage\",\n        \"filter\": \"magenta_tech_depth\",\n        \"camera_motion\": \"orbital_3d_drift\",\n        \"dof_bg_blur\": 12,\n        \"rim_light\": [72, 218, 255],\n        \"zoom_range\": (1.0, 1.2),\n        \"bg_text\": \"AI FUTURE\",\n        \"headline\": \"THE AI REVOLUTION\",\n        \"kicker\": \"FUTURE POWER\",\n        \"highlight_word\": \"REVOLUTION\",\n        \"year_badge\": \"2030\",\n        \"callout_label\": \"TECH POWER\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"light_leak_cyan\",\n        \"assets\": [{\"id\": \"a4_ai_brain\", \"position\": \"center\", \"scale\": 0.88}]\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_documentary_from_plan(\n        assets=ASSETS,\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
+      "created_at": "2026-12-16T15:06:16.931423+00:00"
     }
   ],
   "sentiment_fx_library": {
@@ -8260,6 +10004,298 @@
         "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_crown_gallery(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (212, 175, 55)\n    bg_key = (\"crown_bg\", w, h, id(raw_rgb))\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"draw_heritage_pedestal_bg\"](w, h, accent)\n        inset = ImageOps.fit(raw_rgb.convert(\"RGB\"), (200, 240))\n        framed_inset = repo[\"frame_photo_card\"](inset, \"antique_gold\", 220, 260)\n        _paste_rgba(canvas, framed_inset, 68, h - 355)\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    ray_overlay = Image.new(\"RGBA\", (w, h), (0, 0, 0, 0))\n    r_draw = ImageDraw.Draw(ray_overlay)\n    for i in range(5):\n        ang = -0.45 + i * 0.22 + math.sin(t * 0.6) * 0.06\n        pts = [(w // 2, -60), (w // 2 + int(math.sin(ang - 0.09) * 1200), h), (w // 2 + int(math.sin(ang + 0.09) * 1200), h)]\n        r_draw.polygon(pts, fill=(255, 232, 160, 26))\n    canvas.alpha_composite(ray_overlay)\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 260 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](195, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.42)), bg_text.upper(), fill=(255, 220, 120, 48), font=font_bg, anchor=\"mm\")\n\n    repo[\"draw_concentric_framing_arcs\"](draw, (w // 2, int(h * 0.72)), 255, 0.92 + p * 0.14, True)\n\n    hero = _fit_hero(cut_rgba, int(h * 0.78))\n    hx, hy = w // 2 - hero.size[0] // 2, h - hero.size[1] - 8\n    sh_key = (\"sh\", id(hero))\n    hero_shadow = _STATIC_CACHE.get(sh_key)\n    if hero_shadow is None:\n        hero_shadow = repo[\"create_shadow\"](hero, offset=(0, 18), blur=18, opacity=0.55)\n        _STATIC_CACHE[sh_key] = hero_shadow\n    _paste_rgba(canvas, hero_shadow, hx - 14, hy - 6)\n    _paste_rgba(canvas, hero, hx, hy)\n\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"ROYAL LEGACY\", \"CROWN\", accent, t, True)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    return canvas.convert(\"RGB\")",
         "usage_count": 1,
         "created_at": "2026-12-16T06:15:36.102065+00:00"
+      },
+      {
+        "fx_id": "sfx_render_war_chronicle_news_9df48065",
+        "fn_name": "render_war_chronicle_news",
+        "code_hash": "9df480658d5f",
+        "sentiment": "royal_warrior",
+        "purpose": "royal_warrior AE scene renderer (render_war_chronicle_news)",
+        "mood_tags": [
+          "war",
+          "documentary",
+          "1971",
+          "historical",
+          "india"
+        ],
+        "scene_cues": [
+          "newspaper",
+          "tactical_map",
+          "radar_hud",
+          "heritage_archive"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "1971 India Pakistan War - Historical Documentary",
+        "keywords": [
+          "1971",
+          "india",
+          "pakistan",
+          "war",
+          "historical",
+          "documentary",
+          "royal",
+          "warrior",
+          "render",
+          "chronicle",
+          "news",
+          "newspaper",
+          "tactical",
+          "map",
+          "radar",
+          "hud",
+          "heritage",
+          "archive",
+          "army",
+          "surrender",
+          "manekshaw",
+          "history"
+        ],
+        "python_code": "def render_war_chronicle_news(sc, t, p, photo1, photo2, seed, p_global):\n    accent = (205, 28, 42)\n    canvas = _cached_bg(\"vintage_newspaper\", accent)\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n    # Solid masthead bar preventing overlap with background archive string\n    draw.rectangle([0, 0, W, 102], fill=(232, 224, 206, 255))\n    draw.text((W // 2, 48), \"THE 1971 WAR CHRONICLE  •  DECLASSIFIED\", font=load_font(60, \"condensed\"), fill=(20, 18, 16, 255), anchor=\"mm\")\n    draw.line([48, 92, W - 48, 92], fill=(20, 18, 16, 255), width=3)\n\n    _bg_drift_word(canvas, sc[\"bg_word\"], p, seed, False, accent)\n    # Sub-headline yellow banner safely below masthead rule\n    hf = load_font(32, \"condensed\")\n    ht = sc[\"headline\"].upper()[:36]\n    hb = draw.textbbox((0, 0), ht, font=hf)\n    draw.rounded_rectangle([54, 114, 54 + (hb[2] - hb[0]) + 28, 114 + (hb[3] - hb[1]) + 14], radius=6, fill=(255, 220, 35, 235))\n    draw.text((68, 120), ht, font=hf, fill=(18, 18, 20, 255))\n\n    fit_p = ImageOps.fit(photo1, (620, 390))\n    arr = mae.apply_color_filter(np.array(fit_p), \"vintage_sepia\")\n    card = mae.frame_photo_card(Image.fromarray(arr), \"torn_paper\", 640, 420).rotate(-2, expand=True)\n    enter = _ease(p / 0.25)\n    cx = int(W * 0.54 - card.size[0] // 2 + (p - 0.5) * 30)\n    cy = int(172 + (1.0 - enter) * 60)\n    _paste(canvas, card, cx, cy)\n\n    mae.draw_callout_pointer(canvas, sc.get(\"callout\", \"1971\")[:18], (cx + card.size[0] // 2, cy + card.size[1] // 2), accent, t, False)\n    mae.draw_year_badge(canvas, sc.get(\"year\", \"1971\"), accent, t)\n    _draw_hindi_subtitle(canvas, sc[\"narration_hi\"], t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:03:39.809165+00:00"
+      },
+      {
+        "fx_id": "sfx_render_tactical_war_board_dc56e424",
+        "fn_name": "render_tactical_war_board",
+        "code_hash": "dc56e4241a0b",
+        "sentiment": "royal_warrior",
+        "purpose": "royal_warrior AE scene renderer (render_tactical_war_board)",
+        "mood_tags": [
+          "war",
+          "documentary",
+          "1971",
+          "historical",
+          "india"
+        ],
+        "scene_cues": [
+          "newspaper",
+          "tactical_map",
+          "radar_hud",
+          "heritage_archive"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "1971 India Pakistan War - Historical Documentary",
+        "keywords": [
+          "1971",
+          "india",
+          "pakistan",
+          "war",
+          "historical",
+          "documentary",
+          "royal",
+          "warrior",
+          "render",
+          "tactical",
+          "board",
+          "newspaper",
+          "map",
+          "radar",
+          "hud",
+          "heritage",
+          "archive",
+          "army",
+          "surrender",
+          "manekshaw",
+          "history"
+        ],
+        "python_code": "def render_tactical_war_board(sc, t, p, photo1, photo2, seed, p_global):\n    accent = (245, 165, 35)\n    canvas = _cached_bg(\"dark_cosmic\", accent)\n    _bg_drift_word(canvas, sc[\"bg_word\"], p, seed, True, accent)\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n\n    nodes = [str(x).upper()[:24] for x in (sc.get(\"nodes\") or [\"STRATEGY\", \"STRIKE\", \"VICTORY\"])[:3]]\n    area_r = W - 460\n    bw = min(230, max(160, (area_r - 70) // len(nodes)))\n    bh = 152\n    gap = 34\n    sx = 54\n    cy = int(H * 0.52)\n    prev_xy = None\n    for i, nm in enumerate(nodes):\n        ap = _ease(max(0.0, (p - i * 0.12) / 0.28))\n        bx = sx + i * (bw + gap)\n        by = cy - bh // 2 + int((1.0 - ap) * 45)\n        draw.rounded_rectangle([bx + 6, by + 8, bx + bw + 6, by + bh + 8], radius=14, fill=(0, 0, 0, int(110 * ap)))\n        draw.rounded_rectangle([bx, by, bx + bw, by + bh], radius=14, fill=(18, 24, 38, int(238 * ap)), outline=(*accent, int(240 * ap)), width=3)\n        draw.rounded_rectangle([bx + 14, by + 12, bx + 54, by + 38], radius=7, fill=(*accent, int(245 * ap)))\n        draw.text((bx + 34, by + 25), f\"0{i + 1}\", font=load_font(18, \"condensed\"), fill=(14, 16, 20, 255), anchor=\"mm\")\n        f_lbl = load_font(21, \"sans\")\n        lines = nm.split()\n        mid = len(lines) // 2 or 1\n        disp = \"\\n\".join([\" \".join(lines[:mid]), \" \".join(lines[mid:])]).strip()\n        draw.multiline_text((bx + bw // 2, by + bh // 2 + 16), disp, font=f_lbl, fill=(248, 250, 252, int(255 * ap)), anchor=\"mm\", align=\"center\", spacing=4)\n        if prev_xy:\n            cce.draw_curved_callout_arrow(draw, (prev_xy[0] + bw + 4, prev_xy[1] + bh // 2), (bx - 6, by + bh // 2), (*accent, int(235 * ap)), width=4, curvature=-0.18, has_head=True, has_bead=True)\n        prev_xy = (bx, by)\n\n    card = mae.frame_photo_card(ImageOps.fit(photo1, (320, 240)), \"polaroid\", 340, 280).rotate(4, expand=True)\n    _paste(canvas, card, W - card.size[0] - 36, int(H * 0.30))\n\n    mae.draw_highlighter_headline(canvas, sc[\"headline\"], sc[\"kicker\"], sc[\"headline\"].split()[0], accent, t, True)\n    mae.draw_year_badge(canvas, sc[\"year\"], accent, t)\n    _draw_hindi_subtitle(canvas, sc[\"narration_hi\"], t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:03:39.809569+00:00"
+      },
+      {
+        "fx_id": "sfx_render_crown_heritage_archive_5bfd19fb",
+        "fn_name": "render_crown_heritage_archive",
+        "code_hash": "5bfd19fb4e90",
+        "sentiment": "royal_warrior",
+        "purpose": "royal_warrior AE scene renderer (render_crown_heritage_archive)",
+        "mood_tags": [
+          "war",
+          "documentary",
+          "1971",
+          "historical",
+          "india"
+        ],
+        "scene_cues": [
+          "newspaper",
+          "tactical_map",
+          "radar_hud",
+          "heritage_archive"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "1971 India Pakistan War - Historical Documentary",
+        "keywords": [
+          "1971",
+          "india",
+          "pakistan",
+          "war",
+          "historical",
+          "documentary",
+          "royal",
+          "warrior",
+          "render",
+          "crown",
+          "heritage",
+          "archive",
+          "newspaper",
+          "tactical",
+          "map",
+          "radar",
+          "hud",
+          "army",
+          "surrender",
+          "manekshaw",
+          "history"
+        ],
+        "python_code": "def render_crown_heritage_archive(sc, t, p, photo1, photo2, seed, p_global):\n    accent = (212, 175, 55)\n    canvas = _cached_bg(\"museum_gallery\", accent)\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n    cae.draw_heritage_pedestal_bg(draw, W, H, t)\n    _bg_drift_word(canvas, sc[\"bg_word\"], p, seed, True, accent)\n    cce.draw_concentric_framing_arcs(draw, (W // 2, int(H * 0.56)), 235, 0.92 + p * 0.10, True)\n\n    fit_p = ImageOps.fit(photo1, (430, 390))\n    card = mae.frame_photo_card(fit_p, \"antique_gold\", 460, 420)\n    sh = mae.create_shadow(card, offset=(0, 18), blur=18, opacity=0.55)\n    cx = (W - card.size[0]) // 2\n    cy = int(146 + (1.0 - _ease(p / 0.25)) * 55)\n    _paste(canvas, sh, cx - 12, cy - 4)\n    _paste(canvas, card, cx, cy)\n\n    side_snap = mae.frame_photo_card(ImageOps.fit(photo2, (230, 170)), \"torn_paper\", 250, 190).rotate(-6, expand=True)\n    _paste(canvas, side_snap, 64, int(H * 0.44))\n\n    mae.draw_highlighter_headline(canvas, sc[\"headline\"], sc[\"kicker\"], sc[\"headline\"].split()[0], accent, t, True)\n    mae.draw_year_badge(canvas, sc[\"year\"], accent, t)\n    _draw_hindi_subtitle(canvas, sc[\"narration_hi\"], t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:03:39.809641+00:00"
+      },
+      {
+        "fx_id": "sfx_render_radar_hud_strike_8f3ce951",
+        "fn_name": "render_radar_hud_strike",
+        "code_hash": "8f3ce95145c1",
+        "sentiment": "royal_warrior",
+        "purpose": "royal_warrior AE scene renderer (render_radar_hud_strike)",
+        "mood_tags": [
+          "war",
+          "documentary",
+          "1971",
+          "historical",
+          "india"
+        ],
+        "scene_cues": [
+          "newspaper",
+          "tactical_map",
+          "radar_hud",
+          "heritage_archive"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "1971 India Pakistan War - Historical Documentary",
+        "keywords": [
+          "1971",
+          "india",
+          "pakistan",
+          "war",
+          "historical",
+          "documentary",
+          "royal",
+          "warrior",
+          "render",
+          "radar",
+          "hud",
+          "strike",
+          "newspaper",
+          "tactical",
+          "map",
+          "heritage",
+          "archive",
+          "army",
+          "surrender",
+          "manekshaw",
+          "history"
+        ],
+        "python_code": "def render_radar_hud_strike(sc, t, p, photo1, photo2, seed, p_global):\n    accent = (0, 235, 255)\n    # Slow Ken Burns cinematic zoom + teal_orange tactical grade\n    sc_z = 1.0 + 0.08 * p\n    nw, nh = int(W * sc_z), int(H * sc_z)\n    base = ImageOps.fit(photo1, (nw, nh)).crop(((nw - W) // 2, (nh - H) // 2, (nw - W) // 2 + W, (nh - H) // 2 + H))\n    graded = mae.apply_color_filter(np.array(base), \"teal_orange\")\n    bg = ImageEnhance.Brightness(Image.fromarray(graded)).enhance(0.62)\n    canvas = bg.convert(\"RGBA\")\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n\n    # Top vignette for clean text legibility\n    for gy in range(0, int(H * 0.24)):\n        draw.line([(0, gy), (W, gy)], fill=(8, 12, 18, int(145 * (1.0 - gy / (H * 0.24)))))\n\n    _bg_drift_word(canvas, sc[\"bg_word\"], p, seed, True, accent)\n    # Animated tactical corner brackets + target ring\n    cae.draw_dynamic_viewfinder_reticles(draw, W, H, {\"primary_neon\": (*accent, 255), \"is_dark\": True}, t, 2.0)\n    # Bottom-left tactical readout safely clear of subtitle\n    draw.arc([52, H - 290, 232, H - 110], start=180, end=180 + int(45 + 135 * p), fill=(*accent, 235), width=8)\n    draw.text((88, H - 196), sc[\"year\"].upper()[:10], font=load_font(28, \"condensed\"), fill=(255, 255, 255, 245))\n\n    # Clean mid-top headline clear of REC reticle\n    f_h = load_font(36, \"condensed\")\n    ht = sc[\"headline\"].upper()[:34]\n    hb = draw.textbbox((0, 0), ht, font=f_h)\n    draw.rounded_rectangle([W // 2 - (hb[2] - hb[0]) // 2 - 18, 36, W // 2 + (hb[2] - hb[0]) // 2 + 18, 86], radius=8, fill=(10, 16, 26, 220), outline=(*accent, 220), width=2)\n    draw.text((W // 2, 61), ht, font=f_h, fill=(255, 255, 255, 255), anchor=\"mm\")\n\n    _draw_hindi_subtitle(canvas, sc[\"narration_hi\"], t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:03:39.809706+00:00"
+      },
+      {
+        "fx_id": "sfx_render_polaroid_evidence_71ea242e",
+        "fn_name": "render_polaroid_evidence",
+        "code_hash": "71ea242e93d5",
+        "sentiment": "royal_warrior",
+        "purpose": "royal_warrior AE scene renderer (render_polaroid_evidence)",
+        "mood_tags": [
+          "war",
+          "documentary",
+          "1971",
+          "historical",
+          "india"
+        ],
+        "scene_cues": [
+          "newspaper",
+          "tactical_map",
+          "radar_hud",
+          "heritage_archive"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "1971 India Pakistan War - Historical Documentary",
+        "keywords": [
+          "1971",
+          "india",
+          "pakistan",
+          "war",
+          "historical",
+          "documentary",
+          "royal",
+          "warrior",
+          "render",
+          "polaroid",
+          "evidence",
+          "newspaper",
+          "tactical",
+          "map",
+          "radar",
+          "hud",
+          "heritage",
+          "archive",
+          "army",
+          "surrender",
+          "manekshaw",
+          "history"
+        ],
+        "python_code": "def render_polaroid_evidence(sc, t, p, photo1, photo2, seed, p_global):\n    accent = (210, 45, 45)\n    canvas, _ = cce.create_collage_canvas(W, H, \"warm_parchment\")\n    _bg_drift_word(canvas, sc[\"bg_word\"], p, seed, False, accent)\n\n    p1 = mae.frame_photo_card(ImageOps.fit(photo1, (380, 290)), \"polaroid\", 400, 350).rotate(-6, expand=True)\n    p2 = mae.frame_photo_card(ImageOps.fit(photo2, (380, 290)), \"polaroid\", 400, 350).rotate(7, expand=True)\n    x1 = 110 + int(15 * p)\n    x2 = W - p2.size[0] - 110 - int(15 * p)\n    _paste(canvas, p1, x1, 175)\n    _paste(canvas, p2, x2, 165)\n\n    t1 = cae.get_paper_tape_sprite(126, 34, \"red\").rotate(-5, expand=True)\n    t2 = cae.get_paper_tape_sprite(126, 34, \"yellow\").rotate(6, expand=True)\n    _paste(canvas, t1, x1 + p1.size[0] // 2 - t1.size[0] // 2, 165)\n    _paste(canvas, t2, x2 + p2.size[0] // 2 - t2.size[0] // 2, 155)\n\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n    cce.draw_curved_callout_arrow(draw, (x1 + p1.size[0] - 30, 340), (x2 + 30, 330), (*accent, 235), width=4, curvature=-0.22, has_head=True, has_bead=True)\n\n    mae.draw_highlighter_headline(canvas, sc[\"headline\"], sc[\"kicker\"], sc[\"headline\"].split()[0], accent, t, False)\n    mae.draw_year_badge(canvas, sc[\"year\"], accent, t)\n    _draw_hindi_subtitle(canvas, sc[\"narration_hi\"], t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:03:39.809763+00:00"
+      },
+      {
+        "fx_id": "sfx_render_prism_split_compare_6bb63fda",
+        "fn_name": "render_prism_split_compare",
+        "code_hash": "6bb63fda22a7",
+        "sentiment": "royal_warrior",
+        "purpose": "royal_warrior AE scene renderer (render_prism_split_compare)",
+        "mood_tags": [
+          "war",
+          "documentary",
+          "1971",
+          "historical",
+          "india"
+        ],
+        "scene_cues": [
+          "newspaper",
+          "tactical_map",
+          "radar_hud",
+          "heritage_archive"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "1971 India Pakistan War - Historical Documentary",
+        "keywords": [
+          "1971",
+          "india",
+          "pakistan",
+          "war",
+          "historical",
+          "documentary",
+          "royal",
+          "warrior",
+          "render",
+          "prism",
+          "split",
+          "compare",
+          "newspaper",
+          "tactical",
+          "map",
+          "radar",
+          "hud",
+          "heritage",
+          "archive",
+          "army",
+          "surrender",
+          "manekshaw",
+          "history"
+        ],
+        "python_code": "def render_prism_split_compare(sc, t, p, photo1, photo2, seed, p_global):\n    accent = (225, 45, 55)\n    canvas = _cached_bg(\"parchment_paper\", accent)\n    _bg_drift_word(canvas, sc[\"bg_word\"], p, seed, False, accent)\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n\n    nodes = [str(x).upper()[:24] for x in (sc.get(\"nodes\") or [\"PHASE 1\", \"PHASE 2\", \"OUTCOME\"])[:3]]\n    cols = [(22, 118, 210), (225, 115, 25), (16, 155, 95)]\n    cw, ch, gap = 330, 340, 40\n    sx = (W - (len(nodes) * cw + (len(nodes) - 1) * gap)) // 2\n    for i, nm in enumerate(nodes):\n        en = _ease(max(0.0, (p - i * 0.1) / 0.28))\n        x = sx + i * (cw + gap)\n        y = 186 + int((1.0 - en) * 55)\n        cc = cols[i % len(cols)]\n        draw.rounded_rectangle([x + 8, y + 10, x + cw + 8, y + ch + 10], radius=16, fill=(20, 20, 24, 80))\n        draw.rounded_rectangle([x, y, x + cw, y + ch], radius=16, fill=(252, 248, 240, 245), outline=(25, 25, 30, 215), width=3)\n        draw.rounded_rectangle([x, y, x + cw, y + 64], radius=16, fill=(*cc, 245))\n        draw.rectangle([x, y + 46, x + cw, y + 64], fill=(*cc, 245))\n        draw.text((x + cw // 2, y + 32), f\"INTEL 0{i + 1}\", font=load_font(26, \"condensed\"), fill=(255, 255, 255, 255), anchor=\"mm\")\n        f_b = load_font(26, \"sans\")\n        wds = nm.split()\n        mid = len(wds) // 2 or 1\n        disp = \"\\n\".join([\" \".join(wds[:mid]), \" \".join(wds[mid:])]).strip()\n        draw.multiline_text((x + cw // 2, y + 205), disp, font=f_b, fill=(22, 24, 30, 255), anchor=\"mm\", align=\"center\", spacing=8)\n\n    mae.draw_highlighter_headline(canvas, sc[\"headline\"], sc[\"kicker\"], sc[\"headline\"].split()[0], accent, t, False)\n    mae.draw_year_badge(canvas, sc[\"year\"], accent, t)\n    _draw_hindi_subtitle(canvas, sc[\"narration_hi\"], t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:03:39.809825+00:00"
       }
     ],
     "sad_heartbreak": [
@@ -8313,6 +10349,764 @@
         "usage_count": 1,
         "created_at": "2026-12-16T06:23:37.546883+00:00"
       }
+    ],
+    "educational_coding": [
+      {
+        "fx_id": "sfx_edu_code_terminal_cd39f171",
+        "fn_name": "edu_code_terminal",
+        "code_hash": "cd39f1715037",
+        "sentiment": "educational_coding",
+        "purpose": "educational_coding AE scene renderer (edu_code_terminal)",
+        "mood_tags": [
+          "educational",
+          "coding",
+          "python",
+          "documentary"
+        ],
+        "scene_cues": [
+          "syntax_highlight",
+          "terminal",
+          "flowchart",
+          "comparison"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Python Chapter 1 - Educational Course",
+        "keywords": [
+          "python",
+          "chapter",
+          "educational",
+          "course",
+          "coding",
+          "edu",
+          "code",
+          "terminal",
+          "documentary",
+          "syntax",
+          "highlight",
+          "flowchart",
+          "comparison",
+          "education",
+          "tutorial",
+          "diagram"
+        ],
+        "python_code": "def edu_code_terminal(w: int, h: int, t: float, p: float, scene: Dict[str, Any], photo: Optional[Image.Image], cut: Optional[Image.Image], seed: int, p_global: float) -> Image.Image:\n    accent = (56, 189, 248)\n    canvas = _cached_bg(w, h, \"dark_cosmic\", accent)\n    _draw_moving_bg_word(canvas, scene.get(\"bg_word\", \"PYTHON\"), p, seed, True, accent)\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n\n    # Editor window coordinates cleanly above subtitle safe area\n    wx0, wy0, wx1, wy1 = 76, 132, w - 76, h - 108\n    # Soft drop shadow\n    draw.rounded_rectangle([wx0 + 10, wy0 + 12, wx1 + 10, wy1 + 12], radius=16, fill=(0, 0, 0, 145))\n    # VS Code Dark+ body\n    draw.rounded_rectangle([wx0, wy0, wx1, wy1], radius=16, fill=(17, 22, 32, 248), outline=(56, 189, 248, 130), width=2)\n    # Title bar\n    draw.rounded_rectangle([wx0, wy0, wx1, wy0 + 44], radius=16, fill=(26, 33, 48, 255))\n    draw.rectangle([wx0, wy0 + 28, wx1, wy0 + 44], fill=(26, 33, 48, 255))\n    # Traffic lights\n    draw.ellipse([wx0 + 18, wy0 + 15, wx0 + 32, wy0 + 29], fill=(239, 68, 68, 255))\n    draw.ellipse([wx0 + 40, wy0 + 15, wx0 + 54, wy0 + 29], fill=(245, 158, 11, 255))\n    draw.ellipse([wx0 + 62, wy0 + 15, wx0 + 76, wy0 + 29], fill=(34, 197, 94, 255))\n    f_tab = load_edu_font(18, \"mono\")\n    draw.text((wx0 + 105, wy0 + 13), \"chapter_1.py  —  Python 3\", font=f_tab, fill=(203, 213, 225, 240))\n\n    raw_code = (scene.get(\"code_snippet\") or \"\").strip()\n    if not raw_code:\n        raw_code = \"# Chapter 1 Python Demo\\nprint('Hello, Python Learner!')\"\n    code_lines = raw_code.splitlines()[:7]\n    total_chars = sum(len(l) for l in code_lines)\n    typed_chars = int(total_chars * min(1.0, p / 0.58))\n\n    f_code = load_edu_font(26 if len(code_lines) <= 4 else 22, \"mono\")\n    f_num = load_edu_font(22, \"mono\")\n    line_h = 44 if len(code_lines) <= 4 else 35\n    cy = wy0 + 70\n    rem = typed_chars\n    for li, ln in enumerate(code_lines):\n        draw.text((wx0 + 24, cy), f\"{li + 1:2d}\", font=f_num, fill=(100, 116, 139, 210))\n        show_ln = ln[:max(0, rem)]\n        rem -= len(ln)\n        cx = wx0 + 74\n        for tok, col in _tokenize_python_line(show_ln):\n            draw.text((cx, cy), tok, font=f_code, fill=(*col, 255))\n            tb = draw.textbbox((0, 0), tok, font=f_code)\n            cx += (tb[2] - tb[0])\n        if 0 <= rem + len(ln) <= len(ln) and rem <= 0 and (int(t * 3) % 2 == 0):\n            draw.rectangle([cx + 2, cy + 2, cx + 13, cy + line_h - 10], fill=(56, 189, 248, 235))\n        cy += line_h\n\n    # Terminal execution output drawer in lower pane\n    term_out = (scene.get(\"terminal_output\") or \"\").strip()\n    if not term_out and \"print(\" in raw_code:\n        m = re.search(r\"print\\((['\\\"])(.*?)\\1\\)\", raw_code)\n        term_out = m.group(2) if m else \"Execution complete (exit code 0)\"\n\n    if term_out and p > 0.35:\n        slide_u = _ease_out((p - 0.35) / 0.25)\n        ty0 = wy1 - 148 + int((1.0 - slide_u) * 40)\n        draw.line([(wx0 + 18, ty0), (wx1 - 18, ty0)], fill=(56, 189, 248, 120), width=2)\n        draw.rectangle([wx0 + 4, ty0 + 2, wx1 - 4, wy1 - 6], fill=(10, 14, 22, 245))\n        f_term = load_edu_font(20, \"mono\")\n        draw.text((wx0 + 26, ty0 + 16), \"$ python3 chapter_1.py\", font=f_term, fill=(148, 163, 184, 235))\n        for oi, oline in enumerate(term_out.splitlines()[:3]):\n            draw.text((wx0 + 26, ty0 + 48 + oi * 28), f\"> {oline[:68]}\", font=f_term, fill=(74, 222, 128, 255))\n\n    _draw_edu_header(canvas, scene.get(\"headline\", \"\"), scene.get(\"kicker\", \"CODE DEMO\"), \"PYTHON 3\", accent, t, True)\n    _draw_edu_subtitle_and_progress(canvas, scene.get(\"spoken_text\", \"\"), t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T13:25:06.218169+00:00"
+      },
+      {
+        "fx_id": "sfx_edu_concept_diagram_83501e8a",
+        "fn_name": "edu_concept_diagram",
+        "code_hash": "83501e8a420d",
+        "sentiment": "educational_coding",
+        "purpose": "educational_coding AE scene renderer (edu_concept_diagram)",
+        "mood_tags": [
+          "educational",
+          "coding",
+          "python",
+          "documentary"
+        ],
+        "scene_cues": [
+          "syntax_highlight",
+          "terminal",
+          "flowchart",
+          "comparison"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Python Chapter 1 - Educational Course",
+        "keywords": [
+          "python",
+          "chapter",
+          "educational",
+          "course",
+          "coding",
+          "edu",
+          "concept",
+          "diagram",
+          "documentary",
+          "syntax",
+          "highlight",
+          "terminal",
+          "flowchart",
+          "comparison",
+          "education",
+          "tutorial",
+          "code"
+        ],
+        "python_code": "def edu_concept_diagram(w: int, h: int, t: float, p: float, scene: Dict[str, Any], photo: Optional[Image.Image], cut: Optional[Image.Image], seed: int, p_global: float) -> Image.Image:\n    is_dark = (seed % 2 == 0)\n    accent = (245, 158, 11) if not is_dark else (56, 189, 248)\n    canvas = _cached_bg(w, h, \"dark_cosmic\" if is_dark else \"parchment_paper\", accent)\n    _draw_moving_bg_word(canvas, scene.get(\"bg_word\", \"CONCEPT\"), p, seed, is_dark, accent)\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n\n    nodes = [str(x).strip() for x in (scene.get(\"diagram_nodes\") or []) if str(x).strip()][:4]\n    if not nodes:\n        nodes = [scene.get(\"bg_word\", \"INPUT\"), \"PROCESS\", \"OUTPUT\"]\n\n    n_cnt = len(nodes)\n    area_r = w - 455 if photo is not None else w - 90\n    box_w = min(240, max(155, (area_r - 90) // n_cnt))\n    box_h = 152\n    gap = max(32, (area_r - 66 - n_cnt * box_w) // max(1, n_cnt - 1)) if n_cnt > 1 else 0\n    start_x = 52\n    cy = int(h * 0.50)\n\n    centers = []\n    for i, label in enumerate(nodes):\n        appear = _ease_out(max(0.0, (p - i * 0.12) / 0.28))\n        bx = start_x + i * (box_w + gap)\n        by = cy - box_h // 2 + int((1.0 - appear) * 45)\n        centers.append((bx, by))\n        if appear <= 0.05:\n            continue\n\n        fill_c = (20, 28, 44, int(235 * appear)) if is_dark else (255, 252, 244, int(242 * appear))\n        txt_c = (248, 250, 252, int(255 * appear)) if is_dark else (24, 26, 32, int(255 * appear))\n        draw.rounded_rectangle([bx + 6, by + 8, bx + box_w + 6, by + box_h + 8], radius=16, fill=(0, 0, 0, int(90 * appear)))\n        draw.rounded_rectangle([bx, by, bx + box_w, by + box_h], radius=16, fill=fill_c, outline=(*accent, int(240 * appear)), width=3)\n        # Step number badge\n        draw.rounded_rectangle([bx + 14, by + 12, bx + 56, by + 40], radius=8, fill=(*accent, int(245 * appear)))\n        f_num = load_edu_font(18, \"condensed\")\n        draw.text((bx + 35, by + 26), f\"0{i + 1}\", font=f_num, fill=(14, 16, 22, 255), anchor=\"mm\")\n\n        # Wrap node label cleanly inside box_w - 28\n        f_lbl = load_edu_font(22, \"sans\")\n        words = label.upper()[:28].split()\n        lines, cur = [], \"\"\n        for wd in words:\n            cand = f\"{cur} {wd}\".strip()\n            bb = draw.textbbox((0, 0), cand, font=f_lbl)\n            if (bb[2] - bb[0]) <= box_w - 26:\n                cur = cand\n            else:\n                if cur: lines.append(cur)\n                cur = wd\n        if cur: lines.append(cur)\n        draw.multiline_text((bx + box_w // 2, by + box_h // 2 + 16), \"\\n\".join(lines[:3]), font=f_lbl, fill=txt_c, anchor=\"mm\", align=\"center\", spacing=4)\n\n        if i > 0:\n            px, py = centers[i - 1]\n            cce.draw_curved_callout_arrow(\n                draw,\n                (px + box_w + 4, py + box_h // 2),\n                (bx - 6, by + box_h // 2),\n                (*accent, int(235 * appear)),\n                width=4, curvature=-0.18, has_head=True, has_bead=True,\n            )\n\n    if photo is not None:\n        card_key = (\"diag_card\", id(photo), is_dark)\n        card = _CACHE.get(card_key)\n        if card is None:\n            fit_p = ImageOps.fit(photo, (255, 195))\n            card = mae.frame_photo_card(fit_p, \"polaroid\" if not is_dark else \"torn_paper\", 275, 235).rotate(3, expand=True)\n            _CACHE[card_key] = card\n        _paste_rgba(canvas, card, w - card.size[0] - 32, int(h * 0.34))\n\n    _draw_edu_header(canvas, scene.get(\"headline\", \"\"), scene.get(\"kicker\", \"CONCEPT FLOW\"), \"FLOW\", accent, t, is_dark)\n    _draw_edu_subtitle_and_progress(canvas, scene.get(\"spoken_text\", \"\"), t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T13:25:06.218642+00:00"
+      },
+      {
+        "fx_id": "sfx_edu_comparison_split_29d57c33",
+        "fn_name": "edu_comparison_split",
+        "code_hash": "29d57c33fb22",
+        "sentiment": "educational_coding",
+        "purpose": "educational_coding AE scene renderer (edu_comparison_split)",
+        "mood_tags": [
+          "educational",
+          "coding",
+          "python",
+          "documentary"
+        ],
+        "scene_cues": [
+          "syntax_highlight",
+          "terminal",
+          "flowchart",
+          "comparison"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Python Chapter 1 - Educational Course",
+        "keywords": [
+          "python",
+          "chapter",
+          "educational",
+          "course",
+          "coding",
+          "edu",
+          "comparison",
+          "split",
+          "documentary",
+          "syntax",
+          "highlight",
+          "terminal",
+          "flowchart",
+          "education",
+          "tutorial",
+          "code",
+          "diagram"
+        ],
+        "python_code": "def edu_comparison_split(w: int, h: int, t: float, p: float, scene: Dict[str, Any], photo: Optional[Image.Image], cut: Optional[Image.Image], seed: int, p_global: float) -> Image.Image:\n    accent = (239, 68, 68)\n    canvas = _cached_bg(w, h, \"parchment_paper\", accent)\n    _draw_moving_bg_word(canvas, scene.get(\"bg_word\", \"COMPARE\"), p, seed, False, accent)\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n\n    items = [str(x).strip() for x in (scene.get(\"diagram_nodes\") or []) if str(x).strip()][:3]\n    if len(items) < 2:\n        items = [\"CONCEPT A\", \"CONCEPT B\"]\n    col_colors = [(14, 165, 233), (245, 158, 11), (16, 185, 129)]\n    n = len(items)\n    cw = 340 if n == 3 else 480\n    ch = 360\n    gap = 42\n    tot_w = n * cw + (n - 1) * gap\n    sx = (w - tot_w) // 2\n\n    for i, item in enumerate(items):\n        enter = _ease_out(max(0.0, (p - i * 0.10) / 0.30))\n        x = sx + i * (cw + gap)\n        y = 178 + int((1.0 - enter) * 60)\n        ccol = col_colors[i % len(col_colors)]\n        draw.rounded_rectangle([x + 8, y + 10, x + cw + 8, y + ch + 10], radius=16, fill=(20, 20, 20, 85))\n        draw.rounded_rectangle([x, y, x + cw, y + ch], radius=16, fill=(252, 248, 240, 245), outline=(28, 28, 32, 220), width=3)\n        draw.rounded_rectangle([x, y, x + cw, y + 66], radius=16, fill=(*ccol, 245))\n        draw.rectangle([x, y + 48, x + cw, y + 66], fill=(*ccol, 245))\n        f_top = load_edu_font(28, \"condensed\")\n        draw.text((x + cw // 2, y + 33), f\"OPTION {i + 1}\", font=f_top, fill=(255, 255, 255, 255), anchor=\"mm\")\n\n        f_body = load_edu_font(28, \"sans\")\n        words = item.upper()[:34].split()\n        lines, cur = [], \"\"\n        for wd in words:\n            cand = f\"{cur} {wd}\".strip()\n            bb = draw.textbbox((0, 0), cand, font=f_body)\n            if (bb[2] - bb[0]) <= cw - 48:\n                cur = cand\n            else:\n                if cur: lines.append(cur)\n                cur = wd\n        if cur: lines.append(cur)\n        draw.multiline_text((x + cw // 2, y + 210), \"\\n\".join(lines[:3]), font=f_body, fill=(22, 24, 30, 255), anchor=\"mm\", align=\"center\", spacing=8)\n\n    _draw_edu_header(canvas, scene.get(\"headline\", \"\"), scene.get(\"kicker\", \"COMPARISON\"), \"GUIDE\", accent, t, False)\n    _draw_edu_subtitle_and_progress(canvas, scene.get(\"spoken_text\", \"\"), t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T13:25:06.218751+00:00"
+      },
+      {
+        "fx_id": "sfx_edu_editorial_photo_742665d9",
+        "fn_name": "edu_editorial_photo",
+        "code_hash": "742665d9436d",
+        "sentiment": "educational_coding",
+        "purpose": "educational_coding AE scene renderer (edu_editorial_photo)",
+        "mood_tags": [
+          "educational",
+          "coding",
+          "python",
+          "documentary"
+        ],
+        "scene_cues": [
+          "syntax_highlight",
+          "terminal",
+          "flowchart",
+          "comparison"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Python Chapter 1 - Educational Course",
+        "keywords": [
+          "python",
+          "chapter",
+          "educational",
+          "course",
+          "coding",
+          "edu",
+          "editorial",
+          "documentary",
+          "syntax",
+          "highlight",
+          "terminal",
+          "flowchart",
+          "comparison",
+          "education",
+          "tutorial",
+          "code",
+          "diagram"
+        ],
+        "python_code": "def edu_editorial_photo(w: int, h: int, t: float, p: float, scene: Dict[str, Any], photo: Optional[Image.Image], cut: Optional[Image.Image], seed: int, p_global: float) -> Image.Image:\n    styles = [\"parchment_paper\", \"dark_cosmic\", \"vintage_newspaper\", \"museum_gallery\"]\n    bg_st = styles[seed % len(styles)]\n    is_dark = bg_st in (\"dark_cosmic\", \"museum_gallery\")\n    accent = (56, 189, 248) if is_dark else (220, 38, 38)\n    canvas = _cached_bg(w, h, bg_st, accent)\n    _draw_moving_bg_word(canvas, scene.get(\"bg_word\", \"PYTHON\"), p, seed, is_dark, accent)\n\n    if photo is not None:\n        ck = (\"ed_card\", id(photo), seed % 3)\n        card = _CACHE.get(ck)\n        if card is None:\n            fit_p = ImageOps.fit(photo, (640, 380))\n            fr_st = [\"polaroid\", \"torn_paper\", \"antique_gold\"][seed % 3]\n            card = mae.frame_photo_card(fit_p, fr_st, 660, 420).rotate(-2 if seed % 2 == 0 else 2, expand=True, resample=Image.Resampling.BICUBIC)\n            _CACHE[ck] = card\n        enter = _ease_out(min(1.0, p / 0.25))\n        cx = (w - card.size[0]) // 2 + int(20 * (p - 0.5))\n        cy = 152 + int((1.0 - enter) * 65)\n        _paste_rgba(canvas, card, cx, cy)\n        mae.draw_callout_pointer(canvas, scene.get(\"bg_word\", \"KEY POINT\")[:16], (cx + card.size[0] // 2, cy + card.size[1] // 2), accent, t, is_dark)\n\n    _draw_edu_header(canvas, scene.get(\"headline\", \"\"), scene.get(\"kicker\", \"EXPLAINER\"), \"CH 01\", accent, t, is_dark)\n    _draw_edu_subtitle_and_progress(canvas, scene.get(\"spoken_text\", \"\"), t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T13:25:06.218809+00:00"
+      },
+      {
+        "fx_id": "sfx_edu_archival_cutout_6e9301ed",
+        "fn_name": "edu_archival_cutout",
+        "code_hash": "6e9301eda6db",
+        "sentiment": "educational_coding",
+        "purpose": "educational_coding AE scene renderer (edu_archival_cutout)",
+        "mood_tags": [
+          "educational",
+          "coding",
+          "python",
+          "documentary"
+        ],
+        "scene_cues": [
+          "syntax_highlight",
+          "terminal",
+          "flowchart",
+          "comparison"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Python Chapter 1 - Educational Course",
+        "keywords": [
+          "python",
+          "chapter",
+          "educational",
+          "course",
+          "coding",
+          "edu",
+          "archival",
+          "documentary",
+          "syntax",
+          "highlight",
+          "terminal",
+          "flowchart",
+          "comparison",
+          "education",
+          "tutorial",
+          "code",
+          "diagram"
+        ],
+        "python_code": "def edu_archival_cutout(w: int, h: int, t: float, p: float, scene: Dict[str, Any], photo: Optional[Image.Image], cut: Optional[Image.Image], seed: int, p_global: float) -> Image.Image:\n    if cut is None:\n        return edu_editorial_photo(w, h, t, p, scene, photo, None, seed, p_global)\n    accent = (245, 190, 25)\n    canvas = _cached_bg(w, h, \"dark_cosmic\", accent)\n    _draw_moving_bg_word(canvas, scene.get(\"bg_word\", \"PYTHON\"), p, seed, True, accent)\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n    cce.draw_concentric_framing_arcs(draw, (w // 2, int(h * 0.56)), 215, 0.94 + p * 0.08, True)\n\n    ck = (\"cut_fit\", id(cut))\n    hero = _CACHE.get(ck)\n    if hero is None:\n        sc = (h * 0.72) / float(max(1, cut.size[1]))\n        hero = cut.resize((max(1, int(cut.size[0] * sc)), max(1, int(cut.size[1] * sc))), Image.Resampling.LANCZOS)\n        _CACHE[ck] = hero\n    hx, hy = (w - hero.size[0]) // 2, int(h - hero.size[1] - 48)\n    _paste_rgba(canvas, hero, hx, hy)\n    mae.draw_callout_pointer(canvas, scene.get(\"bg_word\", \"KEY\")[:16], (w // 2, int(h * 0.45)), accent, t, True)\n\n    _draw_edu_header(canvas, scene.get(\"headline\", \"\"), scene.get(\"kicker\", \"HIGHLIGHT\"), \"PYTHON\", accent, t, True)\n    _draw_edu_subtitle_and_progress(canvas, scene.get(\"spoken_text\", \"\"), t, p_global, accent)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T13:25:06.218865+00:00"
+      }
+    ],
+    "crisis_danger_alarm": [
+      {
+        "fx_id": "sfx_bl_3d_parallax_stage_01021506",
+        "fn_name": "bl_3d_parallax_stage",
+        "code_hash": "01021506408a",
+        "sentiment": "crisis_danger_alarm",
+        "purpose": "Dhruv Rathee 3-plane 3D parallax stage (DOF blurred skyline/fog + volumetric radial spotlight + rim-lit cutout)",
+        "mood_tags": [
+          "crisis",
+          "overpopulation",
+          "alarm",
+          "blender_3d",
+          "dhruv_rathee"
+        ],
+        "scene_cues": [
+          "dark_crimson",
+          "city_silhouette",
+          "dof_blur",
+          "anamorphic_light_leak"
+        ],
+        "repo_primitives_used": [
+          "create_bg_canvas",
+          "apply_color_filter",
+          "draw_giant_bg_text"
+        ],
+        "learned_from_song": "Blender_Documentary_Playbook - DhruvRathee_ProfOfHow",
+        "keywords": [
+          "blender",
+          "documentary",
+          "playbook",
+          "dhruvrathee",
+          "profofhow",
+          "crisis",
+          "danger",
+          "alarm",
+          "bl",
+          "3d",
+          "parallax",
+          "stage",
+          "overpopulation",
+          "dhruv",
+          "rathee",
+          "dark",
+          "crimson",
+          "city",
+          "silhouette",
+          "dof",
+          "blur",
+          "anamorphic",
+          "light",
+          "leak",
+          "spotlight"
+        ],
+        "python_code": "def bl_3d_parallax_stage(base_bg_pil, fg_cutout_rgba, t_norm, rim_rgb=(255, 78, 68), blur_px=13):\n    from PIL import ImageFilter, ImageEnhance\n    import math\n    w, h = base_bg_pil.size\n    e = 16.0 * (t_norm ** 5) if t_norm < 0.5 else 1.0 - ((-2.0 * t_norm + 2.0) ** 5) / 2.0\n    bg_blur = base_bg_pil.filter(ImageFilter.GaussianBlur(max(2, int(blur_px * (1.0 - 0.15 * e)))))\n    z0_scale = 1.0 + 0.06 * e\n    bw, bh = int(w * z0_scale), int(h * z0_scale)\n    frame = bg_blur.resize((bw, bh)).crop(((bw - w) // 2, (bh - h) // 2, (bw - w) // 2 + w, (bh - h) // 2 + h)).convert(\"RGBA\")\n    if fg_cutout_rgba is not None:\n        glow = Image.new(\"RGBA\", fg_cutout_rgba.size, (*rim_rgb, 0))\n        glow.putalpha(fg_cutout_rgba.split()[3].point(lambda a: int(a * 0.55)))\n        glow = glow.filter(ImageFilter.GaussianBlur(12))\n        cx, cy = w // 2, int(h * 0.52 + math.sin(e * 6.28) * h * 0.008)\n        frame.alpha_composite(glow, (cx - glow.width // 2, cy - glow.height // 2))\n        frame.alpha_composite(fg_cutout_rgba, (cx - fg_cutout_rgba.width // 2, cy - fg_cutout_rgba.height // 2))\n    return frame",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:59:38.035418+00:00"
+      }
+    ],
+    "archival_history_dossier": [
+      {
+        "fx_id": "sfx_bl_archival_dossier_dof_b6f4b871",
+        "fn_name": "bl_archival_dossier_dof",
+        "code_hash": "b6f4b871987f",
+        "sentiment": "archival_history_dossier",
+        "purpose": "Dhruv Rathee / Prof Of How shallow-DOF tilted newspaper & document flyover with yellow marker sweep",
+        "mood_tags": [
+          "history",
+          "dossier",
+          "newspaper",
+          "document",
+          "proof",
+          "archival"
+        ],
+        "scene_cues": [
+          "parchment_dossier",
+          "warm_archival_dof",
+          "radial_paper_wipe"
+        ],
+        "repo_primitives_used": [
+          "draw_highlighter_headline",
+          "draw_year_badge",
+          "frame_photo_card"
+        ],
+        "learned_from_song": "Blender_Documentary_Playbook - DhruvRathee_ProfOfHow",
+        "keywords": [
+          "blender",
+          "documentary",
+          "playbook",
+          "dhruvrathee",
+          "profofhow",
+          "archival",
+          "history",
+          "dossier",
+          "bl",
+          "dof",
+          "newspaper",
+          "document",
+          "proof",
+          "parchment",
+          "warm",
+          "radial",
+          "paper",
+          "wipe",
+          "highlight",
+          "1947",
+          "1971"
+        ],
+        "python_code": "def bl_archival_dossier_dof(doc_pil, t_norm, size=(1280, 720)):\n    from PIL import Image, ImageFilter, ImageDraw\n    w, h = size\n    e = 1.0 - (1.0 - max(0.0, min(1.0, t_norm))) ** 3\n    sharp = doc_pil.resize((w, h), Image.Resampling.LANCZOS).convert(\"RGBA\")\n    soft = sharp.filter(ImageFilter.GaussianBlur(8))\n    mask = Image.new(\"L\", (w, h), 0)\n    md = ImageDraw.Draw(mask)\n    cy = int(h * (0.48 - 0.04 * e))\n    band = int(h * 0.24)\n    md.rectangle((0, cy - band, w, cy + band), fill=255)\n    mask = mask.filter(ImageFilter.GaussianBlur(36))\n    return Image.composite(sharp, soft, mask)",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:59:38.035510+00:00"
+      }
+    ],
+    "geopolitics_map_war": [
+      {
+        "fx_id": "sfx_bl_tactical_map_stage_00c7da37",
+        "fn_name": "bl_tactical_map_stage",
+        "code_hash": "00c7da374cd2",
+        "sentiment": "geopolitics_map_war",
+        "purpose": "Professor Of How / Dhruv tactical 3D map trajectory arc, radar ping ring, and stealth vignette",
+        "mood_tags": [
+          "geopolitics",
+          "map",
+          "war",
+          "border",
+          "trajectory",
+          "radar"
+        ],
+        "scene_cues": [
+          "tactical_map_stage",
+          "tactical_teal_amber",
+          "motion_blur_whip"
+        ],
+        "repo_primitives_used": [
+          "draw_callout_pointer",
+          "apply_color_filter"
+        ],
+        "learned_from_song": "Blender_Documentary_Playbook - DhruvRathee_ProfOfHow",
+        "keywords": [
+          "blender",
+          "documentary",
+          "playbook",
+          "dhruvrathee",
+          "profofhow",
+          "geopolitics",
+          "map",
+          "war",
+          "bl",
+          "tactical",
+          "stage",
+          "border",
+          "trajectory",
+          "radar",
+          "teal",
+          "amber",
+          "motion",
+          "blur",
+          "whip",
+          "india",
+          "pakistan",
+          "strategy"
+        ],
+        "python_code": "def bl_tactical_map_stage(canvas_rgba, p0, p1, prog, accent=(255, 175, 58)):\n    from PIL import ImageDraw\n    import math\n    d = ImageDraw.Draw(canvas_rgba, \"RGBA\")\n    ctrl = ((p0[0] + p1[0]) // 2, min(p0[1], p1[1]) - 90)\n    steps = max(2, int(36 * max(0.0, min(1.0, prog))))\n    pts = []\n    for i in range(steps + 1):\n        u = i / 36.0\n        x = int((1 - u)**2 * p0[0] + 2*(1 - u)*u * ctrl[0] + u**2 * p1[0])\n        y = int((1 - u)**2 * p0[1] + 2*(1 - u)*u * ctrl[1] + u**2 * p1[1])\n        pts.append((x, y))\n    if len(pts) >= 2:\n        d.line(pts, fill=(*accent, 235), width=5)\n        hx, hy = pts[-1]\n        r = int(16 + 10 * abs(math.sin(prog * 9.0)))\n        d.ellipse((hx - r, hy - r, hx + r, hy + r), outline=(*accent, 200), width=3)\n    return canvas_rgba",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:59:38.035575+00:00"
+      }
+    ],
+    "futuristic_tech_ai_data": [
+      {
+        "fx_id": "sfx_bl_volumetric_cyber_stage_1a664a06",
+        "fn_name": "bl_volumetric_cyber_stage",
+        "code_hash": "1a664a060331",
+        "sentiment": "futuristic_tech_ai_data",
+        "purpose": "Dhruv Rathee purple-teal holographic clockwork/bokeh background with glassmorphic stat panel",
+        "mood_tags": [
+          "ai",
+          "tech",
+          "data",
+          "economy",
+          "cyber",
+          "hologram"
+        ],
+        "scene_cues": [
+          "blender_cyber_stage",
+          "magenta_tech_depth",
+          "light_leak_cyan"
+        ],
+        "repo_primitives_used": [
+          "create_bg_canvas",
+          "draw_year_badge"
+        ],
+        "learned_from_song": "Blender_Documentary_Playbook - DhruvRathee_ProfOfHow",
+        "keywords": [
+          "blender",
+          "documentary",
+          "playbook",
+          "dhruvrathee",
+          "profofhow",
+          "futuristic",
+          "tech",
+          "ai",
+          "data",
+          "bl",
+          "volumetric",
+          "cyber",
+          "stage",
+          "economy",
+          "hologram",
+          "magenta",
+          "depth",
+          "light",
+          "leak",
+          "cyan",
+          "stat",
+          "glassmorphic",
+          "bokeh",
+          "future"
+        ],
+        "python_code": "def bl_volumetric_cyber_stage(canvas_rgba, t_sec, stat_label=\"14%\", sub_label=\"GLOBAL SHARE\"):\n    from PIL import ImageDraw\n    import math\n    w, h = canvas_rgba.size\n    d = ImageDraw.Draw(canvas_rgba, \"RGBA\")\n    cx, cy = int(w * 0.78), int(h * 0.45)\n    for k, rad in enumerate((95, 78, 60)):\n        ang = t_sec * (0.35 + 0.15 * k) * (1 if k % 2 == 0 else -1)\n        x0, y0 = cx + int(math.cos(ang) * 4), cy + int(math.sin(ang) * 4)\n        d.arc((x0 - rad, y0 - rad, x0 + rad, y0 + rad), start=int(ang * 57) % 360, end=(int(ang * 57) + 270) % 360, fill=(110, 225, 255, 165), width=6 - k)\n    return canvas_rgba",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:59:38.035642+00:00"
+      }
+    ],
+    "emotional_human_tragedy": [
+      {
+        "fx_id": "sfx_bl_dusk_rim_spotlight_7f7989d1",
+        "fn_name": "bl_dusk_rim_spotlight",
+        "code_hash": "7f7989d10586",
+        "sentiment": "emotional_human_tragedy",
+        "purpose": "Professor Of How warm tungsten key-light + drifting dust particles + rim-lit emotional cutout",
+        "mood_tags": [
+          "emotional",
+          "dusk",
+          "spotlight",
+          "dust",
+          "human",
+          "cinema"
+        ],
+        "scene_cues": [
+          "blender_dusk_spotlight",
+          "warm_epic",
+          "cinema_dissolve_bloom"
+        ],
+        "repo_primitives_used": [
+          "apply_vignette_and_burn",
+          "create_shadow"
+        ],
+        "learned_from_song": "Blender_Documentary_Playbook - DhruvRathee_ProfOfHow",
+        "keywords": [
+          "blender",
+          "documentary",
+          "playbook",
+          "dhruvrathee",
+          "profofhow",
+          "emotional",
+          "human",
+          "tragedy",
+          "bl",
+          "dusk",
+          "rim",
+          "spotlight",
+          "dust",
+          "cinema",
+          "warm",
+          "epic",
+          "dissolve",
+          "bloom",
+          "tungsten",
+          "rack",
+          "focus"
+        ],
+        "python_code": "def bl_dusk_rim_spotlight(canvas_rgba, t_sec, seed=42):\n    from PIL import ImageDraw\n    import random, math\n    w, h = canvas_rgba.size\n    d = ImageDraw.Draw(canvas_rgba, \"RGBA\")\n    rng = random.Random(seed)\n    for i in range(18):\n        bx = rng.randint(0, w)\n        by = rng.randint(0, h)\n        px = int((bx + t_sec * rng.uniform(12, 28) * (1 if i % 2 == 0 else -1)) % w)\n        py = int((by - t_sec * rng.uniform(10, 24)) % h)\n        r = rng.randint(2, 5)\n        alpha = int(55 + 45 * math.sin(t_sec * 2.5 + i))\n        d.ellipse((px - r, py - r, px + r, py + r), fill=(255, 215, 145, max(15, alpha)))\n    return canvas_rgba",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:59:38.035699+00:00"
+      }
+    ],
+    "stat_callout_explainer": [
+      {
+        "fx_id": "sfx_bl_motion_blur_whip_transition_4834e0ef",
+        "fn_name": "bl_motion_blur_whip_transition",
+        "code_hash": "4834e0ef99bf",
+        "sentiment": "stat_callout_explainer",
+        "purpose": "Smooth directional motion-blur whip + anamorphic light-leak cut transition matching Pro Blender edits",
+        "mood_tags": [
+          "transition",
+          "whip",
+          "motion_blur",
+          "light_leak",
+          "blender"
+        ],
+        "scene_cues": [
+          "motion_blur_whip",
+          "light_leak_anamorphic",
+          "radial_paper_wipe"
+        ],
+        "repo_primitives_used": [
+          "apply_vignette_and_burn"
+        ],
+        "learned_from_song": "Blender_Documentary_Playbook - DhruvRathee_ProfOfHow",
+        "keywords": [
+          "blender",
+          "documentary",
+          "playbook",
+          "dhruvrathee",
+          "profofhow",
+          "stat",
+          "callout",
+          "explainer",
+          "bl",
+          "motion",
+          "blur",
+          "whip",
+          "transition",
+          "light",
+          "leak",
+          "anamorphic",
+          "radial",
+          "paper",
+          "wipe",
+          "smooth",
+          "cut",
+          "easing"
+        ],
+        "python_code": "def bl_motion_blur_whip_transition(arr_rgb, p_out, mode=\"light_leak_anamorphic\"):\n    import numpy as np\n    if p_out <= 0.0:\n        return arr_rgb\n    out = arr_rgb.astype(np.float32)\n    h, w, _ = out.shape\n    if mode == \"motion_blur_whip\":\n        shift = max(2, int(w * 0.035 * p_out))\n        smear = (out + np.roll(out, shift, axis=1) + np.roll(out, -shift, axis=1)) / 3.0\n        return np.clip(smear * (1.0 - 0.35 * p_out), 0, 255).astype(np.uint8)\n    # anamorphic light leak sweep\n    xs = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]\n    flare = np.exp(-((xs - (1.0 - p_out)) ** 2) / 0.045) * p_out * 185.0\n    out[:, :, 0] += flare[:, :, None][:, :, 0] * 1.15\n    out[:, :, 1] += flare[:, :, None][:, :, 0] * 0.55\n    out[:, :, 2] += flare[:, :, None][:, :, 0] * 0.25\n    return np.clip(out, 0, 255).astype(np.uint8)",
+        "usage_count": 1,
+        "created_at": "2026-12-16T14:59:38.035752+00:00"
+      }
     ]
+  },
+  "blender_doc_playbook": {
+    "version": "2.0-blender-doc",
+    "sources": [
+      "Dhruv Rathee (yLvj0KEDsDc Overpopulation Crisis, -e72F_bBcqA Uttarkashi 3D Animation)",
+      "Professor Of How (txuFqQG0G_w 1971 3D Diorama & Tactical Map Documentary)"
+    ],
+    "camera_physics": {
+      "depth_planes": {
+        "far_bg": 0.28,
+        "mid_volumetric": 0.58,
+        "near_hero": 1.0
+      },
+      "easing": "ease_in_out_quint (16*x^5) + micro_breathing_sin + spring_overshoot",
+      "dof_rack_focus": "GaussianBlur(far_bg=10..15px) -> sharp near_hero, subtle focus pull on entrance",
+      "card_25d_tilt": "Gentle perspective tilt (-3.5..+3.5 deg) + soft cast drop shadow + directional rim glow"
+    },
+    "mood_rules": {
+      "crisis_danger_alarm": {
+        "cues": [
+          "crisis",
+          "collapse",
+          "overpopulation",
+          "danger",
+          "disaster",
+          "death",
+          "warning",
+          "threat",
+          "scam",
+          "fatal",
+          "trap",
+          "खतरा",
+          "संकट",
+          "आबादी",
+          "तबाही",
+          "हादसा"
+        ],
+        "bg_style": "blender_city_fog",
+        "filter": "blender_crimson_noir",
+        "camera_motion": "bezier_dolly_push",
+        "transition_out": "light_leak_anamorphic",
+        "dof_bg_blur": 14,
+        "rim_light": [
+          255,
+          78,
+          68
+        ],
+        "sfx": "thud",
+        "lighting_notes": "Deep blood-crimson radial spotlight behind hero + dark silhouette skyline DOF blur + warm rim highlight + anamorphic red light-leak cut."
+      },
+      "archival_history_dossier": {
+        "cues": [
+          "history",
+          "1947",
+          "1971",
+          "report",
+          "newspaper",
+          "treaty",
+          "proof",
+          "secret",
+          "archive",
+          "letter",
+          "decade",
+          "ancient",
+          "इतिहास",
+          "दस्तावेज",
+          "सबूत",
+          "रिपोर्ट",
+          "अखबार"
+        ],
+        "bg_style": "parchment_dossier",
+        "filter": "warm_archival_dof",
+        "camera_motion": "tilt_pan_3d",
+        "transition_out": "radial_paper_wipe",
+        "dof_bg_blur": 10,
+        "rim_light": [
+          248,
+          205,
+          118
+        ],
+        "sfx": "paper_rustle",
+        "lighting_notes": "Warm parchment paper plane tilted in 3D space with top/bottom shallow DOF blur + smooth yellow/red highlighter sweep + radial paper wipe."
+      },
+      "geopolitics_map_war": {
+        "cues": [
+          "war",
+          "army",
+          "border",
+          "map",
+          "india",
+          "pakistan",
+          "china",
+          "territory",
+          "military",
+          "nation",
+          "country",
+          "state",
+          "नक्शा",
+          "युद्ध",
+          "सेना",
+          "सीमा",
+          "भारत"
+        ],
+        "bg_style": "tactical_map_stage",
+        "filter": "tactical_teal_amber",
+        "camera_motion": "smooth_ortho_drift",
+        "transition_out": "motion_blur_whip",
+        "dof_bg_blur": 8,
+        "rim_light": [
+          255,
+          175,
+          58
+        ],
+        "sfx": "whoosh",
+        "lighting_notes": "Dark satellite contour/grid terrain + glowing amber tactical trajectory & location rings + olive-slate shadows + directional motion-blur whip cut."
+      },
+      "futuristic_tech_ai_data": {
+        "cues": [
+          "ai",
+          "future",
+          "code",
+          "algorithm",
+          "robot",
+          "tech",
+          "data",
+          "percent",
+          "billion",
+          "growth",
+          "economy",
+          "bill",
+          "rupee",
+          "crore",
+          "तकनीक",
+          "भविष्य",
+          "डेटा",
+          "प्रतिशत"
+        ],
+        "bg_style": "blender_cyber_stage",
+        "filter": "magenta_tech_depth",
+        "camera_motion": "orbital_3d_drift",
+        "transition_out": "light_leak_cyan",
+        "dof_bg_blur": 13,
+        "rim_light": [
+          145,
+          118,
+          255
+        ],
+        "sfx": "riser",
+        "lighting_notes": "Deep purple-indigo studio fog + faint clockwork/grid rings + glowing glassmorphic stat badges + drifting ambient bokeh + cyan optical flare transition."
+      },
+      "emotional_human_tragedy": {
+        "cues": [
+          "people",
+          "human",
+          "farmer",
+          "worker",
+          "family",
+          "poor",
+          "struggle",
+          "rescue",
+          "hope",
+          "sacrifice",
+          "tears",
+          "लोग",
+          "मजदूर",
+          "किसान",
+          "परिवार",
+          "संघर्ष",
+          "बचाव"
+        ],
+        "bg_style": "blender_dusk_spotlight",
+        "filter": "warm_epic",
+        "camera_motion": "slow_push_rack_focus",
+        "transition_out": "cinema_dissolve_bloom",
+        "dof_bg_blur": 15,
+        "rim_light": [
+          255,
+          192,
+          92
+        ],
+        "sfx": "whoosh",
+        "lighting_notes": "Warm golden tungsten key light against deep dusk shadow + slow rack-focus push-in + floating dust motes + warm bloom dissolve."
+      },
+      "stat_callout_explainer": {
+        "cues": [
+          "why",
+          "how",
+          "reason",
+          "fact",
+          "number",
+          "compare",
+          "ratio",
+          "million",
+          "example",
+          "explain",
+          "क्यों",
+          "कैसे",
+          "कारण",
+          "उदाहरण",
+          "तुलना"
+        ],
+        "bg_style": "blender_studio_teal",
+        "filter": "blender_studio_teal",
+        "camera_motion": "bezier_dolly_push",
+        "transition_out": "motion_blur_whip",
+        "dof_bg_blur": 10,
+        "rim_light": [
+          72,
+          218,
+          255
+        ],
+        "sfx": "camera_click",
+        "lighting_notes": "Crisp midnight-teal Blender studio stage + directional cyan rim glow behind cutouts + beveled data badges + motion-blur whip transition."
+      }
+    }
   }
 }
