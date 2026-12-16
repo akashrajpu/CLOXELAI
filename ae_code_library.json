@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-16T15:06:16.931455+00:00",
+  "updated_at": "2026-12-16T15:15:57.076406+00:00",
   "stats": {
-    "total_full_scripts": 4,
-    "total_scene_sectors": 28,
-    "total_asset_blueprints": 34,
-    "total_fx_presets": 27,
+    "total_full_scripts": 5,
+    "total_scene_sectors": 33,
+    "total_asset_blueprints": 43,
+    "total_fx_presets": 29,
     "total_sentiment_fx": 48,
-    "total_keywords": 838
+    "total_keywords": 869
   },
   "keyword_index": {
     "india": [
@@ -30,7 +30,9 @@
       "sfx_render_prism_split_compare_6bb63fda",
       "sfx_bl_tactical_map_stage_00c7da37",
       "sec_38d59b26ce",
-      "asset_17959dd06a"
+      "asset_17959dd06a",
+      "asset_1ee55c5ce5",
+      "asset_512b953d3c"
     ],
     "vs": [
       "sec_7f2c4ef328",
@@ -53,7 +55,22 @@
       "asset_91a026949f",
       "sec_6ee8d5b532",
       "asset_88ead4261f",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "asset_9e7fdedde0",
+      "asset_6ab8dd13b1",
+      "sec_b4f4152f57",
+      "asset_1ee55c5ce5",
+      "asset_1b019ef421",
+      "sec_1d6c8e1075",
+      "asset_adc3ebfcc4",
+      "sec_1257319fc4",
+      "asset_90b699dae2",
+      "asset_abaf127a7e",
+      "sec_68ffa5b643",
+      "asset_4b7f118727",
+      "asset_512b953d3c",
+      "script_a41b0e2f0a"
     ],
     "usa": [
       "sec_7f2c4ef328",
@@ -133,7 +150,9 @@
       "sfx_render_radar_hud_strike_8f3ce951",
       "sfx_render_polaroid_evidence_71ea242e",
       "sfx_render_prism_split_compare_6bb63fda",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "sec_1d6c8e1075",
+      "fx_7224018cc6"
     ],
     "turning": [
       "sec_7f2c4ef328"
@@ -151,7 +170,9 @@
       "fx_e44a965c15",
       "sfx_fx_faded_letters_sandook_46f5d91f",
       "sfx_fx_golden_scrapbook_5415f661",
-      "sfx_bl_archival_dossier_dof_b6f4b871"
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sec_1d6c8e1075",
+      "fx_7224018cc6"
     ],
     "paper": [
       "sec_7f2c4ef328",
@@ -162,7 +183,9 @@
       "sfx_fx_golden_scrapbook_5415f661",
       "sfx_bl_archival_dossier_dof_b6f4b871",
       "sfx_bl_motion_blur_whip_transition_4834e0ef",
-      "asset_c0f653052c"
+      "asset_c0f653052c",
+      "asset_adc3ebfcc4",
+      "fx_7224018cc6"
     ],
     "vintage": [
       "sec_7f2c4ef328",
@@ -200,7 +223,9 @@
       "sec_003aed3c76",
       "fx_cdf1d1d002",
       "sec_293c92d82d",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "sec_dfad4b2aad",
+      "sec_b4f4152f57"
     ],
     "push": [
       "sec_7f2c4ef328",
@@ -224,7 +249,11 @@
       "sec_293c92d82d",
       "fx_498b737a1a",
       "sec_77b06080bf",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "sec_dfad4b2aad",
+      "sec_b4f4152f57",
+      "sec_1257319fc4",
+      "fx_905e86b3c9"
     ],
     "in": [
       "sec_7f2c4ef328",
@@ -265,7 +294,8 @@
     "independence": [
       "sec_7f2c4ef328",
       "asset_58820b99f4",
-      "asset_c0f653052c"
+      "asset_c0f653052c",
+      "asset_adc3ebfcc4"
     ],
     "oil": [
       "sec_7f2c4ef328",
@@ -298,7 +328,8 @@
       "fx_3927d87c3e",
       "fx_aca2f53f13",
       "fx_2e998059e1",
-      "asset_91a026949f"
+      "asset_91a026949f",
+      "asset_90b699dae2"
     ],
     "figure": [
       "sec_7f2c4ef328",
@@ -315,7 +346,11 @@
       "asset_02f9c2001d",
       "asset_d60890d35e",
       "asset_24c855d04d",
-      "asset_c0f653052c"
+      "asset_c0f653052c",
+      "asset_6ab8dd13b1",
+      "asset_1b019ef421",
+      "asset_abaf127a7e",
+      "asset_512b953d3c"
     ],
     "media": [
       "asset_58820b99f4",
@@ -328,7 +363,11 @@
       "asset_02f9c2001d",
       "asset_d60890d35e",
       "asset_24c855d04d",
-      "asset_c0f653052c"
+      "asset_c0f653052c",
+      "asset_6ab8dd13b1",
+      "asset_1b019ef421",
+      "asset_abaf127a7e",
+      "asset_512b953d3c"
     ],
     "hero": [
       "asset_99925bce3c",
@@ -348,7 +387,11 @@
       "asset_9a597b35a5",
       "asset_17959dd06a",
       "asset_91a026949f",
-      "asset_88ead4261f"
+      "asset_88ead4261f",
+      "asset_9e7fdedde0",
+      "asset_1ee55c5ce5",
+      "asset_90b699dae2",
+      "asset_4b7f118727"
     ],
     "geopolitics": [
       "fx_b9e7a87816",
@@ -388,7 +431,8 @@
     ],
     "rustle": [
       "fx_b9e7a87816",
-      "fx_e44a965c15"
+      "fx_e44a965c15",
+      "fx_7224018cc6"
     ],
     "वहीं": [
       "sec_b4d2efa363",
@@ -399,14 +443,19 @@
       "script_4866c0ac86",
       "sfx_bl_archival_dossier_dof_b6f4b871",
       "sec_293c92d82d",
-      "asset_c0f653052c"
+      "asset_c0f653052c",
+      "sec_1d6c8e1075",
+      "asset_adc3ebfcc4"
     ],
     "भारत": [
       "sec_b4d2efa363",
       "script_4866c0ac86",
       "sec_38d59b26ce",
       "sec_6ee8d5b532",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "sec_68ffa5b643",
+      "script_a41b0e2f0a"
     ],
     "अंतरिक्ष": [
       "sec_b4d2efa363",
@@ -447,11 +496,15 @@
       "sfx_bl_volumetric_cyber_stage_1a664a06",
       "fx_e885c66f84",
       "sec_6ee8d5b532",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "fx_905e86b3c9",
+      "sec_68ffa5b643",
+      "asset_512b953d3c"
     ],
     "revolution": [
       "sec_b4d2efa363",
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "modern": [
       "sec_b4d2efa363"
@@ -492,7 +545,8 @@
       "sec_52188669f2",
       "fx_80a171ae21",
       "sfx_fx_neon_crt_aura_031093d9",
-      "sfx_bl_3d_parallax_stage_01021506"
+      "sfx_bl_3d_parallax_stage_01021506",
+      "asset_6ab8dd13b1"
     ],
     "cosmic": [
       "sec_b4d2efa363",
@@ -566,7 +620,9 @@
       "sec_12265f4234",
       "fx_313e62cb46",
       "sec_77b06080bf",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "sec_1257319fc4",
+      "fx_905e86b3c9"
     ],
     "zoom": [
       "sec_b4d2efa363",
@@ -618,7 +674,8 @@
       "sec_b4d2efa363",
       "asset_e9efdea251",
       "sfx_fx_neon_crt_aura_031093d9",
-      "sfx_fx_neon_underground_457f920f"
+      "sfx_fx_neon_underground_457f920f",
+      "asset_6ab8dd13b1"
     ],
     "fire": [
       "sec_b4d2efa363",
@@ -628,19 +685,23 @@
       "sec_b4d2efa363",
       "asset_e9efdea251",
       "sfx_bl_tactical_map_stage_00c7da37",
-      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+      "sfx_bl_motion_blur_whip_transition_4834e0ef",
+      "asset_1b019ef421"
     ],
     "artificial": [
       "sec_b4d2efa363",
       "asset_bc4a2d772a",
       "sec_6ee8d5b532",
-      "asset_88ead4261f"
+      "asset_88ead4261f",
+      "sec_68ffa5b643",
+      "asset_4b7f118727"
     ],
     "intelligence": [
       "sec_b4d2efa363",
       "asset_bc4a2d772a",
       "sec_6ee8d5b532",
-      "asset_88ead4261f"
+      "asset_88ead4261f",
+      "asset_4b7f118727"
     ],
     "digital": [
       "asset_bc4a2d772a",
@@ -655,14 +716,18 @@
       "asset_d60890d35e",
       "sfx_fx_cyber_focus_5331bbce",
       "sec_6ee8d5b532",
-      "asset_88ead4261f"
+      "asset_88ead4261f",
+      "asset_1b019ef421",
+      "asset_512b953d3c"
     ],
     "brain": [
       "asset_bc4a2d772a",
       "sec_52188669f2",
       "asset_9a597b35a5",
       "sec_6ee8d5b532",
-      "asset_88ead4261f"
+      "asset_88ead4261f",
+      "sec_68ffa5b643",
+      "asset_4b7f118727"
     ],
     "glowing": [
       "asset_bc4a2d772a",
@@ -674,14 +739,16 @@
       "asset_42f6ba6922",
       "sfx_fx_ethereal_halo_7c615bef",
       "sec_6ee8d5b532",
-      "asset_88ead4261f"
+      "asset_88ead4261f",
+      "asset_4b7f118727"
     ],
     "blue": [
       "asset_bc4a2d772a",
       "sec_608aaf4f28",
       "asset_b8380ac86f",
       "sfx_fx_blueprint_ambition_f9b1cf47",
-      "sfx_fx_global_strike_halo_2504bd8c"
+      "sfx_fx_global_strike_halo_2504bd8c",
+      "asset_4b7f118727"
     ],
     "circuits": [
       "asset_bc4a2d772a"
@@ -710,7 +777,23 @@
       "sec_6ee8d5b532",
       "asset_88ead4261f",
       "fx_5f6723f1b9",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "asset_9e7fdedde0",
+      "asset_6ab8dd13b1",
+      "sec_b4f4152f57",
+      "asset_1ee55c5ce5",
+      "asset_1b019ef421",
+      "sec_1d6c8e1075",
+      "asset_adc3ebfcc4",
+      "sec_1257319fc4",
+      "asset_90b699dae2",
+      "asset_abaf127a7e",
+      "fx_905e86b3c9",
+      "sec_68ffa5b643",
+      "asset_4b7f118727",
+      "asset_512b953d3c",
+      "script_a41b0e2f0a"
     ],
     "space": [
       "fx_9c668000b2",
@@ -725,7 +808,8 @@
       "fx_f1d8ebd675",
       "fx_80a171ae21",
       "fx_e885c66f84",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "fx_905e86b3c9"
     ],
     "pop": [
       "fx_9c668000b2",
@@ -739,7 +823,8 @@
       "fx_aca2f53f13",
       "fx_80a171ae21",
       "fx_cdf1d1d002",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "fx_7224018cc6"
     ],
     "bottom": [
       "fx_9c668000b2",
@@ -759,7 +844,8 @@
       "fx_79c7110fc2",
       "fx_3927d87c3e",
       "fx_f1d8ebd675",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "fx_905e86b3c9"
     ],
     "सवाल": [
       "sec_5da7dd49f0",
@@ -775,7 +861,8 @@
       "sec_5dfcd46a68",
       "sec_52188669f2",
       "script_910ea0531b",
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "कौन": [
       "sec_5da7dd49f0",
@@ -785,7 +872,8 @@
       "sec_5da7dd49f0",
       "script_4866c0ac86",
       "sec_3feb8f39e9",
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "सुपरपावर": [
       "sec_5da7dd49f0",
@@ -823,7 +911,22 @@
       "asset_91a026949f",
       "sec_6ee8d5b532",
       "asset_88ead4261f",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "asset_9e7fdedde0",
+      "asset_6ab8dd13b1",
+      "sec_b4f4152f57",
+      "asset_1ee55c5ce5",
+      "asset_1b019ef421",
+      "sec_1d6c8e1075",
+      "asset_adc3ebfcc4",
+      "sec_1257319fc4",
+      "asset_90b699dae2",
+      "asset_abaf127a7e",
+      "sec_68ffa5b643",
+      "asset_4b7f118727",
+      "asset_512b953d3c",
+      "script_a41b0e2f0a"
     ],
     "2026": [
       "sec_5da7dd49f0"
@@ -869,7 +972,9 @@
       "sec_003aed3c76",
       "fx_cdf1d1d002",
       "sec_293c92d82d",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "sec_dfad4b2aad",
+      "sec_b4f4152f57"
     ],
     "punch": [
       "sec_5da7dd49f0",
@@ -927,7 +1032,8 @@
       "fx_816682145d",
       "fx_4d3004dd3d",
       "fx_aca2f53f13",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "fx_7224018cc6"
     ],
     "riser": [
       "fx_ac2ba745b1",
@@ -1022,7 +1128,8 @@
       "sfx_fx_industrial_grit_0add582d",
       "sfx_fx_sonic_afterburner_8e489e40",
       "sfx_fx_kinetic_overdrive_1c7a2401",
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "stars": [
       "sec_ff44f7da1f",
@@ -1036,7 +1143,9 @@
       "sec_ff44f7da1f",
       "sec_3ecd69a047",
       "sec_38d59b26ce",
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_dfad4b2aad",
+      "sec_1d6c8e1075"
     ],
     "core": [
       "sec_ff44f7da1f",
@@ -1052,7 +1161,8 @@
       "sec_52188669f2",
       "asset_9a597b35a5",
       "sfx_fx_global_strike_halo_2504bd8c",
-      "sfx_bl_volumetric_cyber_stage_1a664a06"
+      "sfx_bl_volumetric_cyber_stage_1a664a06",
+      "asset_512b953d3c"
     ],
     "reactor": [
       "sec_ff44f7da1f",
@@ -1199,7 +1309,11 @@
       "sfx_bl_archival_dossier_dof_b6f4b871",
       "sfx_bl_dusk_rim_spotlight_7f7989d1",
       "sec_77b06080bf",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "sec_1d6c8e1075",
+      "fx_7224018cc6",
+      "sec_1257319fc4",
+      "fx_905e86b3c9"
     ],
     "epic": [
       "sec_94a1cfb710",
@@ -1222,7 +1336,9 @@
       "sfx_fx_global_strike_halo_2504bd8c",
       "sfx_bl_dusk_rim_spotlight_7f7989d1",
       "sec_77b06080bf",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "sec_1257319fc4",
+      "fx_905e86b3c9"
     ],
     "parallax": [
       "sec_94a1cfb710",
@@ -1249,7 +1365,9 @@
       "fx_e44a965c15",
       "sec_d237c910be",
       "fx_3927d87c3e",
-      "sec_2e30138f38"
+      "sec_2e30138f38",
+      "sec_1d6c8e1075",
+      "fx_7224018cc6"
     ],
     "right": [
       "sec_94a1cfb710",
@@ -1262,7 +1380,8 @@
       "fx_79c7110fc2",
       "fx_27c010d417",
       "sec_2e30138f38",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "fx_905e86b3c9"
     ],
     "deep": [
       "sec_94a1cfb710",
@@ -1275,7 +1394,8 @@
     ],
     "photography": [
       "sec_94a1cfb710",
-      "asset_a89a58622c"
+      "asset_a89a58622c",
+      "asset_6ab8dd13b1"
     ],
     "8k": [
       "sec_94a1cfb710",
@@ -1544,7 +1664,8 @@
       "asset_4514863aa2",
       "sec_b76a8bc5d5",
       "sfx_fx_global_strike_halo_2504bd8c",
-      "sec_38d59b26ce"
+      "sec_38d59b26ce",
+      "sec_dfad4b2aad"
     ],
     "network": [
       "sec_3ecd69a047",
@@ -1639,7 +1760,8 @@
     "करते": [
       "sec_5dfcd46a68",
       "script_910ea0531b",
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "मिलकर": [
       "sec_5dfcd46a68",
@@ -1670,7 +1792,8 @@
       "asset_2a2d821fbb"
     ],
     "share": [
-      "sec_5dfcd46a68"
+      "sec_5dfcd46a68",
+      "sec_dfad4b2aad"
     ],
     "teamwork": [
       "sec_5dfcd46a68"
@@ -1693,7 +1816,8 @@
       "sec_426af47153",
       "asset_42f6ba6922",
       "sec_52188669f2",
-      "asset_9a597b35a5"
+      "asset_9a597b35a5",
+      "asset_90b699dae2"
     ],
     "collaborating": [
       "sec_5dfcd46a68",
@@ -1738,7 +1862,11 @@
       "sfx_bl_3d_parallax_stage_01021506",
       "asset_17959dd06a",
       "sec_6ee8d5b532",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "asset_1ee55c5ce5",
+      "sec_1d6c8e1075",
+      "fx_7224018cc6",
+      "sec_68ffa5b643"
     ],
     "render": [
       "sec_7baa9a9c47",
@@ -1766,7 +1894,8 @@
     "लेकिन": [
       "sec_608aaf4f28",
       "script_910ea0531b",
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "आखिर": [
       "sec_608aaf4f28",
@@ -1873,7 +2002,8 @@
     "card": [
       "asset_a28969f5b1",
       "asset_ac54fb16fc",
-      "asset_97ceebdc0e"
+      "asset_97ceebdc0e",
+      "asset_adc3ebfcc4"
     ],
     "camera": [
       "fx_2a5b16e45a",
@@ -1924,7 +2054,8 @@
       "sec_b76a8bc5d5",
       "asset_d60890d35e",
       "sfx_bl_volumetric_cyber_stage_1a664a06",
-      "sec_003aed3c76"
+      "sec_003aed3c76",
+      "sec_1d6c8e1075"
     ],
     "computing": [
       "sec_77988a0e74",
@@ -1958,7 +2089,8 @@
     ],
     "काम": [
       "sec_e4e3b432c5",
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "sync": [
       "sec_e4e3b432c5"
@@ -1980,7 +2112,8 @@
       "fx_27c010d417",
       "sfx_fx_global_strike_halo_2504bd8c",
       "sec_6ee8d5b532",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "sec_68ffa5b643"
     ],
     "drift": [
       "sec_e4e3b432c5",
@@ -1988,7 +2121,8 @@
       "sec_acd85c3731",
       "fx_27c010d417",
       "sec_6ee8d5b532",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "sec_68ffa5b643"
     ],
     "connection": [
       "sec_e4e3b432c5",
@@ -2018,12 +2152,15 @@
       "sfx_render_prism_split_compare_6bb63fda",
       "sfx_bl_tactical_map_stage_00c7da37",
       "asset_17959dd06a",
-      "asset_97ceebdc0e"
+      "asset_97ceebdc0e",
+      "asset_1ee55c5ce5",
+      "asset_1b019ef421"
     ],
     "diagonal": [
       "fx_4c498fc44e",
       "fx_79c7110fc2",
-      "fx_f1d8ebd675"
+      "fx_f1d8ebd675",
+      "fx_905e86b3c9"
     ],
     "यहाँ": [
       "sec_93f56bfa54",
@@ -2044,7 +2181,9 @@
     "जो": [
       "sec_5a12feccea",
       "sec_38d59b26ce",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "script_a41b0e2f0a"
     ],
     "आपके": [
       "sec_5a12feccea"
@@ -2071,7 +2210,13 @@
       "sec_293c92d82d",
       "sec_77b06080bf",
       "sec_6ee8d5b532",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "sec_b4f4152f57",
+      "sec_1d6c8e1075",
+      "sec_1257319fc4",
+      "sec_68ffa5b643",
+      "script_a41b0e2f0a"
     ],
     "ledger": [
       "sec_5a12feccea"
@@ -2093,7 +2238,8 @@
       "sfx_render_polaroid_evidence_71ea242e",
       "sfx_render_prism_split_compare_6bb63fda",
       "sfx_bl_archival_dossier_dof_b6f4b871",
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "log": [
       "sec_5a12feccea"
@@ -2151,7 +2297,8 @@
     ],
     "critical": [
       "sec_dc9dfc29e7",
-      "sec_38d59b26ce"
+      "sec_38d59b26ce",
+      "sec_b4f4152f57"
     ],
     "mistake": [
       "sec_dc9dfc29e7"
@@ -2318,7 +2465,9 @@
     "भी": [
       "sec_acd85c3731",
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "दे": [
       "sec_acd85c3731"
@@ -2380,7 +2529,10 @@
       "sec_12265f4234",
       "sec_38d59b26ce",
       "sec_77b06080bf",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "sec_1257319fc4",
+      "script_a41b0e2f0a"
     ],
     "रखने": [
       "sec_12265f4234"
@@ -2422,13 +2574,20 @@
       "sec_38d59b26ce",
       "sec_77b06080bf",
       "sec_6ee8d5b532",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "sec_1257319fc4",
+      "sec_68ffa5b643",
+      "script_a41b0e2f0a"
     ],
     "चुका": [
       "sec_b76a8bc5d5",
       "sec_38d59b26ce",
       "sec_77b06080bf",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "sec_1257319fc4",
+      "script_a41b0e2f0a"
     ],
     "worldwide": [
       "sec_b76a8bc5d5"
@@ -2439,7 +2598,8 @@
       "sfx_bl_tactical_map_stage_00c7da37",
       "sfx_bl_volumetric_cyber_stage_1a664a06",
       "sec_6ee8d5b532",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "sec_68ffa5b643"
     ],
     "connecting": [
       "sec_b76a8bc5d5"
@@ -2472,7 +2632,8 @@
       "sec_3feb8f39e9"
     ],
     "reality": [
-      "sec_3feb8f39e9"
+      "sec_3feb8f39e9",
+      "sec_b4f4152f57"
     ],
     "innovation": [
       "sec_3feb8f39e9"
@@ -2565,7 +2726,8 @@
     ],
     "2030": [
       "sec_52188669f2",
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "next": [
       "sec_52188669f2",
@@ -2584,7 +2746,11 @@
       "sec_003aed3c76",
       "fx_cdf1d1d002",
       "sec_293c92d82d",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "sec_dfad4b2aad",
+      "asset_6ab8dd13b1",
+      "sec_b4f4152f57",
+      "asset_512b953d3c"
     ],
     "silhouette": [
       "sec_52188669f2",
@@ -2718,7 +2884,8 @@
       "sfx_render_polaroid_evidence_71ea242e",
       "sfx_render_prism_split_compare_6bb63fda",
       "sfx_bl_archival_dossier_dof_b6f4b871",
-      "asset_c0f653052c"
+      "asset_c0f653052c",
+      "asset_adc3ebfcc4"
     ],
     "chronicle": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -2733,7 +2900,9 @@
       "sfx_render_polaroid_evidence_71ea242e",
       "sfx_render_prism_split_compare_6bb63fda",
       "sec_293c92d82d",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "asset_adc3ebfcc4",
+      "fx_7224018cc6"
     ],
     "torn": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -2836,7 +3005,8 @@
     ],
     "outline": [
       "sfx_fx_comic_halftone_4bc48b8c",
-      "sfx_fx_neon_crt_aura_031093d9"
+      "sfx_fx_neon_crt_aura_031093d9",
+      "asset_1ee55c5ce5"
     ],
     "fighter": [
       "sfx_fx_comic_halftone_4bc48b8c",
@@ -2872,7 +3042,8 @@
     "street": [
       "sfx_fx_prism_rgb_clone_cee753a2",
       "sfx_fx_neon_crt_aura_031093d9",
-      "sfx_fx_street_manifesto_848ea105"
+      "sfx_fx_street_manifesto_848ea105",
+      "asset_9e7fdedde0"
     ],
     "prism": [
       "sfx_fx_prism_rgb_clone_cee753a2",
@@ -3158,7 +3329,8 @@
       "sfx_fx_champion_pedestal_cb9358f0",
       "sfx_fx_executive_gold_3910ee3c",
       "sfx_fx_stratosphere_hustle_3c0971b7",
-      "asset_17959dd06a"
+      "asset_17959dd06a",
+      "asset_1ee55c5ce5"
     ],
     "frame": [
       "sfx_fx_crown_gallery_7f496b7d",
@@ -3312,7 +3484,9 @@
     ],
     "texture": [
       "sfx_fx_golden_scrapbook_5415f661",
-      "asset_17959dd06a"
+      "asset_17959dd06a",
+      "asset_1ee55c5ce5",
+      "asset_adc3ebfcc4"
     ],
     "frames": [
       "sfx_fx_golden_scrapbook_5415f661"
@@ -3352,7 +3526,9 @@
       "sfx_bl_3d_parallax_stage_01021506",
       "sfx_bl_dusk_rim_spotlight_7f7989d1",
       "sec_77b06080bf",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "sec_1257319fc4",
+      "fx_905e86b3c9"
     ],
     "pointers": [
       "sfx_fx_ethereal_halo_7c615bef"
@@ -3374,7 +3550,9 @@
       "sec_003aed3c76",
       "fx_cdf1d1d002",
       "sec_293c92d82d",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "sec_dfad4b2aad",
+      "sec_b4f4152f57"
     ],
     "passionate": [
       "sfx_fx_crimson_noir_fe21919e"
@@ -3437,7 +3615,8 @@
       "sfx_fx_industrial_grit_0add582d"
     ],
     "construction": [
-      "sfx_fx_brutalist_hustle_52ef75b3"
+      "sfx_fx_brutalist_hustle_52ef75b3",
+      "asset_90b699dae2"
     ],
     "bold": [
       "sfx_fx_brutalist_hustle_52ef75b3",
@@ -3460,14 +3639,18 @@
       "sfx_fx_cyber_rebel_2c1784b2",
       "sfx_bl_volumetric_cyber_stage_1a664a06",
       "sec_6ee8d5b532",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "sec_68ffa5b643",
+      "asset_512b953d3c"
     ],
     "focus": [
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_cyber_rebel_2c1784b2",
       "sfx_bl_dusk_rim_spotlight_7f7989d1",
       "sec_77b06080bf",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "sec_1257319fc4",
+      "fx_905e86b3c9"
     ],
     "focused": [
       "sfx_fx_cyber_focus_5331bbce"
@@ -3525,7 +3708,9 @@
     ],
     "grid": [
       "sfx_fx_blueprint_ambition_f9b1cf47",
-      "sfx_fx_blueprint_dominance_725b1b2d"
+      "sfx_fx_blueprint_dominance_725b1b2d",
+      "asset_1b019ef421",
+      "asset_512b953d3c"
     ],
     "technical": [
       "sfx_fx_blueprint_ambition_f9b1cf47",
@@ -3628,7 +3813,8 @@
       "sfx_bl_volumetric_cyber_stage_1a664a06",
       "sec_6ee8d5b532",
       "asset_88ead4261f",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "sec_68ffa5b643"
     ],
     "monochrome": [
       "sfx_fx_industrial_grit_0add582d"
@@ -3836,7 +4022,8 @@
     ],
     "sunset": [
       "sfx_fx_stratosphere_hustle_3c0971b7",
-      "asset_91a026949f"
+      "asset_91a026949f",
+      "asset_abaf127a7e"
     ],
     "flight": [
       "sfx_fx_stratosphere_hustle_3c0971b7"
@@ -3941,7 +4128,9 @@
     ],
     "archival": [
       "sfx_edu_archival_cutout_6e9301ed",
-      "sfx_bl_archival_dossier_dof_b6f4b871"
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sec_1d6c8e1075",
+      "fx_7224018cc6"
     ],
     "1971": [
       "sfx_render_war_chronicle_news_9df48065",
@@ -3998,7 +4187,8 @@
       "sfx_render_prism_split_compare_6bb63fda"
     ],
     "evidence": [
-      "sfx_render_polaroid_evidence_71ea242e"
+      "sfx_render_polaroid_evidence_71ea242e",
+      "sec_1d6c8e1075"
     ],
     "compare": [
       "sfx_render_prism_split_compare_6bb63fda"
@@ -4019,7 +4209,12 @@
       "sec_77b06080bf",
       "fx_e885c66f84",
       "sec_6ee8d5b532",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "sec_dfad4b2aad",
+      "sec_b4f4152f57",
+      "sec_1257319fc4",
+      "fx_905e86b3c9",
+      "sec_68ffa5b643"
     ],
     "playbook": [
       "sfx_bl_3d_parallax_stage_01021506",
@@ -4057,7 +4252,22 @@
       "asset_91a026949f",
       "sec_6ee8d5b532",
       "asset_88ead4261f",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "asset_9e7fdedde0",
+      "asset_6ab8dd13b1",
+      "sec_b4f4152f57",
+      "asset_1ee55c5ce5",
+      "asset_1b019ef421",
+      "sec_1d6c8e1075",
+      "asset_adc3ebfcc4",
+      "sec_1257319fc4",
+      "asset_90b699dae2",
+      "asset_abaf127a7e",
+      "sec_68ffa5b643",
+      "asset_4b7f118727",
+      "asset_512b953d3c",
+      "script_a41b0e2f0a"
     ],
     "alarm": [
       "sfx_bl_3d_parallax_stage_01021506"
@@ -4082,7 +4292,22 @@
       "asset_91a026949f",
       "sec_6ee8d5b532",
       "asset_88ead4261f",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "asset_9e7fdedde0",
+      "asset_6ab8dd13b1",
+      "sec_b4f4152f57",
+      "asset_1ee55c5ce5",
+      "asset_1b019ef421",
+      "sec_1d6c8e1075",
+      "asset_adc3ebfcc4",
+      "sec_1257319fc4",
+      "asset_90b699dae2",
+      "asset_abaf127a7e",
+      "sec_68ffa5b643",
+      "asset_4b7f118727",
+      "asset_512b953d3c",
+      "script_a41b0e2f0a"
     ],
     "dhruv": [
       "sfx_bl_3d_parallax_stage_01021506"
@@ -4092,7 +4317,9 @@
     ],
     "dof": [
       "sfx_bl_3d_parallax_stage_01021506",
-      "sfx_bl_archival_dossier_dof_b6f4b871"
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sec_1d6c8e1075",
+      "fx_7224018cc6"
     ],
     "anamorphic": [
       "sfx_bl_3d_parallax_stage_01021506",
@@ -4104,7 +4331,9 @@
       "sfx_bl_motion_blur_whip_transition_4834e0ef"
     ],
     "dossier": [
-      "sfx_bl_archival_dossier_dof_b6f4b871"
+      "sfx_bl_archival_dossier_dof_b6f4b871",
+      "sec_1d6c8e1075",
+      "fx_7224018cc6"
     ],
     "document": [
       "sfx_bl_archival_dossier_dof_b6f4b871"
@@ -4143,7 +4372,8 @@
     "depth": [
       "sfx_bl_volumetric_cyber_stage_1a664a06",
       "sec_6ee8d5b532",
-      "fx_5f6723f1b9"
+      "fx_5f6723f1b9",
+      "sec_68ffa5b643"
     ],
     "stat": [
       "sfx_bl_volumetric_cyber_stage_1a664a06",
@@ -4160,7 +4390,10 @@
     ],
     "human": [
       "sfx_bl_dusk_rim_spotlight_7f7989d1",
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4",
+      "sec_68ffa5b643",
+      "asset_4b7f118727"
     ],
     "tragedy": [
       "sfx_bl_dusk_rim_spotlight_7f7989d1"
@@ -4168,7 +4401,9 @@
     "dusk": [
       "sfx_bl_dusk_rim_spotlight_7f7989d1",
       "sec_77b06080bf",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "sec_1257319fc4",
+      "fx_905e86b3c9"
     ],
     "dust": [
       "sfx_bl_dusk_rim_spotlight_7f7989d1"
@@ -4185,7 +4420,9 @@
     "rack": [
       "sfx_bl_dusk_rim_spotlight_7f7989d1",
       "sec_77b06080bf",
-      "fx_e885c66f84"
+      "fx_e885c66f84",
+      "sec_1257319fc4",
+      "fx_905e86b3c9"
     ],
     "explainer": [
       "sfx_bl_motion_blur_whip_transition_4834e0ef"
@@ -4204,45 +4441,67 @@
     ],
     "चौदह": [
       "sec_38d59b26ce",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "script_a41b0e2f0a"
     ],
     "प्रतिशत": [
       "sec_38d59b26ce",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "script_a41b0e2f0a"
     ],
     "आबादी": [
       "sec_38d59b26ce",
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "वाला": [
       "sec_38d59b26ce",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "script_a41b0e2f0a"
     ],
     "देश": [
       "sec_38d59b26ce",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "script_a41b0e2f0a"
     ],
     "बड़ा": [
       "sec_38d59b26ce",
       "sec_77b06080bf",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "sec_1257319fc4",
+      "script_a41b0e2f0a"
     ],
     "संकट": [
       "sec_38d59b26ce",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "script_a41b0e2f0a"
     ],
     "सकता": [
       "sec_38d59b26ce",
       "sec_6ee8d5b532",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_dfad4b2aad",
+      "sec_68ffa5b643",
+      "script_a41b0e2f0a"
     ],
     "population": [
       "sec_38d59b26ce",
-      "asset_97ceebdc0e"
+      "asset_97ceebdc0e",
+      "sec_dfad4b2aad",
+      "asset_1b019ef421"
     ],
     "explosion": [
-      "sec_38d59b26ce"
+      "sec_38d59b26ce",
+      "sec_dfad4b2aad"
     ],
     "14": [
       "sec_38d59b26ce"
@@ -4256,7 +4515,9 @@
       "sec_003aed3c76",
       "fx_cdf1d1d002",
       "sec_293c92d82d",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "sec_dfad4b2aad",
+      "sec_b4f4152f57"
     ],
     "bezier": [
       "sec_38d59b26ce",
@@ -4264,119 +4525,167 @@
       "sec_003aed3c76",
       "fx_cdf1d1d002",
       "sec_293c92d82d",
-      "fx_498b737a1a"
+      "fx_498b737a1a",
+      "sec_dfad4b2aad",
+      "sec_b4f4152f57"
     ],
     "नक्शे": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "उत्तर": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "प्रदेश": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "बिहार": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "घनी": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "कई": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "बड़े": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "देशों": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "ज्यादा": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "दिखाई": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "देती": [
       "sec_003aed3c76",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_b4f4152f57",
+      "script_a41b0e2f0a"
     ],
     "density": [
       "sec_003aed3c76",
-      "asset_97ceebdc0e"
+      "asset_97ceebdc0e",
+      "sec_b4f4152f57",
+      "asset_1b019ef421"
     ],
     "overload": [
-      "sec_003aed3c76"
+      "sec_003aed3c76",
+      "sec_b4f4152f57"
     ],
     "regional": [
       "sec_003aed3c76"
     ],
     "bihar": [
       "sec_003aed3c76",
-      "asset_97ceebdc0e"
+      "asset_97ceebdc0e",
+      "asset_1ee55c5ce5"
     ],
     "uttar": [
       "sec_003aed3c76",
-      "asset_97ceebdc0e"
+      "asset_97ceebdc0e",
+      "sec_b4f4152f57",
+      "asset_1ee55c5ce5"
     ],
     "pradesh": [
       "sec_003aed3c76",
-      "asset_97ceebdc0e"
+      "asset_97ceebdc0e",
+      "asset_1ee55c5ce5"
     ],
     "highlighted": [
       "asset_97ceebdc0e"
     ],
     "उन्नीस": [
       "sec_293c92d82d",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_1d6c8e1075",
+      "script_a41b0e2f0a"
     ],
     "सौ": [
       "sec_293c92d82d",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_1d6c8e1075",
+      "script_a41b0e2f0a"
     ],
     "सैंतालीस": [
       "sec_293c92d82d",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_1d6c8e1075",
+      "script_a41b0e2f0a"
     ],
     "दो": [
       "sec_293c92d82d",
-      "script_b6faa24edf"
+      "script_b6faa24edf",
+      "sec_1d6c8e1075",
+      "script_a41b0e2f0a"
     ],
     "हजार": [
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "चौबीस": [
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "ऐतिहासिक": [
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "दस्तावेजों": [
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "रिपोर्ट्स": [
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "इसकी": [
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "वजह": [
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "साफ": [
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "दिखती": [
-      "sec_293c92d82d"
+      "sec_293c92d82d",
+      "sec_1d6c8e1075"
     ],
     "historic": [
       "sec_293c92d82d"
@@ -4387,10 +4696,15 @@
     "indian": [
       "asset_c0f653052c",
       "sec_77b06080bf",
-      "asset_91a026949f"
+      "asset_91a026949f",
+      "asset_9e7fdedde0",
+      "asset_adc3ebfcc4",
+      "asset_90b699dae2",
+      "asset_abaf127a7e"
     ],
     "old": [
-      "asset_c0f653052c"
+      "asset_c0f653052c",
+      "asset_adc3ebfcc4"
     ],
     "archives": [
       "asset_c0f653052c"
@@ -4399,44 +4713,56 @@
       "asset_c0f653052c"
     ],
     "सड़क": [
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "करोड़ों": [
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "लोगों": [
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "किसानों": [
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "रोजगार": [
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "सबसे": [
       "sec_77b06080bf",
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_1257319fc4",
+      "sec_68ffa5b643"
     ],
     "संघर्ष": [
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "struggle": [
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "jobs": [
       "sec_77b06080bf"
     ],
     "cost": [
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "today": [
-      "sec_77b06080bf"
+      "sec_77b06080bf",
+      "sec_1257319fc4"
     ],
     "labor": [
       "sec_77b06080bf"
     ],
     "farmer": [
-      "asset_91a026949f"
+      "asset_91a026949f",
+      "asset_90b699dae2"
     ],
     "looking": [
       "asset_91a026949f"
@@ -4448,25 +4774,126 @@
       "asset_91a026949f"
     ],
     "आर्टिफिशियल": [
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "इंटेलिजेंस": [
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "आधुनिक": [
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "तकनीक": [
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "बड़ी": [
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "ताकत": [
-      "sec_6ee8d5b532"
+      "sec_6ee8d5b532",
+      "sec_68ffa5b643"
     ],
     "holographic": [
       "asset_88ead4261f"
+    ],
+    "national": [
+      "sec_dfad4b2aad"
+    ],
+    "alert": [
+      "sec_dfad4b2aad"
+    ],
+    "billion": [
+      "sec_dfad4b2aad"
+    ],
+    "overcrowded": [
+      "asset_9e7fdedde0"
+    ],
+    "people": [
+      "asset_9e7fdedde0"
+    ],
+    "walking": [
+      "asset_9e7fdedde0"
+    ],
+    "busy": [
+      "asset_9e7fdedde0"
+    ],
+    "market": [
+      "asset_9e7fdedde0"
+    ],
+    "crowded": [
+      "asset_9e7fdedde0"
+    ],
+    "mumbai": [
+      "asset_6ab8dd13b1"
+    ],
+    "skyline": [
+      "asset_6ab8dd13b1"
+    ],
+    "aerial": [
+      "asset_6ab8dd13b1"
+    ],
+    "state": [
+      "sec_b4f4152f57",
+      "asset_1ee55c5ce5"
+    ],
+    "geopolitical": [
+      "sec_b4f4152f57"
+    ],
+    "zone": [
+      "sec_b4f4152f57"
+    ],
+    "graphics": [
+      "asset_1b019ef421"
+    ],
+    "roots": [
+      "sec_1d6c8e1075"
+    ],
+    "tilt": [
+      "sec_1d6c8e1075",
+      "fx_7224018cc6"
+    ],
+    "employment": [
+      "sec_1257319fc4"
+    ],
+    "daily": [
+      "sec_1257319fc4"
+    ],
+    "wage": [
+      "sec_1257319fc4"
+    ],
+    "worker": [
+      "asset_90b699dae2"
+    ],
+    "over": [
+      "asset_abaf127a7e"
+    ],
+    "rural": [
+      "asset_abaf127a7e"
+    ],
+    "village": [
+      "asset_abaf127a7e"
+    ],
+    "landscape": [
+      "asset_abaf127a7e"
+    ],
+    "promise": [
+      "sec_68ffa5b643"
+    ],
+    "shift": [
+      "sec_68ffa5b643"
+    ],
+    "neurons": [
+      "asset_4b7f118727"
+    ],
+    "smart": [
+      "asset_512b953d3c"
+    ],
+    "animation": [
+      "asset_512b953d3c"
     ]
   },
   "sectors": {
@@ -4561,6 +4988,97 @@
         ],
         "reusable_python_snippet": "# PURPOSE: [historical_archive] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + scale_pop (photo) + thud SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, उन्नीस, सौ, सैंतालीस, दो, हजार, चौबीस, ऐतिहासिक\nSCENE_ASSETS = [\n  {\n    \"id\": \"a2_historical_docs\",\n    \"scene_index\": 2,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"1947 indian independence old newspaper archives yellowed paper\",\n    \"fallback_query\": \"old indian newspaper\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/scene_02_historical_report.jpg\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 9.36,\n  \"narration_text\": \"उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।\",\n  \"bg_style\": \"blender_city_fog\",\n  \"filter\": \"blender_crimson_noir\",\n  \"camera_motion\": \"bezier_dolly_push\",\n  \"dof_bg_blur\": 15,\n  \"rim_light\": [\n    255,\n    30,\n    30\n  ],\n  \"zoom_range\": [\n    1.0,\n    1.12\n  ],\n  \"bg_text\": \"HISTORY\",\n  \"headline\": \"THE HISTORIC TRAJECTORY\",\n  \"kicker\": \"1947 - 2024\",\n  \"highlight_word\": \"TRAJECTORY\",\n  \"year_badge\": \"ARCHIVE\",\n  \"callout_label\": \"REPORTS\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"thud\",\n  \"transition_out\": \"light_leak_anamorphic\",\n  \"assets\": [\n    {\n      \"id\": \"a2_historical_docs\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
         "created_at": "2026-12-16T15:06:16.930191+00:00"
+      },
+      {
+        "block_id": "sec_1d6c8e1075",
+        "sector": "historical_archive",
+        "purpose": "[historical_archive] parchment_dossier canvas + warm_archival_dof grade + tilt_pan_3d camera + scale_pop (photo) + paper_rustle SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "उन्नीस",
+          "सौ",
+          "सैंतालीस",
+          "दो",
+          "हजार",
+          "चौबीस",
+          "ऐतिहासिक",
+          "दस्तावेजों",
+          "रिपोर्ट्स",
+          "इसकी",
+          "असली",
+          "वजह",
+          "साफ",
+          "दिखती",
+          "है।",
+          "historical",
+          "roots",
+          "archival",
+          "evidence",
+          "1947",
+          "2024",
+          "history",
+          "data",
+          "parchment",
+          "dossier",
+          "warm",
+          "dof",
+          "tilt",
+          "pan",
+          "3d"
+        ],
+        "scene_choreography": {
+          "duration": 9.36,
+          "narration_text": "उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।",
+          "bg_style": "parchment_dossier",
+          "filter": "warm_archival_dof",
+          "camera_motion": "tilt_pan_3d",
+          "dof_bg_blur": 8,
+          "rim_light": [
+            255,
+            192,
+            92
+          ],
+          "zoom_range": [
+            1.0,
+            1.08
+          ],
+          "bg_text": "1947-2024",
+          "headline": "THE HISTORICAL ROOTS",
+          "kicker": "ARCHIVAL EVIDENCE",
+          "highlight_word": "ROOTS",
+          "year_badge": "HISTORY",
+          "callout_label": "THE DATA",
+          "entrance": "scale_pop",
+          "frame_style": "torn_paper",
+          "sfx": "paper_rustle",
+          "transition_out": "radial_paper_wipe",
+          "assets": [
+            {
+              "id": "a2_historical_newspaper",
+              "position": "center",
+              "scale": 0.85
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a2_historical_newspaper",
+            "scene_index": 2,
+            "media_type": "photo",
+            "pinterest_query": "1947 Indian independence newspaper archive old paper texture",
+            "fallback_query": "old newspaper 1947",
+            "role": "card_photo",
+            "path_template": "MEDIA/history_1947.jpg"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [historical_archive] parchment_dossier canvas + warm_archival_dof grade + tilt_pan_3d camera + scale_pop (photo) + paper_rustle SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, उन्नीस, सौ, सैंतालीस, दो, हजार, चौबीस, ऐतिहासिक\nSCENE_ASSETS = [\n  {\n    \"id\": \"a2_historical_newspaper\",\n    \"scene_index\": 2,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"1947 Indian independence newspaper archive old paper texture\",\n    \"fallback_query\": \"old newspaper 1947\",\n    \"role\": \"card_photo\",\n    \"path_template\": \"MEDIA/history_1947.jpg\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 9.36,\n  \"narration_text\": \"उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।\",\n  \"bg_style\": \"parchment_dossier\",\n  \"filter\": \"warm_archival_dof\",\n  \"camera_motion\": \"tilt_pan_3d\",\n  \"dof_bg_blur\": 8,\n  \"rim_light\": [\n    255,\n    192,\n    92\n  ],\n  \"zoom_range\": [\n    1.0,\n    1.08\n  ],\n  \"bg_text\": \"1947-2024\",\n  \"headline\": \"THE HISTORICAL ROOTS\",\n  \"kicker\": \"ARCHIVAL EVIDENCE\",\n  \"highlight_word\": \"ROOTS\",\n  \"year_badge\": \"HISTORY\",\n  \"callout_label\": \"THE DATA\",\n  \"entrance\": \"scale_pop\",\n  \"frame_style\": \"torn_paper\",\n  \"sfx\": \"paper_rustle\",\n  \"transition_out\": \"radial_paper_wipe\",\n  \"assets\": [\n    {\n      \"id\": \"a2_historical_newspaper\",\n      \"position\": \"center\",\n      \"scale\": 0.85\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:15:57.074406+00:00"
       }
     ],
     "tech_ai_space": [
@@ -5315,6 +5833,426 @@
         ],
         "reusable_python_snippet": "# PURPOSE: [tech_ai_space] blender_cyber_stage canvas + magenta_tech_depth grade + orbital_3d_drift camera + drop_top (cutout) + riser SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, लेकिन, आर्टिफिशियल, इंटेलिजेंस, आधुनिक, तकनीक, भारत, भविष्य\nSCENE_ASSETS = [\n  {\n    \"id\": \"a4_ai_brain\",\n    \"scene_index\": 4,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"artificial intelligence digital brain glowing cyan magenta holographic\",\n    \"fallback_query\": \"ai brain cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/scene_04_ai_brain_cutout.png\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 8.448,\n  \"narration_text\": \"लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।\",\n  \"bg_style\": \"blender_cyber_stage\",\n  \"filter\": \"magenta_tech_depth\",\n  \"camera_motion\": \"orbital_3d_drift\",\n  \"dof_bg_blur\": 12,\n  \"rim_light\": [\n    72,\n    218,\n    255\n  ],\n  \"zoom_range\": [\n    1.0,\n    1.2\n  ],\n  \"bg_text\": \"AI FUTURE\",\n  \"headline\": \"THE AI REVOLUTION\",\n  \"kicker\": \"FUTURE POWER\",\n  \"highlight_word\": \"REVOLUTION\",\n  \"year_badge\": \"2030\",\n  \"callout_label\": \"TECH POWER\",\n  \"entrance\": \"drop_top\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"riser\",\n  \"transition_out\": \"light_leak_cyan\",\n  \"assets\": [\n    {\n      \"id\": \"a4_ai_brain\",\n      \"position\": \"center\",\n      \"scale\": 0.88\n    }\n  ]\n}\n",
         "created_at": "2026-12-16T15:06:16.930711+00:00"
+      },
+      {
+        "block_id": "sec_dfad4b2aad",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + pop_bottom (cutout+photo) + thud SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "भारत",
+          "आज",
+          "चौदह",
+          "प्रतिशत",
+          "आबादी",
+          "वाला",
+          "देश",
+          "बन",
+          "चुका",
+          "जो",
+          "बड़ा",
+          "संकट",
+          "सकता",
+          "है।",
+          "population",
+          "explosion",
+          "national",
+          "alert",
+          "billion",
+          "2024",
+          "global",
+          "share",
+          "blender",
+          "city",
+          "fog",
+          "crimson",
+          "noir",
+          "bezier",
+          "dolly",
+          "push"
+        ],
+        "scene_choreography": {
+          "duration": 8.544,
+          "narration_text": "भारत आज दुनिया की चौदह प्रतिशत आबादी वाला देश बन चुका है, जो एक बड़ा संकट बन सकता है।",
+          "bg_style": "blender_city_fog",
+          "filter": "blender_crimson_noir",
+          "camera_motion": "bezier_dolly_push",
+          "dof_bg_blur": 12,
+          "rim_light": [
+            255,
+            78,
+            68
+          ],
+          "zoom_range": [
+            1.0,
+            1.15
+          ],
+          "bg_text": "1.4 BILLION",
+          "headline": "THE POPULATION EXPLOSION",
+          "kicker": "NATIONAL CRISIS ALERT",
+          "highlight_word": "EXPLOSION",
+          "year_badge": "2024",
+          "callout_label": "GLOBAL SHARE",
+          "entrance": "pop_bottom",
+          "frame_style": "none",
+          "sfx": "thud",
+          "transition_out": "light_leak_anamorphic",
+          "assets": [
+            {
+              "id": "a0_india_crowd_cutout",
+              "position": "center",
+              "scale": 1.1
+            },
+            {
+              "id": "a0_bg_mumbai",
+              "position": "bg",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a0_india_crowd_cutout",
+            "scene_index": 0,
+            "media_type": "cutout",
+            "pinterest_query": "overcrowded Indian street people walking busy market cutout",
+            "fallback_query": "crowded people cutout",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/india_crowd_cutout.png"
+          },
+          {
+            "id": "a0_bg_mumbai",
+            "scene_index": 0,
+            "media_type": "photo",
+            "pinterest_query": "Mumbai skyline night dark cinematic aerial photography",
+            "fallback_query": "mumbai city night",
+            "role": "bg_media",
+            "path_template": "MEDIA/mumbai_skyline.jpg"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + pop_bottom (cutout+photo) + thud SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, भारत, आज, चौदह, प्रतिशत, आबादी, वाला, देश\nSCENE_ASSETS = [\n  {\n    \"id\": \"a0_india_crowd_cutout\",\n    \"scene_index\": 0,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"overcrowded Indian street people walking busy market cutout\",\n    \"fallback_query\": \"crowded people cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/india_crowd_cutout.png\"\n  },\n  {\n    \"id\": \"a0_bg_mumbai\",\n    \"scene_index\": 0,\n    \"media_type\": \"photo\",\n    \"pinterest_query\": \"Mumbai skyline night dark cinematic aerial photography\",\n    \"fallback_query\": \"mumbai city night\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/mumbai_skyline.jpg\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 8.544,\n  \"narration_text\": \"भारत आज दुनिया की चौदह प्रतिशत आबादी वाला देश बन चुका है, जो एक बड़ा संकट बन सकता है।\",\n  \"bg_style\": \"blender_city_fog\",\n  \"filter\": \"blender_crimson_noir\",\n  \"camera_motion\": \"bezier_dolly_push\",\n  \"dof_bg_blur\": 12,\n  \"rim_light\": [\n    255,\n    78,\n    68\n  ],\n  \"zoom_range\": [\n    1.0,\n    1.15\n  ],\n  \"bg_text\": \"1.4 BILLION\",\n  \"headline\": \"THE POPULATION EXPLOSION\",\n  \"kicker\": \"NATIONAL CRISIS ALERT\",\n  \"highlight_word\": \"EXPLOSION\",\n  \"year_badge\": \"2024\",\n  \"callout_label\": \"GLOBAL SHARE\",\n  \"entrance\": \"pop_bottom\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"thud\",\n  \"transition_out\": \"light_leak_anamorphic\",\n  \"assets\": [\n    {\n      \"id\": \"a0_india_crowd_cutout\",\n      \"position\": \"center\",\n      \"scale\": 1.1\n    },\n    {\n      \"id\": \"a0_bg_mumbai\",\n      \"position\": \"bg\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:15:57.070448+00:00"
+      },
+      {
+        "block_id": "sec_b4f4152f57",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + slide_left (cutout+video) + thud SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "नक्शे",
+          "उत्तर",
+          "प्रदेश",
+          "बिहार",
+          "घनी",
+          "आबादी",
+          "कई",
+          "बड़े",
+          "देशों",
+          "भी",
+          "ज्यादा",
+          "दिखाई",
+          "देती",
+          "है।",
+          "state",
+          "overload",
+          "geopolitical",
+          "reality",
+          "density",
+          "critical",
+          "zone",
+          "blender",
+          "city",
+          "fog",
+          "crimson",
+          "noir",
+          "bezier",
+          "dolly",
+          "push",
+          "uttar"
+        ],
+        "scene_choreography": {
+          "duration": 7.752,
+          "narration_text": "नक्शे पर उत्तर प्रदेश और बिहार की घनी आबादी कई बड़े देशों से भी ज्यादा दिखाई देती है।",
+          "bg_style": "blender_city_fog",
+          "filter": "blender_crimson_noir",
+          "camera_motion": "bezier_dolly_push",
+          "dof_bg_blur": 10,
+          "rim_light": [
+            255,
+            50,
+            50
+          ],
+          "zoom_range": [
+            1.1,
+            1.0
+          ],
+          "bg_text": "DENSITY",
+          "headline": "THE STATE OVERLOAD",
+          "kicker": "GEOPOLITICAL REALITY",
+          "highlight_word": "OVERLOAD",
+          "year_badge": "#1",
+          "callout_label": "CRITICAL ZONE",
+          "entrance": "slide_left",
+          "frame_style": "none",
+          "sfx": "thud",
+          "transition_out": "light_leak_anamorphic",
+          "assets": [
+            {
+              "id": "a1_up_bihar_map",
+              "position": "center",
+              "scale": 0.9
+            },
+            {
+              "id": "a1_bg_density",
+              "position": "bg",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a1_up_bihar_map",
+            "scene_index": 1,
+            "media_type": "cutout",
+            "pinterest_query": "Uttar Pradesh and Bihar state map outline 3D gold texture",
+            "fallback_query": "india state map cutout",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/up_bihar_map.png"
+          },
+          {
+            "id": "a1_bg_density",
+            "scene_index": 1,
+            "media_type": "video",
+            "pinterest_query": "digital population density grid map motion graphics",
+            "fallback_query": "digital grid background",
+            "role": "bg_media",
+            "path_template": "MEDIA/density_grid.mp4"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] blender_city_fog canvas + blender_crimson_noir grade + bezier_dolly_push camera + slide_left (cutout+video) + thud SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, नक्शे, उत्तर, प्रदेश, बिहार, घनी, आबादी, कई\nSCENE_ASSETS = [\n  {\n    \"id\": \"a1_up_bihar_map\",\n    \"scene_index\": 1,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Uttar Pradesh and Bihar state map outline 3D gold texture\",\n    \"fallback_query\": \"india state map cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/up_bihar_map.png\"\n  },\n  {\n    \"id\": \"a1_bg_density\",\n    \"scene_index\": 1,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"digital population density grid map motion graphics\",\n    \"fallback_query\": \"digital grid background\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/density_grid.mp4\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 7.752,\n  \"narration_text\": \"नक्शे पर उत्तर प्रदेश और बिहार की घनी आबादी कई बड़े देशों से भी ज्यादा दिखाई देती है।\",\n  \"bg_style\": \"blender_city_fog\",\n  \"filter\": \"blender_crimson_noir\",\n  \"camera_motion\": \"bezier_dolly_push\",\n  \"dof_bg_blur\": 10,\n  \"rim_light\": [\n    255,\n    50,\n    50\n  ],\n  \"zoom_range\": [\n    1.1,\n    1.0\n  ],\n  \"bg_text\": \"DENSITY\",\n  \"headline\": \"THE STATE OVERLOAD\",\n  \"kicker\": \"GEOPOLITICAL REALITY\",\n  \"highlight_word\": \"OVERLOAD\",\n  \"year_badge\": \"#1\",\n  \"callout_label\": \"CRITICAL ZONE\",\n  \"entrance\": \"slide_left\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"thud\",\n  \"transition_out\": \"light_leak_anamorphic\",\n  \"assets\": [\n    {\n      \"id\": \"a1_up_bihar_map\",\n      \"position\": \"center\",\n      \"scale\": 0.9\n    },\n    {\n      \"id\": \"a1_bg_density\",\n      \"position\": \"bg\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:15:57.073857+00:00"
+      },
+      {
+        "block_id": "sec_1257319fc4",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] blender_dusk_spotlight canvas + warm_epic grade + slow_push_rack_focus camera + diagonal_right (cutout+video) + whoosh SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "सड़क",
+          "काम",
+          "करते",
+          "करोड़ों",
+          "लोगों",
+          "किसानों",
+          "रोजगार",
+          "आज",
+          "सबसे",
+          "बड़ा",
+          "संघर्ष",
+          "बन",
+          "चुका",
+          "है।",
+          "human",
+          "cost",
+          "employment",
+          "struggle",
+          "today",
+          "daily",
+          "wage",
+          "blender",
+          "dusk",
+          "spotlight",
+          "warm",
+          "epic",
+          "slow",
+          "push",
+          "rack",
+          "focus"
+        ],
+        "scene_choreography": {
+          "duration": 8.088,
+          "narration_text": "सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।",
+          "bg_style": "blender_dusk_spotlight",
+          "filter": "warm_epic",
+          "camera_motion": "slow_push_rack_focus",
+          "dof_bg_blur": 15,
+          "rim_light": [
+            255,
+            160,
+            60
+          ],
+          "zoom_range": [
+            1.05,
+            1.15
+          ],
+          "bg_text": "STRUGGLE",
+          "headline": "THE HUMAN COST",
+          "kicker": "EMPLOYMENT CRISIS",
+          "highlight_word": "COST",
+          "year_badge": "TODAY",
+          "callout_label": "DAILY WAGE",
+          "entrance": "diagonal_right",
+          "frame_style": "none",
+          "sfx": "whoosh",
+          "transition_out": "cinema_dissolve_bloom",
+          "assets": [
+            {
+              "id": "a3_worker_cutout",
+              "position": "center",
+              "scale": 1.0
+            },
+            {
+              "id": "a3_bg_struggle",
+              "position": "bg",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a3_worker_cutout",
+            "scene_index": 3,
+            "media_type": "cutout",
+            "pinterest_query": "Indian construction worker or farmer portrait cinematic cutout",
+            "fallback_query": "worker portrait cutout",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/indian_worker.png"
+          },
+          {
+            "id": "a3_bg_struggle",
+            "scene_index": 3,
+            "media_type": "video",
+            "pinterest_query": "cinematic sunset over rural Indian village landscape",
+            "fallback_query": "indian village sunset",
+            "role": "bg_media",
+            "path_template": "MEDIA/struggle_broll.mp4"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] blender_dusk_spotlight canvas + warm_epic grade + slow_push_rack_focus camera + diagonal_right (cutout+video) + whoosh SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, सड़क, काम, करते, करोड़ों, लोगों, किसानों, रोजगार\nSCENE_ASSETS = [\n  {\n    \"id\": \"a3_worker_cutout\",\n    \"scene_index\": 3,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"Indian construction worker or farmer portrait cinematic cutout\",\n    \"fallback_query\": \"worker portrait cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/indian_worker.png\"\n  },\n  {\n    \"id\": \"a3_bg_struggle\",\n    \"scene_index\": 3,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"cinematic sunset over rural Indian village landscape\",\n    \"fallback_query\": \"indian village sunset\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/struggle_broll.mp4\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 8.088,\n  \"narration_text\": \"सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।\",\n  \"bg_style\": \"blender_dusk_spotlight\",\n  \"filter\": \"warm_epic\",\n  \"camera_motion\": \"slow_push_rack_focus\",\n  \"dof_bg_blur\": 15,\n  \"rim_light\": [\n    255,\n    160,\n    60\n  ],\n  \"zoom_range\": [\n    1.05,\n    1.15\n  ],\n  \"bg_text\": \"STRUGGLE\",\n  \"headline\": \"THE HUMAN COST\",\n  \"kicker\": \"EMPLOYMENT CRISIS\",\n  \"highlight_word\": \"COST\",\n  \"year_badge\": \"TODAY\",\n  \"callout_label\": \"DAILY WAGE\",\n  \"entrance\": \"diagonal_right\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"cinema_dissolve_bloom\",\n  \"assets\": [\n    {\n      \"id\": \"a3_worker_cutout\",\n      \"position\": \"center\",\n      \"scale\": 1.0\n    },\n    {\n      \"id\": \"a3_bg_struggle\",\n      \"position\": \"bg\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:15:57.074750+00:00"
+      },
+      {
+        "block_id": "sec_68ffa5b643",
+        "sector": "tech_ai_space",
+        "purpose": "[tech_ai_space] blender_cyber_stage canvas + magenta_tech_depth grade + orbital_3d_drift camera + drop_top (cutout+video) + riser SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "लेकिन",
+          "आर्टिफिशियल",
+          "इंटेलिजेंस",
+          "आधुनिक",
+          "तकनीक",
+          "भारत",
+          "भविष्य",
+          "सबसे",
+          "बड़ी",
+          "ताकत",
+          "बन",
+          "सकता",
+          "है।",
+          "tech",
+          "revolution",
+          "promise",
+          "power",
+          "2030",
+          "shift",
+          "blender",
+          "cyber",
+          "stage",
+          "magenta",
+          "depth",
+          "orbital",
+          "3d",
+          "drift",
+          "human",
+          "brain",
+          "artificial"
+        ],
+        "scene_choreography": {
+          "duration": 8.448,
+          "narration_text": "लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।",
+          "bg_style": "blender_cyber_stage",
+          "filter": "magenta_tech_depth",
+          "camera_motion": "orbital_3d_drift",
+          "dof_bg_blur": 10,
+          "rim_light": [
+            72,
+            218,
+            255
+          ],
+          "zoom_range": [
+            1.0,
+            1.12
+          ],
+          "bg_text": "AI POWER",
+          "headline": "THE TECH REVOLUTION",
+          "kicker": "FUTURE PROMISE",
+          "highlight_word": "REVOLUTION",
+          "year_badge": "2030",
+          "callout_label": "AI SHIFT",
+          "entrance": "drop_top",
+          "frame_style": "none",
+          "sfx": "riser",
+          "transition_out": "light_leak_cyan",
+          "assets": [
+            {
+              "id": "a4_ai_brain_cutout",
+              "position": "center",
+              "scale": 0.95
+            },
+            {
+              "id": "a4_bg_future",
+              "position": "bg",
+              "scale": 1.0
+            }
+          ]
+        },
+        "asset_blueprints": [
+          {
+            "id": "a4_ai_brain_cutout",
+            "scene_index": 4,
+            "media_type": "cutout",
+            "pinterest_query": "human brain artificial intelligence glowing blue neurons cutout",
+            "fallback_query": "ai brain cutout",
+            "role": "hero_cutout",
+            "path_template": "MEDIA/ai_brain.png"
+          },
+          {
+            "id": "a4_bg_future",
+            "scene_index": 4,
+            "media_type": "video",
+            "pinterest_query": "futuristic digital india smart city cyber grid animation",
+            "fallback_query": "cyber tech background",
+            "role": "bg_media",
+            "path_template": "MEDIA/future_tech.mp4"
+          }
+        ],
+        "reusable_python_snippet": "# PURPOSE: [tech_ai_space] blender_cyber_stage canvas + magenta_tech_depth grade + orbital_3d_drift camera + drop_top (cutout+video) + riser SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, लेकिन, आर्टिफिशियल, इंटेलिजेंस, आधुनिक, तकनीक, भारत, भविष्य\nSCENE_ASSETS = [\n  {\n    \"id\": \"a4_ai_brain_cutout\",\n    \"scene_index\": 4,\n    \"media_type\": \"cutout\",\n    \"pinterest_query\": \"human brain artificial intelligence glowing blue neurons cutout\",\n    \"fallback_query\": \"ai brain cutout\",\n    \"role\": \"hero_cutout\",\n    \"path_template\": \"MEDIA/ai_brain.png\"\n  },\n  {\n    \"id\": \"a4_bg_future\",\n    \"scene_index\": 4,\n    \"media_type\": \"video\",\n    \"pinterest_query\": \"futuristic digital india smart city cyber grid animation\",\n    \"fallback_query\": \"cyber tech background\",\n    \"role\": \"bg_media\",\n    \"path_template\": \"MEDIA/future_tech.mp4\"\n  }\n]\nSCENE_CONFIG = {\n  \"duration\": 8.448,\n  \"narration_text\": \"लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।\",\n  \"bg_style\": \"blender_cyber_stage\",\n  \"filter\": \"magenta_tech_depth\",\n  \"camera_motion\": \"orbital_3d_drift\",\n  \"dof_bg_blur\": 10,\n  \"rim_light\": [\n    72,\n    218,\n    255\n  ],\n  \"zoom_range\": [\n    1.0,\n    1.12\n  ],\n  \"bg_text\": \"AI POWER\",\n  \"headline\": \"THE TECH REVOLUTION\",\n  \"kicker\": \"FUTURE PROMISE\",\n  \"highlight_word\": \"REVOLUTION\",\n  \"year_badge\": \"2030\",\n  \"callout_label\": \"AI SHIFT\",\n  \"entrance\": \"drop_top\",\n  \"frame_style\": \"none\",\n  \"sfx\": \"riser\",\n  \"transition_out\": \"light_leak_cyan\",\n  \"assets\": [\n    {\n      \"id\": \"a4_ai_brain_cutout\",\n      \"position\": \"center\",\n      \"scale\": 0.95\n    },\n    {\n      \"id\": \"a4_bg_future\",\n      \"position\": \"bg\",\n      \"scale\": 1.0\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:15:57.075198+00:00"
       }
     ],
     "geopolitics_comparison": [
@@ -7625,6 +8563,222 @@
         "holographic",
         "hero"
       ]
+    },
+    {
+      "blueprint_id": "asset_9e7fdedde0",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "overcrowded Indian street people walking busy market cutout",
+      "fallback_query": "crowded people cutout",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "overcrowded",
+        "indian",
+        "street",
+        "people",
+        "walking",
+        "busy",
+        "market",
+        "crowded",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_6ab8dd13b1",
+      "purpose": "Pinterest PHOTO blueprint (bg_media)",
+      "media_type": "photo",
+      "role": "bg_media",
+      "pinterest_query": "Mumbai skyline night dark cinematic aerial photography",
+      "fallback_query": "mumbai city night",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "mumbai",
+        "skyline",
+        "night",
+        "dark",
+        "aerial",
+        "photography",
+        "city",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_1ee55c5ce5",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Uttar Pradesh and Bihar state map outline 3D gold texture",
+      "fallback_query": "india state map cutout",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "uttar",
+        "pradesh",
+        "bihar",
+        "state",
+        "map",
+        "outline",
+        "3d",
+        "gold",
+        "texture",
+        "india",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_1b019ef421",
+      "purpose": "Pinterest VIDEO blueprint (bg_media)",
+      "media_type": "video",
+      "role": "bg_media",
+      "pinterest_query": "digital population density grid map motion graphics",
+      "fallback_query": "digital grid background",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "digital",
+        "population",
+        "density",
+        "grid",
+        "map",
+        "motion",
+        "graphics",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_adc3ebfcc4",
+      "purpose": "Pinterest PHOTO blueprint (card_photo)",
+      "media_type": "photo",
+      "role": "card_photo",
+      "pinterest_query": "1947 Indian independence newspaper archive old paper texture",
+      "fallback_query": "old newspaper 1947",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "1947",
+        "indian",
+        "independence",
+        "newspaper",
+        "archive",
+        "old",
+        "paper",
+        "texture",
+        "card"
+      ]
+    },
+    {
+      "blueprint_id": "asset_90b699dae2",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "Indian construction worker or farmer portrait cinematic cutout",
+      "fallback_query": "worker portrait cutout",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "indian",
+        "construction",
+        "worker",
+        "or",
+        "farmer",
+        "portrait",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_abaf127a7e",
+      "purpose": "Pinterest VIDEO blueprint (bg_media)",
+      "media_type": "video",
+      "role": "bg_media",
+      "pinterest_query": "cinematic sunset over rural Indian village landscape",
+      "fallback_query": "indian village sunset",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "sunset",
+        "over",
+        "rural",
+        "indian",
+        "village",
+        "landscape",
+        "bg",
+        "media"
+      ]
+    },
+    {
+      "blueprint_id": "asset_4b7f118727",
+      "purpose": "Pinterest CUTOUT blueprint (hero_cutout)",
+      "media_type": "cutout",
+      "role": "hero_cutout",
+      "pinterest_query": "human brain artificial intelligence glowing blue neurons cutout",
+      "fallback_query": "ai brain cutout",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "human",
+        "brain",
+        "artificial",
+        "intelligence",
+        "glowing",
+        "blue",
+        "neurons",
+        "hero"
+      ]
+    },
+    {
+      "blueprint_id": "asset_512b953d3c",
+      "purpose": "Pinterest VIDEO blueprint (bg_media)",
+      "media_type": "video",
+      "role": "bg_media",
+      "pinterest_query": "futuristic digital india smart city cyber grid animation",
+      "fallback_query": "cyber tech background",
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "futuristic",
+        "digital",
+        "india",
+        "smart",
+        "city",
+        "cyber",
+        "grid",
+        "animation",
+        "tech",
+        "bg",
+        "media"
+      ]
     }
   ],
   "fx_motion_presets": [
@@ -8420,6 +9574,69 @@
         "top",
         "riser"
       ]
+    },
+    {
+      "preset_id": "fx_7224018cc6",
+      "purpose": "After Effects preset for historical_archive: parchment_dossier + tilt_pan_3d + warm_archival_dof",
+      "bg_style": "parchment_dossier",
+      "filter": "warm_archival_dof",
+      "camera_motion": "tilt_pan_3d",
+      "zoom_range": [
+        1.0,
+        1.08
+      ],
+      "entrance": "scale_pop",
+      "frame_style": "torn_paper",
+      "sfx": "paper_rustle",
+      "transition_out": "radial_paper_wipe",
+      "keywords": [
+        "historical",
+        "archive",
+        "parchment",
+        "dossier",
+        "warm",
+        "archival",
+        "dof",
+        "tilt",
+        "pan",
+        "3d",
+        "scale",
+        "pop",
+        "paper",
+        "rustle"
+      ]
+    },
+    {
+      "preset_id": "fx_905e86b3c9",
+      "purpose": "After Effects preset for tech_ai_space: blender_dusk_spotlight + slow_push_rack_focus + warm_epic",
+      "bg_style": "blender_dusk_spotlight",
+      "filter": "warm_epic",
+      "camera_motion": "slow_push_rack_focus",
+      "zoom_range": [
+        1.05,
+        1.15
+      ],
+      "entrance": "diagonal_right",
+      "frame_style": "none",
+      "sfx": "whoosh",
+      "transition_out": "cinema_dissolve_bloom",
+      "keywords": [
+        "tech",
+        "ai",
+        "space",
+        "blender",
+        "dusk",
+        "spotlight",
+        "warm",
+        "epic",
+        "slow",
+        "push",
+        "rack",
+        "focus",
+        "diagonal",
+        "right",
+        "whoosh"
+      ]
     }
   ],
   "full_scripts": [
@@ -8588,6 +9805,54 @@
       ],
       "python_code": "from motion_ae_runtime import render_documentary_from_plan\n\nASSETS = [\n    {\n        \"id\": \"a0_bg_crowd\",\n        \"scene_index\": 0,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_00_india_crowd.jpg\",\n        \"pinterest_query\": \"overcrowded indian street market top view dramatic lighting\",\n        \"fallback_query\": \"india crowd street\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a0_india_map\",\n        \"scene_index\": 0,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_00_india_map_cutout.png\",\n        \"pinterest_query\": \"india map 3d gold texture isolated white background\",\n        \"fallback_query\": \"india map cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a1_up_bihar_map\",\n        \"scene_index\": 1,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_01_up_bihar_map.jpg\",\n        \"pinterest_query\": \"uttar pradesh and bihar map highlighted red population density\",\n        \"fallback_query\": \"up bihar map\",\n        \"role\": \"card_photo\"\n    },\n    {\n        \"id\": \"a2_historical_docs\",\n        \"scene_index\": 2,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/scene_02_historical_report.jpg\",\n        \"pinterest_query\": \"1947 indian independence old newspaper archives yellowed paper\",\n        \"fallback_query\": \"old indian newspaper\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a3_farmer_hero\",\n        \"scene_index\": 3,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_03_indian_farmer_cutout.png\",\n        \"pinterest_query\": \"indian farmer portrait looking at horizon dramatic sunset lighting\",\n        \"fallback_query\": \"indian farmer cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a3_street_video\",\n        \"scene_index\": 3,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_03_busy_road.mp4\",\n        \"pinterest_query\": \"busy indian city traffic timelapse dusk cinematic\",\n        \"fallback_query\": \"india city traffic video\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a4_ai_brain\",\n        \"scene_index\": 4,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/scene_04_ai_brain_cutout.png\",\n        \"pinterest_query\": \"artificial intelligence digital brain glowing cyan magenta holographic\",\n        \"fallback_query\": \"ai brain cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a4_cyber_bg\",\n        \"scene_index\": 4,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/scene_04_cyber_network.mp4\",\n        \"pinterest_query\": \"abstract cyber technology data flow grid background 4k\",\n        \"fallback_query\": \"tech network video\",\n        \"role\": \"bg_media\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 8.54,\n        \"narration_text\": \"भारत आज दुनिया की चौदह प्रतिशत आबादी वाला देश बन चुका है, जो एक बड़ा संकट बन सकता है।\",\n        \"bg_style\": \"blender_city_fog\",\n        \"filter\": \"blender_crimson_noir\",\n        \"camera_motion\": \"bezier_dolly_push\",\n        \"dof_bg_blur\": 12,\n        \"rim_light\": [255, 30, 30],\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"14%\",\n        \"headline\": \"POPULATION EXPLOSION\",\n        \"kicker\": \"GLOBAL CRISIS\",\n        \"highlight_word\": \"EXPLOSION\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"CRITICAL LEVEL\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"assets\": [{\"id\": \"a0_india_map\", \"position\": \"center\", \"scale\": 0.9}]\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 7.75,\n        \"narration_text\": \"नक्शे पर उत्तर प्रदेश और बिहार की घनी आबादी कई बड़े देशों से भी ज्यादा दिखाई देती है।\",\n        \"bg_style\": \"blender_city_fog\",\n        \"filter\": \"blender_crimson_noir\",\n        \"camera_motion\": \"bezier_dolly_push\",\n        \"dof_bg_blur\": 10,\n        \"rim_light\": [255, 30, 30],\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"DENSITY\",\n        \"headline\": \"DENSITY OVERLOAD\",\n        \"kicker\": \"REGIONAL DATA\",\n        \"highlight_word\": \"OVERLOAD\",\n        \"year_badge\": \"#1\",\n        \"callout_label\": \"UP & BIHAR\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"polaroid\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"assets\": [{\"id\": \"a1_up_bihar_map\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 2,\n        \"duration\": 9.36,\n        \"narration_text\": \"उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।\",\n        \"bg_style\": \"blender_city_fog\",\n        \"filter\": \"blender_crimson_noir\",\n        \"camera_motion\": \"bezier_dolly_push\",\n        \"dof_bg_blur\": 15,\n        \"rim_light\": [255, 30, 30],\n        \"zoom_range\": (1.0, 1.12),\n        \"bg_text\": \"HISTORY\",\n        \"headline\": \"THE HISTORIC TRAJECTORY\",\n        \"kicker\": \"1947 - 2024\",\n        \"highlight_word\": \"TRAJECTORY\",\n        \"year_badge\": \"ARCHIVE\",\n        \"callout_label\": \"REPORTS\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"assets\": [{\"id\": \"a2_historical_docs\", \"position\": \"center\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 3,\n        \"duration\": 8.09,\n        \"narration_text\": \"सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।\",\n        \"bg_style\": \"blender_dusk_spotlight\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"slow_push_rack_focus\",\n        \"dof_bg_blur\": 8,\n        \"rim_light\": [255, 180, 50],\n        \"zoom_range\": (1.05, 1.15),\n        \"bg_text\": \"STRUGGLE\",\n        \"headline\": \"THE STRUGGLE FOR JOBS\",\n        \"kicker\": \"HUMAN COST\",\n        \"highlight_word\": \"STRUGGLE\",\n        \"year_badge\": \"TODAY\",\n        \"callout_label\": \"LABOR CRISIS\",\n        \"entrance\": \"slide_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"cinema_dissolve_bloom\",\n        \"assets\": [{\"id\": \"a3_farmer_hero\", \"position\": \"center\", \"scale\": 0.95}]\n    },\n    {\n        \"scene_index\": 4,\n        \"duration\": 8.45,\n        \"narration_text\": \"लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।\",\n        \"bg_style\": \"blender_cyber_stage\",\n        \"filter\": \"magenta_tech_depth\",\n        \"camera_motion\": \"orbital_3d_drift\",\n        \"dof_bg_blur\": 12,\n        \"rim_light\": [72, 218, 255],\n        \"zoom_range\": (1.0, 1.2),\n        \"bg_text\": \"AI FUTURE\",\n        \"headline\": \"THE AI REVOLUTION\",\n        \"kicker\": \"FUTURE POWER\",\n        \"highlight_word\": \"REVOLUTION\",\n        \"year_badge\": \"2030\",\n        \"callout_label\": \"TECH POWER\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"light_leak_cyan\",\n        \"assets\": [{\"id\": \"a4_ai_brain\", \"position\": \"center\", \"scale\": 0.88}]\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_documentary_from_plan(\n        assets=ASSETS,\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
       "created_at": "2026-12-16T15:06:16.931423+00:00"
+    },
+    {
+      "script_id": "script_a41b0e2f0a",
+      "code_hash": "a41b0e2f0a9207ce",
+      "topic": "Overpopulation Crisis vs AI Future",
+      "aspect_ratio": "16:9",
+      "model": "gemini-3-flash-preview",
+      "scene_count": 5,
+      "asset_count": 9,
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "भारत",
+        "आज",
+        "चौदह",
+        "प्रतिशत",
+        "आबादी",
+        "वाला",
+        "देश",
+        "बन",
+        "चुका",
+        "जो",
+        "बड़ा",
+        "संकट",
+        "सकता",
+        "है।",
+        "नक्शे",
+        "उत्तर",
+        "प्रदेश",
+        "बिहार",
+        "घनी",
+        "कई",
+        "बड़े",
+        "देशों",
+        "भी",
+        "ज्यादा",
+        "दिखाई",
+        "देती",
+        "उन्नीस",
+        "सौ",
+        "सैंतालीस",
+        "दो"
+      ],
+      "python_code": "from motion_ae_runtime import render_documentary_from_plan\n\nASSETS = [\n    {\n        \"id\": \"a0_india_crowd_cutout\",\n        \"scene_index\": 0,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/india_crowd_cutout.png\",\n        \"pinterest_query\": \"overcrowded Indian street people walking busy market cutout\",\n        \"fallback_query\": \"crowded people cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a0_bg_mumbai\",\n        \"scene_index\": 0,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/mumbai_skyline.jpg\",\n        \"pinterest_query\": \"Mumbai skyline night dark cinematic aerial photography\",\n        \"fallback_query\": \"mumbai city night\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a1_up_bihar_map\",\n        \"scene_index\": 1,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/up_bihar_map.png\",\n        \"pinterest_query\": \"Uttar Pradesh and Bihar state map outline 3D gold texture\",\n        \"fallback_query\": \"india state map cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a1_bg_density\",\n        \"scene_index\": 1,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/density_grid.mp4\",\n        \"pinterest_query\": \"digital population density grid map motion graphics\",\n        \"fallback_query\": \"digital grid background\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a2_historical_newspaper\",\n        \"scene_index\": 2,\n        \"media_type\": \"photo\",\n        \"path\": \"MEDIA/history_1947.jpg\",\n        \"pinterest_query\": \"1947 Indian independence newspaper archive old paper texture\",\n        \"fallback_query\": \"old newspaper 1947\",\n        \"role\": \"card_photo\"\n    },\n    {\n        \"id\": \"a3_worker_cutout\",\n        \"scene_index\": 3,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/indian_worker.png\",\n        \"pinterest_query\": \"Indian construction worker or farmer portrait cinematic cutout\",\n        \"fallback_query\": \"worker portrait cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a3_bg_struggle\",\n        \"scene_index\": 3,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/struggle_broll.mp4\",\n        \"pinterest_query\": \"cinematic sunset over rural Indian village landscape\",\n        \"fallback_query\": \"indian village sunset\",\n        \"role\": \"bg_media\"\n    },\n    {\n        \"id\": \"a4_ai_brain_cutout\",\n        \"scene_index\": 4,\n        \"media_type\": \"cutout\",\n        \"path\": \"MEDIA/ai_brain.png\",\n        \"pinterest_query\": \"human brain artificial intelligence glowing blue neurons cutout\",\n        \"fallback_query\": \"ai brain cutout\",\n        \"role\": \"hero_cutout\"\n    },\n    {\n        \"id\": \"a4_bg_future\",\n        \"scene_index\": 4,\n        \"media_type\": \"video\",\n        \"path\": \"MEDIA/future_tech.mp4\",\n        \"pinterest_query\": \"futuristic digital india smart city cyber grid animation\",\n        \"fallback_query\": \"cyber tech background\",\n        \"role\": \"bg_media\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 8.54,\n        \"narration_text\": \"भारत आज दुनिया की चौदह प्रतिशत आबादी वाला देश बन चुका है, जो एक बड़ा संकट बन सकता है।\",\n        \"bg_style\": \"blender_city_fog\",\n        \"filter\": \"blender_crimson_noir\",\n        \"camera_motion\": \"bezier_dolly_push\",\n        \"dof_bg_blur\": 12,\n        \"rim_light\": [255, 78, 68],\n        \"zoom_range\": (1.0, 1.15),\n        \"bg_text\": \"1.4 BILLION\",\n        \"headline\": \"THE POPULATION EXPLOSION\",\n        \"kicker\": \"NATIONAL CRISIS ALERT\",\n        \"highlight_word\": \"EXPLOSION\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"GLOBAL SHARE\",\n        \"entrance\": \"pop_bottom\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"assets\": [{\"id\": \"a0_india_crowd_cutout\", \"position\": \"center\", \"scale\": 1.1}, {\"id\": \"a0_bg_mumbai\", \"position\": \"bg\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 7.75,\n        \"narration_text\": \"नक्शे पर उत्तर प्रदेश और बिहार की घनी आबादी कई बड़े देशों से भी ज्यादा दिखाई देती है।\",\n        \"bg_style\": \"blender_city_fog\",\n        \"filter\": \"blender_crimson_noir\",\n        \"camera_motion\": \"bezier_dolly_push\",\n        \"dof_bg_blur\": 10,\n        \"rim_light\": [255, 50, 50],\n        \"zoom_range\": (1.1, 1.0),\n        \"bg_text\": \"DENSITY\",\n        \"headline\": \"THE STATE OVERLOAD\",\n        \"kicker\": \"GEOPOLITICAL REALITY\",\n        \"highlight_word\": \"OVERLOAD\",\n        \"year_badge\": \"#1\",\n        \"callout_label\": \"CRITICAL ZONE\",\n        \"entrance\": \"slide_left\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"assets\": [{\"id\": \"a1_up_bihar_map\", \"position\": \"center\", \"scale\": 0.9}, {\"id\": \"a1_bg_density\", \"position\": \"bg\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 2,\n        \"duration\": 9.36,\n        \"narration_text\": \"उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।\",\n        \"bg_style\": \"parchment_dossier\",\n        \"filter\": \"warm_archival_dof\",\n        \"camera_motion\": \"tilt_pan_3d\",\n        \"dof_bg_blur\": 8,\n        \"rim_light\": [255, 192, 92],\n        \"zoom_range\": (1.0, 1.08),\n        \"bg_text\": \"1947-2024\",\n        \"headline\": \"THE HISTORICAL ROOTS\",\n        \"kicker\": \"ARCHIVAL EVIDENCE\",\n        \"highlight_word\": \"ROOTS\",\n        \"year_badge\": \"HISTORY\",\n        \"callout_label\": \"THE DATA\",\n        \"entrance\": \"scale_pop\",\n        \"frame_style\": \"torn_paper\",\n        \"sfx\": \"paper_rustle\",\n        \"transition_out\": \"radial_paper_wipe\",\n        \"assets\": [{\"id\": \"a2_historical_newspaper\", \"position\": \"center\", \"scale\": 0.85}]\n    },\n    {\n        \"scene_index\": 3,\n        \"duration\": 8.09,\n        \"narration_text\": \"सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।\",\n        \"bg_style\": \"blender_dusk_spotlight\",\n        \"filter\": \"warm_epic\",\n        \"camera_motion\": \"slow_push_rack_focus\",\n        \"dof_bg_blur\": 15,\n        \"rim_light\": [255, 160, 60],\n        \"zoom_range\": (1.05, 1.15),\n        \"bg_text\": \"STRUGGLE\",\n        \"headline\": \"THE HUMAN COST\",\n        \"kicker\": \"EMPLOYMENT CRISIS\",\n        \"highlight_word\": \"COST\",\n        \"year_badge\": \"TODAY\",\n        \"callout_label\": \"DAILY WAGE\",\n        \"entrance\": \"diagonal_right\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"cinema_dissolve_bloom\",\n        \"assets\": [{\"id\": \"a3_worker_cutout\", \"position\": \"center\", \"scale\": 1.0}, {\"id\": \"a3_bg_struggle\", \"position\": \"bg\", \"scale\": 1.0}]\n    },\n    {\n        \"scene_index\": 4,\n        \"duration\": 8.45,\n        \"narration_text\": \"लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।\",\n        \"bg_style\": \"blender_cyber_stage\",\n        \"filter\": \"magenta_tech_depth\",\n        \"camera_motion\": \"orbital_3d_drift\",\n        \"dof_bg_blur\": 10,\n        \"rim_light\": [72, 218, 255],\n        \"zoom_range\": (1.0, 1.12),\n        \"bg_text\": \"AI POWER\",\n        \"headline\": \"THE TECH REVOLUTION\",\n        \"kicker\": \"FUTURE PROMISE\",\n        \"highlight_word\": \"REVOLUTION\",\n        \"year_badge\": \"2030\",\n        \"callout_label\": \"AI SHIFT\",\n        \"entrance\": \"drop_top\",\n        \"frame_style\": \"none\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"light_leak_cyan\",\n        \"assets\": [{\"id\": \"a4_ai_brain_cutout\", \"position\": \"center\", \"scale\": 0.95}, {\"id\": \"a4_bg_future\", \"position\": \"bg\", \"scale\": 1.0}]\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_documentary_from_plan(\n        assets=ASSETS,\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
+      "created_at": "2026-12-16T15:15:57.076358+00:00"
     }
   ],
   "sentiment_fx_library": {
