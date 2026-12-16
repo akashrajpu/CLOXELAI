@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-16T06:41:03.504305+00:00",
+  "updated_at": "2026-12-16T06:53:03.363656+00:00",
   "stats": {
     "total_full_scripts": 3,
     "total_scene_sectors": 23,
     "total_asset_blueprints": 29,
     "total_fx_presets": 22,
-    "total_sentiment_fx": 17,
-    "total_keywords": 618
+    "total_sentiment_fx": 21,
+    "total_keywords": 636
   },
   "keyword_index": {
     "india": [
@@ -97,7 +97,8 @@
       "sec_d237c910be",
       "asset_0efb1da7f4",
       "sec_acd85c3731",
-      "asset_e411763610"
+      "asset_e411763610",
+      "sfx_fx_champion_pedestal_cb9358f0"
     ],
     "giant": [
       "sec_7f2c4ef328"
@@ -371,7 +372,8 @@
       "fx_313e62cb46",
       "fx_f1d8ebd675",
       "asset_9a597b35a5",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "sfx_fx_tactical_blueprint_9e7077fe"
     ],
     "revolution": [
       "sec_b4d2efa363"
@@ -470,7 +472,8 @@
       "sec_b76a8bc5d5",
       "fx_f1d8ebd675",
       "sec_52188669f2",
-      "fx_80a171ae21"
+      "fx_80a171ae21",
+      "sfx_fx_industrial_rebel_d01232a8"
     ],
     "slow": [
       "sec_b4d2efa363",
@@ -532,7 +535,8 @@
     "night": [
       "sec_b4d2efa363",
       "asset_e9efdea251",
-      "sfx_fx_neon_crt_aura_031093d9"
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "fire": [
       "sec_b4d2efa363",
@@ -1948,7 +1952,11 @@
       "sfx_fx_brutalist_hustle_52ef75b3",
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_grit_rebel_0406c4df",
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_industrial_rebel_d01232a8",
+      "sfx_fx_tactical_blueprint_9e7077fe",
+      "sfx_fx_champion_pedestal_cb9358f0",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "restore": [
       "sec_426af47153"
@@ -1957,7 +1965,8 @@
       "sec_426af47153",
       "asset_42f6ba6922",
       "sfx_fx_neon_crt_aura_031093d9",
-      "sfx_fx_cyber_focus_5331bbce"
+      "sfx_fx_cyber_focus_5331bbce",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "arrow": [
       "sec_426af47153",
@@ -2344,7 +2353,8 @@
     ],
     "legacy": [
       "sfx_fx_moose_newspaper_41c562f5",
-      "sfx_fx_cassette_vinyl_4b95557d"
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_champion_pedestal_cb9358f0"
     ],
     "tribute": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -2367,7 +2377,11 @@
       "sfx_fx_brutalist_hustle_52ef75b3",
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_grit_rebel_0406c4df",
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_industrial_rebel_d01232a8",
+      "sfx_fx_tactical_blueprint_9e7077fe",
+      "sfx_fx_champion_pedestal_cb9358f0",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "newspaper": [
       "sfx_fx_moose_newspaper_41c562f5"
@@ -2384,7 +2398,8 @@
     ],
     "callout": [
       "sfx_fx_moose_newspaper_41c562f5",
-      "sfx_fx_ethereal_halo_7c615bef"
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_tactical_blueprint_9e7077fe"
     ],
     "pointer": [
       "sfx_fx_moose_newspaper_41c562f5"
@@ -2393,7 +2408,8 @@
       "sfx_fx_moose_newspaper_41c562f5"
     ],
     "badge": [
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_champion_pedestal_cb9358f0"
     ],
     "press": [
       "sfx_fx_moose_newspaper_41c562f5"
@@ -2443,7 +2459,8 @@
     "aggressive": [
       "sfx_fx_comic_halftone_4bc48b8c",
       "sfx_fx_brutalist_hustle_52ef75b3",
-      "sfx_fx_grit_rebel_0406c4df"
+      "sfx_fx_grit_rebel_0406c4df",
+      "sfx_fx_industrial_rebel_d01232a8"
     ],
     "hiphop": [
       "sfx_fx_comic_halftone_4bc48b8c"
@@ -2513,7 +2530,8 @@
     ],
     "cyan": [
       "sfx_fx_prism_rgb_clone_cee753a2",
-      "sfx_fx_supercar_hud_0731ce60"
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_tactical_blueprint_9e7077fe"
     ],
     "amber": [
       "sfx_fx_prism_rgb_clone_cee753a2",
@@ -2523,7 +2541,8 @@
       "sfx_fx_prism_rgb_clone_cee753a2"
     ],
     "viewfinder": [
-      "sfx_fx_prism_rgb_clone_cee753a2"
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_industrial_rebel_d01232a8"
     ],
     "reticles": [
       "sfx_fx_prism_rgb_clone_cee753a2"
@@ -2565,7 +2584,8 @@
     ],
     "tape": [
       "sfx_fx_polaroid_trio_4d12b685",
-      "sfx_fx_brutalist_hustle_52ef75b3"
+      "sfx_fx_brutalist_hustle_52ef75b3",
+      "sfx_fx_industrial_rebel_d01232a8"
     ],
     "tilted": [
       "sfx_fx_polaroid_trio_4d12b685"
@@ -2597,14 +2617,22 @@
       "sfx_fx_brutalist_hustle_52ef75b3",
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_grit_rebel_0406c4df",
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_industrial_rebel_d01232a8",
+      "sfx_fx_tactical_blueprint_9e7077fe",
+      "sfx_fx_champion_pedestal_cb9358f0",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "motivational": [
       "sfx_fx_supercar_hud_0731ce60",
       "sfx_fx_brutalist_hustle_52ef75b3",
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_grit_rebel_0406c4df",
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_industrial_rebel_d01232a8",
+      "sfx_fx_tactical_blueprint_9e7077fe",
+      "sfx_fx_champion_pedestal_cb9358f0",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "supercar": [
       "sfx_fx_supercar_hud_0731ce60"
@@ -2632,7 +2660,8 @@
       "sfx_fx_supercar_hud_0731ce60"
     ],
     "glow": [
-      "sfx_fx_supercar_hud_0731ce60"
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "telemetry": [
       "sfx_fx_supercar_hud_0731ce60"
@@ -2665,10 +2694,12 @@
     ],
     "underground": [
       "sfx_fx_neon_crt_aura_031093d9",
-      "sfx_fx_grit_rebel_0406c4df"
+      "sfx_fx_grit_rebel_0406c4df",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "royal": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_fx_champion_pedestal_cb9358f0"
     ],
     "warrior": [
       "sfx_fx_crown_gallery_7f496b7d"
@@ -2693,7 +2724,8 @@
     ],
     "arcs": [
       "sfx_fx_crown_gallery_7f496b7d",
-      "sfx_fx_midnight_bloom_9b1f3681"
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_tactical_blueprint_9e7077fe"
     ],
     "antique": [
       "sfx_fx_crown_gallery_7f496b7d",
@@ -2702,14 +2734,16 @@
     "gold": [
       "sfx_fx_crown_gallery_7f496b7d",
       "sfx_fx_golden_scrapbook_5415f661",
-      "sfx_fx_crimson_noir_fe21919e"
+      "sfx_fx_crimson_noir_fe21919e",
+      "sfx_fx_champion_pedestal_cb9358f0"
     ],
     "frame": [
       "sfx_fx_crown_gallery_7f496b7d",
       "sfx_fx_crimson_noir_fe21919e"
     ],
     "pedestal": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_fx_champion_pedestal_cb9358f0"
     ],
     "luxury": [
       "sfx_fx_crown_gallery_7f496b7d"
@@ -2718,7 +2752,8 @@
       "sfx_fx_crown_gallery_7f496b7d"
     ],
     "victory": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_fx_champion_pedestal_cb9358f0"
     ],
     "immortal": [
       "sfx_fx_crown_gallery_7f496b7d"
@@ -2856,7 +2891,8 @@
       "sfx_fx_golden_scrapbook_5415f661"
     ],
     "heritage": [
-      "sfx_fx_golden_scrapbook_5415f661"
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_champion_pedestal_cb9358f0"
     ],
     "warmth": [
       "sfx_fx_golden_scrapbook_5415f661"
@@ -2874,7 +2910,8 @@
       "sfx_fx_ethereal_halo_7c615bef"
     ],
     "spotlight": [
-      "sfx_fx_ethereal_halo_7c615bef"
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "pointers": [
       "sfx_fx_ethereal_halo_7c615bef"
@@ -2904,19 +2941,28 @@
       "sfx_fx_brutalist_hustle_52ef75b3",
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_grit_rebel_0406c4df",
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_industrial_rebel_d01232a8",
+      "sfx_fx_tactical_blueprint_9e7077fe",
+      "sfx_fx_champion_pedestal_cb9358f0",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "neffex": [
       "sfx_fx_brutalist_hustle_52ef75b3",
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_grit_rebel_0406c4df",
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_industrial_rebel_d01232a8",
+      "sfx_fx_tactical_blueprint_9e7077fe",
+      "sfx_fx_champion_pedestal_cb9358f0",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "brutalist": [
       "sfx_fx_brutalist_hustle_52ef75b3"
     ],
     "urban": [
-      "sfx_fx_brutalist_hustle_52ef75b3"
+      "sfx_fx_brutalist_hustle_52ef75b3",
+      "sfx_fx_industrial_rebel_d01232a8"
     ],
     "heavy": [
       "sfx_fx_brutalist_hustle_52ef75b3"
@@ -2935,7 +2981,8 @@
       "sfx_fx_brutalist_hustle_52ef75b3"
     ],
     "concrete": [
-      "sfx_fx_brutalist_hustle_52ef75b3"
+      "sfx_fx_brutalist_hustle_52ef75b3",
+      "sfx_fx_industrial_rebel_d01232a8"
     ],
     "danger": [
       "sfx_fx_brutalist_hustle_52ef75b3"
@@ -2965,7 +3012,8 @@
       "sfx_fx_cyber_focus_5331bbce"
     ],
     "rebel": [
-      "sfx_fx_grit_rebel_0406c4df"
+      "sfx_fx_grit_rebel_0406c4df",
+      "sfx_fx_industrial_rebel_d01232a8"
     ],
     "rebellious": [
       "sfx_fx_grit_rebel_0406c4df"
@@ -2980,13 +3028,15 @@
       "sfx_fx_grit_rebel_0406c4df"
     ],
     "blueprint": [
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_tactical_blueprint_9e7077fe"
     ],
     "ambition": [
       "sfx_fx_blueprint_ambition_f9b1cf47"
     ],
     "strategic": [
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_tactical_blueprint_9e7077fe"
     ],
     "grid": [
       "sfx_fx_blueprint_ambition_f9b1cf47"
@@ -2995,10 +3045,12 @@
       "sfx_fx_blueprint_ambition_f9b1cf47"
     ],
     "arrows": [
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_neon_underground_457f920f"
     ],
     "planning": [
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_fx_tactical_blueprint_9e7077fe"
     ],
     "architecture": [
       "sfx_fx_blueprint_ambition_f9b1cf47"
@@ -3008,6 +3060,60 @@
     ],
     "structure": [
       "sfx_fx_blueprint_ambition_f9b1cf47"
+    ],
+    "industrial": [
+      "sfx_fx_industrial_rebel_d01232a8"
+    ],
+    "gritty": [
+      "sfx_fx_industrial_rebel_d01232a8"
+    ],
+    "resistance": [
+      "sfx_fx_industrial_rebel_d01232a8"
+    ],
+    "jungle": [
+      "sfx_fx_industrial_rebel_d01232a8"
+    ],
+    "warning": [
+      "sfx_fx_industrial_rebel_d01232a8"
+    ],
+    "shadow": [
+      "sfx_fx_industrial_rebel_d01232a8"
+    ],
+    "tactical": [
+      "sfx_fx_tactical_blueprint_9e7077fe"
+    ],
+    "phase": [
+      "sfx_fx_tactical_blueprint_9e7077fe"
+    ],
+    "overlay": [
+      "sfx_fx_tactical_blueprint_9e7077fe"
+    ],
+    "radar": [
+      "sfx_fx_tactical_blueprint_9e7077fe"
+    ],
+    "champion": [
+      "sfx_fx_champion_pedestal_cb9358f0"
+    ],
+    "triumphant": [
+      "sfx_fx_champion_pedestal_cb9358f0"
+    ],
+    "hall": [
+      "sfx_fx_champion_pedestal_cb9358f0"
+    ],
+    "fame": [
+      "sfx_fx_champion_pedestal_cb9358f0"
+    ],
+    "energetic": [
+      "sfx_fx_neon_underground_457f920f"
+    ],
+    "club": [
+      "sfx_fx_neon_underground_457f920f"
+    ],
+    "lights": [
+      "sfx_fx_neon_underground_457f920f"
+    ],
+    "magenta": [
+      "sfx_fx_neon_underground_457f920f"
     ]
   },
   "sectors": {
@@ -7086,6 +7192,172 @@
         "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_blueprint_ambition(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (180, 210, 255)\n    bg_key = (\"blueprint_bg\", w, h)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"draw_spotlight_horizon_bg\"](w, h, (10, 45, 110))\n        draw = ImageDraw.Draw(canvas)\n        for i in range(0, w, 40):\n            draw.line([i, 0, i, h], fill=(255, 255, 255, 20), width=1)\n        for j in range(0, h, 40):\n            draw.line([0, j, w, j], fill=(255, 255, 255, 20), width=1)\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 300 * (1 if seed % 2 == 0 else -1)\n    font_bg = repo[\"load_font\"](210, condensed=True)\n    draw.text((w // 2 + int(drift), h // 2), bg_text.upper(), fill=(255, 255, 255, 15), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.75))\n    _paste_rgba(canvas, hero, (w - hero.width) // 2, (h - hero.height) // 2)\n\n    repo[\"draw_curved_callout_arrow\"](draw, (w // 2 - 200, h // 2), (150, 200), (180, 210, 255, 200))\n    repo[\"draw_callout_pointer\"](canvas, \"EXECUTION PHASE\", (w // 2 - 200, h // 2), accent, t, False)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    \n    font_lyric = repo[\"load_font\"](38, condensed=False)\n    draw.text((w // 2, h - 100), f\"STRATEGY: {lyric.upper()}\", fill=accent, font=font_lyric, anchor=\"mm\")\n\n    return canvas.convert(\"RGB\")",
         "usage_count": 1,
         "created_at": "2026-12-16T06:41:03.504259+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_industrial_rebel_d01232a8",
+        "fn_name": "fx_industrial_rebel",
+        "code_hash": "d01232a8a1d3",
+        "sentiment": "hustle_motivational",
+        "purpose": "hustle_motivational AE scene renderer (fx_industrial_rebel)",
+        "mood_tags": [
+          "hustle_motivational",
+          "gritty",
+          "aggressive"
+        ],
+        "scene_cues": [
+          "urban resistance",
+          "concrete jungle",
+          "warning tape"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Fight Back - NEFFEX",
+        "keywords": [
+          "fight",
+          "back",
+          "neffex",
+          "hustle",
+          "motivational",
+          "fx",
+          "industrial",
+          "rebel",
+          "gritty",
+          "aggressive",
+          "urban",
+          "resistance",
+          "concrete",
+          "jungle",
+          "warning",
+          "tape",
+          "orange",
+          "shadow",
+          "viewfinder"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_industrial_rebel(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (255, 102, 0)\n    bg_key = (\"industrial_rebel_bg\", w, h, seed % 5)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"create_bg_canvas\"](w, h, \"vintage_newspaper\", (25, 25, 27))\n        draw = ImageDraw.Draw(canvas)\n        for i in range(0, w + h, 40):\n            draw.line([i, 0, i - 200, h], fill=(40, 40, 45, 60), width=3)\n        tape = repo[\"get_paper_tape_sprite\"](w // 4, 70, \"yellow\")\n        _paste_rgba(canvas, tape, 50, h - 120)\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 280 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](int(h * 0.22), condensed=True)\n    draw.text((w // 2 + int(drift), h // 2), bg_text.upper(), fill=(255, 102, 0, 25), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.82))\n    shadow = repo[\"create_shadow\"](hero, offset=(20, 25), blur=15, opacity=0.6)\n    _paste_rgba(canvas, shadow, (w - hero.width) // 2 + 20, (h - hero.height) // 2 + 25)\n    _paste_rgba(canvas, hero, (w - hero.width) // 2, (h - hero.height) // 2)\n\n    repo[\"draw_dynamic_viewfinder_reticles\"](canvas, w // 2, h // 2, int(h * 0.4), accent, t)\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"UNSTOPPABLE\", lyric.split()[-1], accent, t, is_dark=True)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:53:03.363405+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_tactical_blueprint_9e7077fe",
+        "fn_name": "fx_tactical_blueprint",
+        "code_hash": "9e7077fe55de",
+        "sentiment": "hustle_motivational",
+        "purpose": "hustle_motivational AE scene renderer (fx_tactical_blueprint)",
+        "mood_tags": [
+          "hustle_motivational",
+          "strategic",
+          "tech"
+        ],
+        "scene_cues": [
+          "planning phase",
+          "blueprint",
+          "tactical overlay"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Fight Back - NEFFEX",
+        "keywords": [
+          "fight",
+          "back",
+          "neffex",
+          "hustle",
+          "motivational",
+          "fx",
+          "tactical",
+          "blueprint",
+          "strategic",
+          "tech",
+          "planning",
+          "phase",
+          "overlay",
+          "cyan",
+          "radar",
+          "arcs",
+          "callout"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_tactical_blueprint(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (0, 230, 255)\n    bg_key = (\"tactical_blueprint_bg\", w, h)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"create_bg_canvas\"](w, h, \"blueprint\", (10, 35, 70))\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 300 * (1 if seed % 3 == 0 else -1)\n    font_bg = repo[\"load_font\"](int(h * 0.25), condensed=True)\n    draw.text((w // 2 + int(drift), h // 2), bg_text.upper(), fill=(0, 230, 255, 30), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.78))\n    _paste_rgba(canvas, hero, (w - hero.width) // 2, (h - hero.height) // 2)\n\n    repo[\"draw_concentric_framing_arcs\"](draw, (w // 2, h // 2), int(h * 0.42), scale_factor=1.0 + (p * 0.1), is_dark_bg=True)\n    repo[\"draw_planetary_halo_ring\"](canvas, w // 2, h // 2, int(h * 0.38), accent, t)\n    \n    target_x = w // 2 + (hero.width // 3)\n    target_y = h // 2 - (hero.height // 4)\n    repo[\"draw_callout_pointer\"](canvas, \"TARGET: SUCCESS\", (target_x, target_y), accent, t, is_dark=True)\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"EXECUTE\", \"NOW\", accent, t, is_dark=True)\n\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:53:03.363512+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_champion_pedestal_cb9358f0",
+        "fn_name": "fx_champion_pedestal",
+        "code_hash": "cb9358f00b46",
+        "sentiment": "hustle_motivational",
+        "purpose": "hustle_motivational AE scene renderer (fx_champion_pedestal)",
+        "mood_tags": [
+          "hustle_motivational",
+          "royal",
+          "triumphant"
+        ],
+        "scene_cues": [
+          "victory",
+          "legacy",
+          "hall of fame"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Fight Back - NEFFEX",
+        "keywords": [
+          "fight",
+          "back",
+          "neffex",
+          "hustle",
+          "motivational",
+          "fx",
+          "champion",
+          "pedestal",
+          "royal",
+          "triumphant",
+          "victory",
+          "legacy",
+          "hall",
+          "of",
+          "fame",
+          "gold",
+          "heritage",
+          "badge"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_champion_pedestal(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (212, 175, 55)\n    bg_key = (\"champion_pedestal_bg\", w, h, seed % 2)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"draw_heritage_pedestal_bg\"](w, h, (20, 20, 22))\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 250 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](int(h * 0.2), condensed=True)\n    draw.text((w // 2 + int(drift), h // 3), bg_text.upper(), fill=(212, 175, 55, 35), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.85))\n    shadow = repo[\"create_shadow\"](hero, offset=(0, 10), blur=25, opacity=0.7)\n    _paste_rgba(canvas, shadow, (w - hero.width) // 2, (h - hero.height) // 2 + 10)\n    _paste_rgba(canvas, hero, (w - hero.width) // 2, (h - hero.height) // 2)\n\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"LEGACY\", \"FIGHT\", accent, t, is_dark=True)\n    \n    for i in range(3):\n        radius = int(h * 0.4) + (i * 20)\n        draw.arc([w // 2 - radius, h // 2 - radius, w // 2 + radius, h // 2 + radius], \n                 start=0, end=360, fill=(212, 175, 55, 40), width=1)\n\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:53:03.363583+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_neon_underground_457f920f",
+        "fn_name": "fx_neon_underground",
+        "code_hash": "457f920ff34f",
+        "sentiment": "hustle_motivational",
+        "purpose": "hustle_motivational AE scene renderer (fx_neon_underground)",
+        "mood_tags": [
+          "hustle_motivational",
+          "energetic",
+          "night"
+        ],
+        "scene_cues": [
+          "night hustle",
+          "underground club",
+          "neon lights"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Fight Back - NEFFEX",
+        "keywords": [
+          "fight",
+          "back",
+          "neffex",
+          "hustle",
+          "motivational",
+          "fx",
+          "neon",
+          "underground",
+          "energetic",
+          "night",
+          "club",
+          "lights",
+          "magenta",
+          "arrows",
+          "spotlight",
+          "glow"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_neon_underground(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (255, 0, 180)\n    bg_key = (\"neon_underground_bg\", w, h)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"draw_spotlight_horizon_bg\"](w, h, (40, 0, 60))\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 320 * (1 if seed % 2 == 0 else -1)\n    font_bg = repo[\"load_font\"](int(h * 0.28), condensed=True)\n    draw.text((w // 2 + int(drift), h // 2), bg_text.upper(), fill=(255, 0, 180, 20), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.8))\n    _paste_rgba(canvas, hero, (w - hero.width) // 2, (h - hero.height) // 2)\n\n    # Dynamic arrows showing the \"climb\" or \"hustle\"\n    for i in range(3):\n        start_pt = (50, h - 100 - (i * 80))\n        end_pt = (w // 2 - 100, h // 2 + (i * 40))\n        repo[\"draw_curved_callout_arrow\"](draw, start_pt, end_pt, (255, 0, 180, 180), width=3, curvature=0.3)\n\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"HUSTLE\", \"BACK\", accent, t, is_dark=True)\n    repo[\"draw_dynamic_viewfinder_reticles\"](canvas, w // 2, h // 2, int(h * 0.45), accent, t)\n\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:53:03.363642+00:00"
       }
     ],
     "royal_warrior": [
