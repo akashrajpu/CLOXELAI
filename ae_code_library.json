@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-16T06:23:37.546929+00:00",
+  "updated_at": "2026-12-16T06:25:01.133002+00:00",
   "stats": {
     "total_full_scripts": 3,
     "total_scene_sectors": 23,
     "total_asset_blueprints": 29,
     "total_fx_presets": 22,
-    "total_sentiment_fx": 9,
-    "total_keywords": 550
+    "total_sentiment_fx": 13,
+    "total_keywords": 584
   },
   "keyword_index": {
     "india": [
@@ -121,14 +121,16 @@
       "fx_b9e7a87816",
       "sec_5a12feccea",
       "fx_e44a965c15",
-      "sfx_fx_faded_letters_sandook_46f5d91f"
+      "sfx_fx_faded_letters_sandook_46f5d91f",
+      "sfx_fx_golden_scrapbook_5415f661"
     ],
     "paper": [
       "sec_7f2c4ef328",
       "fx_b9e7a87816",
       "sec_5a12feccea",
       "fx_e44a965c15",
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_golden_scrapbook_5415f661"
     ],
     "vintage": [
       "sec_7f2c4ef328",
@@ -136,13 +138,15 @@
       "sec_5a12feccea",
       "fx_e44a965c15",
       "sfx_fx_moose_newspaper_41c562f5",
-      "sfx_fx_faded_letters_sandook_46f5d91f"
+      "sfx_fx_faded_letters_sandook_46f5d91f",
+      "sfx_fx_golden_scrapbook_5415f661"
     ],
     "sepia": [
       "sec_7f2c4ef328",
       "fx_b9e7a87816",
       "sec_5a12feccea",
-      "fx_e44a965c15"
+      "fx_e44a965c15",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "dolly": [
       "sec_7f2c4ef328",
@@ -570,7 +574,8 @@
       "sec_608aaf4f28",
       "asset_b8380ac86f",
       "sec_426af47153",
-      "asset_42f6ba6922"
+      "asset_42f6ba6922",
+      "sfx_fx_ethereal_halo_7c615bef"
     ],
     "blue": [
       "asset_bc4a2d772a",
@@ -715,7 +720,8 @@
       "sec_dc9dfc29e7",
       "fx_28db6f133c",
       "sec_12265f4234",
-      "fx_313e62cb46"
+      "fx_313e62cb46",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "punch": [
       "sec_5da7dd49f0",
@@ -1022,7 +1028,8 @@
       "fx_27c010d417",
       "sec_3feb8f39e9",
       "fx_aca2f53f13",
-      "sfx_fx_polaroid_trio_4d12b685"
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_golden_scrapbook_5415f661"
     ],
     "epic": [
       "sec_94a1cfb710",
@@ -2340,7 +2347,11 @@
       "sfx_fx_supercar_hud_0731ce60",
       "sfx_fx_neon_crt_aura_031093d9",
       "sfx_fx_crown_gallery_7f496b7d",
-      "sfx_fx_faded_letters_sandook_46f5d91f"
+      "sfx_fx_faded_letters_sandook_46f5d91f",
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "newspaper": [
       "sfx_fx_moose_newspaper_41c562f5"
@@ -2352,10 +2363,12 @@
       "sfx_fx_moose_newspaper_41c562f5"
     ],
     "torn": [
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_golden_scrapbook_5415f661"
     ],
     "callout": [
-      "sfx_fx_moose_newspaper_41c562f5"
+      "sfx_fx_moose_newspaper_41c562f5",
+      "sfx_fx_ethereal_halo_7c615bef"
     ],
     "pointer": [
       "sfx_fx_moose_newspaper_41c562f5"
@@ -2483,7 +2496,8 @@
       "sfx_fx_supercar_hud_0731ce60"
     ],
     "amber": [
-      "sfx_fx_prism_rgb_clone_cee753a2"
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_fx_ethereal_halo_7c615bef"
     ],
     "clones": [
       "sfx_fx_prism_rgb_clone_cee753a2"
@@ -2501,10 +2515,18 @@
       "sfx_fx_prism_rgb_clone_cee753a2"
     ],
     "romantic": [
-      "sfx_fx_polaroid_trio_4d12b685"
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "love": [
-      "sfx_fx_polaroid_trio_4d12b685"
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "polaroid": [
       "sfx_fx_polaroid_trio_4d12b685"
@@ -2514,10 +2536,12 @@
     ],
     "memories": [
       "sfx_fx_polaroid_trio_4d12b685",
-      "sfx_fx_faded_letters_sandook_46f5d91f"
+      "sfx_fx_faded_letters_sandook_46f5d91f",
+      "sfx_fx_golden_scrapbook_5415f661"
     ],
     "scrapbook": [
-      "sfx_fx_polaroid_trio_4d12b685"
+      "sfx_fx_polaroid_trio_4d12b685",
+      "sfx_fx_golden_scrapbook_5415f661"
     ],
     "tape": [
       "sfx_fx_polaroid_trio_4d12b685"
@@ -2598,10 +2622,12 @@
       "sfx_fx_neon_crt_aura_031093d9"
     ],
     "planetary": [
-      "sfx_fx_neon_crt_aura_031093d9"
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_ethereal_halo_7c615bef"
     ],
     "halo": [
-      "sfx_fx_neon_crt_aura_031093d9"
+      "sfx_fx_neon_crt_aura_031093d9",
+      "sfx_fx_ethereal_halo_7c615bef"
     ],
     "rec": [
       "sfx_fx_neon_crt_aura_031093d9"
@@ -2634,16 +2660,21 @@
       "sfx_fx_crown_gallery_7f496b7d"
     ],
     "arcs": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_fx_midnight_bloom_9b1f3681"
     ],
     "antique": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "gold": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "frame": [
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "pedestal": [
       "sfx_fx_crown_gallery_7f496b7d"
@@ -2667,10 +2698,18 @@
       "sfx_fx_faded_letters_sandook_46f5d91f"
     ],
     "arijit": [
-      "sfx_fx_faded_letters_sandook_46f5d91f"
+      "sfx_fx_faded_letters_sandook_46f5d91f",
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "singh": [
-      "sfx_fx_faded_letters_sandook_46f5d91f"
+      "sfx_fx_faded_letters_sandook_46f5d91f",
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_crimson_noir_fe21919e"
     ],
     "sad": [
       "sfx_fx_faded_letters_sandook_46f5d91f"
@@ -2716,6 +2755,118 @@
     ],
     "farewell": [
       "sfx_fx_faded_letters_sandook_46f5d91f"
+    ],
+    "tum": [
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_crimson_noir_fe21919e"
+    ],
+    "hi": [
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_crimson_noir_fe21919e"
+    ],
+    "ho": [
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_ethereal_halo_7c615bef",
+      "sfx_fx_crimson_noir_fe21919e"
+    ],
+    "midnight": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "bloom": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "nocturnal": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "dreamy": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "moonlight": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "horizon": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "concentric": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "rose": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "pink": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "accents": [
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_crimson_noir_fe21919e"
+    ],
+    "soft": [
+      "sfx_fx_midnight_bloom_9b1f3681"
+    ],
+    "golden": [
+      "sfx_fx_golden_scrapbook_5415f661"
+    ],
+    "nostalgic": [
+      "sfx_fx_golden_scrapbook_5415f661"
+    ],
+    "texture": [
+      "sfx_fx_golden_scrapbook_5415f661"
+    ],
+    "frames": [
+      "sfx_fx_golden_scrapbook_5415f661"
+    ],
+    "badges": [
+      "sfx_fx_golden_scrapbook_5415f661"
+    ],
+    "heritage": [
+      "sfx_fx_golden_scrapbook_5415f661"
+    ],
+    "warmth": [
+      "sfx_fx_golden_scrapbook_5415f661"
+    ],
+    "ethereal": [
+      "sfx_fx_ethereal_halo_7c615bef"
+    ],
+    "celestial": [
+      "sfx_fx_ethereal_halo_7c615bef"
+    ],
+    "pure": [
+      "sfx_fx_ethereal_halo_7c615bef"
+    ],
+    "rings": [
+      "sfx_fx_ethereal_halo_7c615bef"
+    ],
+    "spotlight": [
+      "sfx_fx_ethereal_halo_7c615bef"
+    ],
+    "pointers": [
+      "sfx_fx_ethereal_halo_7c615bef"
+    ],
+    "soul": [
+      "sfx_fx_ethereal_halo_7c615bef"
+    ],
+    "light": [
+      "sfx_fx_ethereal_halo_7c615bef"
+    ],
+    "crimson": [
+      "sfx_fx_crimson_noir_fe21919e"
+    ],
+    "passionate": [
+      "sfx_fx_crimson_noir_fe21919e"
+    ],
+    "blur": [
+      "sfx_fx_crimson_noir_fe21919e"
+    ],
+    "passion": [
+      "sfx_fx_crimson_noir_fe21919e"
+    ],
+    "eternal": [
+      "sfx_fx_crimson_noir_fe21919e"
     ]
   },
   "sectors": {
@@ -6390,6 +6541,185 @@
         "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\ndef _paste_rgba(dst: Image.Image, fg: Image.Image, x: int, y: int):\n    \"\"\"Safely alpha-composite fg onto dst at any integer (x, y), clamping out-of-bounds edges.\"\"\"\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0 = max(0, int(x))\n    y0 = max(0, int(y))\n    x1 = min(dw, int(x) + fw)\n    y1 = min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0 = x0 - int(x)\n    sy0 = y0 - int(y)\n    crop_fg = fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))\n    dst.alpha_composite(crop_fg, (x0, y0))\n\ndef _fit_hero(cut_rgba: Image.Image, target_h: int, key_prefix: str = \"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_polaroid_trio(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (210, 45, 45)\n    bg_key = (\"pol_bg\", w, h, id(raw_rgb), seed)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas, _ = repo[\"create_collage_canvas\"](w, h, \"warm_parchment\")\n        card_img = ImageOps.fit(raw_rgb.convert(\"RGB\"), (300, 260))\n        p1 = repo[\"frame_photo_card\"](card_img, \"polaroid\", 320, 340).rotate(9, expand=True, resample=Image.Resampling.BICUBIC)\n        p2 = repo[\"frame_photo_card\"](ImageOps.mirror(card_img), \"polaroid\", 320, 340).rotate(-11, expand=True, resample=Image.Resampling.BICUBIC)\n        p1x, p1y = 48, 195\n        p2x, p2y = w - p2.size[0] - 48, 155\n        _paste_rgba(canvas, p1, p1x, p1y)\n        _paste_rgba(canvas, p2, p2x, p2y)\n        tape_r = repo[\"get_paper_tape_sprite\"](126, 34, \"red\").rotate(-6, expand=True)\n        tape_y = repo[\"get_paper_tape_sprite\"](126, 34, \"yellow\").rotate(8, expand=True)\n        _paste_rgba(canvas, tape_r, p1x + p1.size[0] // 2 - tape_r.size[0] // 2, p1y - 8)\n        _paste_rgba(canvas, tape_y, p2x + p2.size[0] // 2 - tape_y.size[0] // 2, p2y - 6)\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 260 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](160, condensed=True)\n    draw.text((w // 2 + int(drift), int(h * 0.44)), bg_text.upper(), fill=(35, 30, 28, 38), font=font_bg, anchor=\"mm\")\n\n    hero = _fit_hero(cut_rgba, int(h * 0.86))\n    hx, hy = w // 2 - hero.size[0] // 2 + 20, h - hero.size[1]\n    sh_key = (\"sh\", id(hero))\n    hero_shadow = _STATIC_CACHE.get(sh_key)\n    if hero_shadow is None:\n        hero_shadow = repo[\"create_shadow\"](hero, offset=(12, 16), blur=16, opacity=0.45)\n        _STATIC_CACHE[sh_key] = hero_shadow\n    _paste_rgba(canvas, hero_shadow, hx - 10, hy - 6)\n    _paste_rgba(canvas, hero, hx, hy)\n\n    draw = ImageDraw.Draw(canvas)\n    repo[\"draw_curved_callout_arrow\"](draw, (w - 220, 440), (hx + hero.size[0] // 2, hy + 180), (*accent, 235), width=4, curvature=0.25, has_head=True, has_bead=True)\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"ARCHIVAL CUTS\", \"INVINCIBLE\", accent, t, False)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    return canvas.convert(\"RGB\")",
         "usage_count": 1,
         "created_at": "2026-12-16T06:15:36.101910+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_midnight_bloom_9b1f3681",
+        "fn_name": "fx_midnight_bloom",
+        "code_hash": "9b1f3681ce54",
+        "sentiment": "romantic_love",
+        "purpose": "romantic_love AE scene renderer (fx_midnight_bloom)",
+        "mood_tags": [
+          "romantic",
+          "nocturnal",
+          "dreamy"
+        ],
+        "scene_cues": [
+          "moonlight horizon",
+          "concentric arcs",
+          "rose pink accents"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Tum Hi Ho - Arijit Singh",
+        "keywords": [
+          "tum",
+          "hi",
+          "ho",
+          "arijit",
+          "singh",
+          "romantic",
+          "love",
+          "fx",
+          "midnight",
+          "bloom",
+          "nocturnal",
+          "dreamy",
+          "moonlight",
+          "horizon",
+          "concentric",
+          "arcs",
+          "rose",
+          "pink",
+          "accents",
+          "soft"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_midnight_bloom(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (255, 120, 160)  # Soft Rose Pink\n    bg_key = (\"midnight_bloom_bg\", w, h, seed % 3)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"draw_spotlight_horizon_bg\"](w, h, (20, 10, 40)) # Deep Indigo\n        draw = ImageDraw.Draw(canvas)\n        for i in range(5):\n            radius = 150 + i * 100\n            repo[\"draw_concentric_framing_arcs\"](draw, (w // 2, h // 2), radius, scale_factor=1.0, is_dark_bg=True)\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 280 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](220, condensed=True)\n    draw.text((w // 2 + int(drift), h // 2), bg_text.upper(), fill=(255, 120, 160, 35), font=font_bg, anchor=\"mm\")\n\n    hero_h = int(h * 0.85)\n    hero = _fit_hero(cut_rgba, hero_h)\n    hero_shadow = repo[\"create_shadow\"](hero, offset=(15, 15), blur=20, opacity=0.6)\n    \n    hero_x = (w - hero.size[0]) // 2\n    hero_y = h - hero.size[1]\n    _paste_rgba(canvas, hero_shadow, hero_x, hero_y)\n    _paste_rgba(canvas, hero, hero_x, hero_y)\n\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"FOREVER\", \"LOVE\", accent, t, is_dark=True)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    \n    font_lyric = repo[\"load_font\"](32)\n    draw.text((w // 2, h - 80), lyric, fill=(255, 255, 255, 220), font=font_lyric, anchor=\"mm\")\n    \n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:25:01.132782+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_golden_scrapbook_5415f661",
+        "fn_name": "fx_golden_scrapbook",
+        "code_hash": "5415f661b9d5",
+        "sentiment": "romantic_love",
+        "purpose": "romantic_love AE scene renderer (fx_golden_scrapbook)",
+        "mood_tags": [
+          "nostalgic",
+          "warm",
+          "vintage"
+        ],
+        "scene_cues": [
+          "parchment texture",
+          "torn paper frames",
+          "gold badges"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Tum Hi Ho - Arijit Singh",
+        "keywords": [
+          "tum",
+          "hi",
+          "ho",
+          "arijit",
+          "singh",
+          "romantic",
+          "love",
+          "fx",
+          "golden",
+          "scrapbook",
+          "nostalgic",
+          "warm",
+          "vintage",
+          "parchment",
+          "texture",
+          "torn",
+          "paper",
+          "frames",
+          "gold",
+          "badges",
+          "memories",
+          "heritage",
+          "warmth"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_golden_scrapbook(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (212, 175, 55)  # Metallic Gold\n    bg_key = (\"golden_scrapbook_bg\", w, h, id(raw_rgb), seed % 5)\n    if bg_key in _STATIC_CACHE:\n        canvas, palette = _STATIC_CACHE[bg_key]\n        canvas = canvas.copy()\n    else:\n        canvas, palette = repo[\"create_collage_canvas\"](w, h, \"warm_parchment\")\n        photo_raw = ImageOps.fit(raw_rgb.convert(\"RGB\"), (400, 500))\n        frame = repo[\"frame_photo_card\"](photo_raw, \"torn_paper\", 420, 520)\n        frame = frame.rotate(-5 + (seed % 10), expand=True, resample=Image.Resampling.BICUBIC)\n        _paste_rgba(canvas, repo[\"create_shadow\"](frame), 80, 120)\n        _paste_rgba(canvas, frame, 80, 120)\n        \n        tape = repo[\"get_paper_tape_sprite\"](140, 40, \"cream\").rotate(15, expand=True)\n        _paste_rgba(canvas, tape, 180, 100)\n        _STATIC_CACHE[bg_key] = (canvas.copy(), palette)\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 280 * (1 if seed % 2 == 0 else -1)\n    font_bg = repo[\"load_font\"](250, condensed=True)\n    draw.text((w // 2 + int(drift), h // 3), bg_text.upper(), fill=(180, 150, 100, 40), font=font_bg, anchor=\"mm\")\n\n    hero_h = int(h * 0.9)\n    hero = _fit_hero(cut_rgba, hero_h)\n    hero_x = w - hero.size[0] - 50\n    hero_y = h - hero.size[1]\n    _paste_rgba(canvas, repo[\"create_shadow\"](hero), hero_x, hero_y)\n    _paste_rgba(canvas, hero, hero_x, hero_y)\n\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"MEMORIES\", \"ZINDAGI\", accent, t, is_dark=False)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    \n    draw.text((w // 2, h - 60), lyric, fill=(60, 40, 20, 200), font=repo[\"load_font\"](34), anchor=\"mm\")\n    \n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:25:01.132894+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_ethereal_halo_7c615bef",
+        "fn_name": "fx_ethereal_halo",
+        "code_hash": "7c615befa360",
+        "sentiment": "romantic_love",
+        "purpose": "romantic_love AE scene renderer (fx_ethereal_halo)",
+        "mood_tags": [
+          "celestial",
+          "glowing",
+          "pure"
+        ],
+        "scene_cues": [
+          "planetary rings",
+          "amber spotlight",
+          "callout pointers"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Tum Hi Ho - Arijit Singh",
+        "keywords": [
+          "tum",
+          "hi",
+          "ho",
+          "arijit",
+          "singh",
+          "romantic",
+          "love",
+          "fx",
+          "ethereal",
+          "halo",
+          "celestial",
+          "glowing",
+          "pure",
+          "planetary",
+          "rings",
+          "amber",
+          "spotlight",
+          "callout",
+          "pointers",
+          "soul",
+          "light"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_ethereal_halo(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (255, 190, 100)  # Warm Amber\n    bg_key = (\"ethereal_halo_bg\", w, h, seed % 4)\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        canvas = repo[\"create_bg_canvas\"](w, h, \"soft_vignette\", (40, 20, 10))\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 280 * (-1 if seed % 2 == 0 else 1)\n    font_bg = repo[\"load_font\"](200, condensed=True)\n    draw.text((w // 2 + int(drift), h // 2), bg_text.upper(), fill=(255, 180, 80, 30), font=font_bg, anchor=\"mm\")\n\n    hero_h = int(h * 0.8)\n    hero = _fit_hero(cut_rgba, hero_h)\n    cx, cy = w // 2, h // 2 + 50\n    \n    repo[\"draw_planetary_halo_ring\"](canvas, cx, cy, 320 + int(p * 20), accent, t)\n    repo[\"draw_planetary_halo_ring\"](canvas, cx, cy, 380 - int(p * 15), (255, 255, 255), t * 0.8)\n\n    hero_x, hero_y = cx - hero.size[0] // 2, h - hero.size[1]\n    _paste_rgba(canvas, repo[\"create_shadow\"](hero, opacity=0.5), hero_x, hero_y)\n    _paste_rgba(canvas, hero, hero_x, hero_y)\n\n    repo[\"draw_callout_pointer\"](canvas, \"AASHIQI\", (hero_x + 100, hero_y + 200), accent, t, is_dark=True)\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"SOUL\", \"MATE\", accent, t, is_dark=True)\n    \n    font_lyric = repo[\"load_font\"](30, condensed=True)\n    draw.text((w // 2, h - 100), lyric.upper(), fill=(255, 240, 200, 230), font=font_lyric, anchor=\"mm\")\n    \n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:25:01.132942+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_crimson_noir_fe21919e",
+        "fn_name": "fx_crimson_noir",
+        "code_hash": "fe21919ec4ac",
+        "sentiment": "romantic_love",
+        "purpose": "romantic_love AE scene renderer (fx_crimson_noir)",
+        "mood_tags": [
+          "dramatic",
+          "passionate",
+          "cinematic"
+        ],
+        "scene_cues": [
+          "sepia blur",
+          "antique gold frame",
+          "crimson accents"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Tum Hi Ho - Arijit Singh",
+        "keywords": [
+          "tum",
+          "hi",
+          "ho",
+          "arijit",
+          "singh",
+          "romantic",
+          "love",
+          "fx",
+          "crimson",
+          "noir",
+          "passionate",
+          "sepia",
+          "blur",
+          "antique",
+          "gold",
+          "frame",
+          "accents",
+          "passion",
+          "eternal"
+        ],
+        "python_code": "import math\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps\n\n_STATIC_CACHE = {}\n\ndef _paste_rgba(dst, fg, x, y):\n    if fg.mode != \"RGBA\":\n        fg = fg.convert(\"RGBA\")\n    dw, dh = dst.size\n    fw, fh = fg.size\n    x0, y0 = max(0, int(x)), max(0, int(y))\n    x1, y1 = min(dw, int(x) + fw), min(dh, int(y) + fh)\n    if x1 <= x0 or y1 <= y0:\n        return\n    sx0, sy0 = x0 - int(x), y0 - int(y)\n    dst.alpha_composite(fg.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0))), (x0, y0))\n\ndef _fit_hero(cut_rgba, target_h, key_prefix=\"\"):\n    cw, ch = cut_rgba.size\n    sc = float(target_h) / float(max(1, ch))\n    hw, hh = max(1, int(cw * sc)), max(1, int(ch * sc))\n    ck = (id(cut_rgba), hw, hh, key_prefix)\n    if ck in _STATIC_CACHE:\n        return _STATIC_CACHE[ck]\n    if len(_STATIC_CACHE) > 256:\n        _STATIC_CACHE.clear()\n    hero = cut_rgba.resize((hw, hh), Image.Resampling.LANCZOS)\n    _STATIC_CACHE[ck] = hero\n    return hero\n\ndef fx_crimson_noir(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    accent = (180, 30, 50)  # Deep Crimson\n    bg_key = (\"crimson_noir_bg\", w, h, id(raw_rgb))\n    if bg_key in _STATIC_CACHE:\n        canvas = _STATIC_CACHE[bg_key].copy()\n    else:\n        raw_np = np.array(ImageOps.fit(raw_rgb.convert(\"RGB\"), (w, h)))\n        filtered = repo[\"apply_color_filter\"](raw_np, \"sepia\")\n        canvas = Image.fromarray(filtered).filter(ImageFilter.GaussianBlur(15))\n        canvas = ImageEnhance.Brightness(canvas).enhance(0.3).convert(\"RGBA\")\n        _STATIC_CACHE[bg_key] = canvas.copy()\n\n    draw = ImageDraw.Draw(canvas)\n    drift = (p - 0.5) * 280 * (1 if seed % 2 == 0 else -1)\n    font_bg = repo[\"load_font\"](240, condensed=True)\n    draw.text((w // 2 + int(drift), h // 2), bg_text.upper(), fill=(180, 30, 50, 45), font=font_bg, anchor=\"mm\")\n\n    hero_h = int(h * 0.95)\n    hero = _fit_hero(cut_rgba, hero_h)\n    \n    # Frame a secondary small photo\n    small_photo = ImageOps.fit(raw_rgb.convert(\"RGB\"), (250, 250))\n    framed_small = repo[\"frame_photo_card\"](small_photo, \"antique_gold\", 280, 280)\n    framed_small = framed_small.rotate(15 * math.sin(t * 0.5), expand=True)\n    _paste_rgba(canvas, repo[\"create_shadow\"](framed_small), 100, 150)\n    _paste_rgba(canvas, framed_small, 100, 150)\n\n    hero_x, hero_y = w - hero.size[0] - 80, h - hero.size[1]\n    _paste_rgba(canvas, repo[\"create_shadow\"](hero, offset=(-20, 20)), hero_x, hero_y)\n    _paste_rgba(canvas, hero, hero_x, hero_y)\n\n    repo[\"draw_highlighter_headline\"](canvas, headline, \"ETERNAL\", \"BOND\", accent, t, is_dark=True)\n    repo[\"draw_year_badge\"](canvas, year, accent, t)\n    \n    draw.text((w // 2, h - 70), f\"~ {lyric} ~\", fill=(255, 255, 255, 180), font=repo[\"load_font\"](36), anchor=\"mm\")\n    \n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-16T06:25:01.132990+00:00"
       }
     ],
     "hustle_motivational": [
