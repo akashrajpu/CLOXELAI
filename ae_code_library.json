@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-16T15:54:24.066093+00:00",
+  "updated_at": "2026-12-16T15:59:37.897997+00:00",
   "stats": {
-    "total_full_scripts": 7,
-    "total_scene_sectors": 41,
+    "total_full_scripts": 8,
+    "total_scene_sectors": 42,
     "total_asset_blueprints": 43,
     "total_fx_presets": 33,
     "total_sentiment_fx": 48,
-    "total_keywords": 880
+    "total_keywords": 882
   },
   "keyword_index": {
     "india": [
@@ -80,7 +80,9 @@
       "sec_544965ea6a",
       "sec_cd054ab883",
       "sec_2b3bd09d30",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "usa": [
       "sec_7f2c4ef328",
@@ -476,7 +478,8 @@
       "script_d1518cda34",
       "sec_544965ea6a",
       "sec_2b3bd09d30",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "अंतरिक्ष": [
       "sec_b4d2efa363",
@@ -830,7 +833,9 @@
       "sec_544965ea6a",
       "sec_cd054ab883",
       "sec_2b3bd09d30",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "space": [
       "fx_9c668000b2",
@@ -978,7 +983,9 @@
       "sec_544965ea6a",
       "sec_cd054ab883",
       "sec_2b3bd09d30",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "2026": [
       "sec_5da7dd49f0"
@@ -1377,7 +1384,8 @@
       "fx_cdb8ad7536",
       "sec_347a8ac30e",
       "fx_c16f506410",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "epic": [
       "sec_94a1cfb710",
@@ -1405,7 +1413,8 @@
       "fx_905e86b3c9",
       "sec_347a8ac30e",
       "fx_c16f506410",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "parallax": [
       "sec_94a1cfb710",
@@ -1836,7 +1845,8 @@
       "sec_77b06080bf",
       "sec_1257319fc4",
       "sec_347a8ac30e",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "मिलकर": [
       "sec_5dfcd46a68",
@@ -2172,7 +2182,8 @@
       "sec_77b06080bf",
       "sec_1257319fc4",
       "sec_347a8ac30e",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "sync": [
       "sec_e4e3b432c5"
@@ -2269,7 +2280,8 @@
       "sec_8f210cb798",
       "script_d1518cda34",
       "sec_544965ea6a",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "आपके": [
       "sec_5a12feccea"
@@ -2312,7 +2324,9 @@
       "sec_544965ea6a",
       "sec_cd054ab883",
       "sec_2b3bd09d30",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "ledger": [
       "sec_5a12feccea"
@@ -2567,7 +2581,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "दे": [
       "sec_acd85c3731"
@@ -2638,7 +2653,9 @@
       "script_d1518cda34",
       "sec_544965ea6a",
       "sec_cd054ab883",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "रखने": [
       "sec_12265f4234"
@@ -2692,7 +2709,9 @@
       "sec_544965ea6a",
       "sec_cd054ab883",
       "sec_2b3bd09d30",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "चुका": [
       "sec_b76a8bc5d5",
@@ -2707,7 +2726,9 @@
       "script_d1518cda34",
       "sec_544965ea6a",
       "sec_cd054ab883",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "worldwide": [
       "sec_b76a8bc5d5"
@@ -4412,7 +4433,9 @@
       "sec_544965ea6a",
       "sec_cd054ab883",
       "sec_2b3bd09d30",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "alarm": [
       "sfx_bl_3d_parallax_stage_01021506"
@@ -4462,7 +4485,9 @@
       "sec_544965ea6a",
       "sec_cd054ab883",
       "sec_2b3bd09d30",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "dhruv": [
       "sfx_bl_3d_parallax_stage_01021506"
@@ -4554,7 +4579,8 @@
       "sec_1257319fc4",
       "sec_68ffa5b643",
       "asset_4b7f118727",
-      "sec_347a8ac30e"
+      "sec_347a8ac30e",
+      "sec_ed8ced3472"
     ],
     "tragedy": [
       "sfx_bl_dusk_rim_spotlight_7f7989d1"
@@ -4608,7 +4634,8 @@
       "sec_8f210cb798",
       "script_d1518cda34",
       "sec_544965ea6a",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "प्रतिशत": [
       "sec_38d59b26ce",
@@ -4618,7 +4645,8 @@
       "sec_8f210cb798",
       "script_d1518cda34",
       "sec_544965ea6a",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "आबादी": [
       "sec_38d59b26ce",
@@ -4631,7 +4659,8 @@
       "sec_74b2582beb",
       "script_d1518cda34",
       "sec_544965ea6a",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "वाला": [
       "sec_38d59b26ce",
@@ -4641,7 +4670,8 @@
       "sec_8f210cb798",
       "script_d1518cda34",
       "sec_544965ea6a",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "देश": [
       "sec_38d59b26ce",
@@ -4651,7 +4681,8 @@
       "sec_8f210cb798",
       "script_d1518cda34",
       "sec_544965ea6a",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "बड़ा": [
       "sec_38d59b26ce",
@@ -4665,7 +4696,9 @@
       "script_d1518cda34",
       "sec_544965ea6a",
       "sec_cd054ab883",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "sec_ed8ced3472",
+      "script_62997d3101"
     ],
     "संकट": [
       "sec_38d59b26ce",
@@ -4675,7 +4708,8 @@
       "sec_8f210cb798",
       "script_d1518cda34",
       "sec_544965ea6a",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "सकता": [
       "sec_38d59b26ce",
@@ -4689,7 +4723,8 @@
       "script_d1518cda34",
       "sec_544965ea6a",
       "sec_2b3bd09d30",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "population": [
       "sec_38d59b26ce",
@@ -4738,7 +4773,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "उत्तर": [
       "sec_003aed3c76",
@@ -4747,7 +4783,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "प्रदेश": [
       "sec_003aed3c76",
@@ -4756,7 +4793,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "बिहार": [
       "sec_003aed3c76",
@@ -4765,7 +4803,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "घनी": [
       "sec_003aed3c76",
@@ -4774,7 +4813,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "कई": [
       "sec_003aed3c76",
@@ -4783,7 +4823,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "बड़े": [
       "sec_003aed3c76",
@@ -4792,7 +4833,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "देशों": [
       "sec_003aed3c76",
@@ -4801,7 +4843,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "ज्यादा": [
       "sec_003aed3c76",
@@ -4810,7 +4853,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "दिखाई": [
       "sec_003aed3c76",
@@ -4819,7 +4863,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "देती": [
       "sec_003aed3c76",
@@ -4828,7 +4873,8 @@
       "script_a41b0e2f0a",
       "sec_74b2582beb",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "density": [
       "sec_003aed3c76",
@@ -4871,7 +4917,8 @@
       "script_a41b0e2f0a",
       "sec_4748cf30c9",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "सौ": [
       "sec_293c92d82d",
@@ -4880,7 +4927,8 @@
       "script_a41b0e2f0a",
       "sec_4748cf30c9",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "सैंतालीस": [
       "sec_293c92d82d",
@@ -4889,7 +4937,8 @@
       "script_a41b0e2f0a",
       "sec_4748cf30c9",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "दो": [
       "sec_293c92d82d",
@@ -4898,7 +4947,8 @@
       "script_a41b0e2f0a",
       "sec_4748cf30c9",
       "script_d1518cda34",
-      "script_4c2b05e58e"
+      "script_4c2b05e58e",
+      "script_62997d3101"
     ],
     "हजार": [
       "sec_293c92d82d",
@@ -4974,31 +5024,36 @@
       "sec_77b06080bf",
       "sec_1257319fc4",
       "sec_347a8ac30e",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "करोड़ों": [
       "sec_77b06080bf",
       "sec_1257319fc4",
       "sec_347a8ac30e",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "लोगों": [
       "sec_77b06080bf",
       "sec_1257319fc4",
       "sec_347a8ac30e",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "किसानों": [
       "sec_77b06080bf",
       "sec_1257319fc4",
       "sec_347a8ac30e",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "रोजगार": [
       "sec_77b06080bf",
       "sec_1257319fc4",
       "sec_347a8ac30e",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "सबसे": [
       "sec_77b06080bf",
@@ -5008,19 +5063,22 @@
       "sec_347a8ac30e",
       "sec_e7bc0b2cb4",
       "sec_cd054ab883",
-      "sec_2b3bd09d30"
+      "sec_2b3bd09d30",
+      "sec_ed8ced3472"
     ],
     "संघर्ष": [
       "sec_77b06080bf",
       "sec_1257319fc4",
       "sec_347a8ac30e",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "struggle": [
       "sec_77b06080bf",
       "sec_1257319fc4",
       "sec_347a8ac30e",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "jobs": [
       "sec_77b06080bf"
@@ -5036,7 +5094,8 @@
     ],
     "labor": [
       "sec_77b06080bf",
-      "sec_347a8ac30e"
+      "sec_347a8ac30e",
+      "sec_ed8ced3472"
     ],
     "farmer": [
       "asset_91a026949f",
@@ -5149,7 +5208,8 @@
     ],
     "employment": [
       "sec_1257319fc4",
-      "sec_cd054ab883"
+      "sec_cd054ab883",
+      "sec_ed8ced3472"
     ],
     "daily": [
       "sec_1257319fc4"
@@ -5210,7 +5270,8 @@
       "sec_347a8ac30e"
     ],
     "gap": [
-      "sec_347a8ac30e"
+      "sec_347a8ac30e",
+      "sec_ed8ced3472"
     ],
     "ascension": [
       "sec_e7bc0b2cb4"
@@ -5220,6 +5281,12 @@
     ],
     "index": [
       "sec_cd054ab883"
+    ],
+    "live": [
+      "sec_ed8ced3472"
+    ],
+    "force": [
+      "sec_ed8ced3472"
     ]
   },
   "sectors": {
@@ -8675,6 +8742,83 @@
         "asset_blueprints": [],
         "reusable_python_snippet": "# PURPOSE: [general_documentary] dark_cosmic canvas + warm_epic grade + dolly_push_in camera + pop_bottom (canvas) + whoosh SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, सड़क, काम, करते, करोड़ों, लोगों, किसानों, रोजगार\nSCENE_ASSETS = []\nSCENE_CONFIG = {\n  \"duration\": 8.088,\n  \"narration_text\": \"सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।\",\n  \"archetype\": \"hybrid_media_3d\",\n  \"exact_media_slot\": {\n    \"render_mode\": \"hybrid_media_3d\",\n    \"asset_id\": \"a3_graphic\",\n    \"source\": \"pinterest_graphics\",\n    \"exact_search_query\": \"crowded Indian city street market editorial digital illustration graphic aesthetic\",\n    \"fallback_query\": \"Indian workers illustration\",\n    \"why_this_media\": \"A high-quality Pinterest-style illustration conveys the emotional weight of the employment struggle better than abstract code.\"\n  },\n  \"palette\": \"warm_tungsten\",\n  \"accent_rgb\": [\n    255,\n    185,\n    72\n  ],\n  \"filter\": \"warm_epic\",\n  \"headline\": \"THE STRUGGLE\",\n  \"kicker\": \"EMPLOYMENT CRISIS\",\n  \"highlight_word\": \"संघर्ष\",\n  \"callout_label\": \"Unemployment Index\",\n  \"bars\": [\n    65,\n    40,\n    85,\n    30\n  ],\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"cinema_dissolve_bloom\"\n}\n",
         "created_at": "2026-12-16T15:54:24.065335+00:00"
+      },
+      {
+        "block_id": "sec_ed8ced3472",
+        "sector": "general_documentary",
+        "purpose": "[general_documentary] dark_cosmic canvas + warm_epic grade + dolly_push_in camera + pop_bottom (canvas) + whoosh SFX",
+        "topic": "Overpopulation Crisis vs AI Future",
+        "aspect_ratio": "16:9",
+        "keywords": [
+          "overpopulation",
+          "crisis",
+          "vs",
+          "ai",
+          "future",
+          "सड़क",
+          "काम",
+          "करते",
+          "करोड़ों",
+          "लोगों",
+          "किसानों",
+          "रोजगार",
+          "आज",
+          "सबसे",
+          "बड़ा",
+          "संघर्ष",
+          "बन",
+          "चुका",
+          "है।",
+          "human",
+          "struggle",
+          "employment",
+          "gap",
+          "live",
+          "labor",
+          "force",
+          "warm",
+          "epic"
+        ],
+        "scene_choreography": {
+          "duration": 8.088,
+          "narration_text": "सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।",
+          "archetype": "hybrid_media_3d",
+          "exact_media_slot": {
+            "render_mode": "hybrid_media_3d",
+            "asset_id": "a3_graphic",
+            "source": "pinterest_graphics",
+            "exact_search_query": "Indian labor struggle crowded city street editorial digital illustration graphic",
+            "fallback_query": "Indian workers illustration",
+            "why_this_media": "Uses an aesthetic Pinterest-style graphic to depict the human element of the crisis."
+          },
+          "palette": "warm_tungsten",
+          "accent_rgb": [
+            255,
+            185,
+            72
+          ],
+          "filter": "warm_epic",
+          "headline": "HUMAN STRUGGLE",
+          "kicker": "EMPLOYMENT GAP",
+          "highlight_word": "संघर्ष",
+          "year_badge": "LIVE",
+          "callout_label": "LABOR FORCE",
+          "sfx": "whoosh",
+          "transition_out": "cinema_dissolve_bloom",
+          "bars": [
+            {
+              "label": "Agriculture",
+              "value": 45
+            },
+            {
+              "label": "Services",
+              "value": 31
+            }
+          ]
+        },
+        "asset_blueprints": [],
+        "reusable_python_snippet": "# PURPOSE: [general_documentary] dark_cosmic canvas + warm_epic grade + dolly_push_in camera + pop_bottom (canvas) + whoosh SFX\n# KEYWORDS: overpopulation, crisis, vs, ai, future, सड़क, काम, करते, करोड़ों, लोगों, किसानों, रोजगार\nSCENE_ASSETS = []\nSCENE_CONFIG = {\n  \"duration\": 8.088,\n  \"narration_text\": \"सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।\",\n  \"archetype\": \"hybrid_media_3d\",\n  \"exact_media_slot\": {\n    \"render_mode\": \"hybrid_media_3d\",\n    \"asset_id\": \"a3_graphic\",\n    \"source\": \"pinterest_graphics\",\n    \"exact_search_query\": \"Indian labor struggle crowded city street editorial digital illustration graphic\",\n    \"fallback_query\": \"Indian workers illustration\",\n    \"why_this_media\": \"Uses an aesthetic Pinterest-style graphic to depict the human element of the crisis.\"\n  },\n  \"palette\": \"warm_tungsten\",\n  \"accent_rgb\": [\n    255,\n    185,\n    72\n  ],\n  \"filter\": \"warm_epic\",\n  \"headline\": \"HUMAN STRUGGLE\",\n  \"kicker\": \"EMPLOYMENT GAP\",\n  \"highlight_word\": \"संघर्ष\",\n  \"year_badge\": \"LIVE\",\n  \"callout_label\": \"LABOR FORCE\",\n  \"sfx\": \"whoosh\",\n  \"transition_out\": \"cinema_dissolve_bloom\",\n  \"bars\": [\n    {\n      \"label\": \"Agriculture\",\n      \"value\": 45\n    },\n    {\n      \"label\": \"Services\",\n      \"value\": 31\n    }\n  ]\n}\n",
+        "created_at": "2026-12-16T15:59:37.897259+00:00"
       }
     ]
   },
@@ -10918,6 +11062,54 @@
       ],
       "python_code": "from blender_3d_explainer import render_3d_code_documentary\n\nASSETS = [\n    {\n        \"id\": \"a3_graphic\",\n        \"scene_index\": 3,\n        \"media_type\": \"photo\",\n        \"source\": \"pinterest_graphics\",\n        \"path\": \"MEDIA/scene_03_struggle.jpg\",\n        \"exact_search_query\": \"crowded Indian city street market editorial digital illustration graphic aesthetic\",\n        \"fallback_query\": \"Indian crowd illustration graphic\",\n        \"why_this_media\": \"Aesthetic illustration of a crowded Indian street perfectly captures the human struggle and scale of the employment crisis.\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 8.54,\n        \"narration_text\": \"भारत आज दुनिया की चौदह प्रतिशत आबादी वाला देश बन चुका है, जो एक बड़ा संकट बन सकता है।\",\n        \"archetype\": \"crisis_pillars_donut\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"pure_code_3d\",\n            \"asset_id\": None,\n            \"source\": \"none_pure_3d\",\n            \"exact_search_query\": \"None\",\n            \"fallback_query\": \"None\",\n            \"why_this_media\": \"Data-heavy opening requires pure 3D bars and donut gauges to visualize population share.\"\n        },\n        \"palette\": \"crimson_studio\",\n        \"accent_rgb\": [255, 78, 68],\n        \"filter\": \"blender_crimson_noir\",\n        \"headline\": \"POPULATION CRISIS\",\n        \"kicker\": \"GLOBAL SHARE: 14%\",\n        \"highlight_word\": \"चौदह प्रतिशत\",\n        \"stat_percent\": 14,\n        \"stat_label\": \"Global Share\",\n        \"bars\": [14, 18, 5, 8],\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\"\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 7.75,\n        \"narration_text\": \"नक्शे पर उत्तर प्रदेश और बिहार की घनी आबादी कई बड़े देशों से भी ज्यादा दिखाई देती है।\",\n        \"archetype\": \"map_3d_tactical\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"pure_code_3d\",\n            \"asset_id\": None,\n            \"source\": \"none_pure_3d\",\n            \"exact_search_query\": \"None\",\n            \"fallback_query\": \"None\",\n            \"why_this_media\": \"Tactical 3D map is essential to highlight specific high-density regions like UP and Bihar.\"\n        },\n        \"palette\": \"crimson_studio\",\n        \"accent_rgb\": [255, 78, 68],\n        \"filter\": \"blender_crimson_noir\",\n        \"headline\": \"DENSITY HOTSPOTS\",\n        \"kicker\": \"UP & BIHAR REGION\",\n        \"highlight_word\": \"उत्तर प्रदेश\",\n        \"map_pins\": [\n            {\"lat\": 26.8467, \"lon\": 80.9462, \"label\": \"UP: 240M\"},\n            {\"lat\": 25.0961, \"lon\": 85.3131, \"label\": \"Bihar: 130M\"}\n        ],\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\"\n    },\n    {\n        \"scene_index\": 2,\n        \"duration\": 9.36,\n        \"narration_text\": \"उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।\",\n        \"archetype\": \"dossier_3d_highlighter\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"pure_code_3d\",\n            \"asset_id\": None,\n            \"source\": \"none_pure_3d\",\n            \"exact_search_query\": \"None\",\n            \"fallback_query\": \"None\",\n            \"why_this_media\": \"Historical context is best served through a 3D dossier with animated highlighting of census reports.\"\n        },\n        \"palette\": \"archival_charcoal\",\n        \"accent_rgb\": [248, 205, 118],\n        \"filter\": \"warm_archival_dof\",\n        \"headline\": \"HISTORICAL AUDIT\",\n        \"kicker\": \"1947 - 2024\",\n        \"year_badge\": \"2024\",\n        \"highlight_word\": \"ऐतिहासिक दस्तावेजों\",\n        \"dossier_lines\": [\n            \"CENSUS REPORT: GROWTH RATE\",\n            \"DEMOGRAPHIC TRANSITION MODEL\",\n            \"POST-INDEPENDENCE SURGE\"\n        ],\n        \"sfx\": \"paper_rustle\",\n        \"transition_out\": \"radial_paper_wipe\"\n    },\n    {\n        \"scene_index\": 3,\n        \"duration\": 8.09,\n        \"narration_text\": \"सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।\",\n        \"archetype\": \"hybrid_media_3d\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"hybrid_media_3d\",\n            \"asset_id\": \"a3_graphic\",\n            \"source\": \"pinterest_graphics\",\n            \"exact_search_query\": \"crowded Indian city street market editorial digital illustration graphic aesthetic\",\n            \"fallback_query\": \"Indian workers illustration\",\n            \"why_this_media\": \"A high-quality Pinterest-style illustration conveys the emotional weight of the employment struggle better than abstract code.\"\n        },\n        \"palette\": \"warm_tungsten\",\n        \"accent_rgb\": [255, 185, 72],\n        \"filter\": \"warm_epic\",\n        \"headline\": \"THE STRUGGLE\",\n        \"kicker\": \"EMPLOYMENT CRISIS\",\n        \"highlight_word\": \"संघर्ष\",\n        \"callout_label\": \"Unemployment Index\",\n        \"bars\": [65, 40, 85, 30],\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"cinema_dissolve_bloom\"\n    },\n    {\n        \"scene_index\": 4,\n        \"duration\": 8.45,\n        \"narration_text\": \"लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।\",\n        \"archetype\": \"ai_3d_neural_sphere\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"pure_code_3d\",\n            \"asset_id\": None,\n            \"source\": \"none_pure_3d\",\n            \"exact_search_query\": \"None\",\n            \"fallback_query\": \"None\",\n            \"why_this_media\": \"The futuristic theme of AI is perfectly visualized using a Fibonacci neural sphere and data trajectories.\"\n        },\n        \"palette\": \"cyber_indigo\",\n        \"accent_rgb\": [90, 215, 255],\n        \"filter\": \"magenta_tech_depth\",\n        \"headline\": \"AI FUTURE\",\n        \"kicker\": \"TECH REVOLUTION\",\n        \"highlight_word\": \"आर्टिफिशियल इंटेलिजेंस\",\n        \"curve_points\": [0.2, 0.5, 0.9, 1.5, 2.8],\n        \"stat_label\": \"Efficiency Gain\",\n        \"stat_percent\": 300,\n        \"sfx\": \"riser\",\n        \"transition_out\": \"light_leak_cyan\"\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_3d_code_documentary(\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
       "created_at": "2026-12-16T15:54:24.066063+00:00"
+    },
+    {
+      "script_id": "script_62997d3101",
+      "code_hash": "62997d3101c77633",
+      "topic": "Overpopulation Crisis vs AI Future",
+      "aspect_ratio": "16:9",
+      "model": "gemini-3-flash-preview",
+      "scene_count": 5,
+      "asset_count": 1,
+      "keywords": [
+        "overpopulation",
+        "crisis",
+        "vs",
+        "ai",
+        "future",
+        "भारत",
+        "आज",
+        "चौदह",
+        "प्रतिशत",
+        "आबादी",
+        "वाला",
+        "देश",
+        "बन",
+        "चुका",
+        "जो",
+        "बड़ा",
+        "संकट",
+        "सकता",
+        "है।",
+        "नक्शे",
+        "उत्तर",
+        "प्रदेश",
+        "बिहार",
+        "घनी",
+        "कई",
+        "बड़े",
+        "देशों",
+        "भी",
+        "ज्यादा",
+        "दिखाई",
+        "देती",
+        "उन्नीस",
+        "सौ",
+        "सैंतालीस",
+        "दो"
+      ],
+      "python_code": "from blender_3d_explainer import render_3d_code_documentary\n\nASSETS = [\n    {\n        \"id\": \"a3_graphic\",\n        \"scene_index\": 3,\n        \"media_type\": \"photo\",\n        \"source\": \"pinterest_graphics\",\n        \"path\": \"MEDIA/scene_03_struggle.jpg\",\n        \"exact_search_query\": \"Indian labor struggle crowded city street editorial digital illustration graphic\",\n        \"fallback_query\": \"Indian workers illustration\",\n        \"why_this_media\": \"Provides an aesthetic editorial look at the human struggle of employment in India.\"\n    }\n]\n\nSCENES = [\n    {\n        \"scene_index\": 0,\n        \"duration\": 8.54,\n        \"narration_text\": \"भारत आज दुनिया की चौदह प्रतिशत आबादी वाला देश बन चुका है, जो एक बड़ा संकट बन सकता है।\",\n        \"archetype\": \"crisis_pillars_donut\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"pure_code_3d\",\n            \"asset_id\": None,\n            \"source\": \"none_pure_3d\",\n            \"exact_search_query\": \"none\",\n            \"fallback_query\": \"none\",\n            \"why_this_media\": \"Pure 3D data visualization for population percentage.\"\n        },\n        \"palette\": \"crimson_studio\",\n        \"accent_rgb\": [255, 78, 68],\n        \"filter\": \"blender_crimson_noir\",\n        \"headline\": \"POPULATION CRISIS\",\n        \"kicker\": \"14% GLOBAL SHARE\",\n        \"highlight_word\": \"चौदह प्रतिशत\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"CRITICAL THRESHOLD\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"bars\": [\n            {\"label\": \"India\", \"value\": 142},\n            {\"label\": \"China\", \"value\": 141},\n            {\"label\": \"USA\", \"value\": 33}\n        ],\n        \"stat_percent\": 14,\n        \"stat_label\": \"Global Share\"\n    },\n    {\n        \"scene_index\": 1,\n        \"duration\": 7.75,\n        \"narration_text\": \"नक्शे पर उत्तर प्रदेश और बिहार की घनी आबादी कई बड़े देशों से भी ज्यादा दिखाई देती है।\",\n        \"archetype\": \"map_3d_tactical\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"pure_code_3d\",\n            \"asset_id\": None,\n            \"source\": \"none_pure_3d\",\n            \"exact_search_query\": \"none\",\n            \"fallback_query\": \"none\",\n            \"why_this_media\": \"Tactical 3D map highlighting specific Indian states.\"\n        },\n        \"palette\": \"crimson_studio\",\n        \"accent_rgb\": [255, 78, 68],\n        \"filter\": \"blender_crimson_noir\",\n        \"headline\": \"DENSITY HOTSPOTS\",\n        \"kicker\": \"UP & BIHAR\",\n        \"highlight_word\": \"उत्तर प्रदेश\",\n        \"year_badge\": \"2024\",\n        \"callout_label\": \"DENSITY PEAK\",\n        \"sfx\": \"thud\",\n        \"transition_out\": \"light_leak_anamorphic\",\n        \"map_pins\": [\n            {\"lat\": 26.8467, \"lon\": 80.9462, \"label\": \"Uttar Pradesh\"},\n            {\"lat\": 25.0961, \"lon\": 85.3131, \"label\": \"Bihar\"}\n        ]\n    },\n    {\n        \"scene_index\": 2,\n        \"duration\": 9.36,\n        \"narration_text\": \"उन्नीस सौ सैंतालीस से दो हजार चौबीस के ऐतिहासिक दस्तावेजों और रिपोर्ट्स में इसकी असली वजह साफ दिखती है।\",\n        \"archetype\": \"dossier_3d_highlighter\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"pure_code_3d\",\n            \"asset_id\": None,\n            \"source\": \"none_pure_3d\",\n            \"exact_search_query\": \"none\",\n            \"fallback_query\": \"none\",\n            \"why_this_media\": \"Archival 3D document flyover for historical context.\"\n        },\n        \"palette\": \"archival_charcoal\",\n        \"accent_rgb\": [248, 205, 118],\n        \"filter\": \"warm_archival_dof\",\n        \"headline\": \"HISTORICAL AUDIT\",\n        \"kicker\": \"1947 - 2024\",\n        \"highlight_word\": \"ऐतिहासिक दस्तावेजों\",\n        \"year_badge\": \"1947\",\n        \"callout_label\": \"CENSUS DATA\",\n        \"sfx\": \"paper_rustle\",\n        \"transition_out\": \"radial_paper_wipe\",\n        \"dossier_lines\": [\n            \"Independence Act 1947: Population Surge\",\n            \"National Family Health Survey Report\",\n            \"2024 Demographic Transition Analysis\"\n        ]\n    },\n    {\n        \"scene_index\": 3,\n        \"duration\": 8.09,\n        \"narration_text\": \"सड़क पर काम करते करोड़ों लोगों और किसानों के लिए रोजगार आज सबसे बड़ा संघर्ष बन चुका है।\",\n        \"archetype\": \"hybrid_media_3d\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"hybrid_media_3d\",\n            \"asset_id\": \"a3_graphic\",\n            \"source\": \"pinterest_graphics\",\n            \"exact_search_query\": \"Indian labor struggle crowded city street editorial digital illustration graphic\",\n            \"fallback_query\": \"Indian workers illustration\",\n            \"why_this_media\": \"Uses an aesthetic Pinterest-style graphic to depict the human element of the crisis.\"\n        },\n        \"palette\": \"warm_tungsten\",\n        \"accent_rgb\": [255, 185, 72],\n        \"filter\": \"warm_epic\",\n        \"headline\": \"HUMAN STRUGGLE\",\n        \"kicker\": \"EMPLOYMENT GAP\",\n        \"highlight_word\": \"संघर्ष\",\n        \"year_badge\": \"LIVE\",\n        \"callout_label\": \"LABOR FORCE\",\n        \"sfx\": \"whoosh\",\n        \"transition_out\": \"cinema_dissolve_bloom\",\n        \"bars\": [\n            {\"label\": \"Agriculture\", \"value\": 45},\n            {\"label\": \"Services\", \"value\": 31}\n        ]\n    },\n    {\n        \"scene_index\": 4,\n        \"duration\": 8.45,\n        \"narration_text\": \"लेकिन आर्टिफिशियल इंटेलिजेंस और आधुनिक तकनीक से भारत भविष्य की सबसे बड़ी ताकत बन सकता है।\",\n        \"archetype\": \"ai_3d_neural_sphere\",\n        \"exact_media_slot\": {\n            \"render_mode\": \"pure_code_3d\",\n            \"asset_id\": None,\n            \"source\": \"none_pure_3d\",\n            \"exact_search_query\": \"none\",\n            \"fallback_query\": \"none\",\n            \"why_this_media\": \"Futuristic 3D neural network visualization for AI potential.\"\n        },\n        \"palette\": \"cyber_indigo\",\n        \"accent_rgb\": [90, 215, 255],\n        \"filter\": \"magenta_tech_depth\",\n        \"headline\": \"AI REVOLUTION\",\n        \"kicker\": \"FUTURE POWER\",\n        \"highlight_word\": \"आर्टिफिशियल इंटेलिजेंस\",\n        \"year_badge\": \"2030\",\n        \"callout_label\": \"NEURAL GROWTH\",\n        \"sfx\": \"riser\",\n        \"transition_out\": \"light_leak_cyan\",\n        \"curve_points\": [\n            [0, 0, 0], [1, 2, 1], [2, 1, 3], [3, 4, 2], [5, 5, 5]\n        ]\n    }\n]\n\ndef build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music=\"cool.mp3\", font_path=None, font_color=\"yellow\", font_size=200):\n    return render_3d_code_documentary(\n        scenes=SCENES,\n        output_mp4=output_mp4,\n        job_dir=job_dir,\n        audio_paths=audio_paths,\n        target_size=target_size,\n        bg_music=bg_music,\n        font_path=font_path,\n        font_color=font_color,\n        font_size=font_size,\n    )",
+      "created_at": "2026-12-16T15:59:37.897951+00:00"
     }
   ],
   "sentiment_fx_library": {
