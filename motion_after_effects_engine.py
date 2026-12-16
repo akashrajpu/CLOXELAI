@@ -96,73 +96,58 @@ def _build_gemini_prompt(
     except Exception:
         vault_guidance = ""
 
-    return f"""You are a Senior Blender 3D & After Effects Documentary Director (expert in Dhruv Rathee, Professor Of How, Nitish Rajput, Vane Motion, and Johnny Harris documentary workflows).
+    return f"""You are a Senior Blender 3D & After Effects Motion Graphics Director (expert in Dhruv Rathee 3D Animation, Professor Of How, Vox, and Johnny Harris).
 
-I am giving you a complete spoken script broken into exact timed scenes for a {orient_word} ({w}x{h}) video on the topic: "{topic}".
-User's preferred color tone hint: "{filter_style}".
+IMPORTANT RULE: DO NOT USE ANY DOWNLOADED PHOTOS, STOCK CLIPS, OR BING CUTOUTS.
+Instead, explain every line visually using **100% PURE CODE-GENERATED 3D BLENDER ANIMATIONS** via `render_3d_code_documentary` from `blender_3d_explainer`.
+
+I am giving you a complete spoken script broken into exact timed scenes for a {orient_word} ({w}x{h}) documentary on: "{topic}".
+User tone hint: "{filter_style}".
 
 SCENES & EXACT VOICEOVER DURATIONS:
 {scenes_json}
 
 {vault_guidance}
 
-YOUR TASK:
-Write a COMPLETE, CLEAN, ERROR-FREE, RUNNABLE Python script that defines:
-1. `ASSETS`: A Python list of media assets required for EVERY scene, designed so our downloader can fetch them accurately from Pinterest (photos/cutouts) and Pinterest/Pexels (b-roll videos).
-2. `SCENES`: A Python list of After Effects scene choreographies (one dict per scene, matching exact `scene_index`, `duration`, and `narration_text`).
-3. `def build_documentary():` which calls `render_documentary_from_plan(...)`.
+AVAILABLE 3D EXPLAINER ARCHETYPES IN `blender_3d_explainer`:
+1. `"crisis_pillars_donut"`: True 3D camera + receding studio floor grid + rising Z-sorted 3D shaded bars (`"bars"`: list of 3 dicts `[{{"label":"1950","value":0.36,"display":"360M","color":[95,165,235]}}, ...]`) + animated glassmorphic Donut Gauge (`"stat_percent"`: float `0..100`, `"stat_label"`: short 2-word uppercase label) + 20-icon crowd ratio matrix!
+2. `"map_3d_tactical"`: 2.5D perspective-tilted vector India map table + topographic radar rings + pulsing belt + rising 3D beacon pillars (`"map_pins"`: list of up to 3 dicts `[{{"label":"UP + BIHAR","x":0.45,"z":2.8,"h":2.1,"tag":"370M+"}}]`) + animated trajectory arc!
+3. `"dossier_3d_highlighter"`: Perspective-tilted 3D shallow-DOF newspaper/archive sheet gliding across a 3D camera with live animated yellow highlighter brush & red ink marker (`"dossier_lines"`: list of 3 crisp uppercase archival sentences where index `1` gets highlighted!).
+4. `"terrain_3d_cutaway"`: 3D undulating wireframe mountain/resource terrain mesh + shaded cutaway stress zone box + glowing `"callout_label"`.
+5. `"ai_3d_neural_sphere"`: Orbiting 3D Fibonacci neural network sphere + glowing depth-faded edges + animated holographic area curve chart (`"curve_points"`: list of 6 floats `0.1..1.0` showing progression 2020->2030, plus `"callout_label"`).
+6. `"timeline_3d_track"`: 3D dolly track sweeping across glowing milestone pedestals (`"timeline_nodes"`: list of 4 dicts `[{{"year":"1950","sub":"START","h":1.2}}, ...]`).
 
-CRITICAL RULES FOR `ASSETS` (READ CAREFULLY):
-- Every asset dict MUST have:
-  - `"id"`: unique short string like `"a0_hero"`, `"a1_bg"`, `"a2_cutout_left"`, `"a2_cutout_right"`.
-  - `"scene_index"`: int (`0` to `{len(scenes_meta)-1}`).
-  - `"media_type"`: MUST be one of `"cutout"`, `"photo"`, or `"video"`:
-    * Use `"cutout"` (transparent PNG via background removal!) whenever the narration mentions a person, leader, historical figure, monument, rocket, phone, flag, weapon, money, brain, globe, car, etc. whose cutout can pop in with spring bounce over giant background typography or a textured canvas! Path MUST end with `.png` inside `"{media_dir}/"`.
-    * Use `"photo"` for historical scenes, archival paintings, newspapers, maps, cityscapes, or polaroid/framed evidence shots. Path MUST end with `.jpg` inside `"{media_dir}/"`.
-    * Use `"video"` ONLY for true dynamic atmospheric b-roll (e.g., rocket liftoff, city drone flight, ocean/warship, crowd waving flag, server room). Use `"video"` selectively on 25-35% of scenes; use `"cutout"` + `"photo"` on 65-75% of scenes just like real After Effects documentaries! Path MUST end with `.mp4` inside `"{media_dir}/"`.
-  - `"path"`: exact file path inside `"{media_dir}/"`, e.g. `"{media_dir}/scene_01_usa_flag_cutout.png"`.
-  - `"pinterest_query"`: A HIGHLY SPECIFIC, DETAILED 5-9 word English visual search query tuned specifically for Pinterest photography/cutouts/videos! Example: `"1776 American declaration of independence historical oil painting"` or `"ISRO Chandrayaan rocket launch pad night fire"` or `"Elon Musk portrait suit isolated clean studio background"`. NEVER write vague queries like `"amazing background"` or Hindi words.
-  - `"fallback_query"`: Simpler 2-4 word English query if primary search misses.
-  - `"role"`: `"hero_cutout"` | `"secondary_cutout"` | `"bg_media"` | `"card_photo"`.
-
-CRITICAL RULES FOR `SCENES` (NON-REPETITIVE REAL AFTER EFFECTS CHOREOGRAPHY):
-- Every scene dict MUST have:
-  - `"scene_index"`: int
+CRITICAL RULES FOR `SCENES`:
+- Set `ASSETS = []` (100% pure code animation — zero external images needed).
+- Every scene dict MUST include:
+  - `"scene_index"`: int (`0` to `{len(scenes_meta)-1}`)
   - `"duration"`: exact float from input scenes
   - `"narration_text"`: exact narration text from input scenes (do NOT translate or alter!)
-  - `"bg_style"`: Choose intentionally from the Blender Playbook stages: `"blender_city_fog"` (crisis/warning/urban), `"blender_cyber_stage"` (AI/tech/stats/economy), `"blender_dusk_spotlight"` (human/emotional/dramatic), `"tactical_map_stage"` (war/borders/geopolitics), `"parchment_dossier"` (newspapers/reports/history proof), `"blender_studio_teal"` (explainer/facts), `"ambient_mirror"` (video b-roll in vertical), `"dark_cosmic"`, `"vintage_newspaper"`.
-  - `"filter"`: Match scene mood precisely: `"blender_crimson_noir"`, `"magenta_tech_depth"`, `"blender_studio_teal"`, `"tactical_teal_amber"`, `"warm_archival_dof"`, `"teal_orange"`, `"warm_epic"`, `"vintage_sepia"`, `"dramatic_noir"`, `"clean_editorial"`.
-  - `"camera_motion"`: Prefer smooth Blender Bezier curves: `"bezier_dolly_push"`, `"slow_push_rack_focus"`, `"orbital_3d_drift"`, `"tilt_pan_3d"`, `"smooth_ortho_drift"`, `"dolly_push_in"`, `"slow_zoom_out"`, `"punch_snap_in"`, `"parallax_pan_left"`, `"parallax_pan_right"`.
-  - `"dof_bg_blur"`: int `8..15` (shallow depth-of-field background blur separating foreground subject from Z0 backdrop).
-  - `"rim_light"`: optional `[R, G, B]` backlight halo tuple matching scene lighting (e.g. `[255, 78, 68]` crimson, `[72, 218, 255]` teal, `[255, 192, 92]` warm gold).
-  - `"zoom_range"`: tuple `(start_zoom, end_zoom)` e.g. `(1.0, 1.12)` or `(1.14, 1.02)`.
-  - `"bg_text"`: Short punchy 1-2 word English uppercase word/year layered BEHIND cutouts (e.g. `"1776"`, `"1947"`, `"POWER"`, `"AI"`, `"SPACE"`, `"REALITY"`, `"FUTURE?"`, or `""` when using full video).
-  - `"headline"`: Short crisp English editorial headline (2-5 words, e.g. `"THE BIRTH OF A NATION"`).
-  - `"kicker"`: Short 2-4 word English eyebrow label (e.g. `"HISTORICAL TURNING POINT"`).
-  - `"highlight_word"`: Key word from headline for fluorescent yellow highlighter sweep.
-  - `"year_badge"`: e.g. `"1776"`, `"1947"`, `"2026"`, `"#1"`, or `""`.
-  - `"callout_label"`: Short pointer arrow label if pointing to cutout (e.g. `"KEY FACTOR"`, `"ISRO MISSION"`, or `""`).
-  - `"entrance"`: NEVER repeat the exact same entrance in two consecutive scenes! Cycle naturally across: `"slide_left"`, `"slide_right"`, `"pop_bottom"`, `"drop_top"`, `"diagonal_left"`, `"diagonal_right"`, `"scale_pop"`.
-  - `"frame_style"`: `"none"` (for cutouts or full video), `"polaroid"`, `"antique_gold"`, `"torn_paper"` (for framed archival photos!).
-  - `"sfx"`: Match visual action cleanly: `"whoosh"` (slides/pans), `"paper_rustle"` (newspaper/polaroid/parchment), `"camera_click"` (photo snapshots), `"riser"` (final climax/question), `"glitch"` (tech/shock), `"typewriter"` (dates/stats), `"thud"` (heavy impact).
-  - `"transition_out"`: Smooth optical transition matching mood: `"light_leak_anamorphic"`, `"light_leak_cyan"`, `"motion_blur_whip"`, `"radial_paper_wipe"`, `"cinema_dissolve_bloom"`, `"light_burn"`, `"crossfade"`.
-  - `"assets"`: list of dicts referencing IDs in `ASSETS` for this scene, e.g. `[{{"id": "a0_cutout", "position": "center", "scale": 1.0}}]` or for dual comparisons `[{{"id": "a1_left", "position": "left", "scale": 0.78}}, {{"id": "a1_right", "position": "right", "scale": 0.78}}]`.
+  - `"archetype"`: MUST choose intentionally from the 6 3D archetypes above matching the scene's meaning! Vary archetypes across consecutive scenes so the explainer feels rich and dynamic!
+  - `"palette"`: `"crimson_studio"` | `"tactical_slate"` | `"cyber_indigo"` | `"warm_tungsten"` | `"teal_obsidian"` | `"archival_charcoal"`
+  - `"accent_rgb"`: `[R, G, B]` e.g. `[255, 78, 68]`, `[255, 175, 58]`, `[90, 215, 255]`, `[248, 205, 118]`
+  - `"filter"`: `"blender_crimson_noir"` | `"magenta_tech_depth"` | `"blender_studio_teal"` | `"tactical_teal_amber"` | `"warm_archival_dof"` | `"warm_epic"`
+  - `"headline"`: Crisp 2-5 word English uppercase visual title explaining the scene
+  - `"kicker"`: Short 2-4 word uppercase eyebrow tag
+  - `"highlight_word"`: 1-3 word focal phrase highlighted inside the dossier/chart
+  - `"year_badge"`: e.g. `"1947"`, `"2026"`, `"#1"`, or `""`
+  - `"callout_label"`: Crisp label pointing out the core insight in the 3D graphic
+  - `"sfx"`: `"thud"` | `"whoosh"` | `"paper_rustle"` | `"camera_click"` | `"riser"`
+  - `"transition_out"`: `"light_leak_anamorphic"` | `"light_leak_cyan"` | `"motion_blur_whip"` | `"radial_paper_wipe"` | `"cinema_dissolve_bloom"`
+  - Plus the archetype-specific data fields (`bars`, `stat_percent`, `stat_label`, `map_pins`, `dossier_lines`, `curve_points`, `timeline_nodes`) filled with meaningful numbers/labels matching `{topic}` and that scene's narration!
 
 REQUIRED PYTHON CODE STRUCTURE (OUTPUT ONLY RAW PYTHON CODE, NO MARKDOWN ``` FENCES, NO EXPLANATION):
 ```
-from motion_ae_runtime import render_documentary_from_plan
+from blender_3d_explainer import render_3d_code_documentary
 
-ASSETS = [
-    ...
-]
+ASSETS = []
 
 SCENES = [
     ...
 ]
 
 def build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music="cool.mp3", font_path=None, font_color="yellow", font_size=200):
-    return render_documentary_from_plan(
-        assets=ASSETS,
+    return render_3d_code_documentary(
         scenes=SCENES,
         output_mp4=output_mp4,
         job_dir=job_dir,
@@ -177,7 +162,6 @@ def build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music="c
 Remember:
 - Output ONLY pure, valid, runnable Python code (no markdown backticks!).
 - Every single scene from `0` to `{len(scenes_meta)-1}` MUST be present in `SCENES` with exact matching `duration` and `narration_text`.
-- Every scene MUST have at least 1 matching asset in `ASSETS` and referenced in `SCENES[i]["assets"]`.
 """
 
 
@@ -196,14 +180,15 @@ def _validate_generated_python(code_str: str) -> Tuple[bool, str]:
     except SyntaxError as se:
         return False, f"SyntaxError at line {se.lineno}: {se.msg}"
 
+    allowed_mods = ("motion_ae_runtime", "blender_3d_explainer", "PIL", "PIL.ImageDraw", "PIL.Image", "PIL.ImageFilter", "os", "math", "random")
     forbidden_calls = {"eval", "exec", "compile", "__import__", "open", "system", "popen", "rmtree", "remove", "unlink"}
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                if alias.name not in ("motion_ae_runtime", "os", "math", "random"):
+                if alias.name not in allowed_mods:
                     return False, f"Disallowed import: {alias.name}"
         elif isinstance(node, ast.ImportFrom):
-            if node.module not in ("motion_ae_runtime", "os", "math", "random"):
+            if node.module not in allowed_mods:
                 return False, f"Disallowed from-import: {node.module}"
         elif isinstance(node, ast.Call):
             if isinstance(node.func, ast.Name) and node.func.id in forbidden_calls:
@@ -211,7 +196,7 @@ def _validate_generated_python(code_str: str) -> Tuple[bool, str]:
             elif isinstance(node.func, ast.Attribute) and node.func.attr in forbidden_calls:
                 return False, f"Disallowed method call: {node.func.attr}"
 
-    # Ensure ASSETS, SCENES, and build_documentary are defined
+    # Ensure SCENES and build_documentary are defined (ASSETS optional in pure 3D codegen)
     top_names = set()
     for node in tree.body:
         if isinstance(node, ast.Assign):
@@ -221,7 +206,7 @@ def _validate_generated_python(code_str: str) -> Tuple[bool, str]:
         elif isinstance(node, ast.FunctionDef):
             top_names.add(node.name)
 
-    missing = {"ASSETS", "SCENES", "build_documentary"} - top_names
+    missing = {"SCENES", "build_documentary"} - top_names
     if missing:
         return False, f"Missing required definitions: {missing}"
 
@@ -327,75 +312,40 @@ def _build_deterministic_fallback_code(
         clean_words = [w for w in re.findall(r"[a-zA-Z0-9]+", en_q) if len(w) > 1][:7]
         query = " ".join(clean_words) or "cinematic documentary history"
 
-        aid = f"asset_{idx}"
-        if pb_rule.get("bg_style") == "parchment_dossier" or idx % 3 == 1:
-            mtype = "photo"
-            ext = "jpg"
-            role = "card_photo"
-            frame_style = "polaroid" if idx % 2 == 1 else "antique_gold"
-            bg_st = pb_rule.get("bg_style") or "parchment_dossier"
-            sfx = pb_rule.get("sfx") or "paper_rustle"
-        elif idx % 4 == 3:
-            mtype = "video"
-            ext = "mp4"
-            role = "bg_media"
-            frame_style = "none"
-            bg_st = "ambient_mirror"
-            sfx = pb_rule.get("sfx") or "whoosh"
-        else:
-            mtype = "cutout"
-            ext = "png"
-            role = "hero_cutout"
-            frame_style = "none"
-            bg_st = pb_rule.get("bg_style") or bg_cycle[idx % len(bg_cycle)]
-            sfx = pb_rule.get("sfx") or ("riser" if idx == len(scenes_meta) - 1 else "whoosh")
-
-        assets.append({
-            "id": aid,
-            "scene_index": idx,
-            "media_type": mtype,
-            "path": f"{media_dir}/scene_{idx:02d}_{aid}.{ext}",
-            "pinterest_query": f"{query} dramatic editorial",
-            "fallback_query": " ".join(clean_words[:3]) or "cinematic history",
-            "role": role,
-        })
-
-        # Extract year if present in text
         ym = re.search(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", txt)
         year_b = ym.group(1) if ym else ""
-        bg_txt = year_b or (clean_words[0].upper() if clean_words else "FACT")
         hl = " ".join(clean_words[:4]).upper() if clean_words else f"CHAPTER {idx+1}"
+        arch_cycle = [
+            "crisis_pillars_donut", "map_3d_tactical", "dossier_3d_highlighter",
+            "terrain_3d_cutaway", "ai_3d_neural_sphere", "timeline_3d_track",
+        ]
+        archetype = pb_rule.get("archetype_3d") or arch_cycle[idx % len(arch_cycle)]
 
         scenes.append({
             "scene_index": idx,
             "duration": round(float(sc["duration"]), 2),
             "narration_text": txt,
-            "bg_style": bg_st,
-            "filter": pb_rule.get("filter") or ("warm_archival_dof" if bg_st in ("vintage_newspaper", "parchment_paper", "parchment_dossier") else base_filter),
-            "camera_motion": pb_rule.get("camera_motion") or cams[idx % len(cams)],
-            "zoom_range": (1.0, 1.12) if idx % 2 == 0 else (1.13, 1.02),
-            "dof_bg_blur": pb_rule.get("dof_bg_blur", 11),
-            "rim_light": pb_rule.get("rim_light", [72, 218, 255]),
-            "bg_text": bg_txt if mtype != "video" else "",
+            "archetype": archetype,
+            "palette": pb_rule.get("palette", "teal_obsidian"),
+            "accent_rgb": pb_rule.get("accent_rgb", [72, 218, 255]),
+            "filter": pb_rule.get("filter") or base_filter,
             "headline": hl,
-            "kicker": f"SCENE {idx+1:02d} • {pb_rule.get('mood', 'investigation').replace('_', ' ').upper()[:22]}",
-            "highlight_word": clean_words[0].upper() if clean_words else "",
+            "kicker": f"SCENE {idx+1:02d} • {pb_rule.get('mood', 'explainer').replace('_', ' ').upper()[:22]}",
+            "highlight_word": clean_words[0].upper() if clean_words else "KEY INSIGHT",
             "year_badge": year_b,
-            "callout_label": clean_words[1].upper() if (mtype == "cutout" and len(clean_words) > 1) else "",
-            "entrance": entrances[idx % len(entrances)],
-            "frame_style": frame_style,
-            "sfx": sfx,
-            "transition_out": pb_rule.get("transition_out") or ("light_leak_anamorphic" if idx % 2 == 0 else "motion_blur_whip"),
-            "assets": [{"id": aid, "position": "center", "scale": 1.0}],
+            "callout_label": " ".join(clean_words[:2]).upper() or "DATA INSIGHT",
+            "stat_percent": 14.0 if "14" in txt or "चौदह" in txt else float(18 + (idx * 17) % 68),
+            "stat_label": clean_words[0].upper() if clean_words else "SHARE",
+            "sfx": pb_rule.get("sfx") or "whoosh",
+            "transition_out": pb_rule.get("transition_out") or "light_leak_anamorphic",
         })
 
     code = (
-        "from motion_ae_runtime import render_documentary_from_plan\n\n"
-        f"ASSETS = {json.dumps(assets, ensure_ascii=False, indent=4)}\n\n"
+        "from blender_3d_explainer import render_3d_code_documentary\n\n"
+        "ASSETS = []\n\n"
         f"SCENES = {json.dumps(scenes, ensure_ascii=False, indent=4)}\n\n"
         "def build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music='cool.mp3', font_path=None, font_color='yellow', font_size=200):\n"
-        "    return render_documentary_from_plan(\n"
-        "        assets=ASSETS,\n"
+        "    return render_3d_code_documentary(\n"
         "        scenes=SCENES,\n"
         "        output_mp4=output_mp4,\n"
         "        job_dir=job_dir,\n"
@@ -756,9 +706,11 @@ def build_motion_after_effects_video(
         f.write(generated_code)
     print(f"📝 [Motion AE] Saved Gemini Python editing script -> {script_file}")
 
-    # 4. Execute namespace to inspect ASSETS & SCENES, then download media
+    # 4. Execute namespace to inspect ASSETS & SCENES, then download media only if needed
+    from blender_3d_explainer import render_3d_code_documentary
     exec_ns: Dict[str, Any] = {
         "render_documentary_from_plan": render_documentary_from_plan,
+        "render_3d_code_documentary": render_3d_code_documentary,
     }
     exec(compile(generated_code, script_file, "exec"), exec_ns)
 
@@ -789,8 +741,11 @@ def build_motion_after_effects_video(
         except Exception as e_vault:
             print(f"⚠️ [AE Code Vault] Storage warning: {e_vault}")
 
-    print(f"📥 [Motion AE] Downloading {len(assets_list)} assets (Pinterest HD photos, videos & BG-removed cutouts)...")
-    _download_and_prepare_assets(assets_list, job_dir=job_dir, orientation=orientation)
+    if assets_list:
+        print(f"📥 [Motion AE] Downloading {len(assets_list)} assets (Pinterest HD photos, videos & BG-removed cutouts)...")
+        _download_and_prepare_assets(assets_list, job_dir=job_dir, orientation=orientation)
+    else:
+        print("🧊 [Motion AE] Pure Code-Driven 3D Animation Mode — zero stock photo downloads!")
 
     # 5. Execute build_documentary() from Gemini's generated Python code!
     font_path = f"./fonts/{getattr(req, 'font_name', 'NotoSansDevanagari-Bold.ttf')}"
@@ -815,19 +770,32 @@ def build_motion_after_effects_video(
         else:
             raise RuntimeError("build_documentary not callable in generated script")
     except Exception as e_exec:
-        print(f"⚠️ [Motion AE] Generated build_documentary() exception ({e_exec}); running safe plan executor...")
-        render_documentary_from_plan(
-            assets=assets_list,
-            scenes=scenes_list,
-            output_mp4=output_file,
-            job_dir=job_dir,
-            audio_paths=audio_paths,
-            target_size=target_size,
-            bg_music=bg_music,
-            font_path=font_path,
-            font_color=font_color,
-            font_size=font_size,
-        )
+        print(f"⚠️ [Motion AE] Generated build_documentary() exception ({e_exec}); running safe 3D/plan executor...")
+        if scenes_list and any("archetype" in s for s in scenes_list):
+            render_3d_code_documentary(
+                scenes=scenes_list,
+                output_mp4=output_file,
+                job_dir=job_dir,
+                audio_paths=audio_paths,
+                target_size=target_size,
+                bg_music=bg_music,
+                font_path=font_path,
+                font_color=font_color,
+                font_size=font_size,
+            )
+        else:
+            render_documentary_from_plan(
+                assets=assets_list,
+                scenes=scenes_list,
+                output_mp4=output_file,
+                job_dir=job_dir,
+                audio_paths=audio_paths,
+                target_size=target_size,
+                bg_music=bg_music,
+                font_path=font_path,
+                font_color=font_color,
+                font_size=font_size,
+            )
 
     release_memory()
     return output_file

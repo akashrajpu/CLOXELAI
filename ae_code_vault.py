@@ -744,6 +744,9 @@ BLENDER_DOC_PLAYBOOK: Dict[str, Any] = {
     "mood_rules": {
         "crisis_danger_alarm": {
             "cues": ["crisis", "collapse", "overpopulation", "danger", "disaster", "death", "warning", "threat", "scam", "fatal", "trap", "खतरा", "संकट", "आबादी", "तबाही", "हादसा"],
+            "archetype_3d": "crisis_pillars_donut",
+            "palette": "crimson_studio",
+            "accent_rgb": [255, 78, 68],
             "bg_style": "blender_city_fog",
             "filter": "blender_crimson_noir",
             "camera_motion": "bezier_dolly_push",
@@ -755,6 +758,9 @@ BLENDER_DOC_PLAYBOOK: Dict[str, Any] = {
         },
         "archival_history_dossier": {
             "cues": ["history", "1947", "1971", "report", "newspaper", "treaty", "proof", "secret", "archive", "letter", "decade", "ancient", "इतिहास", "दस्तावेज", "सबूत", "रिपोर्ट", "अखबार"],
+            "archetype_3d": "dossier_3d_highlighter",
+            "palette": "archival_charcoal",
+            "accent_rgb": [248, 205, 118],
             "bg_style": "parchment_dossier",
             "filter": "warm_archival_dof",
             "camera_motion": "tilt_pan_3d",
@@ -766,6 +772,9 @@ BLENDER_DOC_PLAYBOOK: Dict[str, Any] = {
         },
         "geopolitics_map_war": {
             "cues": ["war", "army", "border", "map", "india", "pakistan", "china", "territory", "military", "nation", "country", "state", "नक्शा", "युद्ध", "सेना", "सीमा", "भारत"],
+            "archetype_3d": "map_3d_tactical",
+            "palette": "tactical_slate",
+            "accent_rgb": [255, 175, 58],
             "bg_style": "tactical_map_stage",
             "filter": "tactical_teal_amber",
             "camera_motion": "smooth_ortho_drift",
@@ -777,6 +786,9 @@ BLENDER_DOC_PLAYBOOK: Dict[str, Any] = {
         },
         "futuristic_tech_ai_data": {
             "cues": ["ai", "future", "code", "algorithm", "robot", "tech", "data", "percent", "billion", "growth", "economy", "bill", "rupee", "crore", "तकनीक", "भविष्य", "डेटा", "प्रतिशत"],
+            "archetype_3d": "ai_3d_neural_sphere",
+            "palette": "cyber_indigo",
+            "accent_rgb": [90, 215, 255],
             "bg_style": "blender_cyber_stage",
             "filter": "magenta_tech_depth",
             "camera_motion": "orbital_3d_drift",
@@ -788,6 +800,9 @@ BLENDER_DOC_PLAYBOOK: Dict[str, Any] = {
         },
         "emotional_human_tragedy": {
             "cues": ["people", "human", "farmer", "worker", "family", "poor", "struggle", "rescue", "hope", "sacrifice", "tears", "लोग", "मजदूर", "किसान", "परिवार", "संघर्ष", "बचाव"],
+            "archetype_3d": "terrain_3d_cutaway",
+            "palette": "warm_tungsten",
+            "accent_rgb": [255, 185, 72],
             "bg_style": "blender_dusk_spotlight",
             "filter": "warm_epic",
             "camera_motion": "slow_push_rack_focus",
@@ -799,6 +814,9 @@ BLENDER_DOC_PLAYBOOK: Dict[str, Any] = {
         },
         "stat_callout_explainer": {
             "cues": ["why", "how", "reason", "fact", "number", "compare", "ratio", "million", "example", "explain", "क्यों", "कैसे", "कारण", "उदाहरण", "तुलना"],
+            "archetype_3d": "timeline_3d_track",
+            "palette": "teal_obsidian",
+            "accent_rgb": [72, 218, 255],
             "bg_style": "blender_studio_teal",
             "filter": "blender_studio_teal",
             "camera_motion": "bezier_dolly_push",
@@ -1029,9 +1047,8 @@ def get_blender_doc_prompt_context(topic: str, scenes_meta: List[Dict[str, Any]]
         r = lookup_documentary_playbook_rules(f"{kw} {txt}", topic=topic)
         mood = r.get("mood", "stat_callout_explainer")
         lines.append(
-            f"  - Scene {i} [{mood}]: bg_style='{r.get('bg_style')}', filter='{r.get('filter')}', "
-            f"camera_motion='{r.get('camera_motion')}', transition_out='{r.get('transition_out')}', "
-            f"sfx='{r.get('sfx')}' ({r.get('lighting_notes', '')})"
+            f"  - Scene {i} [{mood}]: archetype='{r.get('archetype_3d')}', palette='{r.get('palette')}', accent_rgb={r.get('accent_rgb')}, "
+            f"filter='{r.get('filter')}', transition_out='{r.get('transition_out')}', sfx='{r.get('sfx')}'"
         )
         seen_moods.add(mood)
 
