@@ -1179,7 +1179,7 @@ def fetch_web_image(query: str, save_path: str, prefer_source: str = "auto", ori
         try:
             from pinterest_downloader import fetch_pinterest_photos_via_gallery_dl
             temp_p_dir = os.path.join(os.path.dirname(save_path) or ".", "pinterest_temp")
-            p_files = fetch_pinterest_photos_via_gallery_dl(clean_q_term, limit=1, output_dir=temp_p_dir)
+            p_files = fetch_pinterest_photos_via_gallery_dl(clean_q_term, limit=1, output_dir=temp_p_dir, orientation=orientation)
             if p_files and os.path.exists(p_files[0]):
                 shutil.copy(p_files[0], save_path)
                 if optimize_image_for_ram(save_path):

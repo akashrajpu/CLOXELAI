@@ -187,9 +187,12 @@ def fetch_pinterest_photos_via_gallery_dl(query: str, limit: int = 3, output_dir
             pass
 
     is_cutout_search = any(k in query.lower() for k in ["cutout", "transparent", "png", "isolated", "nobg", "no-bg", "white background", "map outline"]) or orientation == "any"
+    is_graphic_search = any(k in query.lower() for k in ["graphic", "illustration", "isometric", "vector", "infographic", "editorial"])
 
     if is_cutout_search:
         aspect_keyword = "transparent cutout png"
+    elif is_graphic_search:
+        aspect_keyword = "vector graphic illustration"
     elif orientation in ["portrait", "9:16"]:
         aspect_keyword = "9:16 vertical phone wallpaper cinematic animation"
     elif orientation in ["landscape", "16:9"]:

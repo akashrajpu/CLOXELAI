@@ -96,10 +96,13 @@ def _build_gemini_prompt(
     except Exception:
         vault_guidance = ""
 
-    return f"""You are a Senior Blender 3D & After Effects Motion Graphics Director (expert in Dhruv Rathee 3D Animation, Professor Of How, Vox, and Johnny Harris).
+    return f"""You are a Senior Blender 3D & After Effects Hybrid Documentary Director (expert in Dhruv Rathee, Professor Of How, Vox, and Johnny Harris).
 
-IMPORTANT RULE: DO NOT USE ANY DOWNLOADED PHOTOS, STOCK CLIPS, OR BING CUTOUTS.
-Instead, explain every line visually using **100% PURE CODE-GENERATED 3D BLENDER ANIMATIONS** via `render_3d_code_documentary` from `blender_3d_explainer`.
+CORE PHILOSOPHY (HYBRID INTELLIGENCE — BEST OF BOTH WORLDS):
+1. Do NOT force every single scene into pure code if an aesthetic **Pinterest Graphic Illustration** or **Exact Documentary Video Clip** explains the moment better!
+2. Do NOT use random stock portraits or messy web cutouts! When fetching an image/clip, ALWAYS fetch **aesthetic Pinterest graphic illustrations / 3D isometric vectors / clean documentary b-roll clips** — and composite them inside a **3D perspective holographic screen over our Blender 3D Studio Floor Grid (`hybrid_media_3d`)**, paired with animated 3D code telemetry (`draw_donut_gauge`, `bars`, `callout_label`)!
+3. Whenever a scene explains **data, ratios, maps, trajectories, timelines, terrain cutaways, archival document highlights, or neural tech** (`jo photo/video se nhi ho skta`), render it via **Pure 3D Code Animation (`pure_code_3d`)**!
+4. EXPLICIT CODE SEARCH SLOTS: Inside BOTH `ASSETS` and EVERY `SCENES[i]["exact_media_slot"]` right in the Python code, write the **exact search query (`exact_search_query`), target `source`, and `why_this_media`** telling the pipeline *exactly* what to search to get that exact scene's visual!
 
 I am giving you a complete spoken script broken into exact timed scenes for a {orient_word} ({w}x{h}) documentary on: "{topic}".
 User tone hint: "{filter_style}".
@@ -109,38 +112,45 @@ SCENES & EXACT VOICEOVER DURATIONS:
 
 {vault_guidance}
 
-AVAILABLE 3D EXPLAINER ARCHETYPES IN `blender_3d_explainer`:
-1. `"crisis_pillars_donut"`: True 3D camera + receding studio floor grid + rising Z-sorted 3D shaded bars (`"bars"`: list of 3 dicts `[{{"label":"1950","value":0.36,"display":"360M","color":[95,165,235]}}, ...]`) + animated glassmorphic Donut Gauge (`"stat_percent"`: float `0..100`, `"stat_label"`: short 2-word uppercase label) + 20-icon crowd ratio matrix!
-2. `"map_3d_tactical"`: 2.5D perspective-tilted vector India map table + topographic radar rings + pulsing belt + rising 3D beacon pillars (`"map_pins"`: list of up to 3 dicts `[{{"label":"UP + BIHAR","x":0.45,"z":2.8,"h":2.1,"tag":"370M+"}}]`) + animated trajectory arc!
-3. `"dossier_3d_highlighter"`: Perspective-tilted 3D shallow-DOF newspaper/archive sheet gliding across a 3D camera with live animated yellow highlighter brush & red ink marker (`"dossier_lines"`: list of 3 crisp uppercase archival sentences where index `1` gets highlighted!).
-4. `"terrain_3d_cutaway"`: 3D undulating wireframe mountain/resource terrain mesh + shaded cutaway stress zone box + glowing `"callout_label"`.
-5. `"ai_3d_neural_sphere"`: Orbiting 3D Fibonacci neural network sphere + glowing depth-faded edges + animated holographic area curve chart (`"curve_points"`: list of 6 floats `0.1..1.0` showing progression 2020->2030, plus `"callout_label"`).
-6. `"timeline_3d_track"`: 3D dolly track sweeping across glowing milestone pedestals (`"timeline_nodes"`: list of 4 dicts `[{{"year":"1950","sub":"START","h":1.2}}, ...]`).
+AVAILABLE BLENDER 3D & HYBRID ARCHETYPES IN `blender_3d_explainer`:
+1. `"hybrid_media_3d"` (Pinterest Graphic Illustration OR Scene Video mounted on a 3D perspective studio screen + optional live 3D bar chart / Donut Gauge telemetry on right!).
+2. `"crisis_pillars_donut"` (Pure 3D Code: rising 3D comparison bars + animated Donut Gauge + crowd ratio matrix).
+3. `"map_3d_tactical"` (Pure 3D Code: 2.5D tilted India tactical map + glowing belt + rising 3D beacon pins + trajectory arc).
+4. `"dossier_3d_highlighter"` (Pure 3D Code: tilted 3D shallow-DOF newspaper/dossier + animated yellow highlighter sweep).
+5. `"terrain_3d_cutaway"` (Pure 3D Code: 3D wireframe terrain mesh + cutaway stress zone box).
+6. `"ai_3d_neural_sphere"` (Pure 3D Code: orbiting 3D Fibonacci neural sphere + animated trajectory curve).
+7. `"timeline_3d_track"` (Pure 3D Code: 3D dolly camera flying across glowing milestone pedestals).
 
-CRITICAL RULES FOR `SCENES`:
-- Set `ASSETS = []` (100% pure code animation — zero external images needed).
-- Every scene dict MUST include:
-  - `"scene_index"`: int (`0` to `{len(scenes_meta)-1}`)
-  - `"duration"`: exact float from input scenes
-  - `"narration_text"`: exact narration text from input scenes (do NOT translate or alter!)
-  - `"archetype"`: MUST choose intentionally from the 6 3D archetypes above matching the scene's meaning! Vary archetypes across consecutive scenes so the explainer feels rich and dynamic!
-  - `"palette"`: `"crimson_studio"` | `"tactical_slate"` | `"cyber_indigo"` | `"warm_tungsten"` | `"teal_obsidian"` | `"archival_charcoal"`
-  - `"accent_rgb"`: `[R, G, B]` e.g. `[255, 78, 68]`, `[255, 175, 58]`, `[90, 215, 255]`, `[248, 205, 118]`
-  - `"filter"`: `"blender_crimson_noir"` | `"magenta_tech_depth"` | `"blender_studio_teal"` | `"tactical_teal_amber"` | `"warm_archival_dof"` | `"warm_epic"`
-  - `"headline"`: Crisp 2-5 word English uppercase visual title explaining the scene
-  - `"kicker"`: Short 2-4 word uppercase eyebrow tag
-  - `"highlight_word"`: 1-3 word focal phrase highlighted inside the dossier/chart
-  - `"year_badge"`: e.g. `"1947"`, `"2026"`, `"#1"`, or `""`
-  - `"callout_label"`: Crisp label pointing out the core insight in the 3D graphic
-  - `"sfx"`: `"thud"` | `"whoosh"` | `"paper_rustle"` | `"camera_click"` | `"riser"`
-  - `"transition_out"`: `"light_leak_anamorphic"` | `"light_leak_cyan"` | `"motion_blur_whip"` | `"radial_paper_wipe"` | `"cinema_dissolve_bloom"`
-  - Plus the archetype-specific data fields (`bars`, `stat_percent`, `stat_label`, `map_pins`, `dossier_lines`, `curve_points`, `timeline_nodes`) filled with meaningful numbers/labels matching `{topic}` and that scene's narration!
+HOW TO CHOOSE HYBRID VS CODE PER SCENE (BALANCED 40-50% HYBRID PINTEREST GRAPHICS/VIDEO + 50-60% PURE 3D CODE):
+- For real-world environments, professions, crowds, daily struggles, city motion -> use `"hybrid_media_3d"` with an entry in `ASSETS`:
+  - For **Pinterest Graphics**: `"source": "pinterest_graphics"`, `"media_type": "photo"`, `"exact_search_query"` MUST include aesthetic graphic descriptors like `"flat vector illustration graphic"`, `"3d isometric illustration"`, or `"editorial digital illustration graphic"` (e.g. `"crowded Indian city street isometric vector graphic illustration"`).
+  - For **Scene Videos**: `"source": "pexels_video"` or `"pinterest_video"`, `"media_type": "video"`, `"exact_search_query"` MUST describe exact live b-roll action (e.g. `"busy Indian street traffic dusk aerial timelapse"` or `"futuristic digital server lights glowing cyber room"`).
+- For numbers, percentages, 3D maps, historical document proof, terrain mechanics, AI networks -> use pure 3D code (`"crisis_pillars_donut"`, `"map_3d_tactical"`, `"dossier_3d_highlighter"`, `"terrain_3d_cutaway"`, `"ai_3d_neural_sphere"`, `"timeline_3d_track"`), with `"source": "none_pure_3d"` and NO `ASSETS` entry needed!
+
+CRITICAL RULES FOR `ASSETS` & `SCENES`:
+- Every asset dict in `ASSETS` (only for `"hybrid_media_3d"` scenes) MUST have:
+  - `"id"`: e.g. `"a0_graphic"`, `"a3_video"`
+  - `"scene_index"`: matching int scene index
+  - `"media_type"`: `"photo"` (for Pinterest graphic) or `"video"` (for b-roll video)
+  - `"source"`: `"pinterest_graphics"` | `"pexels_video"` | `"pinterest_video"`
+  - `"path"`: `"{media_dir}/scene_00_graphic.jpg"` or `"{media_dir}/scene_03_video.mp4"`
+  - `"exact_search_query"`: EXACT 4-6 crisp visual English words specifically written for that scene (keep concise so search stays accurate, e.g. `"indian farmer sunset illustration graphic"` or `"crowded city street vector illustration"`). NEVER generic or bloated!
+  - `"fallback_query"`: simpler 3-5 word English backup query
+  - `"why_this_media"`: 1-line note explaining why this exact search fetches the right scene graphic/video.
+- Every scene dict in `SCENES` MUST include:
+  - `"scene_index"`, `"duration"`, `"narration_text"` (exact verbatim!),
+  - `"archetype"`: one of the 7 archetypes above (`"hybrid_media_3d"` when using an asset in `ASSETS`, otherwise one of the 6 pure 3D archetypes!),
+  - `"exact_media_slot"`: `{{"render_mode": "hybrid_media_3d"|"pure_code_3d", "asset_id": "a0_graphic"|None, "source": "pinterest_graphics"|"pexels_video"|"pinterest_video"|"none_pure_3d", "exact_search_query": "...", "fallback_query": "...", "why_this_media": "..."}}`
+  - `"palette"`, `"accent_rgb"`, `"filter"`, `"headline"`, `"kicker"`, `"highlight_word"`, `"year_badge"`, `"callout_label"`, `"sfx"`, `"transition_out"`,
+  - Plus telemetry fields (`bars`, `stat_percent`, `stat_label`, `map_pins`, `dossier_lines`, `curve_points`, `timeline_nodes`) whenever applicable!
 
 REQUIRED PYTHON CODE STRUCTURE (OUTPUT ONLY RAW PYTHON CODE, NO MARKDOWN ``` FENCES, NO EXPLANATION):
 ```
 from blender_3d_explainer import render_3d_code_documentary
 
-ASSETS = []
+ASSETS = [
+    ...
+]
 
 SCENES = [
     ...
@@ -316,16 +326,44 @@ def _build_deterministic_fallback_code(
         year_b = ym.group(1) if ym else ""
         hl = " ".join(clean_words[:4]).upper() if clean_words else f"CHAPTER {idx+1}"
         arch_cycle = [
-            "crisis_pillars_donut", "map_3d_tactical", "dossier_3d_highlighter",
-            "terrain_3d_cutaway", "ai_3d_neural_sphere", "timeline_3d_track",
+            "crisis_pillars_donut", "hybrid_media_3d", "dossier_3d_highlighter",
+            "hybrid_media_3d", "ai_3d_neural_sphere", "map_3d_tactical",
         ]
         archetype = pb_rule.get("archetype_3d") or arch_cycle[idx % len(arch_cycle)]
+
+        # Hybrid split: use Pinterest graphics / exact video on emotional/city/visual scenes, pure 3D code on data/maps/dossiers
+        use_hybrid = (idx % 2 == 1) and archetype not in ("dossier_3d_highlighter", "map_3d_tactical")
+        aid = f"asset_{idx}" if use_hybrid else None
+        exact_slot: Dict[str, Any] = {
+            "render_mode": "hybrid_media_3d" if use_hybrid else "pure_code_3d",
+            "asset_id": aid,
+            "source": "pinterest_graphics" if (use_hybrid and idx == 1) else ("pexels_video" if use_hybrid else "none_pure_3d"),
+            "exact_search_query": (f"{query} isometric vector graphic illustration" if idx == 1 else f"{query} cinematic documentary b-roll") if use_hybrid else "",
+            "fallback_query": f"{' '.join(clean_words[:3])} illustration graphic" if use_hybrid else "",
+            "why_this_media": "Hybrid 3D viewport carrying aesthetic Pinterest graphic / b-roll with code telemetry overlay." if use_hybrid else "Pure 3D procedural diagram best explains data/structure without static photos.",
+        }
+        if use_hybrid:
+            is_vid = exact_slot["source"] == "pexels_video"
+            ext = "mp4" if is_vid else "jpg"
+            assets.append({
+                "id": aid,
+                "scene_index": idx,
+                "media_type": "video" if is_vid else "photo",
+                "source": exact_slot["source"],
+                "path": f"{media_dir}/scene_{idx:02d}_{aid}.{ext}",
+                "exact_search_query": exact_slot["exact_search_query"],
+                "pinterest_query": exact_slot["exact_search_query"],
+                "fallback_query": exact_slot["fallback_query"],
+                "why_this_media": exact_slot["why_this_media"],
+                "role": "bg_media" if is_vid else "card_photo",
+            })
 
         scenes.append({
             "scene_index": idx,
             "duration": round(float(sc["duration"]), 2),
             "narration_text": txt,
-            "archetype": archetype,
+            "archetype": "hybrid_media_3d" if use_hybrid else archetype,
+            "exact_media_slot": exact_slot,
             "palette": pb_rule.get("palette", "teal_obsidian"),
             "accent_rgb": pb_rule.get("accent_rgb", [72, 218, 255]),
             "filter": pb_rule.get("filter") or base_filter,
@@ -342,7 +380,7 @@ def _build_deterministic_fallback_code(
 
     code = (
         "from blender_3d_explainer import render_3d_code_documentary\n\n"
-        "ASSETS = []\n\n"
+        f"ASSETS = {json.dumps(assets, ensure_ascii=False, indent=4)}\n\n"
         f"SCENES = {json.dumps(scenes, ensure_ascii=False, indent=4)}\n\n"
         "def build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music='cool.mp3', font_path=None, font_color='yellow', font_size=200):\n"
         "    return render_3d_code_documentary(\n"
@@ -421,22 +459,25 @@ def _download_and_prepare_assets(
         os.makedirs(os.path.dirname(target_path) or job_dir, exist_ok=True)
         asset["path"] = target_path
 
-        pq = str(asset.get("pinterest_query") or asset.get("fallback_query") or "cinematic documentary").strip()
+        exact_q = str(asset.get("exact_search_query") or "").strip()
+        src_pref = str(asset.get("source") or "").lower()
+        pq = str(exact_q or asset.get("pinterest_query") or asset.get("fallback_query") or "cinematic documentary").strip()
         fq = str(asset.get("fallback_query") or pq).strip()
 
         if mtype == "video":
-            print(f"📥 [Motion AE Asset {idx+1}] Fetching VIDEO for: '{pq}'...")
+            print(f"📥 [Motion AE Asset {idx+1}] Fetching EXACT VIDEO ({src_pref or 'auto'}) for: '{pq}'...")
             vid_ok = False
-            try:
-                pv = fetch_pinterest_videos_via_gallery_dl(pq, limit=1, output_dir=job_dir, used_media_ids=used_media_ids, orientation=orientation)
-                if pv and os.path.exists(pv[0]) and os.path.getsize(pv[0]) > 5000:
-                    fp = _file_fingerprint(pv[0])
-                    if fp not in used_fingerprints:
-                        used_fingerprints.add(fp)
-                        shutil.copy2(pv[0], target_path)
-                        vid_ok = True
-            except Exception as e_pv:
-                print(f"   ⚠️ Pinterest video warn: {e_pv}")
+            if src_pref != "pexels_video":
+                try:
+                    pv = fetch_pinterest_videos_via_gallery_dl(pq, limit=1, output_dir=job_dir, used_media_ids=used_media_ids, orientation=orientation)
+                    if pv and os.path.exists(pv[0]) and os.path.getsize(pv[0]) > 5000:
+                        fp = _file_fingerprint(pv[0])
+                        if fp not in used_fingerprints:
+                            used_fingerprints.add(fp)
+                            shutil.copy2(pv[0], target_path)
+                            vid_ok = True
+                except Exception as e_pv:
+                    print(f"   ⚠️ Pinterest video warn: {e_pv}")
 
             if not vid_ok:
                 try:
@@ -456,32 +497,32 @@ def _download_and_prepare_assets(
                 print(f"   ✅ Video ready -> {os.path.basename(target_path)}")
                 continue
             else:
-                # Fallback gracefully to HD photo if video couldn't be fetched
-                print("   🔄 Video unavailable; switching asset to HD Photo...")
+                print("   🔄 Video unavailable; switching asset to Pinterest Graphic...")
                 mtype = "photo"
                 asset["media_type"] = "photo"
                 target_path = os.path.splitext(target_path)[0] + ".jpg"
                 asset["path"] = target_path
 
-        # Photo or Cutout
+        # Photo / Pinterest Graphic / Cutout (Exact query honored verbatim!)
         raw_img_path = os.path.join(job_dir, f"raw_ae_{idx}.jpg")
         img_ok = False
         role = str(asset.get("role", "bg_media")).lower()
-        # For scenic photographic backgrounds (bg_media), prefer Pexels clean photography first
-        # so labeled educational diagrams never sneak in; for cutouts/portraits, prefer Pinterest HD first.
-        prefer_pexels_first = (mtype == "photo" and role == "bg_media")
-        for q_try in [pq, fq, f"{fq} cinematic"]:
-            if prefer_pexels_first:
+        prefer_pexels_first = (mtype == "photo" and role == "bg_media" and "pinterest" not in src_pref)
+        pin_tmp = os.path.join(job_dir, f"pin_g_{idx}")
+        for q_try in [pq, fq]:
+            if src_pref == "pinterest_graphics" or not prefer_pexels_first:
                 try:
-                    if fetch_pexels_photo(q_try, raw_img_path, orientation=orientation):
-                        if os.path.exists(raw_img_path) and os.path.getsize(raw_img_path) > 2000:
-                            fp = _file_fingerprint(raw_img_path)
-                            if fp not in used_fingerprints:
-                                used_fingerprints.add(fp)
-                                img_ok = True
-                                break
-                except Exception:
-                    pass
+                    p_res = fetch_pinterest_photos_via_gallery_dl(q_try, limit=1, output_dir=pin_tmp, orientation=orientation)
+                    if p_res and os.path.exists(p_res[0]) and os.path.getsize(p_res[0]) > 2000:
+                        fp = _file_fingerprint(p_res[0])
+                        if fp not in used_fingerprints:
+                            used_fingerprints.add(fp)
+                            shutil.copy2(p_res[0], raw_img_path)
+                            img_ok = True
+                            print(f"   🎨 Pinterest Graphic ready -> {os.path.basename(target_path)} (query='{q_try}')")
+                            break
+                except Exception as e_pg:
+                    print(f"   ⚠️ Pinterest Graphic warn: {e_pg}")
             try:
                 if fetch_web_image(q_try, raw_img_path, prefer_source="pinterest", orientation=orientation):
                     if os.path.exists(raw_img_path) and os.path.getsize(raw_img_path) > 2000:
@@ -492,17 +533,16 @@ def _download_and_prepare_assets(
                             break
             except Exception:
                 pass
-            if not prefer_pexels_first:
-                try:
-                    if fetch_pexels_photo(q_try, raw_img_path, orientation=orientation):
-                        if os.path.exists(raw_img_path) and os.path.getsize(raw_img_path) > 2000:
-                            fp = _file_fingerprint(raw_img_path)
-                            if fp not in used_fingerprints:
-                                used_fingerprints.add(fp)
-                                img_ok = True
-                                break
-                except Exception:
-                    pass
+            try:
+                if fetch_pexels_photo(q_try, raw_img_path, orientation=orientation):
+                    if os.path.exists(raw_img_path) and os.path.getsize(raw_img_path) > 2000:
+                        fp = _file_fingerprint(raw_img_path)
+                        if fp not in used_fingerprints:
+                            used_fingerprints.add(fp)
+                            img_ok = True
+                            break
+            except Exception:
+                pass
 
         if not img_ok:
             # Ultimate clean synthetic fallback so render never crashes
@@ -742,8 +782,20 @@ def build_motion_after_effects_video(
             print(f"⚠️ [AE Code Vault] Storage warning: {e_vault}")
 
     if assets_list:
-        print(f"📥 [Motion AE] Downloading {len(assets_list)} assets (Pinterest HD photos, videos & BG-removed cutouts)...")
+        print(f"📥 [Motion AE Hybrid] Fetching {len(assets_list)} Pinterest Graphics & Exact Scene Videos via code search slots...")
         _download_and_prepare_assets(assets_list, job_dir=job_dir, orientation=orientation)
+        # Attach resolved Pinterest graphic / video paths directly onto matching SCENES dicts
+        by_id = {str(a.get("id")): a for a in assets_list if isinstance(a, dict) and a.get("id")}
+        by_sc = {int(a["scene_index"]): a for a in assets_list if isinstance(a, dict) and a.get("scene_index") is not None}
+        for s_idx, sc_obj in enumerate(scenes_list):
+            slot = sc_obj.get("exact_media_slot") if isinstance(sc_obj.get("exact_media_slot"), dict) else {}
+            aid = slot.get("asset_id")
+            matched_asset = by_id.get(str(aid)) if aid else by_sc.get(s_idx)
+            if matched_asset and os.path.exists(str(matched_asset.get("path", ""))):
+                sc_obj["resolved_media_path"] = matched_asset["path"]
+                sc_obj["resolved_media_type"] = matched_asset.get("media_type", "photo")
+                if not sc_obj.get("archetype") or sc_obj.get("archetype") == "hybrid_media_3d":
+                    sc_obj["archetype"] = "hybrid_media_3d"
     else:
         print("🧊 [Motion AE] Pure Code-Driven 3D Animation Mode — zero stock photo downloads!")
 

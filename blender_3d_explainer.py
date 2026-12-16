@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
 from motion_ae_runtime import (
     FPS_DEFAULT,
+    StreamingVideoDecoder,
     apply_color_filter,
     apply_vignette_and_burn,
     draw_kinetic_subtitle,
@@ -339,6 +340,44 @@ def draw_donut_gauge(
 # 5. SIX PROCEDURAL 3D BLENDER EXPLAINER SCENE RENDERERS
 # ---------------------------------------------------------------------------
 
+def _normalize_bars(raw_bars: Any, accent: Tuple[int, int, int], max_bars: int = 4) -> List[Dict[str, Any]]:
+    """Normalizes int/float/dict bar entries into clean 3D bar specs scaled to 0.55..3.0 height."""
+    if not raw_bars or not isinstance(raw_bars, (list, tuple)):
+        return [
+            {"label": "1950", "value": 0.9, "display": "360M", "color": (95, 165, 235)},
+            {"label": "1990", "value": 1.8, "display": "870M", "color": (245, 170, 65)},
+            {"label": "2025", "value": 2.9, "display": "1.44B", "color": accent},
+        ]
+    palette = [(95, 165, 235), (245, 170, 65), accent, (135, 215, 165)]
+    parsed: List[Dict[str, Any]] = []
+    for i, item in enumerate(list(raw_bars)[:max_bars]):
+        if isinstance(item, dict):
+            try:
+                v = float(item.get("value", 1.0))
+            except Exception:
+                v = 1.0
+            parsed.append({
+                "label": str(item.get("label", f"#{i+1}")),
+                "raw_v": max(0.05, v),
+                "display": str(item.get("display", item.get("value", ""))),
+                "color": tuple(item.get("color", palette[i % len(palette)])),
+            })
+        elif isinstance(item, (int, float)):
+            v = float(item)
+            parsed.append({
+                "label": f"#{i+1}",
+                "raw_v": max(0.05, v),
+                "display": str(int(v) if v == int(v) else round(v, 1)),
+                "color": palette[i % len(palette)],
+            })
+    if not parsed:
+        return _normalize_bars(None, accent, max_bars)
+    vmax = max(b["raw_v"] for b in parsed) or 1.0
+    for b in parsed:
+        b["value"] = 0.55 + 2.45 * (b["raw_v"] / vmax)
+    return parsed
+
+
 def render_scene_crisis_pillars_donut(
     w: int, h: int, t: float, dur: float, spec: Dict[str, Any]
 ) -> Image.Image:
@@ -361,24 +400,21 @@ def render_scene_crisis_pillars_donut(
     draw_3d_ground_grid(canvas, cam, y_floor=0.0, grid_rgb=accent)
 
     # Draw 3D extruded rising comparison bars on left-center floor
-    bars = spec.get("bars") or [
-        {"label": "1950", "value": 0.36, "display": "360M", "color": (95, 165, 235)},
-        {"label": "1990", "value": 0.87, "display": "870M", "color": (245, 170, 65)},
-        {"label": "2025", "value": 1.44, "display": "1.44B", "color": accent},
-    ]
+    bars = _normalize_bars(spec.get("bars"), accent, max_bars=4)
     d = ImageDraw.Draw(canvas, "RGBA")
     f_val = load_font(max(16, int(h * 0.028)), "bold")
     f_lbl = load_font(max(15, int(h * 0.024)), "bold")
 
-    num_b = len(bars)
+    span_x = 1.35 if len(bars) >= 4 else 1.55
+    start_bx = -3.4 if len(bars) <= 3 else -3.8
     for i, b in enumerate(bars):
-        bx = -3.4 + i * 1.55
+        bx = start_bx + i * span_x
         bz = 2.0
-        target_h = max(0.45, min(3.4, float(b.get("value", 1.0)) * 2.1))
+        target_h = max(0.45, min(3.2, float(b["value"])))
         bar_prog = spring_overshoot(max(0.0, t - i * 0.22), settle_time=0.65)
         cur_h = max(0.04, target_h * min(1.06, bar_prog))
-        col = tuple(b.get("color", accent))
-        draw_3d_box(canvas, cam, center_xyz=(bx, cur_h * 0.5, bz), size_xyz=(0.95, cur_h, 0.95), base_rgb=col)
+        col = tuple(b["color"])
+        draw_3d_box(canvas, cam, center_xyz=(bx, cur_h * 0.5, bz), size_xyz=(0.85, cur_h, 0.85), base_rgb=col)
 
         # Floating top value + floor label projected cleanly via Camera3D
         tu, tv, tz = cam.project_pt(bx, cur_h + 0.42, bz)
@@ -472,8 +508,17 @@ def render_scene_map_3d_tactical(
     f_pin = load_font(max(14, int(h * 0.024)), "bold")
     pin_tops = []
     for idx_p, pin in enumerate(pins):
-        px, pz = float(pin.get("x", 0.0)), float(pin.get("z", 1.5))
-        ph = float(pin.get("h", 1.6)) * min(1.05, spring_overshoot(max(0.0, t - idx_p * 0.25), settle_time=0.6))
+        if not isinstance(pin, dict):
+            continue
+        if "x" in pin and "z" in pin:
+            px, pz = float(pin.get("x", 0.0)), float(pin.get("z", 1.5))
+        elif "lat" in pin and "lon" in pin:
+            # Map geographic (lat/lon over India) cleanly onto 3D map quad
+            px = max(-2.8, min(2.8, (float(pin["lon"]) - 82.0) * 0.19))
+            pz = max(-1.2, min(4.2, (float(pin["lat"]) - 21.0) * 0.22 + 1.5))
+        else:
+            px, pz = (-1.0 + idx_p * 1.4), (2.2 - idx_p * 0.6)
+        ph = float(pin.get("h", max(1.1, 2.0 - idx_p * 0.38))) * min(1.05, spring_overshoot(max(0.0, t - idx_p * 0.25), settle_time=0.6))
         if ph > 0.05:
             draw_3d_box(canvas, cam, (px, ph * 0.5 + 0.05, pz), (0.42, ph, 0.42), base_rgb=accent if idx_p == 0 else (56, 200, 255))
         pu, pv, pzc = cam.project_pt(px, ph + 0.45, pz)
@@ -745,8 +790,24 @@ def render_scene_ai_neural_sphere(
     f_ch = load_font(max(16, int(h * 0.025)), "bold")
     d.text((gx0 + 22, gy0 + 18), str(spec.get("callout_label", "AI CAPABILITY TRAJECTORY")).upper()[:28], font=f_ch, fill=(*accent, 245))
 
-    # Grid & exponential curve
-    vals = spec.get("curve_points") or [0.12, 0.19, 0.31, 0.48, 0.72, 0.94]
+    # Grid & exponential curve (normalize floats, dicts, or [x,y(,z)] tuples safely)
+    raw_vals = spec.get("curve_points") or [0.12, 0.19, 0.31, 0.48, 0.72, 0.94]
+    parsed_vals: List[float] = []
+    for item in raw_vals:
+        try:
+            if isinstance(item, (list, tuple)):
+                parsed_vals.append(float(item[1] if len(item) > 1 else item[0]))
+            elif isinstance(item, dict):
+                parsed_vals.append(float(item.get("y", item.get("value", 0.5))))
+            else:
+                parsed_vals.append(float(item))
+        except Exception:
+            pass
+    if len(parsed_vals) < 2:
+        parsed_vals = [0.12, 0.19, 0.31, 0.48, 0.72, 0.94]
+    vmin, vmax = min(parsed_vals), max(parsed_vals)
+    span = max(1e-6, vmax - vmin)
+    vals = [0.12 + 0.80 * ((v - vmin) / span) for v in parsed_vals]
     years = ["2020", "2022", "2024", "2026", "2028", "2030"]
     pad_l, pad_r, pad_t, pad_b = 42, 28, 62, 48
     cw_g, ch_g = gw - pad_l - pad_r, gh - pad_t - pad_b
@@ -835,6 +896,106 @@ def render_scene_timeline_3d_track(
 # 6. UNIFIED CHOREOGRAPHY HEADER & SCENE DISPATCHER
 # ---------------------------------------------------------------------------
 
+def render_scene_hybrid_media_3d(
+    w: int, h: int, t: float, dur: float, spec: Dict[str, Any], media_img: Optional[Image.Image] = None
+) -> Image.Image:
+    """
+    Hybrid Blender 3D Stage:
+      - Z0: Volumetric Blender studio backdrop + receding 3D perspective floor grid
+      - Z1: Pinterest Graphic / Illustration OR Real Scene Video perspective-tilted
+            on a floating 3D holographic viewport with floor shadow & rim frame
+      - Z2: Live code-driven 3D data bars / animated Donut gauge / callout HUD
+    """
+    t_norm = max(0.0, min(1.0, t / max(0.1, dur)))
+    e = ease_in_out_quint(t_norm)
+    accent = tuple(spec.get("accent_rgb", (72, 218, 255)))
+    has_stat = spec.get("stat_percent") is not None or bool(spec.get("bars"))
+
+    canvas = render_blender_studio_bg(w, h, spec.get("palette", "teal_obsidian"))
+    cam = Camera3D(
+        pos=(lerp(-1.1, 0.9, e), lerp(3.4, 2.8, e), lerp(-9.4, -8.1, e)),
+        target=(0.25 if has_stat else 0.0, 1.35, 1.2),
+        fov_deg=44.0,
+        width=w,
+        height=h,
+    )
+    draw_3d_ground_grid(canvas, cam, y_floor=0.0, grid_rgb=accent)
+
+    # Render 3D tilted holographic viewport frame carrying Pinterest Graphic / Video
+    if media_img is not None:
+        vw, vh = 960, 600
+        card = Image.new("RGBA", (vw, vh), (12, 16, 26, 245))
+        # Cover-fit media nicely inside viewport
+        iw, ih = media_img.size
+        sc = max(vw / max(1, iw), vh / max(1, ih))
+        rw, rh = max(1, int(iw * sc)), max(1, int(ih * sc))
+        fitted = media_img.resize((rw, rh), Image.Resampling.BILINEAR)
+        x0, y0 = (rw - vw) // 2, (rh - vh) // 2
+        fitted = fitted.crop((x0, y0, x0 + vw, y0 + vh)).convert("RGBA")
+        card.alpha_composite(fitted, (0, 0))
+        cd = ImageDraw.Draw(card, "RGBA")
+        cd.rectangle((0, 0, vw - 1, vh - 1), outline=(*accent, 235), width=10)
+        # Subtle glowing top bezel bar
+        cd.rectangle((0, 0, vw, 34), fill=(8, 12, 22, 200))
+        tag = str(spec.get("callout_label", "VISUAL EVIDENCE")).upper()[:28]
+        cd.text((18, 17), f"●  {tag}", font=load_font(17, "bold"), fill=(*accent, 255), anchor="lm")
+
+        # Left-anchored 3D tilted plane if HUD stat accompanies it, else centered hero stage
+        ent = spring_overshoot(t, settle_time=0.55)
+        lift_y = lerp(-0.8, 0.0, min(1.0, ent))
+        x_l = -4.2 if has_stat else -3.5
+        x_r = 0.85 if has_stat else 3.5
+        quad_3d = np.array([
+            [x_l, 3.35 + lift_y, 1.8],
+            [x_r, 3.20 + lift_y, 0.9 if has_stat else 1.2],
+            [x_r, 0.35 + lift_y, 0.85 if has_stat else 1.1],
+            [x_l, 0.45 + lift_y, 1.75],
+        ], dtype=np.float64)
+        qu, qv, qz = cam.project(quad_3d)
+        if np.all(qz > 0.2):
+            # Ground floor drop shadow directly below tilted 3D screen
+            sh_3d = np.array([
+                [x_l, 0.02, 2.2],
+                [x_r, 0.02, 1.3],
+                [x_r, 0.02, 0.4],
+                [x_l, 0.02, 1.2],
+            ], dtype=np.float64)
+            su, sv, szc = cam.project(sh_3d)
+            if np.all(szc > 0.2):
+                ImageDraw.Draw(canvas, "RGBA").polygon([(su[i], sv[i]) for i in range(4)], fill=(0, 0, 0, 125))
+            warped = warp_rgba_perspective(card, [(qu[i], qv[i]) for i in range(4)], (w, h))
+            canvas.alpha_composite(warped)
+
+    # Layer live 3D code telemetry on the right side when stat / bars provided
+    d = ImageDraw.Draw(canvas, "RGBA")
+    if spec.get("bars"):
+        bars = _normalize_bars(spec.get("bars"), accent, max_bars=3)
+        f_val = load_font(max(14, int(h * 0.024)), "bold")
+        for i, b in enumerate(bars):
+            bx = 1.65 + i * 1.15
+            bz = 1.7
+            th = max(0.35, min(2.8, float(b["value"])))
+            bp = spring_overshoot(max(0.0, t - 0.2 - i * 0.18), settle_time=0.55)
+            ch = max(0.05, th * min(1.05, bp))
+            col = tuple(b["color"])
+            draw_3d_box(canvas, cam, (bx, ch * 0.5, bz), (0.68, ch, 0.68), base_rgb=col)
+            tu, tv, tzc = cam.project_pt(bx, ch + 0.35, bz)
+            if tzc > 0.2 and bp > 0.2:
+                d.text((tu, tv), str(b.get("display", b.get("label", ""))), font=f_val, fill=(255, 255, 255, 245), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0, 220))
+    elif spec.get("stat_percent") is not None:
+        gx, gy = int(w * 0.77), int(h * 0.48)
+        draw_donut_gauge(
+            canvas, gx, gy,
+            radius=int(min(w, h) * 0.14),
+            pct=float(spec.get("stat_percent", 14.0)),
+            prog=min(1.0, max(0.0, t - 0.15) / 1.3),
+            accent=accent,
+            label=str(spec.get("stat_label", "KEY RATIO")),
+        )
+
+    return canvas
+
+
 ARCHETYPE_RENDERERS: Dict[str, Callable[[int, int, float, float, Dict[str, Any]], Image.Image]] = {
     "crisis_pillars_donut": render_scene_crisis_pillars_donut,
     "map_3d_tactical": render_scene_map_3d_tactical,
@@ -842,6 +1003,7 @@ ARCHETYPE_RENDERERS: Dict[str, Callable[[int, int, float, float, Dict[str, Any]]
     "terrain_3d_cutaway": render_scene_terrain_3d_cutaway,
     "ai_3d_neural_sphere": render_scene_ai_neural_sphere,
     "timeline_3d_track": render_scene_timeline_3d_track,
+    "hybrid_media_3d": render_scene_hybrid_media_3d,
 }
 
 
@@ -907,6 +1069,20 @@ def render_3d_scene_clip(
     transition_out = str(scene_spec.get("transition_out", "light_leak_anamorphic"))
     narration_text = str(scene_spec.get("narration_text", ""))
 
+    # Load resolved Pinterest graphic or streaming scene video when hybrid media mode is active
+    media_path = str(scene_spec.get("resolved_media_path") or "").strip()
+    media_kind = str(scene_spec.get("resolved_media_type") or "").lower()
+    hybrid_photo_pil = None
+    hybrid_video_dec = None
+    if media_path and os.path.exists(media_path) and os.path.getsize(media_path) > 500:
+        if media_kind == "video":
+            hybrid_video_dec = StreamingVideoDecoder(media_path, 960, 600, fps)
+        else:
+            try:
+                hybrid_photo_pil = Image.open(media_path).convert("RGBA")
+            except Exception:
+                hybrid_photo_pil = None
+
     ffmpeg_cmd = [
         "ffmpeg", "-y",
         "-f", "rawvideo", "-vcodec", "rawvideo",
@@ -921,7 +1097,15 @@ def render_3d_scene_clip(
     try:
         for f_idx in range(total_frames):
             t = f_idx / float(fps)
-            frame = renderer(w, h, t, duration, scene_spec)
+            if archetype == "hybrid_media_3d" or (hybrid_photo_pil is not None) or (hybrid_video_dec is not None):
+                cur_media = hybrid_photo_pil
+                if hybrid_video_dec is not None:
+                    v_arr = hybrid_video_dec.read_frame()
+                    if v_arr is not None:
+                        cur_media = Image.fromarray(v_arr, "RGB").convert("RGBA")
+                frame = render_scene_hybrid_media_3d(w, h, t, duration, scene_spec, media_img=cur_media)
+            else:
+                frame = renderer(w, h, t, duration, scene_spec)
             if callable(custom_draw_fn):
                 try:
                     custom_draw_fn(frame, t, duration, scene_spec)
@@ -938,6 +1122,8 @@ def render_3d_scene_clip(
             if f_idx % 24 == 0:
                 gc.collect()
     finally:
+        if hybrid_video_dec is not None:
+            hybrid_video_dec.close()
         if proc.stdin:
             try:
                 proc.stdin.close()
