@@ -54,6 +54,11 @@ def ease_in_out_cubic(x: float) -> float:
     return 4 * x * x * x if x < 0.5 else 1 - ((-2 * x + 2) ** 3) / 2
 
 
+def ease_in_out_quint(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return 16.0 * (x ** 5) if x < 0.5 else 1.0 - ((-2.0 * x + 2.0) ** 5) / 2.0
+
+
 def spring_overshoot(t: float, settle_time: float = 0.52, damping: float = 6.2, freq: float = 11.5) -> float:
     if t <= 0:
         return 0.0
@@ -105,12 +110,42 @@ def _build_luts():
     g_ce = np.clip(scurve(x * 1.02, 1.08), 0, 255).astype(np.uint8)
     b_ce = np.clip(scurve(x * 1.04, 1.08), 0, 255).astype(np.uint8)
 
+    # 6. blender_crimson_noir: Dhruv Rathee crisis studio red + deep charcoal shadows
+    r_bc = np.clip(scurve(x * (1.16 + 0.08 * t_norm) + 8, 1.22, 120.0), 0, 255).astype(np.uint8)
+    g_bc = np.clip(scurve(x * 0.84, 1.18, 122.0), 0, 255).astype(np.uint8)
+    b_bc = np.clip(scurve(x * 0.88, 1.18, 122.0), 0, 255).astype(np.uint8)
+
+    # 7. magenta_tech_depth: Deep violet/indigo futuristic tech documentary grade
+    r_mt = np.clip(scurve(x * (1.06 + 0.08 * t_norm), 1.16), 0, 255).astype(np.uint8)
+    g_mt = np.clip(scurve(x * 0.88, 1.12), 0, 255).astype(np.uint8)
+    b_mt = np.clip(scurve(x * 1.18 + 6, 1.16), 0, 255).astype(np.uint8)
+
+    # 8. blender_studio_teal: Crisp midnight-teal Blender key-light + shadow depth
+    r_st = np.clip(scurve(x * 0.90, 1.16, 120.0), 0, 255).astype(np.uint8)
+    g_st = np.clip(scurve(x * (1.05 + 0.04 * t_norm), 1.14, 120.0), 0, 255).astype(np.uint8)
+    b_st = np.clip(scurve(x * (1.16 + 0.05 * t_norm) + 4, 1.14, 120.0), 0, 255).astype(np.uint8)
+
+    # 9. tactical_teal_amber: Olive-slate map shadows + glowing amber peaks
+    r_ta = np.clip(scurve(x * (0.98 + 0.14 * t_norm), 1.18), 0, 255).astype(np.uint8)
+    g_ta = np.clip(scurve(x * (1.02 + 0.05 * t_norm), 1.14), 0, 255).astype(np.uint8)
+    b_ta = np.clip(scurve(x * (1.06 - 0.18 * t_norm), 1.14), 0, 255).astype(np.uint8)
+
+    # 10. warm_archival_dof: Crisp aged parchment contrast for dossier documents
+    r_wa = np.clip(scurve(x * 1.01 + 14, 1.12), 0, 255).astype(np.uint8)
+    g_wa = np.clip(scurve(x * 0.94 + 9, 1.12), 0, 255).astype(np.uint8)
+    b_wa = np.clip(scurve(x * 0.80 + 4, 1.10), 0, 255).astype(np.uint8)
+
     return {
         "teal_orange": (r_to, g_to, b_to),
         "warm_epic": (r_we, g_we, b_we),
         "vintage_sepia": (r_vs, g_vs, b_vs),
         "dramatic_noir": (r_dn, g_dn, b_dn),
         "clean_editorial": (r_ce, g_ce, b_ce),
+        "blender_crimson_noir": (r_bc, g_bc, b_bc),
+        "magenta_tech_depth": (r_mt, g_mt, b_mt),
+        "blender_studio_teal": (r_st, g_st, b_st),
+        "tactical_teal_amber": (r_ta, g_ta, b_ta),
+        "warm_archival_dof": (r_wa, g_wa, b_wa),
     }
 
 
@@ -120,11 +155,12 @@ _FILTER_LUTS = _build_luts()
 def apply_color_filter(rgb_arr: np.ndarray, filter_name: str = "clean_editorial") -> np.ndarray:
     if not filter_name or filter_name == "none":
         return rgb_arr
-    if filter_name == "vintage_sepia":
-        # Desaturate 55% first for archival mood
+    if filter_name in ("vintage_sepia", "warm_archival_dof"):
+        # Desaturate partially first for archival documentary look
+        mix = 0.55 if filter_name == "vintage_sepia" else 0.35
         gray = (0.299 * rgb_arr[:, :, 0] + 0.587 * rgb_arr[:, :, 1] + 0.114 * rgb_arr[:, :, 2]).astype(np.float32)
-        blended = (0.45 * rgb_arr.astype(np.float32) + 0.55 * gray[:, :, None]).astype(np.uint8)
-        lut = _FILTER_LUTS["vintage_sepia"]
+        blended = ((1.0 - mix) * rgb_arr.astype(np.float32) + mix * gray[:, :, None]).astype(np.uint8)
+        lut = _FILTER_LUTS[filter_name]
         out = np.empty_like(blended)
         out[:, :, 0] = lut[0][blended[:, :, 0]]
         out[:, :, 1] = lut[1][blended[:, :, 1]]
@@ -283,6 +319,107 @@ def create_bg_canvas(w: int, h: int, bg_style: str = "dark_cosmic", accent: Tupl
         base[:, :, 0] = 24 + 54 * glow
         base[:, :, 1] = 20 + 42 * glow
         base[:, :, 2] = 18 + 30 * glow
+        base = np.clip(base + grain, 0, 255).astype(np.uint8)
+        return Image.fromarray(base, "RGB").convert("RGBA")
+
+    if bg_style == "blender_city_fog":
+        # Dhruv Rathee volumetric crimson/magenta studio fog + blurred cityscape skyline silhouettes
+        base = np.zeros((h, w, 3), dtype=np.float32)
+        base[:, :, 0] = 36 + 138 * (glow ** 1.25)
+        base[:, :, 1] = 8 + 26 * (glow ** 1.4)
+        base[:, :, 2] = 24 + 62 * (glow ** 1.35)
+        base = np.clip(base + grain * 1.1, 0, 255).astype(np.uint8)
+        sky = Image.fromarray(base, "RGB").convert("RGBA")
+        sil = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sil, "RGBA")
+        rng_b = random.Random(101)
+        x_cur = 0
+        while x_cur < w:
+            bw_b = rng_b.randint(max(24, w // 22), max(48, w // 10))
+            bh_b = rng_b.randint(int(h * 0.20), int(h * 0.58))
+            sd.rectangle((x_cur, h - bh_b, x_cur + bw_b + 4, h), fill=(18, 6, 14, 155))
+            x_cur += int(bw_b * 0.85)
+        sil = sil.filter(ImageFilter.GaussianBlur(max(4, w // 140)))
+        sky.alpha_composite(sil)
+        return sky
+
+    if bg_style == "blender_cyber_stage":
+        # Deep indigo/violet volumetric stage + holographic bokeh + subtle concentric rings
+        base = np.zeros((h, w, 3), dtype=np.float32)
+        base[:, :, 0] = 16 + 76 * (glow ** 1.3)
+        base[:, :, 1] = 10 + 38 * (glow ** 1.3)
+        base[:, :, 2] = 34 + 135 * (glow ** 1.2)
+        base = np.clip(base + grain, 0, 255).astype(np.uint8)
+        img = Image.fromarray(base, "RGB").convert("RGBA")
+        ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov, "RGBA")
+        step = max(64, w // 14)
+        for gx in range(0, w, step):
+            d.line((gx, 0, gx, h), fill=(140, 120, 255, 18), width=1)
+        for gy in range(0, h, step):
+            d.line((0, gy, w, gy), fill=(140, 120, 255, 18), width=1)
+        rng_c = random.Random(202)
+        for _ in range(14):
+            rx, ry = rng_c.randint(0, w), rng_c.randint(0, h)
+            rr = rng_c.randint(16, max(28, w // 16))
+            d.ellipse((rx - rr, ry - rr, rx + rr, ry + rr), outline=(145, 210, 255, 28), width=2)
+        ov = ov.filter(ImageFilter.GaussianBlur(3))
+        img.alpha_composite(ov)
+        return img
+
+    if bg_style == "blender_dusk_spotlight":
+        # Professor Of How warm tungsten key-light beam vs deep charcoal dusk shadow
+        beam_d = np.sqrt(((xx - w * 0.34) / max(1.0, w * 0.45)) ** 2 + ((yy - h * 0.38) / max(1.0, h * 0.55)) ** 2)
+        beam = np.clip(1.0 - beam_d, 0.0, 1.0) ** 1.6
+        base = np.zeros((h, w, 3), dtype=np.float32)
+        base[:, :, 0] = 14 + 112 * beam
+        base[:, :, 1] = 14 + 78 * beam
+        base[:, :, 2] = 18 + 38 * beam
+        base = np.clip(base + grain * 1.2, 0, 255).astype(np.uint8)
+        return Image.fromarray(base, "RGB").convert("RGBA")
+
+    if bg_style == "tactical_map_stage":
+        # Dark satellite/tactical slate + topographic contour curves + war-room crosshair grid
+        base = np.zeros((h, w, 3), dtype=np.float32)
+        base[:, :, 0] = 12 + 34 * glow
+        base[:, :, 1] = 20 + 48 * glow
+        base[:, :, 2] = 22 + 40 * glow
+        base = np.clip(base + grain, 0, 255).astype(np.uint8)
+        img = Image.fromarray(base, "RGB").convert("RGBA")
+        d = ImageDraw.Draw(img, "RGBA")
+        step = max(54, w // 16)
+        for gx in range(0, w, step):
+            d.line((gx, 0, gx, h), fill=(95, 165, 145, 22), width=1)
+        for gy in range(0, h, step):
+            d.line((0, gy, w, gy), fill=(95, 165, 145, 22), width=1)
+        for rad in range(max(80, min(w, h) // 6), max(w, h), max(85, min(w, h) // 5)):
+            d.ellipse((int(cx) - rad, int(cy) - rad, int(cx) + rad, int(cy) + rad), outline=(255, 178, 65, 26), width=1)
+        return img
+
+    if bg_style == "parchment_dossier":
+        # Dhruv Rathee / Prof Of How investigative dossier cream paper + soft DOF blur perimeter
+        base = np.zeros((h, w, 3), dtype=np.float32)
+        base[:, :, 0] = 236 - 30 * dist
+        base[:, :, 1] = 228 - 32 * dist
+        base[:, :, 2] = 211 - 36 * dist
+        base = np.clip(base + grain * 1.7, 0, 255).astype(np.uint8)
+        img = Image.fromarray(base, "RGB").convert("RGBA")
+        d = ImageDraw.Draw(img, "RGBA")
+        d.rectangle((int(w * 0.04), int(h * 0.05), int(w * 0.96), int(h * 0.95)), outline=(82, 74, 64, 110), width=2)
+        col_w = int(w * 0.25)
+        for col in range(3):
+            x0 = int(w * 0.08 + col * w * 0.29)
+            for row in range(18):
+                ry = int(h * 0.16 + row * h * 0.038)
+                d.rectangle((x0, ry, x0 + int(col_w * 0.9), ry + 4), fill=(118, 110, 98, 40))
+        return img
+
+    if bg_style == "blender_studio_teal":
+        # Crisp midnight-teal volumetric studio spotlight
+        base = np.zeros((h, w, 3), dtype=np.float32)
+        base[:, :, 0] = 10 + 42 * glow
+        base[:, :, 1] = 24 + 92 * glow
+        base[:, :, 2] = 34 + 124 * glow
         base = np.clip(base + grain, 0, 255).astype(np.uint8)
         return Image.fromarray(base, "RGB").convert("RGBA")
 
@@ -665,21 +802,44 @@ def apply_vignette_and_burn(arr: np.ndarray, t: float, duration: float, transiti
     vig = np.clip(1.0 - 0.34 * np.maximum(0.0, rad - 0.55), 0.55, 1.0)
     out *= vig[:, :, None]
 
-    # Subtle film flash on entry (first 0.14s)
-    if t < 0.14:
-        flash = (1.0 - t / 0.14) * 38.0
+    # Subtle film flash on entry (first 0.16s)
+    if t < 0.16:
+        flash = (1.0 - t / 0.16) * 32.0
         out += flash
 
-    # Light-burn / fade-out in final 0.25s
-    if duration - t < 0.24:
-        p = max(0.0, (duration - t) / 0.24)
+    # Blender-grade optical transition-out in final 0.28s
+    win_t = 0.28
+    if duration - t < win_t:
+        p = max(0.0, (duration - t) / win_t)
+        p_out = 1.0 - p
         if transition_out == "light_burn":
-            burn = (1.0 - p) * 145.0
+            burn = p_out * 145.0
             out[:, :, 0] += burn * 1.15
             out[:, :, 1] += burn * 0.72
             out[:, :, 2] += burn * 0.25
+        elif transition_out == "light_leak_anamorphic":
+            xs = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]
+            flare = np.exp(-((xs - (1.0 - p_out)) ** 2) / 0.055) * p_out * 175.0
+            out[:, :, 0] += flare * 1.20
+            out[:, :, 1] += flare * 0.50
+            out[:, :, 2] += flare * 0.22
+        elif transition_out == "light_leak_cyan":
+            xs = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]
+            flare = np.exp(-((xs - p_out) ** 2) / 0.055) * p_out * 165.0
+            out[:, :, 0] += flare * 0.30
+            out[:, :, 1] += flare * 0.95
+            out[:, :, 2] += flare * 1.20
+        elif transition_out == "motion_blur_whip":
+            shift = max(3, int(w * 0.042 * (p_out ** 1.4)))
+            out = (out + np.roll(out, shift, axis=1) + np.roll(out, -shift, axis=1)) / 3.0
+            out *= (0.45 + 0.55 * p)
+        elif transition_out == "radial_paper_wipe":
+            iris = (rad < (p * 1.45 + 0.05)).astype(np.float32)
+            out = out * iris[:, :, None] + np.array([236.0, 228.0, 211.0], dtype=np.float32) * (1.0 - iris[:, :, None]) * p_out
+        elif transition_out == "cinema_dissolve_bloom":
+            out = out * (0.35 + 0.65 * p) + p_out * 42.0
         else:
-            out *= (0.25 + 0.75 * p)
+            out *= (0.28 + 0.72 * p)
 
     return np.clip(out, 0, 255).astype(np.uint8)
 
@@ -753,6 +913,8 @@ def render_ae_scene_clip(
     frame_style = scene_plan.get("frame_style", "none")
     transition_out = scene_plan.get("transition_out", "crossfade")
     narration_text = scene_plan.get("narration_text", "")
+    dof_bg_blur = int(scene_plan.get("dof_bg_blur", 9 if bg_style.startswith(("blender_", "tactical_")) else 0) or 0)
+    raw_rim = scene_plan.get("rim_light", None)
 
     accent_map = {
         "teal_orange": (56, 200, 255),
@@ -760,11 +922,23 @@ def render_ae_scene_clip(
         "vintage_sepia": (235, 180, 95),
         "dramatic_noir": (220, 75, 85),
         "clean_editorial": (90, 200, 255),
+        "blender_crimson_noir": (255, 78, 68),
+        "magenta_tech_depth": (145, 118, 255),
+        "blender_studio_teal": (72, 218, 255),
+        "tactical_teal_amber": (255, 175, 58),
+        "warm_archival_dof": (245, 195, 105),
     }
     accent = accent_map.get(filter_name, (70, 190, 255))
-    is_dark = bg_style not in ("parchment_paper", "vintage_newspaper")
+    rim_rgb = tuple(int(c) for c in raw_rim[:3]) if isinstance(raw_rim, (list, tuple)) and len(raw_rim) >= 3 else accent
+    is_dark = bg_style not in ("parchment_paper", "vintage_newspaper", "parchment_dossier")
 
     canvas_base = create_bg_canvas(w, h, bg_style=bg_style, accent=accent)
+    # Pre-bake shallow DOF blur on far background photo when Blender depth mode is active
+    dof_rng = random.Random(hash(headline or narration_text or bg_style) & 0xFFFF)
+    dust_motes = [
+        (dof_rng.randint(0, w), dof_rng.randint(0, h), dof_rng.uniform(10.0, 24.0), dof_rng.randint(2, 4), i)
+        for i in range(16 if is_dark else 6)
+    ]
 
     # Load and classify scene assets
     asset_refs = scene_plan.get("assets", [])
@@ -892,18 +1066,23 @@ def render_ae_scene_clip(
     ]
     proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+    bg_photo_blurred = None
     try:
         for f_idx in range(total_frames):
             t = f_idx / float(fps)
             t_norm = f_idx / max(1.0, float(total_frames - 1))
-            eased = ease_in_out_cubic(t_norm)
+            eased = ease_in_out_quint(t_norm) if camera_motion in (
+                "bezier_dolly_push", "slow_push_rack_focus", "orbital_3d_drift", "tilt_pan_3d", "smooth_ortho_drift"
+            ) else ease_in_out_cubic(t_norm)
 
             # Camera zoom / dolly
             if camera_motion == "punch_snap_in":
                 snap = spring_overshoot(t, settle_time=0.30)
                 cam_z = lerp(1.16, 1.02, min(1.0, snap)) + 0.04 * eased
-            elif camera_motion == "slow_zoom_out":
+            elif camera_motion in ("slow_zoom_out",):
                 cam_z = lerp(max(z0, z1), min(z0, z1), eased)
+            elif camera_motion in ("bezier_dolly_push", "slow_push_rack_focus"):
+                cam_z = lerp(1.0, 1.14, eased)
             else:
                 cam_z = lerp(z0, z1, eased)
 
@@ -913,9 +1092,15 @@ def render_ae_scene_clip(
                 pan_x = int(lerp(w * 0.04, -w * 0.04, eased))
             elif camera_motion == "parallax_pan_right":
                 pan_x = int(lerp(-w * 0.04, w * 0.04, eased))
-            elif camera_motion == "orbital_drift":
-                pan_x = int(math.sin(t * 1.4) * w * 0.015)
-                pan_y = int(math.cos(t * 1.1) * h * 0.012)
+            elif camera_motion in ("orbital_drift", "orbital_3d_drift"):
+                pan_x = int(math.sin(t * 1.2) * w * 0.018)
+                pan_y = int(math.cos(t * 0.95) * h * 0.014)
+            elif camera_motion == "tilt_pan_3d":
+                pan_x = int(lerp(-w * 0.035, w * 0.035, eased))
+                pan_y = int(lerp(h * 0.025, -h * 0.025, eased))
+            elif camera_motion == "smooth_ortho_drift":
+                pan_x = int(lerp(-w * 0.045, w * 0.045, eased))
+                pan_y = int(math.sin(t_norm * math.pi) * h * 0.018)
 
             if bg_video_decoder is not None:
                 v_arr = bg_video_decoder.read_frame()
@@ -924,11 +1109,9 @@ def render_ae_scene_clip(
                     if bg_style == "ambient_mirror":
                         frame = canvas_base.copy()
                         v_pil = Image.fromarray(v_arr, "RGB")
-                        # Ambient blurred top/bottom mirror backdrop
                         amb = v_pil.resize((w, h), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(22))
                         amb = ImageEnhance.Brightness(amb).enhance(0.45).convert("RGBA")
                         frame.paste(amb, (0, 0))
-                        # Central theatrical window
                         wx = (w - v_pil.width) // 2
                         wy = (h - v_pil.height) // 2
                         win_rgba = v_pil.convert("RGBA")
@@ -940,57 +1123,85 @@ def render_ae_scene_clip(
                 else:
                     frame = canvas_base.copy()
             elif bg_photo_img is not None:
-                # Zoom & pan smoothly on pre-scaled oversized background photo
-                bw, bh = bg_photo_img.size
-                cw = int(bw / cam_z)
-                ch = int(bh / cam_z)
-                cw = max(100, min(bw, cw))
-                ch = max(100, min(bh, ch))
-                cx0 = max(0, min(bw - cw, (bw - cw) // 2 + pan_x))
-                cy0 = max(0, min(bh - ch, (bh - ch) // 2 + pan_y))
-                cropped = bg_photo_img.crop((cx0, cy0, cx0 + cw, cy0 + ch)).resize((w, h), Image.Resampling.BILINEAR)
+                # Layer Z0 (far): slow 0.35x parallax zoom + optional shallow DOF Gaussian blur
+                if bg_photo_blurred is None and dof_bg_blur > 0 and fg_elements:
+                    bg_photo_blurred = bg_photo_img.filter(ImageFilter.GaussianBlur(min(16, dof_bg_blur)))
+                src_bg = bg_photo_blurred if (bg_photo_blurred is not None and fg_elements) else bg_photo_img
+                bw, bh = src_bg.size
+                cw = max(100, min(bw, int(bw / cam_z)))
+                ch = max(100, min(bh, int(bh / cam_z)))
+                cx0 = max(0, min(bw - cw, (bw - cw) // 2 + int(pan_x * 0.45)))
+                cy0 = max(0, min(bh - ch, (bh - ch) // 2 + int(pan_y * 0.45)))
+                cropped = src_bg.crop((cx0, cy0, cx0 + cw, cy0 + ch)).resize((w, h), Image.Resampling.BILINEAR)
                 arr_c = apply_color_filter(np.array(cropped), filter_name)
+                if dof_bg_blur > 0 and fg_elements:
+                    arr_c = (arr_c.astype(np.float32) * 0.72).astype(np.uint8)
                 frame = Image.fromarray(arr_c, "RGB").convert("RGBA")
             else:
                 frame = canvas_base.copy()
 
-            # Layer: Giant kinetic 3D typography BEHIND cutout
+            # Layer Z1 (mid): subtle volumetric drifting dust motes + clockwork/radar rings + giant 3D bg text
+            if is_dark and (bg_style.startswith(("blender_", "tactical_")) or fg_elements):
+                d_z1 = ImageDraw.Draw(frame, "RGBA")
+                for bx, by, spd, rad_m, m_idx in dust_motes:
+                    px = int((bx + pan_x * 0.55 + t * spd * (1 if m_idx % 2 == 0 else -1)) % w)
+                    py = int((by + pan_y * 0.55 - t * spd * 0.75) % h)
+                    a_m = int(42 + 34 * math.sin(t * 2.2 + m_idx))
+                    d_z1.ellipse((px - rad_m, py - rad_m, px + rad_m, py + rad_m), fill=(*rim_rgb, max(12, a_m)))
+                if bg_style == "blender_cyber_stage":
+                    gx, gy = int(w * 0.80 + pan_x * 0.4), int(h * 0.44 + pan_y * 0.4)
+                    for k_g, r_g in enumerate((84, 66, 50)):
+                        ang_g = int(t * (28 + 14 * k_g)) % 360
+                        d_z1.arc((gx - r_g, gy - r_g, gx + r_g, gy + r_g), start=ang_g, end=(ang_g + 240) % 360, fill=(*rim_rgb, 90), width=4)
+
             if bg_text:
                 draw_giant_bg_text(frame, bg_text, y_center=int(h * 0.44), accent=accent, t=t, is_dark=is_dark)
 
-            # Layer: Foreground cutouts / framed photos with spring entrance + gentle float
+            # Layer Z2 (near): foreground cutouts / framed photos with rim glow + spring entrance + 3D parallax
             primary_target = (w // 2, int(h * 0.48))
             for idx_fg, fg in enumerate(fg_elements):
                 t_el = max(0.0, t - fg["delay"])
                 if t_el <= 0.0 and fg["delay"] > 0.0:
                     continue
                 dx, dy, sc_mult, ang = _compute_entrance_offset(fg["entrance"], t_el, w, h)
-                breath_y = math.sin(t * 2.1 + idx_fg) * (h * 0.006)
-                breath_sc = 1.0 + 0.015 * math.sin(t * 1.5 + idx_fg)
-                draw_cx = int(fg["cx"] + dx + pan_x * 0.35)
-                draw_cy = int(fg["cy"] + dy + breath_y + pan_y * 0.35)
+                breath_y = math.sin(t * 1.9 + idx_fg) * (h * 0.005)
+                breath_sc = 1.0 + 0.012 * math.sin(t * 1.4 + idx_fg)
+                draw_cx = int(fg["cx"] + dx + pan_x * 0.72)
+                draw_cy = int(fg["cy"] + dy + breath_y + pan_y * 0.72)
+                sc_eff = sc_mult * breath_sc * (0.98 + 0.04 * eased)
+                # Subtle volumetric rim-light aura behind hero cutout when on a Blender dark stage
+                if fg.get("is_cutout") and is_dark and idx_fg == 0:
+                    d_rim = ImageDraw.Draw(frame, "RGBA")
+                    rr_w = int(fg["img"].width * sc_eff * 0.42)
+                    rr_h = int(fg["img"].height * sc_eff * 0.42)
+                    d_rim.ellipse((draw_cx - rr_w, draw_cy - rr_h, draw_cx + rr_w, draw_cy + rr_h), fill=(*rim_rgb, 36))
                 _paste_rgba_centered(
                     frame,
                     fg["img"],
                     draw_cx,
                     draw_cy,
-                    scale=sc_mult * breath_sc * (0.98 + 0.04 * eased),
+                    scale=sc_eff,
                     angle_deg=fg["base_angle"] + ang,
                 )
                 if idx_fg == 0:
-                    # Target chest/shoulder/lower-side of primary hero instead of face
                     primary_target = (draw_cx, min(int(h * 0.66), draw_cy + int(fg["img"].height * 0.18)))
 
-            # Layer: Editorial headlines, yellow highlighter sweep, year badge, callout pointer
+            # Optional shallow DOF lens perimeter on parchment_dossier newspaper shots
+            if bg_style == "parchment_dossier":
+                d_dof = ImageDraw.Draw(frame, "RGBA")
+                d_dof.rectangle((0, 0, w, int(h * 0.08)), fill=(224, 214, 196, 55))
+                d_dof.rectangle((0, int(h * 0.90), w, h), fill=(224, 214, 196, 55))
+
+            # Layer Z3 (UI/Typography): editorial headlines, highlighter sweep, year badge, callout pointer
             draw_highlighter_headline(frame, headline, kicker, highlight_word, accent, t, is_dark=is_dark)
             draw_year_badge(frame, year_badge, accent, t)
             if callout_label and len(fg_elements) == 1:
                 draw_callout_pointer(frame, callout_label, primary_target, accent, t, is_dark=is_dark)
 
-            # Layer: Synced kinetic subtitle
+            # Layer Z4: Synced kinetic subtitle
             draw_kinetic_subtitle(frame, narration_text, t, duration, font_path, font_color, font_size)
 
-            # Post-process: film vignette, flash, transition burn
+            # Post-process: film vignette, optical flare, whip/paper transitions
             rgb_out = apply_vignette_and_burn(np.array(frame.convert("RGB")), t, duration, transition_out=transition_out)
             proc.stdin.write(rgb_out.tobytes())
 
@@ -1140,21 +1351,27 @@ def render_documentary_from_plan(
     if not segment_files:
         raise RuntimeError("No valid Motion After Effects segments rendered.")
 
-    # Apply GLSL transitions if available
+    # Apply GLSL transitions ONLY when scenes do NOT already use built-in Blender optical transitions
     glsl_temps = []
-    try:
-        from glsl_transitions import apply_glsl_transitions_to_segments
-        sc_texts = [s.get("narration_text", "") for s in scenes]
-        segment_files, glsl_temps, _ = apply_glsl_transitions_to_segments(
-            segment_paths=segment_files,
-            scene_texts=sc_texts,
-            mode="ultra",
-            target_size=target_size,
-            job_dir=job_dir,
-            fps=fps,
-        )
-    except Exception as e_glsl:
-        print(f"⚠️ [Motion AE GLSL Notice]: {e_glsl}")
+    blender_opt_transitions = {
+        "light_leak_anamorphic", "light_leak_cyan", "motion_blur_whip",
+        "radial_paper_wipe", "cinema_dissolve_bloom",
+    }
+    uses_blender_opt = any(str(s.get("transition_out", "")) in blender_opt_transitions for s in scenes)
+    if not uses_blender_opt:
+        try:
+            from glsl_transitions import apply_glsl_transitions_to_segments
+            sc_texts = [s.get("narration_text", "") for s in scenes]
+            segment_files, glsl_temps, _ = apply_glsl_transitions_to_segments(
+                segment_paths=segment_files,
+                scene_texts=sc_texts,
+                mode="ultra",
+                target_size=target_size,
+                job_dir=job_dir,
+                fps=fps,
+            )
+        except Exception as e_glsl:
+            print(f"⚠️ [Motion AE GLSL Notice]: {e_glsl}")
 
     # Concatenate all segments
     concat_txt = os.path.abspath(os.path.join(job_dir, "ae_concat_list.txt"))

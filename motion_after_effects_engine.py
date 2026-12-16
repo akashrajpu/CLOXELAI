@@ -89,13 +89,22 @@ def _build_gemini_prompt(
 
     orient_word = "vertical portrait 9:16" if h > w else ("square 1:1" if h == w else "widescreen landscape 16:9")
 
-    return f"""You are a Senior After Effects Documentary Editor & Motion Graphics Director (expert in Nitish Rajput, Vane Motion, MotionVFXLab, Videotrix, and Vox / Johnny Harris documentary styles).
+    vault_guidance = ""
+    try:
+        from ae_code_vault import get_blender_doc_prompt_context
+        vault_guidance = get_blender_doc_prompt_context(topic=topic, scenes_meta=scenes_meta)
+    except Exception:
+        vault_guidance = ""
+
+    return f"""You are a Senior Blender 3D & After Effects Documentary Director (expert in Dhruv Rathee, Professor Of How, Nitish Rajput, Vane Motion, and Johnny Harris documentary workflows).
 
 I am giving you a complete spoken script broken into exact timed scenes for a {orient_word} ({w}x{h}) video on the topic: "{topic}".
 User's preferred color tone hint: "{filter_style}".
 
 SCENES & EXACT VOICEOVER DURATIONS:
 {scenes_json}
+
+{vault_guidance}
 
 YOUR TASK:
 Write a COMPLETE, CLEAN, ERROR-FREE, RUNNABLE Python script that defines:
@@ -121,9 +130,11 @@ CRITICAL RULES FOR `SCENES` (NON-REPETITIVE REAL AFTER EFFECTS CHOREOGRAPHY):
   - `"scene_index"`: int
   - `"duration"`: exact float from input scenes
   - `"narration_text"`: exact narration text from input scenes (do NOT translate or alter!)
-  - `"bg_style"`: vary cleanly by story mood across: `"dark_cosmic"`, `"parchment_paper"`, `"vintage_newspaper"`, `"museum_gallery"`, `"editorial_red"`, `"ambient_mirror"`. (Use `"ambient_mirror"` especially for `"video"` scenes in vertical format, `"vintage_newspaper"`/`"parchment_paper"` for history/facts/dates, `"dark_cosmic"` for tech/AI/space/power!)
-  - `"filter"`: `"teal_orange"`, `"warm_epic"`, `"vintage_sepia"`, `"dramatic_noir"`, `"clean_editorial"`.
-  - `"camera_motion"`: `"dolly_push_in"`, `"slow_zoom_out"`, `"punch_snap_in"`, `"parallax_pan_left"`, `"parallax_pan_right"`, `"orbital_drift"`.
+  - `"bg_style"`: Choose intentionally from the Blender Playbook stages: `"blender_city_fog"` (crisis/warning/urban), `"blender_cyber_stage"` (AI/tech/stats/economy), `"blender_dusk_spotlight"` (human/emotional/dramatic), `"tactical_map_stage"` (war/borders/geopolitics), `"parchment_dossier"` (newspapers/reports/history proof), `"blender_studio_teal"` (explainer/facts), `"ambient_mirror"` (video b-roll in vertical), `"dark_cosmic"`, `"vintage_newspaper"`.
+  - `"filter"`: Match scene mood precisely: `"blender_crimson_noir"`, `"magenta_tech_depth"`, `"blender_studio_teal"`, `"tactical_teal_amber"`, `"warm_archival_dof"`, `"teal_orange"`, `"warm_epic"`, `"vintage_sepia"`, `"dramatic_noir"`, `"clean_editorial"`.
+  - `"camera_motion"`: Prefer smooth Blender Bezier curves: `"bezier_dolly_push"`, `"slow_push_rack_focus"`, `"orbital_3d_drift"`, `"tilt_pan_3d"`, `"smooth_ortho_drift"`, `"dolly_push_in"`, `"slow_zoom_out"`, `"punch_snap_in"`, `"parallax_pan_left"`, `"parallax_pan_right"`.
+  - `"dof_bg_blur"`: int `8..15` (shallow depth-of-field background blur separating foreground subject from Z0 backdrop).
+  - `"rim_light"`: optional `[R, G, B]` backlight halo tuple matching scene lighting (e.g. `[255, 78, 68]` crimson, `[72, 218, 255]` teal, `[255, 192, 92]` warm gold).
   - `"zoom_range"`: tuple `(start_zoom, end_zoom)` e.g. `(1.0, 1.12)` or `(1.14, 1.02)`.
   - `"bg_text"`: Short punchy 1-2 word English uppercase word/year layered BEHIND cutouts (e.g. `"1776"`, `"1947"`, `"POWER"`, `"AI"`, `"SPACE"`, `"REALITY"`, `"FUTURE?"`, or `""` when using full video).
   - `"headline"`: Short crisp English editorial headline (2-5 words, e.g. `"THE BIRTH OF A NATION"`).
@@ -134,7 +145,7 @@ CRITICAL RULES FOR `SCENES` (NON-REPETITIVE REAL AFTER EFFECTS CHOREOGRAPHY):
   - `"entrance"`: NEVER repeat the exact same entrance in two consecutive scenes! Cycle naturally across: `"slide_left"`, `"slide_right"`, `"pop_bottom"`, `"drop_top"`, `"diagonal_left"`, `"diagonal_right"`, `"scale_pop"`.
   - `"frame_style"`: `"none"` (for cutouts or full video), `"polaroid"`, `"antique_gold"`, `"torn_paper"` (for framed archival photos!).
   - `"sfx"`: Match visual action cleanly: `"whoosh"` (slides/pans), `"paper_rustle"` (newspaper/polaroid/parchment), `"camera_click"` (photo snapshots), `"riser"` (final climax/question), `"glitch"` (tech/shock), `"typewriter"` (dates/stats), `"thud"` (heavy impact).
-  - `"transition_out"`: `"crossfade"`, `"light_burn"`, `"whip_pan"`, `"zoom_cut"`.
+  - `"transition_out"`: Smooth optical transition matching mood: `"light_leak_anamorphic"`, `"light_leak_cyan"`, `"motion_blur_whip"`, `"radial_paper_wipe"`, `"cinema_dissolve_bloom"`, `"light_burn"`, `"crossfade"`.
   - `"assets"`: list of dicts referencing IDs in `ASSETS` for this scene, e.g. `[{{"id": "a0_cutout", "position": "center", "scale": 1.0}}]` or for dual comparisons `[{{"id": "a1_left", "position": "left", "scale": 0.78}}, {{"id": "a1_right", "position": "right", "scale": 0.78}}]`.
 
 REQUIRED PYTHON CODE STRUCTURE (OUTPUT ONLY RAW PYTHON CODE, NO MARKDOWN ``` FENCES, NO EXPLANATION):
@@ -284,22 +295,27 @@ def _build_deterministic_fallback_code(
         from web_image_fetcher import translate_to_visual_english
     except Exception:
         translate_to_visual_english = None
+    try:
+        from ae_code_vault import lookup_documentary_playbook_rules
+    except Exception:
+        lookup_documentary_playbook_rules = None
 
-    bg_cycle = ["dark_cosmic", "vintage_newspaper", "parchment_paper", "ambient_mirror", "museum_gallery", "editorial_red"]
+    bg_cycle = ["blender_city_fog", "parchment_dossier", "tactical_map_stage", "blender_cyber_stage", "blender_dusk_spotlight", "blender_studio_teal"]
     entrances = ["pop_bottom", "slide_left", "slide_right", "diagonal_left", "scale_pop", "diagonal_right", "drop_top"]
-    cams = ["dolly_push_in", "punch_snap_in", "slow_zoom_out", "parallax_pan_left", "orbital_drift", "parallax_pan_right"]
+    cams = ["bezier_dolly_push", "slow_push_rack_focus", "orbital_3d_drift", "tilt_pan_3d", "smooth_ortho_drift"]
     filters = {
         "warm_epic": "warm_epic",
-        "vintage_parchment": "vintage_sepia",
-        "dramatic_cinematic": "teal_orange",
+        "vintage_parchment": "warm_archival_dof",
+        "dramatic_cinematic": "blender_studio_teal",
     }
-    base_filter = filters.get(str(filter_style), "teal_orange")
+    base_filter = filters.get(str(filter_style), "blender_studio_teal")
 
     assets = []
     scenes = []
     for idx, sc in enumerate(scenes_meta):
         txt = sc["text"]
         kw = sc.get("keyword") or topic or "documentary"
+        pb_rule = lookup_documentary_playbook_rules(f"{kw} {txt}", topic=topic) if lookup_documentary_playbook_rules else {}
         if translate_to_visual_english:
             try:
                 en_q = translate_to_visual_english(kw or txt, topic or "")
@@ -312,29 +328,27 @@ def _build_deterministic_fallback_code(
         query = " ".join(clean_words) or "cinematic documentary history"
 
         aid = f"asset_{idx}"
-        if idx % 3 == 1:
+        if pb_rule.get("bg_style") == "parchment_dossier" or idx % 3 == 1:
             mtype = "photo"
             ext = "jpg"
             role = "card_photo"
             frame_style = "polaroid" if idx % 2 == 1 else "antique_gold"
-            bg_st = "vintage_newspaper" if idx % 2 == 1 else "parchment_paper"
-            sfx = "paper_rustle"
+            bg_st = pb_rule.get("bg_style") or "parchment_dossier"
+            sfx = pb_rule.get("sfx") or "paper_rustle"
         elif idx % 4 == 3:
             mtype = "video"
             ext = "mp4"
             role = "bg_media"
             frame_style = "none"
             bg_st = "ambient_mirror"
-            sfx = "whoosh"
+            sfx = pb_rule.get("sfx") or "whoosh"
         else:
             mtype = "cutout"
             ext = "png"
             role = "hero_cutout"
             frame_style = "none"
-            bg_st = bg_cycle[idx % len(bg_cycle)]
-            if bg_st == "ambient_mirror":
-                bg_st = "dark_cosmic"
-            sfx = "riser" if idx == len(scenes_meta) - 1 else "whoosh"
+            bg_st = pb_rule.get("bg_style") or bg_cycle[idx % len(bg_cycle)]
+            sfx = pb_rule.get("sfx") or ("riser" if idx == len(scenes_meta) - 1 else "whoosh")
 
         assets.append({
             "id": aid,
@@ -357,19 +371,21 @@ def _build_deterministic_fallback_code(
             "duration": round(float(sc["duration"]), 2),
             "narration_text": txt,
             "bg_style": bg_st,
-            "filter": "vintage_sepia" if bg_st in ("vintage_newspaper", "parchment_paper") else base_filter,
-            "camera_motion": cams[idx % len(cams)],
+            "filter": pb_rule.get("filter") or ("warm_archival_dof" if bg_st in ("vintage_newspaper", "parchment_paper", "parchment_dossier") else base_filter),
+            "camera_motion": pb_rule.get("camera_motion") or cams[idx % len(cams)],
             "zoom_range": (1.0, 1.12) if idx % 2 == 0 else (1.13, 1.02),
+            "dof_bg_blur": pb_rule.get("dof_bg_blur", 11),
+            "rim_light": pb_rule.get("rim_light", [72, 218, 255]),
             "bg_text": bg_txt if mtype != "video" else "",
             "headline": hl,
-            "kicker": f"SCENE {idx+1:02d} • INVESTIGATION",
+            "kicker": f"SCENE {idx+1:02d} • {pb_rule.get('mood', 'investigation').replace('_', ' ').upper()[:22]}",
             "highlight_word": clean_words[0].upper() if clean_words else "",
             "year_badge": year_b,
             "callout_label": clean_words[1].upper() if (mtype == "cutout" and len(clean_words) > 1) else "",
             "entrance": entrances[idx % len(entrances)],
             "frame_style": frame_style,
             "sfx": sfx,
-            "transition_out": "light_burn" if idx % 2 == 0 else "crossfade",
+            "transition_out": pb_rule.get("transition_out") or ("light_leak_anamorphic" if idx % 2 == 0 else "motion_blur_whip"),
             "assets": [{"id": aid, "position": "center", "scale": 1.0}],
         })
 

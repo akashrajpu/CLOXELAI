@@ -49,14 +49,15 @@ _STOPWORDS = {
 
 def _empty_vault() -> Dict[str, Any]:
     return {
-        "schema_version": "1.0",
-        "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
+        "schema_version": "1.1",
+        "description": "Keyword & sentiment-indexed After Effects Python code library built from Gemini generations.",
         "updated_at": "",
         "stats": {
             "total_full_scripts": 0,
             "total_scene_sectors": 0,
             "total_asset_blueprints": 0,
             "total_fx_presets": 0,
+            "total_sentiment_fx": 0,
             "total_keywords": 0,
         },
         "keyword_index": {},
@@ -68,6 +69,7 @@ def _empty_vault() -> Dict[str, Any]:
             "question_climax": [],
             "general_documentary": [],
         },
+        "sentiment_fx_library": {},
         "asset_search_blueprints": [],
         "fx_motion_presets": [],
         "full_scripts": [],
@@ -80,6 +82,7 @@ def load_vault() -> Dict[str, Any]:
             with open(VAULT_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
             if isinstance(data, dict) and "sectors" in data:
+                data.setdefault("sentiment_fx_library", {})
                 return data
         except Exception as e:
             print(f"⚠️ [AE Code Vault] Load warning: {e}")
@@ -89,11 +92,13 @@ def load_vault() -> Dict[str, Any]:
 def _save_vault_atomic(vault: Dict[str, Any]) -> None:
     vault["updated_at"] = datetime.now(timezone.utc).isoformat()
     total_scenes = sum(len(v) for v in vault.get("sectors", {}).values() if isinstance(v, list))
+    total_sent_fx = sum(len(v) for v in vault.get("sentiment_fx_library", {}).values() if isinstance(v, list))
     vault["stats"] = {
         "total_full_scripts": len(vault.get("full_scripts", [])),
         "total_scene_sectors": total_scenes,
         "total_asset_blueprints": len(vault.get("asset_search_blueprints", [])),
         "total_fx_presets": len(vault.get("fx_motion_presets", [])),
+        "total_sentiment_fx": total_sent_fx,
         "total_keywords": len(vault.get("keyword_index", {})),
     }
     tmp_path = f"{VAULT_FILE}.tmp.{os.getpid()}"
@@ -216,7 +221,19 @@ def _merge_vaults(local_v: Dict[str, Any], remote_v: Dict[str, Any]) -> Dict[str
             loc_scripts.append(sc)
             loc_hashes.add(sc.get("code_hash"))
 
-    # 5. Merge keyword_index
+    # 5. Merge sentiment_fx_library
+    loc_sfx = local_v.setdefault("sentiment_fx_library", {})
+    for sent, entries in (remote_v.get("sentiment_fx_library") or {}).items():
+        if not isinstance(entries, list):
+            continue
+        cur_list = loc_sfx.setdefault(sent, [])
+        cur_ids = {e.get("fx_id") for e in cur_list if isinstance(e, dict)}
+        for ent in entries:
+            if isinstance(ent, dict) and ent.get("fx_id") not in cur_ids:
+                cur_list.append(ent)
+                cur_ids.add(ent.get("fx_id"))
+
+    # 6. Merge keyword_index
     loc_kw = local_v.setdefault("keyword_index", {})
     for kw, bids in (remote_v.get("keyword_index") or {}).items():
         if not isinstance(bids, list):
@@ -495,3 +512,536 @@ def lookup_local_ae_code_blocks(query_text: str, limit: int = 5) -> List[Dict[st
 
     ranked_ids = sorted(scores.keys(), key=lambda x: scores[x], reverse=True)[:limit]
     return [block_lookup[bid] for bid in ranked_ids if bid in block_lookup]
+
+
+# ---------------------------------------------------------------------------
+# SENTIMENT + KEYWORD-INDEXED PYTHON AE FX CODE LEARNING SYSTEM
+# ---------------------------------------------------------------------------
+
+SENTIMENT_TAXONOMY: Dict[str, List[str]] = {
+    "aggressive_hiphop": [
+        "gun", "glock", "heater", "bullet", "shot", "invincible", "hater", "diss", "threat",
+        "war", "blood", "maut", "kalla", "kaal", "fire", "gang", "mafia", "street", "drill",
+        "hiphop", "rap", "trap", "beef", "rivalry", "boss", "flex", "cash", "car", "race",
+        "sidhu", "moose", "thok", "lok", "ak", "fear", "nobody", "roar", "rage", "phonk",
+    ],
+    "royal_warrior": [
+        "king", "queen", "crown", "kingdom", "throne", "warrior", "battle", "sword", "shoorveer",
+        "maharana", "pratap", "shivaji", "empire", "army", "victory", "triumph", "legacy",
+        "immortal", "history", "palace", "royal", "legend", "flag", "glory", "valour",
+    ],
+    "romantic_love": [
+        "love", "ishq", "pyaar", "mohabbat", "dil", "heart", "ishq", "sohniye", "jaan",
+        "romance", "romantic", "couple", "hug", "kiss", "smile", "eyes", "dream", "moon",
+        "flower", "rose", "together", "forever", "fanniyar", "humsafar", "saathiya", "sweet",
+    ],
+    "sad_heartbreak": [
+        "sad", "dard", "broken", "heartbreak", "tears", "aansu", "cry", "alone", "lonely",
+        "bewafa", "dhokha", "juda", "judai", "yaad", "khamoshi", "pain", "miss", "lost",
+        "rain", "dark", "empty", "goodbye", "scar", "betrayal", "tadap", "tanha", "gham",
+    ],
+    "hustle_motivational": [
+        "hustle", "rise", "grind", "success", "dream", "work", "struggle", "never", "give",
+        "survive", "strength", "power", "shine", "star", "top", "champion", "win", "goal",
+        "speed", "295", "fame", "journey", "faith", "unstoppable", "focus", "future",
+    ],
+    "party_banger": [
+        "party", "dance", "club", "dj", "night", "lights", "neon", "disco", "bass", "groove",
+        "celebrate", "vibe", "weekend", "drink", "crowd", "concert", "stage", "festival",
+    ],
+    "devotional_spiritual": [
+        "ram", "krishna", "shiv", "mahadev", "bhole", "hanuman", "guru", "god", "temple",
+        "bhakti", "prayer", "aarti", "divine", "soul", "peace", "blessing", "faith", "om",
+    ],
+    "uk_drill_street": [
+        "london", "uk", "drill", "night", "cam", "crt", "glitch", "cyber", "underground",
+        "alley", "neon", "hood", "walk", "city", "midnight", "radar", "gps",
+    ],
+    "legacy_tribute": [
+        "tribute", "chronicle", "newspaper", "archive", "memories", "polaroid", "vintage",
+        "vinyl", "cassette", "classic", "retro", "history", "biography", "story", "1990",
+    ],
+}
+
+
+def classify_song_sentiment(
+    text: str,
+    title: str = "",
+    singer: str = "",
+    song_mood: str = "",
+) -> Tuple[str, List[str]]:
+    """
+    Classifies a lyric line, scene, or full song into a canonical sentiment
+    plus extracted domain/visual keywords for AE style retrieval & learning.
+    """
+    combined = f"{title} {singer} {song_mood} {text}".lower()
+    tokens = set(re.findall(r"[a-zA-Z0-9]+|[\u0900-\u097F]+", combined))
+
+    mood_low = str(song_mood or "").lower().strip()
+    scores: Dict[str, int] = {k: 0 for k in SENTIMENT_TAXONOMY}
+    for sent, cues in SENTIMENT_TAXONOMY.items():
+        for cue in cues:
+            if cue in tokens or (len(cue) >= 4 and cue in combined):
+                scores[sent] += 2 if cue in tokens else 1
+
+    # Honor explicit mood hints strongly
+    mood_bias = {
+        "romantic": "romantic_love",
+        "sad": "sad_heartbreak",
+        "party": "party_banger",
+        "devotional": "devotional_spiritual",
+        "phonk": "aggressive_hiphop",
+        "lofi": "sad_heartbreak",
+        "acoustic": "romantic_love",
+    }
+    if mood_low in mood_bias:
+        scores[mood_bias[mood_low]] += 3
+
+    best_sent = max(scores.keys(), key=lambda s: scores[s])
+    if scores[best_sent] <= 0:
+        best_sent = mood_bias.get(mood_low, "hustle_motivational")
+
+    kws = _extract_keywords(title, singer, song_mood, best_sent.replace("_", " "), text)
+    return best_sent, kws
+
+
+def store_song_ae_fx_code(
+    song_title: str,
+    singer: str,
+    sentiment: str,
+    fx_entries: List[Dict[str, Any]],
+    async_push: bool = True,
+) -> Dict[str, Any]:
+    """
+    Stores validated Python AE scene renderer functions (`def fx_...`) in `ae_code_library.json`
+    under `sentiment_fx_library` with rich sentiment + visual keywords for cross-video learning,
+    and syncs cleanly to GitHub.
+    """
+    if not fx_entries:
+        return load_vault().get("stats", {})
+
+    with _VAULT_LOCK:
+        vault = load_vault()
+        sfx_map = vault.setdefault("sentiment_fx_library", {})
+        added = 0
+
+        for ent in fx_entries:
+            if not isinstance(ent, dict):
+                continue
+            fn_name = str(ent.get("fn_name", "")).strip()
+            py_code = str(ent.get("python_code", "")).strip()
+            if not fn_name or not py_code or "def " not in py_code:
+                continue
+
+            entry_sent = str(ent.get("sentiment") or sentiment or "general_song").strip()
+            sent_list = sfx_map.setdefault(entry_sent, [])
+            code_hash = hashlib.sha256(py_code.encode("utf-8")).hexdigest()[:12]
+            fx_id = f"sfx_{fn_name}_{code_hash[:8]}"
+
+            kws = _extract_keywords(
+                song_title,
+                singer,
+                entry_sent.replace("_", " "),
+                fn_name.replace("_", " "),
+                " ".join(ent.get("mood_tags", []) or []),
+                " ".join(ent.get("scene_cues", []) or []),
+                " ".join(ent.get("keywords", []) or []),
+            )
+
+            existing = next((x for x in sent_list if x.get("fx_id") == fx_id or x.get("fn_name") == fn_name and x.get("code_hash") == code_hash), None)
+            if existing:
+                existing["usage_count"] = int(existing.get("usage_count", 1)) + 1
+                existing["keywords"] = list(dict.fromkeys(list(existing.get("keywords", [])) + kws))[:40]
+                _index_keywords(vault, existing["keywords"], existing["fx_id"])
+            else:
+                record = {
+                    "fx_id": fx_id,
+                    "fn_name": fn_name,
+                    "code_hash": code_hash,
+                    "sentiment": entry_sent,
+                    "purpose": str(ent.get("purpose") or f"{entry_sent} AE scene renderer ({fn_name})"),
+                    "mood_tags": list(ent.get("mood_tags") or [entry_sent]),
+                    "scene_cues": list(ent.get("scene_cues") or []),
+                    "repo_primitives_used": list(ent.get("repo_primitives_used") or []),
+                    "learned_from_song": f"{song_title} - {singer}".strip(" -"),
+                    "keywords": kws,
+                    "python_code": py_code,
+                    "usage_count": 1,
+                    "created_at": datetime.now(timezone.utc).isoformat(),
+                }
+                sent_list.append(record)
+                _index_keywords(vault, kws, fx_id)
+                added += 1
+
+        _save_vault_atomic(vault)
+        print(
+            f"🧠 [AE Learning Vault] Stored +{added} new Python FX functions under sentiment '{sentiment}' "
+            f"(Total Sentiment FX: {vault['stats']['total_sentiment_fx']}, Keywords: {vault['stats']['total_keywords']})"
+        )
+
+    if async_push and added > 0:
+        threading.Thread(target=_async_sync_vault, args=(f"song-fx:{song_title} [{sentiment}]", added), daemon=True).start()
+
+    return vault["stats"]
+
+
+def lookup_sentiment_ae_fx(
+    sentiment: str,
+    query_text: str = "",
+    limit: int = 8,
+    include_other_sentiments: bool = True,
+) -> List[Dict[str, Any]]:
+    """
+    Retrieves stored Python AE scene functions matching a given sentiment & lyric/visual keywords.
+    Used both for direct verified reuse AND as learned few-shot examples when Gemini codes new effects.
+    """
+    vault = load_vault()
+    sfx_map = vault.get("sentiment_fx_library", {})
+    if not sfx_map:
+        return []
+
+    q_kws = set(_extract_keywords(sentiment.replace("_", " "), query_text))
+    scored: List[Tuple[float, Dict[str, Any]]] = []
+
+    for sent_key, entries in sfx_map.items():
+        if not include_other_sentiments and sent_key != sentiment:
+            continue
+        if not isinstance(entries, list):
+            continue
+        for ent in entries:
+            if not isinstance(ent, dict) or not ent.get("python_code"):
+                continue
+            score = 0.0
+            if sent_key == sentiment:
+                score += 6.0
+            ent_kws = set(ent.get("keywords") or []) | set(ent.get("mood_tags") or []) | set(ent.get("scene_cues") or [])
+            overlap = len(q_kws & ent_kws)
+            score += overlap * 1.5
+            score += min(2.0, int(ent.get("usage_count", 1)) * 0.25)
+            if score > 0 or include_other_sentiments:
+                scored.append((score, ent))
+
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    return [pair[1] for pair in scored[:limit]]
+
+
+# ---------------------------------------------------------------------------
+# DHRUV RATHEE + PROFESSOR OF HOW: BLENDER-GRADE DOCUMENTARY PLAYBOOK & RULES
+# ---------------------------------------------------------------------------
+
+BLENDER_DOC_PLAYBOOK: Dict[str, Any] = {
+    "version": "2.0-blender-doc",
+    "sources": [
+        "Dhruv Rathee (yLvj0KEDsDc Overpopulation Crisis, -e72F_bBcqA Uttarkashi 3D Animation)",
+        "Professor Of How (txuFqQG0G_w 1971 3D Diorama & Tactical Map Documentary)",
+    ],
+    "camera_physics": {
+        "depth_planes": {"far_bg": 0.28, "mid_volumetric": 0.58, "near_hero": 1.0},
+        "easing": "ease_in_out_quint (16*x^5) + micro_breathing_sin + spring_overshoot",
+        "dof_rack_focus": "GaussianBlur(far_bg=10..15px) -> sharp near_hero, subtle focus pull on entrance",
+        "card_25d_tilt": "Gentle perspective tilt (-3.5..+3.5 deg) + soft cast drop shadow + directional rim glow",
+    },
+    "mood_rules": {
+        "crisis_danger_alarm": {
+            "cues": ["crisis", "collapse", "overpopulation", "danger", "disaster", "death", "warning", "threat", "scam", "fatal", "trap", "खतरा", "संकट", "आबादी", "तबाही", "हादसा"],
+            "bg_style": "blender_city_fog",
+            "filter": "blender_crimson_noir",
+            "camera_motion": "bezier_dolly_push",
+            "transition_out": "light_leak_anamorphic",
+            "dof_bg_blur": 14,
+            "rim_light": [255, 78, 68],
+            "sfx": "thud",
+            "lighting_notes": "Deep blood-crimson radial spotlight behind hero + dark silhouette skyline DOF blur + warm rim highlight + anamorphic red light-leak cut.",
+        },
+        "archival_history_dossier": {
+            "cues": ["history", "1947", "1971", "report", "newspaper", "treaty", "proof", "secret", "archive", "letter", "decade", "ancient", "इतिहास", "दस्तावेज", "सबूत", "रिपोर्ट", "अखबार"],
+            "bg_style": "parchment_dossier",
+            "filter": "warm_archival_dof",
+            "camera_motion": "tilt_pan_3d",
+            "transition_out": "radial_paper_wipe",
+            "dof_bg_blur": 10,
+            "rim_light": [248, 205, 118],
+            "sfx": "paper_rustle",
+            "lighting_notes": "Warm parchment paper plane tilted in 3D space with top/bottom shallow DOF blur + smooth yellow/red highlighter sweep + radial paper wipe.",
+        },
+        "geopolitics_map_war": {
+            "cues": ["war", "army", "border", "map", "india", "pakistan", "china", "territory", "military", "nation", "country", "state", "नक्शा", "युद्ध", "सेना", "सीमा", "भारत"],
+            "bg_style": "tactical_map_stage",
+            "filter": "tactical_teal_amber",
+            "camera_motion": "smooth_ortho_drift",
+            "transition_out": "motion_blur_whip",
+            "dof_bg_blur": 8,
+            "rim_light": [255, 175, 58],
+            "sfx": "whoosh",
+            "lighting_notes": "Dark satellite contour/grid terrain + glowing amber tactical trajectory & location rings + olive-slate shadows + directional motion-blur whip cut.",
+        },
+        "futuristic_tech_ai_data": {
+            "cues": ["ai", "future", "code", "algorithm", "robot", "tech", "data", "percent", "billion", "growth", "economy", "bill", "rupee", "crore", "तकनीक", "भविष्य", "डेटा", "प्रतिशत"],
+            "bg_style": "blender_cyber_stage",
+            "filter": "magenta_tech_depth",
+            "camera_motion": "orbital_3d_drift",
+            "transition_out": "light_leak_cyan",
+            "dof_bg_blur": 13,
+            "rim_light": [145, 118, 255],
+            "sfx": "riser",
+            "lighting_notes": "Deep purple-indigo studio fog + faint clockwork/grid rings + glowing glassmorphic stat badges + drifting ambient bokeh + cyan optical flare transition.",
+        },
+        "emotional_human_tragedy": {
+            "cues": ["people", "human", "farmer", "worker", "family", "poor", "struggle", "rescue", "hope", "sacrifice", "tears", "लोग", "मजदूर", "किसान", "परिवार", "संघर्ष", "बचाव"],
+            "bg_style": "blender_dusk_spotlight",
+            "filter": "warm_epic",
+            "camera_motion": "slow_push_rack_focus",
+            "transition_out": "cinema_dissolve_bloom",
+            "dof_bg_blur": 15,
+            "rim_light": [255, 192, 92],
+            "sfx": "whoosh",
+            "lighting_notes": "Warm golden tungsten key light against deep dusk shadow + slow rack-focus push-in + floating dust motes + warm bloom dissolve.",
+        },
+        "stat_callout_explainer": {
+            "cues": ["why", "how", "reason", "fact", "number", "compare", "ratio", "million", "example", "explain", "क्यों", "कैसे", "कारण", "उदाहरण", "तुलना"],
+            "bg_style": "blender_studio_teal",
+            "filter": "blender_studio_teal",
+            "camera_motion": "bezier_dolly_push",
+            "transition_out": "motion_blur_whip",
+            "dof_bg_blur": 10,
+            "rim_light": [72, 218, 255],
+            "sfx": "camera_click",
+            "lighting_notes": "Crisp midnight-teal Blender studio stage + directional cyan rim glow behind cutouts + beveled data badges + motion-blur whip transition.",
+        },
+    },
+}
+
+
+def classify_documentary_mood(text: str, topic: str = "") -> str:
+    """Maps a narration line & documentary topic to a calibrated Blender mood preset."""
+    txt_low = (text or "").lower()
+    top_low = (topic or "").lower()
+    # Extra inflected Hindi/English stems so plural/oblique forms match scene mood before topic bias
+    extra_cues = {
+        "geopolitics_map_war": ["नक्श", "मानचित्र", "युद्ध", "सीमा", "सैनिक", "geo"],
+        "archival_history_dossier": ["ऐतिहासिक", "दस्तावेज", "अखबार", "रिपोर्ट", "document", "archive", "treaty", "1947", "1971"],
+        "futuristic_tech_ai_data": ["आर्टिफिशियल", "इंटेलिजेंस", "तकनीक", "भविष्य", "टेक्नोलॉजी", "neural", "cyber", "tech"],
+        "emotional_human_tragedy": ["किसान", "मजदूर", "संघर्ष", "रोजगार", "गरीब", "tragedy", "worker"],
+        "crisis_danger_alarm": ["संकट", "आबादी", "जनसंख्या", "खतर", "तबाही", "crash", "explosion"],
+    }
+    best_mood = "stat_callout_explainer"
+    best_score = 0
+    for mood_key, rule in BLENDER_DOC_PLAYBOOK["mood_rules"].items():
+        cues = list(rule.get("cues", [])) + extra_cues.get(mood_key, [])
+        txt_hits = sum(1 for cue in cues if cue in txt_low)
+        top_hits = sum(1 for cue in cues if cue in top_low)
+        score = txt_hits * 3 + top_hits
+        if score > best_score:
+            best_score = score
+            best_mood = mood_key
+    return best_mood
+
+
+def lookup_documentary_playbook_rules(text: str, topic: str = "") -> Dict[str, Any]:
+    """Returns exact Blender lighting, filter, DOF, rim-light, camera & transition rules for a scene."""
+    vault = load_vault()
+    playbook = vault.get("blender_doc_playbook") or BLENDER_DOC_PLAYBOOK
+    mood = classify_documentary_mood(text, topic)
+    rules = dict((playbook.get("mood_rules") or BLENDER_DOC_PLAYBOOK["mood_rules"]).get(mood, {}))
+    rules["mood"] = mood
+    return rules
+
+
+def seed_blender_documentary_vault(async_push: bool = False) -> Dict[str, Any]:
+    """
+    Persists Dhruv Rathee & Professor Of How Blender-grade 3D rules and reusable
+    compositor recipes into ae_code_library.json (with GitHub sync).
+    """
+    with _VAULT_LOCK:
+        vault = load_vault()
+        vault["blender_doc_playbook"] = BLENDER_DOC_PLAYBOOK
+        _save_vault_atomic(vault)
+
+    # Seed reusable Python FX compositor recipes mapped to every documentary mood
+    blender_recipes = [
+        {
+            "fn_name": "bl_3d_parallax_stage",
+            "sentiment": "crisis_danger_alarm",
+            "purpose": "Dhruv Rathee 3-plane 3D parallax stage (DOF blurred skyline/fog + volumetric radial spotlight + rim-lit cutout)",
+            "mood_tags": ["crisis", "overpopulation", "alarm", "blender_3d", "dhruv_rathee"],
+            "scene_cues": ["dark_crimson", "city_silhouette", "dof_blur", "anamorphic_light_leak"],
+            "keywords": ["blender", "parallax", "dof", "crimson", "silhouette", "spotlight", "light_leak"],
+            "repo_primitives_used": ["create_bg_canvas", "apply_color_filter", "draw_giant_bg_text"],
+            "python_code": '''def bl_3d_parallax_stage(base_bg_pil, fg_cutout_rgba, t_norm, rim_rgb=(255, 78, 68), blur_px=13):
+    from PIL import ImageFilter, ImageEnhance
+    import math
+    w, h = base_bg_pil.size
+    e = 16.0 * (t_norm ** 5) if t_norm < 0.5 else 1.0 - ((-2.0 * t_norm + 2.0) ** 5) / 2.0
+    bg_blur = base_bg_pil.filter(ImageFilter.GaussianBlur(max(2, int(blur_px * (1.0 - 0.15 * e)))))
+    z0_scale = 1.0 + 0.06 * e
+    bw, bh = int(w * z0_scale), int(h * z0_scale)
+    frame = bg_blur.resize((bw, bh)).crop(((bw - w) // 2, (bh - h) // 2, (bw - w) // 2 + w, (bh - h) // 2 + h)).convert("RGBA")
+    if fg_cutout_rgba is not None:
+        glow = Image.new("RGBA", fg_cutout_rgba.size, (*rim_rgb, 0))
+        glow.putalpha(fg_cutout_rgba.split()[3].point(lambda a: int(a * 0.55)))
+        glow = glow.filter(ImageFilter.GaussianBlur(12))
+        cx, cy = w // 2, int(h * 0.52 + math.sin(e * 6.28) * h * 0.008)
+        frame.alpha_composite(glow, (cx - glow.width // 2, cy - glow.height // 2))
+        frame.alpha_composite(fg_cutout_rgba, (cx - fg_cutout_rgba.width // 2, cy - fg_cutout_rgba.height // 2))
+    return frame''',
+        },
+        {
+            "fn_name": "bl_archival_dossier_dof",
+            "sentiment": "archival_history_dossier",
+            "purpose": "Dhruv Rathee / Prof Of How shallow-DOF tilted newspaper & document flyover with yellow marker sweep",
+            "mood_tags": ["history", "dossier", "newspaper", "document", "proof", "archival"],
+            "scene_cues": ["parchment_dossier", "warm_archival_dof", "radial_paper_wipe"],
+            "keywords": ["newspaper", "dossier", "highlight", "parchment", "archival", "dof", "1947", "1971"],
+            "repo_primitives_used": ["draw_highlighter_headline", "draw_year_badge", "frame_photo_card"],
+            "python_code": '''def bl_archival_dossier_dof(doc_pil, t_norm, size=(1280, 720)):
+    from PIL import Image, ImageFilter, ImageDraw
+    w, h = size
+    e = 1.0 - (1.0 - max(0.0, min(1.0, t_norm))) ** 3
+    sharp = doc_pil.resize((w, h), Image.Resampling.LANCZOS).convert("RGBA")
+    soft = sharp.filter(ImageFilter.GaussianBlur(8))
+    mask = Image.new("L", (w, h), 0)
+    md = ImageDraw.Draw(mask)
+    cy = int(h * (0.48 - 0.04 * e))
+    band = int(h * 0.24)
+    md.rectangle((0, cy - band, w, cy + band), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(36))
+    return Image.composite(sharp, soft, mask)''',
+        },
+        {
+            "fn_name": "bl_tactical_map_stage",
+            "sentiment": "geopolitics_map_war",
+            "purpose": "Professor Of How / Dhruv tactical 3D map trajectory arc, radar ping ring, and stealth vignette",
+            "mood_tags": ["geopolitics", "map", "war", "border", "trajectory", "radar"],
+            "scene_cues": ["tactical_map_stage", "tactical_teal_amber", "motion_blur_whip"],
+            "keywords": ["map", "border", "radar", "trajectory", "war", "india", "pakistan", "strategy"],
+            "repo_primitives_used": ["draw_callout_pointer", "apply_color_filter"],
+            "python_code": '''def bl_tactical_map_stage(canvas_rgba, p0, p1, prog, accent=(255, 175, 58)):
+    from PIL import ImageDraw
+    import math
+    d = ImageDraw.Draw(canvas_rgba, "RGBA")
+    ctrl = ((p0[0] + p1[0]) // 2, min(p0[1], p1[1]) - 90)
+    steps = max(2, int(36 * max(0.0, min(1.0, prog))))
+    pts = []
+    for i in range(steps + 1):
+        u = i / 36.0
+        x = int((1 - u)**2 * p0[0] + 2*(1 - u)*u * ctrl[0] + u**2 * p1[0])
+        y = int((1 - u)**2 * p0[1] + 2*(1 - u)*u * ctrl[1] + u**2 * p1[1])
+        pts.append((x, y))
+    if len(pts) >= 2:
+        d.line(pts, fill=(*accent, 235), width=5)
+        hx, hy = pts[-1]
+        r = int(16 + 10 * abs(math.sin(prog * 9.0)))
+        d.ellipse((hx - r, hy - r, hx + r, hy + r), outline=(*accent, 200), width=3)
+    return canvas_rgba''',
+        },
+        {
+            "fn_name": "bl_volumetric_cyber_stage",
+            "sentiment": "futuristic_tech_ai_data",
+            "purpose": "Dhruv Rathee purple-teal holographic clockwork/bokeh background with glassmorphic stat panel",
+            "mood_tags": ["ai", "tech", "data", "economy", "cyber", "hologram"],
+            "scene_cues": ["blender_cyber_stage", "magenta_tech_depth", "light_leak_cyan"],
+            "keywords": ["ai", "data", "stat", "glassmorphic", "bokeh", "hologram", "future", "tech"],
+            "repo_primitives_used": ["create_bg_canvas", "draw_year_badge"],
+            "python_code": '''def bl_volumetric_cyber_stage(canvas_rgba, t_sec, stat_label="14%", sub_label="GLOBAL SHARE"):
+    from PIL import ImageDraw
+    import math
+    w, h = canvas_rgba.size
+    d = ImageDraw.Draw(canvas_rgba, "RGBA")
+    cx, cy = int(w * 0.78), int(h * 0.45)
+    for k, rad in enumerate((95, 78, 60)):
+        ang = t_sec * (0.35 + 0.15 * k) * (1 if k % 2 == 0 else -1)
+        x0, y0 = cx + int(math.cos(ang) * 4), cy + int(math.sin(ang) * 4)
+        d.arc((x0 - rad, y0 - rad, x0 + rad, y0 + rad), start=int(ang * 57) % 360, end=(int(ang * 57) + 270) % 360, fill=(110, 225, 255, 165), width=6 - k)
+    return canvas_rgba''',
+        },
+        {
+            "fn_name": "bl_dusk_rim_spotlight",
+            "sentiment": "emotional_human_tragedy",
+            "purpose": "Professor Of How warm tungsten key-light + drifting dust particles + rim-lit emotional cutout",
+            "mood_tags": ["emotional", "dusk", "spotlight", "dust", "human", "cinema"],
+            "scene_cues": ["blender_dusk_spotlight", "warm_epic", "cinema_dissolve_bloom"],
+            "keywords": ["spotlight", "dust", "tungsten", "dusk", "emotional", "rack_focus", "bloom"],
+            "repo_primitives_used": ["apply_vignette_and_burn", "create_shadow"],
+            "python_code": '''def bl_dusk_rim_spotlight(canvas_rgba, t_sec, seed=42):
+    from PIL import ImageDraw
+    import random, math
+    w, h = canvas_rgba.size
+    d = ImageDraw.Draw(canvas_rgba, "RGBA")
+    rng = random.Random(seed)
+    for i in range(18):
+        bx = rng.randint(0, w)
+        by = rng.randint(0, h)
+        px = int((bx + t_sec * rng.uniform(12, 28) * (1 if i % 2 == 0 else -1)) % w)
+        py = int((by - t_sec * rng.uniform(10, 24)) % h)
+        r = rng.randint(2, 5)
+        alpha = int(55 + 45 * math.sin(t_sec * 2.5 + i))
+        d.ellipse((px - r, py - r, px + r, py + r), fill=(255, 215, 145, max(15, alpha)))
+    return canvas_rgba''',
+        },
+        {
+            "fn_name": "bl_motion_blur_whip_transition",
+            "sentiment": "stat_callout_explainer",
+            "purpose": "Smooth directional motion-blur whip + anamorphic light-leak cut transition matching Pro Blender edits",
+            "mood_tags": ["transition", "whip", "motion_blur", "light_leak", "blender"],
+            "scene_cues": ["motion_blur_whip", "light_leak_anamorphic", "radial_paper_wipe"],
+            "keywords": ["transition", "whip", "motion_blur", "light_leak", "smooth", "cut", "easing"],
+            "repo_primitives_used": ["apply_vignette_and_burn"],
+            "python_code": '''def bl_motion_blur_whip_transition(arr_rgb, p_out, mode="light_leak_anamorphic"):
+    import numpy as np
+    if p_out <= 0.0:
+        return arr_rgb
+    out = arr_rgb.astype(np.float32)
+    h, w, _ = out.shape
+    if mode == "motion_blur_whip":
+        shift = max(2, int(w * 0.035 * p_out))
+        smear = (out + np.roll(out, shift, axis=1) + np.roll(out, -shift, axis=1)) / 3.0
+        return np.clip(smear * (1.0 - 0.35 * p_out), 0, 255).astype(np.uint8)
+    # anamorphic light leak sweep
+    xs = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]
+    flare = np.exp(-((xs - (1.0 - p_out)) ** 2) / 0.045) * p_out * 185.0
+    out[:, :, 0] += flare[:, :, None][:, :, 0] * 1.15
+    out[:, :, 1] += flare[:, :, None][:, :, 0] * 0.55
+    out[:, :, 2] += flare[:, :, None][:, :, 0] * 0.25
+    return np.clip(out, 0, 255).astype(np.uint8)''',
+        },
+    ]
+
+    stats = store_song_ae_fx_code(
+        song_title="Blender_Documentary_Playbook",
+        singer="DhruvRathee_ProfOfHow",
+        sentiment="blender_documentary_3d",
+        fx_entries=blender_recipes,
+        async_push=async_push,
+    )
+    return stats
+
+
+def get_blender_doc_prompt_context(topic: str, scenes_meta: List[Dict[str, Any]]) -> str:
+    """
+    Builds exact Blender-3D playbook guidance + top learned vault FX snippets
+    so Gemini API calls produce spot-on, Dhruv-Rathee/ProfOfHow documentary code.
+    """
+    lines = ["LEARNED DHRUV RATHEE + PROFESSOR OF HOW BLENDER RULES (USE STRICTLY PER SCENE MOOD):"]
+    seen_moods = set()
+    for i, sc in enumerate(scenes_meta[:12]):
+        txt = sc.get("text", "")
+        kw = sc.get("keyword", "")
+        r = lookup_documentary_playbook_rules(f"{kw} {txt}", topic=topic)
+        mood = r.get("mood", "stat_callout_explainer")
+        lines.append(
+            f"  - Scene {i} [{mood}]: bg_style='{r.get('bg_style')}', filter='{r.get('filter')}', "
+            f"camera_motion='{r.get('camera_motion')}', transition_out='{r.get('transition_out')}', "
+            f"sfx='{r.get('sfx')}' ({r.get('lighting_notes', '')})"
+        )
+        seen_moods.add(mood)
+
+    learned_snippets = []
+    for mood in list(seen_moods)[:3]:
+        learned_snippets.extend(lookup_sentiment_ae_fx(mood, topic, limit=1, include_other_sentiments=False))
+    if learned_snippets:
+        lines.append("\nVERIFIED VAULT COMPOSITOR PATTERNS IN RUNTIME:")
+        for ent in learned_snippets:
+            lines.append(f"  * {ent.get('fn_name')}: {ent.get('purpose')}")
+
+    return "\n".join(lines)
+
