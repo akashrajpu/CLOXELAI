@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-16T16:11:59.957642+00:00",
+  "updated_at": "2026-12-17T03:59:50.811218+00:00",
   "stats": {
     "total_full_scripts": 9,
     "total_scene_sectors": 42,
     "total_asset_blueprints": 43,
     "total_fx_presets": 33,
-    "total_sentiment_fx": 48,
-    "total_keywords": 882
+    "total_sentiment_fx": 53,
+    "total_keywords": 916
   },
   "keyword_index": {
     "india": [
@@ -616,7 +616,8 @@
       "fx_f1d8ebd675",
       "sec_52188669f2",
       "fx_80a171ae21",
-      "sfx_bl_tactical_map_stage_00c7da37"
+      "sfx_bl_tactical_map_stage_00c7da37",
+      "sfx_build_star_arcs_meta_4e9d0757"
     ],
     "orange": [
       "sec_b4d2efa363",
@@ -1956,7 +1957,9 @@
       "asset_1ee55c5ce5",
       "sec_1d6c8e1075",
       "fx_7224018cc6",
-      "sec_68ffa5b643"
+      "sec_68ffa5b643",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
     ],
     "render": [
       "sec_7baa9a9c47",
@@ -2495,7 +2498,8 @@
       "sfx_fx_neon_crt_aura_031093d9",
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_neon_underground_457f920f",
-      "sfx_fx_cyber_rebel_2c1784b2"
+      "sfx_fx_cyber_rebel_2c1784b2",
+      "sfx_colorize_neon_backdrop_ebd795f7"
     ],
     "arrow": [
       "sec_426af47153",
@@ -2907,7 +2911,8 @@
     "silhouette": [
       "sec_52188669f2",
       "asset_9a597b35a5",
-      "sfx_bl_3d_parallax_stage_01021506"
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_colorize_neon_backdrop_ebd795f7"
     ],
     "neural": [
       "sec_52188669f2",
@@ -3247,7 +3252,12 @@
       "sfx_fx_midnight_bloom_9b1f3681",
       "sfx_fx_golden_scrapbook_5415f661",
       "sfx_fx_ethereal_halo_7c615bef",
-      "sfx_fx_crimson_noir_fe21919e"
+      "sfx_fx_crimson_noir_fe21919e",
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_build_3d_moon_sprite_b40185cf"
     ],
     "love": [
       "sfx_fx_polaroid_trio_4d12b685",
@@ -3377,7 +3387,8 @@
       "sfx_fx_supercar_hud_0731ce60"
     ],
     "arc": [
-      "sfx_fx_supercar_hud_0731ce60"
+      "sfx_fx_supercar_hud_0731ce60",
+      "sfx_build_star_arcs_meta_4e9d0757"
     ],
     "rim": [
       "sfx_fx_supercar_hud_0731ce60",
@@ -3385,7 +3396,9 @@
     ],
     "glow": [
       "sfx_fx_supercar_hud_0731ce60",
-      "sfx_fx_neon_underground_457f920f"
+      "sfx_fx_neon_underground_457f920f",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
     ],
     "telemetry": [
       "sfx_fx_supercar_hud_0731ce60"
@@ -3468,7 +3481,8 @@
       "sfx_fx_crown_gallery_7f496b7d",
       "sfx_fx_midnight_bloom_9b1f3681",
       "sfx_fx_tactical_blueprint_9e7077fe",
-      "sfx_fx_industrial_grit_0add582d"
+      "sfx_fx_industrial_grit_0add582d",
+      "sfx_build_star_arcs_meta_4e9d0757"
     ],
     "antique": [
       "sfx_fx_crown_gallery_7f496b7d",
@@ -3718,7 +3732,9 @@
       "sfx_fx_crimson_noir_fe21919e",
       "sfx_bl_3d_parallax_stage_01021506",
       "sfx_bl_tactical_map_stage_00c7da37",
-      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+      "sfx_bl_motion_blur_whip_transition_4834e0ef",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
     ],
     "passion": [
       "sfx_fx_crimson_noir_fe21919e"
@@ -3974,7 +3990,8 @@
       "sec_68ffa5b643",
       "sec_e7bc0b2cb4",
       "fx_0792b61608",
-      "sec_2b3bd09d30"
+      "sec_2b3bd09d30",
+      "sfx_colorize_neon_backdrop_ebd795f7"
     ],
     "monochrome": [
       "sfx_fx_industrial_grit_0add582d"
@@ -4513,7 +4530,9 @@
       "sec_1d6c8e1075",
       "fx_7224018cc6",
       "sec_4748cf30c9",
-      "fx_cdb8ad7536"
+      "fx_cdb8ad7536",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
     ],
     "anamorphic": [
       "sfx_bl_3d_parallax_stage_01021506",
@@ -4541,7 +4560,8 @@
     ],
     "wipe": [
       "sfx_bl_archival_dossier_dof_b6f4b871",
-      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+      "sfx_bl_motion_blur_whip_transition_4834e0ef",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
     ],
     "border": [
       "sfx_bl_tactical_map_stage_00c7da37"
@@ -5322,6 +5342,152 @@
     ],
     "force": [
       "sec_ed8ced3472"
+    ],
+    "vizhiveekura": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "template": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "kaisehua": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "hinglish": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "lyric": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "visual": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "build": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "star": [
+      "sfx_build_star_arcs_meta_4e9d0757"
+    ],
+    "meta": [
+      "sfx_build_star_arcs_meta_4e9d0757"
+    ],
+    "vizhi": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "veekura": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "trails": [
+      "sfx_build_star_arcs_meta_4e9d0757"
+    ],
+    "sky": [
+      "sfx_build_star_arcs_meta_4e9d0757"
+    ],
+    "trail": [
+      "sfx_build_star_arcs_meta_4e9d0757"
+    ],
+    "moon": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "matte": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "window": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "sprocket": [
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_colorize_neon_backdrop_ebd795f7"
+    ],
+    "gradient": [
+      "sfx_build_star_arcs_meta_4e9d0757"
+    ],
+    "scroll": [
+      "sfx_build_star_arcs_meta_4e9d0757"
+    ],
+    "sprite": [
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "sphere": [
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "crater": [
+      "sfx_build_3d_moon_sprite_17dd11be",
+      "sfx_build_3d_moon_sprite_b40185cf"
+    ],
+    "colorize": [
+      "sfx_colorize_neon_backdrop_ebd795f7"
+    ],
+    "backdrop": [
+      "sfx_colorize_neon_backdrop_ebd795f7"
+    ],
+    "film": [
+      "sfx_colorize_neon_backdrop_ebd795f7"
+    ],
+    "emerald": [
+      "sfx_colorize_neon_backdrop_ebd795f7"
+    ],
+    "draw": [
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+    ],
+    "typography": [
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+    ],
+    "condensed": [
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+    ],
+    "italic": [
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+    ],
+    "all": [
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+    ],
+    "font": [
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+    ],
+    "din": [
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
     ]
   },
   "sectors": {
@@ -13496,6 +13662,223 @@
         "python_code": "def bl_motion_blur_whip_transition(arr_rgb, p_out, mode=\"light_leak_anamorphic\"):\n    import numpy as np\n    if p_out <= 0.0:\n        return arr_rgb\n    out = arr_rgb.astype(np.float32)\n    h, w, _ = out.shape\n    if mode == \"motion_blur_whip\":\n        shift = max(2, int(w * 0.035 * p_out))\n        smear = (out + np.roll(out, shift, axis=1) + np.roll(out, -shift, axis=1)) / 3.0\n        return np.clip(smear * (1.0 - 0.35 * p_out), 0, 255).astype(np.uint8)\n    # anamorphic light leak sweep\n    xs = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]\n    flare = np.exp(-((xs - (1.0 - p_out)) ** 2) / 0.045) * p_out * 185.0\n    out[:, :, 0] += flare[:, :, None][:, :, 0] * 1.15\n    out[:, :, 1] += flare[:, :, None][:, :, 0] * 0.55\n    out[:, :, 2] += flare[:, :, None][:, :, 0] * 0.25\n    return np.clip(out, 0, 255).astype(np.uint8)",
         "usage_count": 2,
         "created_at": "2026-12-16T14:59:38.035752+00:00"
+      }
+    ],
+    "romantic_lyric_visual": [
+      {
+        "fx_id": "sfx_build_star_arcs_meta_4e9d0757",
+        "fn_name": "build_star_arcs_meta",
+        "code_hash": "4e9d0757acfa",
+        "sentiment": "romantic_lyric_visual",
+        "purpose": "Vizhi Veekura rotating concentric star-trail night sky arcs generator",
+        "mood_tags": [
+          "vizhi_veekura",
+          "romantic",
+          "star_trails",
+          "teal_sky"
+        ],
+        "scene_cues": [
+          "star_trail_sky",
+          "moon_matte_window",
+          "sprocket_gradient_scroll"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "VizhiVeekura_Template - KaiseHua_Hinglish",
+        "keywords": [
+          "vizhiveekura",
+          "template",
+          "kaisehua",
+          "hinglish",
+          "romantic",
+          "lyric",
+          "visual",
+          "build",
+          "star",
+          "arcs",
+          "meta",
+          "vizhi",
+          "veekura",
+          "trails",
+          "teal",
+          "sky",
+          "trail",
+          "moon",
+          "matte",
+          "window",
+          "sprocket",
+          "gradient",
+          "scroll",
+          "arc"
+        ],
+        "python_code": "def build_star_arcs_meta(dim: int = 1280) -> List[Tuple[int, float, float, Tuple[int, int, int, int], int]]:\n    \"\"\"Precomputes 85 long-exposure concentric star-trail arc parameters for 5ms vector drawing.\"\"\"\n    rng = random.Random(2026)\n    arcs = []\n    for _ in range(85):\n        rad = rng.randint(int(dim * 0.08), int(dim * 0.62))\n        a0 = rng.uniform(0.0, 360.0)\n        arc_len = rng.uniform(12.0, 44.0)\n        alpha = rng.randint(55, 175)\n        w_line = 2 if rng.random() > 0.25 else 3\n        col = (215, 252, 255, alpha) if rng.random() > 0.2 else (130, 235, 245, alpha)\n        arcs.append((rad, a0, arc_len, col, w_line))\n    return arcs\n\n\ndef draw_rotating_star_trails(frame: Image.Image, t: float, arcs_meta: List[Any], cx: int, cy: int):\n    d = ImageDraw.Draw(frame, \"RGBA\")\n    spin = t * 4.5\n    for rad, a0, arc_len, col, w_line in arcs_meta:\n        s_a = (a0 + spin) % 360.0\n        d.arc((cx - rad, cy - rad, cx + rad, cy + rad), start=s_a, end=s_a + arc_len, fill=col, width=w_line)",
+        "usage_count": 1,
+        "created_at": "2026-12-17T03:36:01.733379+00:00"
+      },
+      {
+        "fx_id": "sfx_build_3d_moon_sprite_17dd11be",
+        "fn_name": "build_3d_moon_sprite",
+        "code_hash": "17dd11be7ee0",
+        "sentiment": "romantic_lyric_visual",
+        "purpose": "Vizhi Veekura 3D-lit cratered Moon sphere with directional terminator shading & glow",
+        "mood_tags": [
+          "vizhi_veekura",
+          "moon",
+          "3d_sphere",
+          "dof_blur"
+        ],
+        "scene_cues": [
+          "moon_matte_window"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "VizhiVeekura_Template - KaiseHua_Hinglish",
+        "keywords": [
+          "vizhiveekura",
+          "template",
+          "kaisehua",
+          "hinglish",
+          "romantic",
+          "lyric",
+          "visual",
+          "build",
+          "3d",
+          "moon",
+          "sprite",
+          "vizhi",
+          "veekura",
+          "sphere",
+          "dof",
+          "blur",
+          "matte",
+          "window",
+          "crater",
+          "glow"
+        ],
+        "python_code": "def build_3d_moon_sprite(size: int = 380) -> Image.Image:\n    \"\"\"Procedural 3D-lit cratered Moon sphere with realistic terminator shading & halo.\"\"\"\n    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)\n    r = size * 0.42\n    cx = cy = size * 0.5\n    nx = (xx - cx) / r\n    ny = (yy - cy) / r\n    r2 = nx * nx + ny * ny\n    inside = r2 <= 1.0\n\n    nz = np.sqrt(np.clip(1.0 - r2, 0.0, 1.0))\n    # Procedural maria + crater variation via multi-frequency sine turbulence\n    tex = (\n        0.72\n        + 0.14 * np.sin(nx * 5.2 + ny * 3.8)\n        + 0.10 * np.cos(nx * 11.4 - ny * 8.1)\n        + 0.06 * np.sin(nx * 23.0 + ny * 19.0)\n    )\n    rng = np.random.default_rng(19)\n    tex += rng.normal(0.0, 0.035, size=(size, size)).astype(np.float32)\n\n    # Directional lighting from upper-left\n    lx, ly, lz = -0.45, -0.35, 0.82\n    diff = np.clip(nx * lx + ny * ly + nz * lz, 0.05, 1.0) ** 0.72\n    lum = np.clip(tex * diff * 248.0, 0, 255)\n\n    rgba = np.zeros((size, size, 4), dtype=np.uint8)\n    rgba[:, :, 0] = np.clip(lum * 0.96, 0, 255).astype(np.uint8)\n    rgba[:, :, 1] = np.clip(lum * 0.98, 0, 255).astype(np.uint8)\n    rgba[:, :, 2] = np.clip(lum * 1.02, 0, 255).astype(np.uint8)\n    edge_soft = np.clip((1.0 - np.sqrt(np.clip(r2, 0.0, 1.2))) * 22.0, 0.0, 1.0)\n    rgba[:, :, 3] = np.where(inside, (edge_soft * 255.0).astype(np.uint8), 0)\n\n    moon = Image.fromarray(rgba, \"RGBA\")\n    # Soft outer moonlight aura\n    halo = Image.new(\"RGBA\", (size, size), (0, 0, 0, 0))\n    hd = ImageDraw.Draw(halo, \"RGBA\")\n    hr = int(r * 1.08)\n    hd.ellipse((cx - hr, cy - hr, cx + hr, cy + hr), fill=(210, 235, 245, 70))\n    halo = halo.filter(ImageFilter.GaussianBlur(14))\n    halo.alpha_composite(moon)\n    return halo",
+        "usage_count": 1,
+        "created_at": "2026-12-17T03:36:01.733796+00:00"
+      },
+      {
+        "fx_id": "sfx_colorize_neon_backdrop_ebd795f7",
+        "fn_name": "colorize_neon_backdrop",
+        "code_hash": "ebd795f70f1d",
+        "sentiment": "romantic_lyric_visual",
+        "purpose": "Vizhi Veekura 35mm sprocket + emerald/cobalt/magenta backlit silhouette duotone stage",
+        "mood_tags": [
+          "vizhi_veekura",
+          "silhouette",
+          "neon",
+          "film_sprocket"
+        ],
+        "scene_cues": [
+          "sprocket_neon_silhouette"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "VizhiVeekura_Template - KaiseHua_Hinglish",
+        "keywords": [
+          "vizhiveekura",
+          "template",
+          "kaisehua",
+          "hinglish",
+          "romantic",
+          "lyric",
+          "visual",
+          "colorize",
+          "neon",
+          "backdrop",
+          "vizhi",
+          "veekura",
+          "silhouette",
+          "film",
+          "sprocket",
+          "emerald",
+          "magenta"
+        ],
+        "python_code": "def build_sprocket_strip(w_strip: int = 86, h: int = 720) -> Image.Image:\n    \"\"\"Scrolling 35mm black film margin tile (2x height for seamless vertical loop).\"\"\"\n    tile = Image.new(\"RGBA\", (w_strip, h * 2), (6, 7, 10, 255))\n    d = ImageDraw.Draw(tile, \"RGBA\")\n    # Subtle warm emulsion vertical edge line\n    d.line([(w_strip - 2, 0), (w_strip - 2, h * 2)], fill=(95, 78, 52, 165), width=2)\n    # Rounded sprocket holes every 144px\n    pitch = 144\n    hw, hh = int(w_strip * 0.56), 86\n    hx0 = (w_strip - hw) // 2\n    for y0 in range(0, h * 2, pitch):\n        # Warm film gate glow rim + dark cutout perforation\n        d.rounded_rectangle((hx0 - 2, y0 + 20, hx0 + hw + 2, y0 + 20 + hh), radius=10, fill=(38, 30, 24, 240), outline=(88, 68, 48, 130), width=2)\n        d.rounded_rectangle((hx0 + 2, y0 + 24, hx0 + hw - 2, y0 + 16 + hh), radius=8, fill=(14, 14, 16, 255))\n    return tile\n\n\ndef colorize_neon_backdrop(lum_arr: np.ndarray, tint_rgb: Tuple[int, int, int], stage_glow: np.ndarray, w: int, h: int) -> np.ndarray:\n    \"\"\"\n    Recreates Vizhi Veekura's Emerald-Green / Electric-Blue / Neon-Magenta backlit silhouette shots:\n    Deep crushed dark foreground subjects + glowing neon radial stage bloom behind them.\n    \"\"\"\n    norm = (lum_arr / 255.0)\n    shadow_crush = np.clip((norm - 0.18) * 1.35, 0.0, 1.0)\n    intensity = shadow_crush * (0.52 + 0.78 * stage_glow)\n    bloom = (stage_glow ** 2.2) * 0.45\n\n    out = np.empty((h, w, 3), dtype=np.float32)\n    out[:, :, 0] = intensity * tint_rgb[0] + bloom * tint_rgb[0]\n    out[:, :, 1] = intensity * tint_rgb[1] + bloom * tint_rgb[1]\n    out[:, :, 2] = intensity * tint_rgb[2] + bloom * tint_rgb[2]\n    return np.clip(out, 0, 255).astype(np.uint8)",
+        "usage_count": 1,
+        "created_at": "2026-12-17T03:36:01.733866+00:00"
+      },
+      {
+        "fx_id": "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+        "fn_name": "draw_vizhi_hinglish_lyric",
+        "code_hash": "79a3bb21fa65",
+        "sentiment": "romantic_lyric_visual",
+        "purpose": "Vizhi Veekura matched DIN Condensed Bold + Georgia Italic left-to-right Hinglish lyric animation",
+        "mood_tags": [
+          "vizhi_veekura",
+          "typography",
+          "hinglish",
+          "condensed_italic"
+        ],
+        "scene_cues": [
+          "all"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "VizhiVeekura_Template - KaiseHua_Hinglish",
+        "keywords": [
+          "vizhiveekura",
+          "template",
+          "kaisehua",
+          "hinglish",
+          "romantic",
+          "lyric",
+          "visual",
+          "draw",
+          "vizhi",
+          "veekura",
+          "typography",
+          "condensed",
+          "italic",
+          "all",
+          "font",
+          "din",
+          "wipe"
+        ],
+        "python_code": "def draw_neon_paint_ribbon(canvas: Image.Image, local_t: float, color_rgba: Tuple[int, int, int, int], seed: int = 1):\n    \"\"\"Animated sweeping Bézier paint ribbon (`trans_ref_1.jpg` & `trans_ref_2.jpg` style).\"\"\"\n    if local_t > 1.8:\n        return\n    w, h = canvas.size\n    p = min(1.0, local_t / 1.1)\n    fade = 1.0 if local_t < 1.1 else max(0.0, 1.0 - (local_t - 1.1) / 0.7)\n    if fade <= 0.02:\n        return\n\n    rng = random.Random(seed)\n    p0 = (-w * 0.05, rng.uniform(h * 0.55, h * 0.90))\n    p1 = (w * rng.uniform(0.32, 0.65), rng.uniform(h * 0.08, h * 0.35))\n    p2 = (w * 1.06, rng.uniform(h * 0.25, h * 0.78))\n\n    ov = Image.new(\"RGBA\", (w, h), (0, 0, 0, 0))\n    od = ImageDraw.Draw(ov, \"RGBA\")\n    pts = []\n    steps = max(2, int(28 * p))\n    for i in range(steps + 1):\n        u = i / 28.0\n        bx = (1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u ** 2 * p2[0]\n        by = (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u ** 2 * p2[1]\n        pts.append((bx, by))\n    if len(pts) >= 2:\n        col = (color_rgba[0], color_rgba[1], color_rgba[2], int(color_rgba[3] * fade))\n        od.line(pts, fill=col, width=18, joint=\"curve\")\n        od.line(pts, fill=(255, 255, 255, int(110 * fade)), width=5, joint=\"curve\")\n        ov = ov.filter(ImageFilter.GaussianBlur(3))\n        canvas.alpha_composite(ov)\n\n\ndef draw_vizhi_hinglish_lyric(\n    canvas: Image.Image,\n    main_txt: str,\n    sub_txt: str,\n    local_t: float,\n    dur: float,\n    layout_idx: int = 0,\n    left_margin_px: int = 0,\n):\n    \"\"\"\n    100% Matched Vizhi Veekura Typography:\n      - Primary: Tall DIN Condensed Bold, bright #FFFFFF with subtle soft glow + left-to-right wipe\n      - Secondary: Delicate Georgia Bold Italic tucked cleanly below/offset\n    \"\"\"\n    if not main_txt:\n        return\n    w, h = canvas.size\n    safe_left = left_margin_px + int(w * 0.05)\n    cx = (safe_left + (w - int(w * 0.05))) // 2\n\n    # Position presets mirroring Vizhi Veekura frames cleanly (upper sky / mid / lower-mid)\n    y_modes = [int(h * 0.24), int(h * 0.44), int(h * 0.34), int(h * 0.50)]\n    base_y = y_modes[layout_idx % len(y_modes)]\n    if layout_idx % 5 == 4:\n        cx = int(cx + w * 0.12)  # occasional right-weighted asymmetric beat like trans_ref_2\n\n    # Typewriter / horizontal reveal wipe + subtle breathe\n    reveal_p = ease_out_cubic(min(1.0, local_t / min(0.52, dur * 0.35)))\n    fade_out = 1.0 if (dur - local_t) > 0.22 else max(0.0, (dur - local_t) / 0.22)\n    alpha = int(255 * min(1.0, local_t / 0.12) * fade_out)\n    if alpha <= 4:\n        return\n\n    f_main = load_vizhi_font(\"condensed\", max(62, int(h * 0.132)))\n    f_sub = load_vizhi_font(\"italic\", max(26, int(h * 0.044)))\n\n    # Scale down cleanly if line has many letters\n    d_tmp = ImageDraw.Draw(canvas, \"RGBA\")\n    mb = d_tmp.textbbox((0, 0), main_txt, font=f_main)\n    mw, mh = mb[2] - mb[0], mb[3] - mb[1]\n    max_allowed_w = (w - safe_left - int(w * 0.08))\n    if mw > max_allowed_w:\n        new_sz = max(36, int(f_main.size * (max_allowed_w / max(1, mw))))\n        f_main = load_vizhi_font(\"condensed\", new_sz)\n        mb = d_tmp.textbbox((0, 0), main_txt, font=f_main)\n        mw, mh = mb[2] - mb[0], mb[3] - mb[1]\n\n    # Render crisp text overlay to alpha layer so horizontal wipe is pixel-smooth\n    pad = 40\n    txt_layer = Image.new(\"RGBA\", (mw + pad * 2, mh + pad * 2 + 56), (0, 0, 0, 0))\n    td = ImageDraw.Draw(txt_layer, \"RGBA\")\n    # Soft backlit outer glow\n    glow_layer = Image.new(\"RGBA\", txt_layer.size, (0, 0, 0, 0))\n    gd = ImageDraw.Draw(glow_layer, \"RGBA\")\n    gd.text((pad, pad), main_txt, font=f_main, fill=(145, 240, 255, int(alpha * 0.55)))\n    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(7))\n    txt_layer.alpha_composite(glow_layer)\n\n    # Crisp dark drop shadow + sharp pure white display letters\n    td.text((pad + 3, pad + 4), main_txt, font=f_main, fill=(0, 0, 0, int(alpha * 0.72)))\n    td.text((pad, pad), main_txt, font=f_main, fill=(255, 255, 255, alpha))\n\n    # Clip horizontally for signature Vizhi Veekura left-to-right wipe\n    vis_w = max(8, int((mw + pad * 2) * reveal_p))\n    wiped = txt_layer.crop((0, 0, vis_w, txt_layer.height))\n    drift_y = int(lerp(6, -6, ease_in_out_quint(min(1.0, local_t / max(0.2, dur)))))\n    dest_x = int(cx - mw // 2 - pad)\n    dest_y = int(base_y - mh // 2 - pad + drift_y)\n    canvas.alpha_composite(wiped, dest=(max(0, dest_x), max(0, dest_y)))\n\n    # Secondary small italic phrase tucked cleanly below right/center after 0.18s\n    if sub_txt and local_t > 0.15:\n        sub_p = ease_out_cubic(min(1.0, (local_t - 0.15) / 0.35))\n        sa = int(alpha * 0.92 * sub_p)\n        sb = d_tmp.textbbox((0, 0), sub_txt, font=f_sub)\n        sw = sb[2] - sb[0]\n        sx = int(cx - sw // 2 + (w * 0.04 if layout_idx % 2 == 1 else 0))\n        sy = int(base_y + mh // 2 + 16 + drift_y)\n        d_tmp.text((sx + 2, sy + 2), sub_txt, font=f_sub, fill=(0, 0, 0, int(sa * 0.75)))\n        d_tmp.text((sx, sy), sub_txt, font=f_sub, fill=(242, 248, 255, sa))",
+        "usage_count": 1,
+        "created_at": "2026-12-17T03:36:01.733942+00:00"
+      },
+      {
+        "fx_id": "sfx_build_3d_moon_sprite_b40185cf",
+        "fn_name": "build_3d_moon_sprite",
+        "code_hash": "b40185cf6cb7",
+        "sentiment": "romantic_lyric_visual",
+        "purpose": "Vizhi Veekura photorealistic 3D-lit cratered & maria Moon sphere with halo",
+        "mood_tags": [
+          "vizhi_veekura",
+          "moon",
+          "3d_sphere",
+          "dof_blur"
+        ],
+        "scene_cues": [
+          "moon_matte_window"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "VizhiVeekura_Template - KaiseHua_Hinglish",
+        "keywords": [
+          "vizhiveekura",
+          "template",
+          "kaisehua",
+          "hinglish",
+          "romantic",
+          "lyric",
+          "visual",
+          "build",
+          "3d",
+          "moon",
+          "sprite",
+          "vizhi",
+          "veekura",
+          "sphere",
+          "dof",
+          "blur",
+          "matte",
+          "window",
+          "crater",
+          "glow"
+        ],
+        "python_code": "def build_3d_moon_sprite(size: int = 380) -> Image.Image:\n    \"\"\"Procedural 3D-lit cratered Moon sphere with realistic terminator shading & halo.\"\"\"\n    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)\n    r = size * 0.42\n    cx = cy = size * 0.5\n    nx = (xx - cx) / r\n    ny = (yy - cy) / r\n    r2 = nx * nx + ny * ny\n    inside = r2 <= 1.0\n\n    nz = np.sqrt(np.clip(1.0 - r2, 0.0, 1.0))\n    # Organic lunar maria + realistic impact craters (zero checkerboard pattern)\n    tex = np.full((size, size), 0.78, dtype=np.float32)\n    rng = np.random.default_rng(19)\n    for _ in range(28):\n        mx, my = rng.uniform(-0.7, 0.7), rng.uniform(-0.7, 0.7)\n        mr = rng.uniform(0.14, 0.42)\n        md = ((nx - mx) ** 2 + (ny - my) ** 2) / (mr * mr)\n        tex -= rng.uniform(0.04, 0.12) * np.exp(-md)\n    for _ in range(42):\n        cx_c, cy_c = rng.uniform(-0.85, 0.85), rng.uniform(-0.85, 0.85)\n        cr = rng.uniform(0.03, 0.11)\n        cd = np.sqrt((nx - cx_c) ** 2 + (ny - cy_c) ** 2)\n        rim = np.exp(-((cd - cr) / max(0.008, cr * 0.25)) ** 2)\n        pit = np.exp(-(cd / max(0.008, cr * 0.75)) ** 2)\n        tex += 0.09 * rim - 0.08 * pit\n    tex += rng.normal(0.0, 0.025, size=(size, size)).astype(np.float32)\n\n    # Directional lighting from upper-left\n    lx, ly, lz = -0.45, -0.35, 0.82\n    diff = np.clip(nx * lx + ny * ly + nz * lz, 0.05, 1.0) ** 0.72\n    lum = np.clip(tex * diff * 248.0, 0, 255)\n\n    rgba = np.zeros((size, size, 4), dtype=np.uint8)\n    rgba[:, :, 0] = np.clip(lum * 0.96, 0, 255).astype(np.uint8)\n    rgba[:, :, 1] = np.clip(lum * 0.98, 0, 255).astype(np.uint8)\n    rgba[:, :, 2] = np.clip(lum * 1.02, 0, 255).astype(np.uint8)\n    edge_soft = np.clip((1.0 - np.sqrt(np.clip(r2, 0.0, 1.2))) * 22.0, 0.0, 1.0)\n    rgba[:, :, 3] = np.where(inside, (edge_soft * 255.0).astype(np.uint8), 0)\n\n    moon = Image.fromarray(rgba, \"RGBA\")\n    # Soft outer moonlight aura\n    halo = Image.new(\"RGBA\", (size, size), (0, 0, 0, 0))\n    hd = ImageDraw.Draw(halo, \"RGBA\")\n    hr = int(r * 1.08)\n    hd.ellipse((cx - hr, cy - hr, cx + hr, cy + hr), fill=(210, 235, 245, 70))\n    halo = halo.filter(ImageFilter.GaussianBlur(14))\n    halo.alpha_composite(moon)\n    return halo",
+        "usage_count": 1,
+        "created_at": "2026-12-17T03:59:50.810557+00:00"
       }
     ]
   },
