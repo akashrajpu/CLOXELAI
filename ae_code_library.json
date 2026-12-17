@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-17T03:59:50.811218+00:00",
+  "updated_at": "2026-12-17T04:35:24.167883+00:00",
   "stats": {
     "total_full_scripts": 9,
     "total_scene_sectors": 42,
     "total_asset_blueprints": 43,
     "total_fx_presets": 33,
-    "total_sentiment_fx": 53,
-    "total_keywords": 916
+    "total_sentiment_fx": 56,
+    "total_keywords": 947
   },
   "keyword_index": {
     "india": [
@@ -345,7 +345,8 @@
       "fx_aca2f53f13",
       "fx_2e998059e1",
       "asset_91a026949f",
-      "asset_90b699dae2"
+      "asset_90b699dae2",
+      "sfx_prepare_clean_cutouts_9032cc89"
     ],
     "figure": [
       "sec_7f2c4ef328",
@@ -366,7 +367,8 @@
       "asset_6ab8dd13b1",
       "asset_1b019ef421",
       "asset_abaf127a7e",
-      "asset_512b953d3c"
+      "asset_512b953d3c",
+      "sfx_prepare_clean_cutouts_9032cc89"
     ],
     "media": [
       "asset_58820b99f4",
@@ -407,7 +409,8 @@
       "asset_9e7fdedde0",
       "asset_1ee55c5ce5",
       "asset_90b699dae2",
-      "asset_4b7f118727"
+      "asset_4b7f118727",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "geopolitics": [
       "fx_b9e7a87816",
@@ -443,7 +446,8 @@
       "sec_d237c910be",
       "fx_3927d87c3e",
       "fx_f1d8ebd675",
-      "fx_2e998059e1"
+      "fx_2e998059e1",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "rustle": [
       "fx_b9e7a87816",
@@ -718,7 +722,10 @@
       "asset_e9efdea251",
       "sfx_bl_tactical_map_stage_00c7da37",
       "sfx_bl_motion_blur_whip_transition_4834e0ef",
-      "asset_1b019ef421"
+      "asset_1b019ef421",
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "artificial": [
       "sec_b4d2efa363",
@@ -879,7 +886,8 @@
       "fx_5d6784648a",
       "fx_3927d87c3e",
       "fx_80a171ae21",
-      "fx_cdf1d1d002"
+      "fx_cdf1d1d002",
+      "sfx_prepare_clean_cutouts_9032cc89"
     ],
     "whoosh": [
       "fx_9c668000b2",
@@ -1183,7 +1191,10 @@
       "sec_d237c910be",
       "fx_3927d87c3e",
       "sec_2e30138f38",
-      "sfx_fx_blueprint_ambition_f9b1cf47"
+      "sfx_fx_blueprint_ambition_f9b1cf47",
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "thrust": [
       "sec_ff44f7da1f",
@@ -1325,7 +1336,8 @@
     ],
     "to": [
       "sec_94a1cfb710",
-      "sec_3feb8f39e9"
+      "sec_3feb8f39e9",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "months": [
       "sec_94a1cfb710"
@@ -1462,7 +1474,8 @@
       "fx_27c010d417",
       "sec_2e30138f38",
       "fx_e885c66f84",
-      "fx_905e86b3c9"
+      "fx_905e86b3c9",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "deep": [
       "sec_94a1cfb710",
@@ -1971,7 +1984,8 @@
       "sfx_render_crown_heritage_archive_5bfd19fb",
       "sfx_render_radar_hud_strike_8f3ce951",
       "sfx_render_polaroid_evidence_71ea242e",
-      "sfx_render_prism_split_compare_6bb63fda"
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "quality": [
       "sec_7baa9a9c47",
@@ -2499,7 +2513,8 @@
       "sfx_fx_cyber_focus_5331bbce",
       "sfx_fx_neon_underground_457f920f",
       "sfx_fx_cyber_rebel_2c1784b2",
-      "sfx_colorize_neon_backdrop_ebd795f7"
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "arrow": [
       "sec_426af47153",
@@ -2849,7 +2864,10 @@
     ],
     "style": [
       "sec_2e30138f38",
-      "asset_24c855d04d"
+      "asset_24c855d04d",
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "falling": [
       "sec_2e30138f38",
@@ -2912,7 +2930,9 @@
       "sec_52188669f2",
       "asset_9a597b35a5",
       "sfx_bl_3d_parallax_stage_01021506",
-      "sfx_colorize_neon_backdrop_ebd795f7"
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "neural": [
       "sec_52188669f2",
@@ -3090,7 +3110,8 @@
       "sfx_fx_cassette_vinyl_4b95557d"
     ],
     "vinyl": [
-      "sfx_fx_cassette_vinyl_4b95557d"
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "album": [
       "sfx_fx_cassette_vinyl_4b95557d"
@@ -3211,7 +3232,10 @@
       "sfx_fx_prism_rgb_clone_cee753a2"
     ],
     "clone": [
-      "sfx_fx_prism_rgb_clone_cee753a2"
+      "sfx_fx_prism_rgb_clone_cee753a2",
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "ghost": [
       "sfx_fx_prism_rgb_clone_cee753a2"
@@ -3257,7 +3281,10 @@
       "sfx_build_3d_moon_sprite_17dd11be",
       "sfx_colorize_neon_backdrop_ebd795f7",
       "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
-      "sfx_build_3d_moon_sprite_b40185cf"
+      "sfx_build_3d_moon_sprite_b40185cf",
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "love": [
       "sfx_fx_polaroid_trio_4d12b685",
@@ -3641,7 +3668,8 @@
       "sfx_fx_crimson_noir_fe21919e"
     ],
     "soft": [
-      "sfx_fx_midnight_bloom_9b1f3681"
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_prepare_clean_cutouts_9032cc89"
     ],
     "golden": [
       "sfx_fx_golden_scrapbook_5415f661"
@@ -3994,7 +4022,8 @@
       "sfx_colorize_neon_backdrop_ebd795f7"
     ],
     "monochrome": [
-      "sfx_fx_industrial_grit_0add582d"
+      "sfx_fx_industrial_grit_0add582d",
+      "sfx_prepare_clean_cutouts_9032cc89"
     ],
     "overcoming": [
       "sfx_fx_industrial_grit_0add582d"
@@ -4212,7 +4241,8 @@
       "sfx_fx_tactical_precision_99284eed"
     ],
     "kinetic": [
-      "sfx_fx_kinetic_overdrive_1c7a2401"
+      "sfx_fx_kinetic_overdrive_1c7a2401",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "overdrive": [
       "sfx_fx_kinetic_overdrive_1c7a2401"
@@ -4647,7 +4677,8 @@
       "sfx_bl_motion_blur_whip_transition_4834e0ef"
     ],
     "transition": [
-      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+      "sfx_bl_motion_blur_whip_transition_4834e0ef",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "smooth": [
       "sfx_bl_motion_blur_whip_transition_4834e0ef"
@@ -5326,7 +5357,8 @@
     ],
     "gap": [
       "sec_347a8ac30e",
-      "sec_ed8ced3472"
+      "sec_ed8ced3472",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "ascension": [
       "sec_e7bc0b2cb4"
@@ -5369,14 +5401,17 @@
       "sfx_build_3d_moon_sprite_17dd11be",
       "sfx_colorize_neon_backdrop_ebd795f7",
       "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
-      "sfx_build_3d_moon_sprite_b40185cf"
+      "sfx_build_3d_moon_sprite_b40185cf",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "lyric": [
       "sfx_build_star_arcs_meta_4e9d0757",
       "sfx_build_3d_moon_sprite_17dd11be",
       "sfx_colorize_neon_backdrop_ebd795f7",
       "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
-      "sfx_build_3d_moon_sprite_b40185cf"
+      "sfx_build_3d_moon_sprite_b40185cf",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "visual": [
       "sfx_build_star_arcs_meta_4e9d0757",
@@ -5391,7 +5426,8 @@
       "sfx_build_3d_moon_sprite_b40185cf"
     ],
     "star": [
-      "sfx_build_star_arcs_meta_4e9d0757"
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "meta": [
       "sfx_build_star_arcs_meta_4e9d0757"
@@ -5401,17 +5437,24 @@
       "sfx_build_3d_moon_sprite_17dd11be",
       "sfx_colorize_neon_backdrop_ebd795f7",
       "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
-      "sfx_build_3d_moon_sprite_b40185cf"
+      "sfx_build_3d_moon_sprite_b40185cf",
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "veekura": [
       "sfx_build_star_arcs_meta_4e9d0757",
       "sfx_build_3d_moon_sprite_17dd11be",
       "sfx_colorize_neon_backdrop_ebd795f7",
       "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
-      "sfx_build_3d_moon_sprite_b40185cf"
+      "sfx_build_3d_moon_sprite_b40185cf",
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "trails": [
-      "sfx_build_star_arcs_meta_4e9d0757"
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "sky": [
       "sfx_build_star_arcs_meta_4e9d0757"
@@ -5422,7 +5465,8 @@
     "moon": [
       "sfx_build_star_arcs_meta_4e9d0757",
       "sfx_build_3d_moon_sprite_17dd11be",
-      "sfx_build_3d_moon_sprite_b40185cf"
+      "sfx_build_3d_moon_sprite_b40185cf",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ],
     "matte": [
       "sfx_build_star_arcs_meta_4e9d0757",
@@ -5442,7 +5486,8 @@
       "sfx_build_star_arcs_meta_4e9d0757"
     ],
     "scroll": [
-      "sfx_build_star_arcs_meta_4e9d0757"
+      "sfx_build_star_arcs_meta_4e9d0757",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "sprite": [
       "sfx_build_3d_moon_sprite_17dd11be",
@@ -5469,16 +5514,20 @@
       "sfx_colorize_neon_backdrop_ebd795f7"
     ],
     "draw": [
-      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "typography": [
-      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "condensed": [
-      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "italic": [
-      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
     ],
     "all": [
       "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
@@ -5487,7 +5536,115 @@
       "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
     ],
     "din": [
-      "sfx_draw_vizhi_hinglish_lyric_79a3bb21"
+      "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
+    ],
+    "kaise": [
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "hua": [
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "v2": [
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "vishal": [
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "mishra": [
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "ae": [
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "prepare": [
+      "sfx_prepare_clean_cutouts_9032cc89"
+    ],
+    "cutouts": [
+      "sfx_prepare_clean_cutouts_9032cc89"
+    ],
+    "removed": [
+      "sfx_prepare_clean_cutouts_9032cc89"
+    ],
+    "sweep": [
+      "sfx_prepare_clean_cutouts_9032cc89",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "edge": [
+      "sfx_prepare_clean_cutouts_9032cc89"
+    ],
+    "no": [
+      "sfx_prepare_clean_cutouts_9032cc89"
+    ],
+    "rectangular": [
+      "sfx_prepare_clean_cutouts_9032cc89"
+    ],
+    "box": [
+      "sfx_prepare_clean_cutouts_9032cc89"
+    ],
+    "alpha": [
+      "sfx_prepare_clean_cutouts_9032cc89"
+    ],
+    "feather": [
+      "sfx_prepare_clean_cutouts_9032cc89"
+    ],
+    "vertical": [
+      "sfx_draw_vizhi_hinglish_lyric_c367c602",
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "staggered": [
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
+    ],
+    "text": [
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
+    ],
+    "entrance": [
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
+    ],
+    "silence": [
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
+    ],
+    "georgia": [
+      "sfx_draw_vizhi_hinglish_lyric_c367c602"
+    ],
+    "song": [
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "intro": [
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "filter": [
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "cratered": [
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "endcard": [
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "0s": [
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "movie": [
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "footage": [
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
+    ],
+    "sweeping": [
+      "sfx_render_vizhi_style_hinglish_song_39eb4709"
     ]
   },
   "sectors": {
@@ -13879,6 +14036,181 @@
         "python_code": "def build_3d_moon_sprite(size: int = 380) -> Image.Image:\n    \"\"\"Procedural 3D-lit cratered Moon sphere with realistic terminator shading & halo.\"\"\"\n    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)\n    r = size * 0.42\n    cx = cy = size * 0.5\n    nx = (xx - cx) / r\n    ny = (yy - cy) / r\n    r2 = nx * nx + ny * ny\n    inside = r2 <= 1.0\n\n    nz = np.sqrt(np.clip(1.0 - r2, 0.0, 1.0))\n    # Organic lunar maria + realistic impact craters (zero checkerboard pattern)\n    tex = np.full((size, size), 0.78, dtype=np.float32)\n    rng = np.random.default_rng(19)\n    for _ in range(28):\n        mx, my = rng.uniform(-0.7, 0.7), rng.uniform(-0.7, 0.7)\n        mr = rng.uniform(0.14, 0.42)\n        md = ((nx - mx) ** 2 + (ny - my) ** 2) / (mr * mr)\n        tex -= rng.uniform(0.04, 0.12) * np.exp(-md)\n    for _ in range(42):\n        cx_c, cy_c = rng.uniform(-0.85, 0.85), rng.uniform(-0.85, 0.85)\n        cr = rng.uniform(0.03, 0.11)\n        cd = np.sqrt((nx - cx_c) ** 2 + (ny - cy_c) ** 2)\n        rim = np.exp(-((cd - cr) / max(0.008, cr * 0.25)) ** 2)\n        pit = np.exp(-(cd / max(0.008, cr * 0.75)) ** 2)\n        tex += 0.09 * rim - 0.08 * pit\n    tex += rng.normal(0.0, 0.025, size=(size, size)).astype(np.float32)\n\n    # Directional lighting from upper-left\n    lx, ly, lz = -0.45, -0.35, 0.82\n    diff = np.clip(nx * lx + ny * ly + nz * lz, 0.05, 1.0) ** 0.72\n    lum = np.clip(tex * diff * 248.0, 0, 255)\n\n    rgba = np.zeros((size, size, 4), dtype=np.uint8)\n    rgba[:, :, 0] = np.clip(lum * 0.96, 0, 255).astype(np.uint8)\n    rgba[:, :, 1] = np.clip(lum * 0.98, 0, 255).astype(np.uint8)\n    rgba[:, :, 2] = np.clip(lum * 1.02, 0, 255).astype(np.uint8)\n    edge_soft = np.clip((1.0 - np.sqrt(np.clip(r2, 0.0, 1.2))) * 22.0, 0.0, 1.0)\n    rgba[:, :, 3] = np.where(inside, (edge_soft * 255.0).astype(np.uint8), 0)\n\n    moon = Image.fromarray(rgba, \"RGBA\")\n    # Soft outer moonlight aura\n    halo = Image.new(\"RGBA\", (size, size), (0, 0, 0, 0))\n    hd = ImageDraw.Draw(halo, \"RGBA\")\n    hr = int(r * 1.08)\n    hd.ellipse((cx - hr, cy - hr, cx + hr, cy + hr), fill=(210, 235, 245, 70))\n    halo = halo.filter(ImageFilter.GaussianBlur(14))\n    halo.alpha_composite(moon)\n    return halo",
         "usage_count": 1,
         "created_at": "2026-12-17T03:59:50.810557+00:00"
+      }
+    ],
+    "romantic_motion_ae_vizhi_clone": [
+      {
+        "fx_id": "sfx_prepare_clean_cutouts_9032cc89",
+        "fn_name": "prepare_clean_cutouts",
+        "code_hash": "9032cc89f51c",
+        "sentiment": "romantic_motion_ae_vizhi_clone",
+        "purpose": "Convert AI BG-removed transparent PNG stills into centered, bottom-feathered silhouettes and monochrome L-to-R filter plates without rectangular box artifacts.",
+        "mood_tags": [
+          "bg_removed_cutout",
+          "silhouette",
+          "monochrome_sweep",
+          "clean_edge"
+        ],
+        "scene_cues": [
+          "transparent PNG portrait cutout",
+          "no rectangular background box",
+          "soft bottom alpha feather"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Kaise Hua (Vizhi Veekura Style v2) - Vishal Mishra",
+        "keywords": [
+          "kaise",
+          "hua",
+          "vizhi",
+          "veekura",
+          "style",
+          "v2",
+          "vishal",
+          "mishra",
+          "romantic",
+          "motion",
+          "ae",
+          "clone",
+          "prepare",
+          "clean",
+          "cutouts",
+          "bg",
+          "removed",
+          "silhouette",
+          "monochrome",
+          "sweep",
+          "edge",
+          "portrait",
+          "no",
+          "rectangular",
+          "box",
+          "soft",
+          "bottom",
+          "alpha",
+          "feather"
+        ],
+        "python_code": "def prepare_clean_cutouts(cutout_paths: List[str], w: int, h: int) -> List[Dict[str, Image.Image]]:\n    \"\"\"\n    Takes AI background-removed RGBA cutouts (`cutout_1_pair.png`, `cutout_2_bike.png`, `cutout_3_gaze.png`)\n    and creates crisp cinema-graded RGBA cutouts AND deep silhouette overlays for neon stage worlds!\n    \"\"\"\n    out = []\n    for idx, p in enumerate(cutout_paths):\n        im = Image.open(p).convert(\"RGBA\")\n        # Target natural bottom-aligned hero size cleanly without stretching\n        max_h = int(h * (0.58 if idx == 0 else 0.78))\n        max_w = int(w * (0.56 if idx == 0 else 0.78))\n        sc = min(max_w / max(1, im.width), max_h / max(1, im.height))\n        nw, nh = max(20, int(im.width * sc)), max(20, int(im.height * sc))\n        resized = im.resize((nw, nh), Image.Resampling.LANCZOS)\n\n        # Moody theatrical color-graded cutout (subtle contrast + cool/warm shadow balance)\n        graded_rgb = ImageEnhance.Color(resized.convert(\"RGB\")).enhance(0.75)\n        graded_rgb = ImageEnhance.Contrast(graded_rgb).enhance(1.18)\n        graded_rgba = graded_rgb.convert(\"RGBA\")\n        alpha = resized.split()[3]\n        # Feather bottom edge slightly so cutout stands naturally inside crimson mist / stage floor\n        a_np = np.array(alpha, dtype=np.float32)\n        fade_rows = max(12, int(nh * 0.14))\n        grad_bot = np.linspace(1.0, 0.18, fade_rows, dtype=np.float32)[:, None]\n        a_np[-fade_rows:, :] *= grad_bot\n        alpha_soft = Image.fromarray(np.clip(a_np, 0, 255).astype(np.uint8), \"L\")\n        graded_rgba.putalpha(alpha_soft)\n\n        # Deep high-contrast rim-lit silhouette version for neon concert worlds (`sprocket_neon_silhouette`)\n        sil_arr = np.array(graded_rgba.convert(\"RGB\"), dtype=np.float32)\n        lum = 0.299 * sil_arr[:, :, 0] + 0.587 * sil_arr[:, :, 1] + 0.114 * sil_arr[:, :, 2]\n        # Crush body deep black while keeping edge rim highlights subtle\n        rim = np.clip((lum - 135.0) * 0.65, 0, 140)\n        sil_rgb = np.stack([rim * 0.85, rim * 0.95, rim * 1.05], axis=2).astype(np.uint8)\n        sil_rgba = Image.fromarray(sil_rgb, \"RGB\").convert(\"RGBA\")\n        sil_rgba.putalpha(alpha_soft)\n\n        # Monochrome sepia/B&W version for Left->Right filter sweeps\n        bw_rgb = ImageEnhance.Color(graded_rgba.convert(\"RGB\")).enhance(0.10).convert(\"RGBA\")\n        bw_rgba = bw_rgb.copy()\n        bw_rgba.putalpha(alpha_soft)\n\n        out.append({\"graded\": graded_rgba, \"silhouette\": sil_rgba, \"bw\": bw_rgba})\n    return out",
+        "usage_count": 1,
+        "created_at": "2026-12-17T04:35:24.167250+00:00"
+      },
+      {
+        "fx_id": "sfx_draw_vizhi_hinglish_lyric_c367c602",
+        "fn_name": "draw_vizhi_hinglish_lyric",
+        "code_hash": "c367c60223a1",
+        "sentiment": "romantic_motion_ae_vizhi_clone",
+        "purpose": "Render Vizhi Veekura exact Hinglish stacked DIN Condensed Bold + Georgia Bold Italic typography with staggered kinetic slide-in and vertical sprocket-scroll lyric handovers.",
+        "mood_tags": [
+          "hinglish_lyric",
+          "kinetic_typography",
+          "vertical_scroll",
+          "din_condensed"
+        ],
+        "scene_cues": [
+          "staggered hero text entrance",
+          "vertical scroll transition",
+          "clean silence gap"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Kaise Hua (Vizhi Veekura Style v2) - Vishal Mishra",
+        "keywords": [
+          "kaise",
+          "hua",
+          "vizhi",
+          "veekura",
+          "style",
+          "v2",
+          "vishal",
+          "mishra",
+          "romantic",
+          "motion",
+          "ae",
+          "clone",
+          "draw",
+          "hinglish",
+          "lyric",
+          "kinetic",
+          "typography",
+          "vertical",
+          "scroll",
+          "din",
+          "condensed",
+          "staggered",
+          "hero",
+          "text",
+          "entrance",
+          "transition",
+          "clean",
+          "silence",
+          "gap",
+          "georgia",
+          "italic"
+        ],
+        "python_code": "def draw_vizhi_hinglish_lyric(\n    canvas: Image.Image,\n    cur_beat: Dict[str, Any],\n    prev_beat: Optional[Dict[str, Any]],\n    t: float,\n    layout_idx: int,\n    left_margin_px: int,\n    scroll_handover: bool = False,\n):\n    \"\"\"\n    Exact Vizhi Veekura kinetic text motion:\n      - Normal worlds: horizontal wipe-in + gentle drift + optional 6-deg tilt (`பல்லால` style)\n      - Sprocket gradient scroll: previous beat scrolls downward smoothly while new beat glides in!\n    \"\"\"\n    w, h = canvas.size\n    safe_left = left_margin_px + int(w * 0.05)\n    max_w = w - safe_left - int(w * 0.06)\n    cx = (safe_left + (w - int(w * 0.05))) // 2\n\n    start_t = float(cur_beat[\"start\"])\n    end_t = float(cur_beat[\"end\"])\n    dur = max(0.5, end_t - start_t)\n    local_t = t - start_t\n\n    if scroll_handover:\n        # Incoming beat slides smoothly up/down into center while previous scrolls downward (`ref_detail_sprocket_motion` rows 3-4!)\n        p_in = ease_out_cubic(min(1.0, local_t / 0.55))\n        cy_cur = int(lerp(h * 0.26, h * 0.42, p_in))\n        a_cur = int(255 * p_in)\n        _render_lyric_block(\n            canvas,\n            str(cur_beat[\"main\"]),\n            str(cur_beat.get(\"sub\", \"\")),\n            cx=cx,\n            cy=cy_cur,\n            alpha=a_cur,\n            wipe_p=min(1.0, local_t / 0.42),\n            tilt_deg=0.0,\n            max_w=max_w,\n        )\n        if prev_beat is not None and local_t < 1.1:\n            p_old = ease_out_cubic(local_t / 1.1)\n            cy_old = int(lerp(h * 0.42, h * 0.78, p_old))\n            a_old = int(235 * (1.0 - p_old))\n            _render_lyric_block(\n                canvas,\n                str(prev_beat[\"main\"]),\n                str(prev_beat.get(\"sub\", \"\")),\n                cx=cx + int(w * 0.06),\n                cy=cy_old,\n                alpha=a_old,\n                wipe_p=1.0,\n                tilt_deg=0.0,\n                max_w=max_w,\n            )\n    else:\n        y_modes = [int(h * 0.26), int(h * 0.34), int(h * 0.44), int(h * 0.30)]\n        cy = y_modes[layout_idx % len(y_modes)]\n        if layout_idx % 5 == 4:\n            cx = int(cx + w * 0.08)\n        tilt = -6.0 if (layout_idx % 4 == 2) else (4.0 if layout_idx % 7 == 5 else 0.0)\n        wipe_p = ease_out_cubic(min(1.0, local_t / min(0.48, dur * 0.32)))\n        fade_out = 1.0 if (dur - local_t) > 0.20 else max(0.0, (dur - local_t) / 0.20)\n        alpha = int(255 * min(1.0, local_t / 0.10) * fade_out)\n        drift_y = int(lerp(6, -6, ease_in_out_quint(min(1.0, local_t / dur))))\n        _render_lyric_block(\n            canvas,\n            str(cur_beat[\"main\"]),\n            str(cur_beat.get(\"sub\", \"\")),\n            cx=cx,\n            cy=cy + drift_y,\n            alpha=alpha,\n            wipe_p=wipe_p,\n            tilt_deg=tilt,\n            max_w=max_w,\n        )",
+        "usage_count": 1,
+        "created_at": "2026-12-17T04:35:24.167670+00:00"
+      },
+      {
+        "fx_id": "sfx_render_vizhi_style_hinglish_song_39eb4709",
+        "fn_name": "render_vizhi_style_hinglish_song",
+        "code_hash": "39eb4709a4b3",
+        "sentiment": "romantic_motion_ae_vizhi_clone",
+        "purpose": "Full Vizhi Veekura style compositor v2: silent movie-clip intro until first lyric, L-to-R sweeping vertical monochrome/sepia filter bar, rotating star trails, cratered 3D dual moons, backlit floodlight silhouettes, neon zigzag ribbons, and vinyl end-card.",
+        "mood_tags": [
+          "clean_video_intro",
+          "left_to_right_filter_sweep",
+          "star_trails",
+          "cratered_moon",
+          "neon_silhouette",
+          "vinyl_endcard"
+        ],
+        "scene_cues": [
+          "0s clean movie footage intro",
+          "sweeping vertical filter curtain",
+          "35mm film sprocket mask",
+          "humming sepia bridge"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Kaise Hua (Vizhi Veekura Style v2) - Vishal Mishra",
+        "keywords": [
+          "kaise",
+          "hua",
+          "vizhi",
+          "veekura",
+          "style",
+          "v2",
+          "vishal",
+          "mishra",
+          "romantic",
+          "motion",
+          "ae",
+          "clone",
+          "render",
+          "hinglish",
+          "song",
+          "clean",
+          "intro",
+          "left",
+          "to",
+          "right",
+          "filter",
+          "sweep",
+          "star",
+          "trails",
+          "cratered",
+          "moon",
+          "neon",
+          "silhouette",
+          "vinyl",
+          "endcard",
+          "0s",
+          "movie",
+          "footage",
+          "sweeping",
+          "vertical"
+        ],
+        "python_code": "def render_vizhi_style_hinglish_song(\n    audio_mp3: str,\n    lyrics_json: str,\n    cutout_paths: List[str],\n    output_mp4: str,\n    intro_video_mp4: Optional[str] = None,\n    fps: int = 24,\n    target_size: Tuple[int, int] = (1280, 720),\n    max_duration: Optional[float] = None,\n) -> str:\n    w, h = target_size\n    with open(lyrics_json, \"r\", encoding=\"utf-8\") as f:\n        beats = json.load(f)\n\n    dur_probe = float(\n        subprocess.check_output(\n            [\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\", \"-of\", \"default=noprint_wrappers=1:nokey=1\", audio_mp3],\n            text=True,\n        ).strip()\n    )\n    total_dur = min(dur_probe, max_duration) if max_duration else dur_probe\n    total_frames = int(round(total_dur * fps))\n\n    # First lyric vocal timestamp -> ZERO text on screen before first_lyric_t!\n    clean_beats = [b for b in beats if float(b[\"start\"]) < 205.5]\n    first_lyric_t = float(clean_beats[0][\"start\"]) if clean_beats else 21.5\n\n    print(f\"🎬 [Vizhi-Style v2] Precomputing code sky/moon/sprockets + {len(cutout_paths)} clean BG-removed cutouts (intro video until {first_lyric_t:.1f}s)...\")\n    star_arcs = build_star_arcs_meta(w)\n    moon_sprite = build_3d_moon_sprite(340)\n    moon_blur = moon_sprite.resize((520, 520), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(11))\n    moon_tiny = moon_sprite.resize((90, 90), Image.Resampling.BILINEAR)\n    sprocket_tile = build_sprocket_strip(86, h)\n    corner_mask = build_rounded_corner_mask(w, h, radius=24)\n    cutouts = prepare_clean_cutouts(cutout_paths, w, h)\n\n    intro_decoder = None\n    if intro_video_mp4 and os.path.exists(intro_video_mp4):\n        intro_decoder = StreamingVideoDecoder(intro_video_mp4, w, h, fps)\n\n    # Precomputed sky gradients & radial stage spotlight\n    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n    sky_dist = np.sqrt(((xx - w * 0.5) / (w * 0.58)) ** 2 + ((yy - h * 0.25) / (h * 0.65)) ** 2)\n    sky_glow = np.clip(1.0 - sky_dist * 0.85, 0.0, 1.0) ** 1.4\n    horizon = np.clip((yy - h * 0.68) / (h * 0.32), 0.0, 1.0)\n\n    # Deep teal star-trail sky fading smoothly into deep velvet burgundy horizon (NO red square blocks!)\n    teal_base = np.zeros((h, w, 3), dtype=np.float32)\n    teal_base[:, :, 0] = 6 + 18 * sky_glow + 84 * (horizon ** 1.55)\n    teal_base[:, :, 1] = 42 + 148 * sky_glow * (1.0 - 0.72 * horizon)\n    teal_base[:, :, 2] = 62 + 172 * sky_glow * (1.0 - 0.72 * horizon)\n    teal_sky_pil = Image.fromarray(np.clip(teal_base, 0, 255).astype(np.uint8), \"RGB\")\n\n    # Stage glow gradient for neon silhouette backdrops\n    st_dist = np.sqrt(((xx - w * 0.52) / (w * 0.44)) ** 2 + ((yy - h * 0.42) / (h * 0.50)) ** 2)\n    st_glow = np.clip(1.0 - st_dist, 0.0, 1.0) ** 1.55\n\n    # Precompute 3 subtle concert stage blurred top floodlights (soft atmospheric, ZERO polka dots!)\n    top_flood = Image.new(\"RGBA\", (w, h), (0, 0, 0, 0))\n    tfd = ImageDraw.Draw(top_flood, \"RGBA\")\n    for fx in (w * 0.32, w * 0.52, w * 0.70):\n        tfd.ellipse((int(fx - 95), -40, int(fx + 95), 110), fill=(255, 255, 255, 95))\n    top_flood = top_flood.filter(ImageFilter.GaussianBlur(36))\n\n    # Precompute solid neon backdrop stages so frame loop runs super fast\n    neon_colors = [\n        (18, 255, 118),   # emerald green\n        (24, 128, 255),   # electric cobalt blue\n        (215, 38, 255),   # royal violet magenta\n        (16, 225, 210),   # neon cyan\n    ]\n    neon_bgs = []\n    for nc in neon_colors:\n        bg_arr = np.zeros((h, w, 3), dtype=np.float32)\n        for ch in range(3):\n            bg_arr[:, :, ch] = (st_glow * 0.85 + (st_glow ** 2.4) * 0.45) * nc[ch]\n        neon_bgs.append(Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\"))\n\n    # Emerald-green sky for moon + sprocket world (`ref_detail_sprocket_motion` row 2)\n    green_sky_arr = np.zeros((h, w, 3), dtype=np.float32)\n    green_sky_arr[:, :, 0] = 16 + 38 * sky_glow\n    green_sky_arr[:, :, 1] = 148 + 95 * sky_glow\n    green_sky_arr[:, :, 2] = 68 + 85 * sky_glow\n    green_sky_pil = Image.fromarray(np.clip(green_sky_arr, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n\n    def get_world(t_sec: float) -> Tuple[str, int]:\n        if t_sec < first_lyric_t:\n            return \"intro_video_clean\", 0\n        if t_sec < 39.8:\n            return \"star_trail_sky\", 0\n        if t_sec < 49.5:\n            return \"filter_sweep_wipe\", 1\n        if t_sec < 61.0:\n            return \"moon_2d_3d_sky\", 1\n        if t_sec < 85.5:\n            return \"sprocket_neon_silhouette\", 0\n        if t_sec < 108.5:\n            return \"filter_sweep_wipe\", 2\n        if t_sec < 131.5:\n            return \"star_trail_sky\", 1\n        if t_sec < 141.5:\n            return \"sprocket_green_moon\", 1\n        if t_sec < 155.0:\n            return \"sprocket_gradient_scroll\", 0\n        if t_sec < 175.0:\n            return \"moon_2d_3d_sky\", 2\n        if t_sec < 205.5:\n            return \"sprocket_neon_silhouette\", 1\n        if t_sec < 232.0:\n            return \"filter_sweep_wipe\", 0\n        return \"outro_vinyl\", 0\n\n    temp_v = output_mp4 + \".video_only.mp4\"\n    ffmpeg_cmd = [\n        \"ffmpeg\", \"-y\",\n        \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n        \"-s\", f\"{w}x{h}\", \"-pix_fmt\", \"rgb24\", \"-r\", str(fps),\n        \"-i\", \"pipe:0\",\n        \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\",\n        \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\",\n        temp_v,\n    ]\n    proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n\n    f_bodoni_sm = load_vizhi_font(\"bodoni\", 26)\n    f_bodoni_lg = load_vizhi_font(\"bodoni\", 104)\n\n    beat_cursor = 0\n    last_world = None\n    world_enter_t = 0.0\n    neon_idx = 0\n    last_beat_id = -1\n    prev_beat: Optional[Dict[str, Any]] = None\n\n    try:\n        for f_idx in range(total_frames):\n            t = f_idx / float(fps)\n            world, cut_idx = get_world(t)\n            if world != last_world:\n                world_enter_t = t\n                last_world = world\n\n            while beat_cursor < len(clean_beats) and t > float(clean_beats[beat_cursor][\"end\"]):\n                prev_beat = clean_beats[beat_cursor]\n                beat_cursor += 1\n            cur_beat = None\n            cur_beat_idx = -1\n            if beat_cursor < len(clean_beats) and float(clean_beats[beat_cursor][\"start\"]) <= t <= float(clean_beats[beat_cursor][\"end\"]):\n                cur_beat = clean_beats[beat_cursor]\n                cur_beat_idx = beat_cursor\n                if cur_beat_idx != last_beat_id:\n                    last_beat_id = cur_beat_idx\n                    neon_idx = (neon_idx + 1) % len(neon_colors)\n\n            local_world_t = t - world_enter_t\n            left_margin = 0\n            cut_pack = cutouts[cut_idx % len(cutouts)]\n\n            # --- 1. CLEAN MOVIE VIDEO INTRO (0.0 -> first_lyric_t, ZERO text!) ---\n            if world == \"intro_video_clean\":\n                v_arr = intro_decoder.read_frame() if intro_decoder is not None else None\n                if v_arr is not None:\n                    # Subtle Vizhi-style teal-cinema grade over clean Kabir Singh video clip\n                    v_f = v_arr.astype(np.float32)\n                    v_f[:, :, 0] *= 0.86\n                    v_f[:, :, 1] *= 1.02\n                    v_f[:, :, 2] *= 1.08\n                    frame = Image.fromarray(np.clip(v_f, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n                else:\n                    frame = teal_sky_pil.copy().convert(\"RGBA\")\n\n            # --- 2. ROTATING STAR-TRAIL SKY + BG-REMOVED COUPLE CUTOUT ---\n            elif world == \"star_trail_sky\":\n                frame = teal_sky_pil.copy().convert(\"RGBA\")\n                draw_rotating_star_trails(frame, t, star_arcs, int(w * 0.50), int(h * 0.22))\n\n                if cur_beat is not None:\n                    bt = t - float(cur_beat[\"start\"])\n                    r_col = (255, 118, 68, 180) if cur_beat_idx % 2 == 0 else (85, 245, 130, 170)\n                    draw_neon_paint_ribbon(frame, bt, r_col, seed=cur_beat_idx + 5)\n\n                # Clean background-removed cutout standing center bottom!\n                fg = cut_pack[\"graded\"]\n                sc_p = 0.88 + 0.05 * math.sin(t * 0.55)\n                fw, fh = int(fg.width * sc_p), int(fg.height * sc_p)\n                fg_r = fg.resize((fw, fh), Image.Resampling.BILINEAR)\n                frame.alpha_composite(fg_r, (w // 2 - fw // 2, h - fh))\n\n            # --- 3. LEFT-TO-RIGHT SWEEPING VERTICAL FILTER CURTAIN (`ref_detail_filter_sweep`) ---\n            elif world == \"filter_sweep_wipe\":\n                # Color side: teal star-trail + graded cutout\n                color_frame = teal_sky_pil.copy().convert(\"RGBA\")\n                draw_rotating_star_trails(color_frame, t, star_arcs, int(w * 0.50), int(h * 0.22))\n                fg_c = cut_pack[\"graded\"]\n                sc_f = 1.02 + 0.04 * ease_in_out_quint(min(1.0, local_world_t / 8.0))\n                fw, fh = int(fg_c.width * sc_f), int(fg_c.height * sc_f)\n                color_frame.alpha_composite(fg_c.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n\n                # Monochrome side: crisp B&W/sepia version of same frame\n                bw_frame = ImageEnhance.Color(color_frame.convert(\"RGB\")).enhance(0.10)\n                bw_frame = ImageEnhance.Contrast(bw_frame).enhance(1.18).convert(\"RGBA\")\n\n                # Animate sweeping vertical filter curtain moving LEFT -> RIGHT cleanly!\n                sweep_cycle = (local_world_t * 0.22) % 1.0\n                # Curtain spans width ~38% of frame sliding smoothly left-to-right across 0..w\n                band_w = int(w * 0.38)\n                x_left = int(lerp(-band_w * 0.3, w - band_w * 0.5, ease_in_out_quint(sweep_cycle)))\n                x_right = min(w, x_left + band_w)\n                frame = color_frame\n                if x_right > max(0, x_left):\n                    xl = max(0, x_left)\n                    bw_slice = bw_frame.crop((xl, 0, x_right, h))\n                    frame.paste(bw_slice, (xl, 0))\n                    d_sw = ImageDraw.Draw(frame, \"RGBA\")\n                    d_sw.line([(xl, 0), (xl, h)], fill=(255, 245, 225, 175), width=2)\n                    d_sw.line([(x_right, 0), (x_right, h)], fill=(255, 245, 225, 175), width=2)\n\n            # --- 4. DUAL-MOON SKY + ZIG-ZAG PAINT RIBBONS (`ref_detail_sky_motion` rows 2-4) ---\n            elif world == \"moon_2d_3d_sky\":\n                frame = teal_sky_pil.copy().convert(\"RGBA\")\n                draw_rotating_star_trails(frame, t, star_arcs, int(w * 0.50), int(h * 0.22))\n\n                if cur_beat is not None:\n                    draw_neon_paint_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 95, 58, 190), seed=cur_beat_idx + 11, zigzag=True)\n\n                # Small crisp 3D cratered Moon lower-left + huge blurred foreground Moon right\n                mx = int(-40 + (local_world_t * 16) % 180)\n                frame.alpha_composite(moon_sprite, (mx, int(h * 0.58)))\n                bx = int(w - 280 - math.sin(local_world_t * 0.7) * 95)\n                frame.alpha_composite(moon_blur, (bx, int(h * 0.06)))\n\n            # --- 5. 35MM SPROCKET + BACKLIT NEON SILHOUETTE (`ref_detail_sprocket_motion` row 1) ---\n            elif world == \"sprocket_neon_silhouette\":\n                left_margin = 86\n                frame = neon_bgs[neon_idx % len(neon_bgs)].copy()\n                frame.alpha_composite(top_flood)\n                # Place clean BG-removed dark silhouette cutout centered in front of radial stage light!\n                fg_sil = cut_pack[\"silhouette\"]\n                sc_s = 1.04 + 0.05 * math.sin(t * 0.8)\n                fw, fh = int(fg_sil.width * sc_s), int(fg_sil.height * sc_s)\n                frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (left_margin + (w - left_margin - fw) // 2, h - fh))\n                sp_off = int((t * 130) % h)\n                frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))\n\n            # --- 6. 35MM SPROCKET + EMERALD GREEN MOON (`ref_detail_sprocket_motion` row 2) ---\n            elif world == \"sprocket_green_moon\":\n                left_margin = 86\n                frame = green_sky_pil.copy()\n                draw_rotating_star_trails(frame, t, star_arcs, int(w * 0.54), int(h * 0.24))\n                if cur_beat is not None:\n                    draw_neon_paint_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 88, 175, 190), seed=cur_beat_idx + 17, zigzag=True)\n                frame.alpha_composite(moon_tiny, (130, int(h * 0.72)))\n                frame.alpha_composite(moon_sprite, (int(w * 0.24 + math.sin(t * 0.4) * 30), int(h * 0.54)))\n                sp_off = int((t * 130) % h)\n                frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))\n\n            # --- 7. 35MM SPROCKET + COBALT/VIOLET VERTICAL SCROLL (`ref_detail_sprocket_motion` rows 3-4) ---\n            elif world == \"sprocket_gradient_scroll\":\n                left_margin = 86\n                grad = np.zeros((h, w, 3), dtype=np.float32)\n                shift_c = 0.5 + 0.5 * math.sin(t * 0.45)\n                grad[:, :, 0] = 24 + 98 * shift_c * sky_glow\n                grad[:, :, 1] = 48 + 140 * (1.0 - shift_c) * sky_glow\n                grad[:, :, 2] = 165 + 75 * sky_glow\n                frame = Image.fromarray(np.clip(grad, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n                draw_rotating_star_trails(frame, t, star_arcs, int(w * 0.54), int(h * 0.24))\n                if cur_beat is not None:\n                    draw_neon_paint_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 255, 255, 195), seed=cur_beat_idx + 21)\n                sp_off = int((t * 130) % h)\n                frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))\n\n            # --- 8. OUTRO CREDITS & SPINNING VINYL ---\n            else:\n                if t < total_dur - 5.5:\n                    frame = neon_bgs[3].copy()\n                    fg_sil = cutouts[0][\"silhouette\"]\n                    fw, fh = int(fg_sil.width * 0.92), int(fg_sil.height * 0.92)\n                    frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n                    ed = ImageDraw.Draw(frame, \"RGBA\")\n                    a_e = int(255 * min(1.0, local_world_t / 0.8))\n                    ed.text((w // 2, int(h * 0.36)), \"K A I S E   H U A\", font=f_bodoni_lg, fill=(245, 252, 255, a_e), anchor=\"mm\")\n                    ed.text((w // 2, int(h * 0.52)), \"VISHAL MISHRA   •   MANOJ MUNTASHIR   •   KABIR SINGH\", font=f_bodoni_sm, fill=(200, 240, 255, a_e), anchor=\"mm\")\n                else:\n                    frame = Image.new(\"RGBA\", (w, h), (252, 252, 252, 255))\n                    vd = ImageDraw.Draw(frame, \"RGBA\")\n                    vx, vy, vr = w // 2, h // 2, 130\n                    vd.ellipse((vx - vr, vy - vr, vx + vr, vy + vr), fill=(26, 26, 30, 255), outline=(60, 60, 66, 255), width=4)\n                    for gr in (110, 92, 74):\n                        vd.ellipse((vx - gr, vy - gr, vx + gr, vy + gr), outline=(55, 55, 62, 190), width=1)\n                    vd.ellipse((vx - 40, vy - 40, vx + 40, vy + 40), fill=(225, 82, 48, 255))\n                    vd.ellipse((vx - 9, vy - 9, vx + 9, vy + 9), fill=(252, 252, 252, 255))\n                    sa = int((t * 140) % 360)\n                    vd.arc((vx - 115, vy - 115, vx + 115, vy + 115), start=sa, end=sa + 45, fill=(220, 220, 230, 120), width=4)\n\n            # --- LAYER SYNCHRONIZED HINGLISH KINETIC LYRICS (NEVER during intro_video_clean!) ---\n            if world not in (\"intro_video_clean\", \"outro_vinyl\") and cur_beat is not None:\n                draw_vizhi_hinglish_lyric(\n                    frame,\n                    cur_beat=cur_beat,\n                    prev_beat=prev_beat,\n                    t=t,\n                    layout_idx=cur_beat_idx,\n                    left_margin_px=left_margin,\n                    scroll_handover=(world == \"sprocket_gradient_scroll\"),\n                )\n\n            # --- FILM BURN / CORAL FLASH ON WORLD TRANSITIONS ---\n            out_rgb = np.array(frame.convert(\"RGB\"), dtype=np.float32)\n            if local_world_t < 0.42 and t > first_lyric_t:\n                p_fl = 1.0 - (local_world_t / 0.42)\n                if world == \"sprocket_neon_silhouette\":\n                    out_rgb[:, :, 0] += p_fl * 180.0\n                    out_rgb[:, :, 1] += p_fl * 112.0\n                    out_rgb[:, :, 2] += p_fl * 20.0\n                else:\n                    out_rgb[:, :, 0] += p_fl * 120.0\n                    out_rgb[:, :, 1] += p_fl * 75.0\n                    out_rgb[:, :, 2] += p_fl * 75.0\n\n            out_rgb *= corner_mask\n            out_u8 = np.clip(out_rgb, 0, 255).astype(np.uint8)\n            proc.stdin.write(out_u8.tobytes())\n\n            del frame, out_rgb, out_u8\n            if f_idx % 48 == 0:\n                gc.collect()\n    finally:\n        if intro_decoder is not None:\n            intro_decoder.close()\n        if proc.stdin:\n            try:\n                proc.stdin.close()\n            except Exception:\n                pass\n        proc.wait()\n\n    print(f\"🎵 [Vizhi-Style v2] Muxing original audio into -> {output_mp4}...\")\n    subprocess.run(\n        [\n            \"ffmpeg\", \"-y\",\n            \"-i\", temp_v,\n            \"-i\", audio_mp3,\n            \"-map\", \"0:v:0\", \"-map\", \"1:a:0\",\n            \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\",\n            \"-shortest\", \"-movflags\", \"+faststart\",\n            output_mp4,\n        ],\n        check=True,\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.DEVNULL,\n    )\n    if os.path.exists(temp_v):\n        try:\n            os.remove(temp_v)\n        except Exception:\n            pass\n    gc.collect()\n    return output_mp4",
+        "usage_count": 1,
+        "created_at": "2026-12-17T04:35:24.167862+00:00"
       }
     ]
   },

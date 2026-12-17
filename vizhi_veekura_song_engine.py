@@ -1,23 +1,28 @@
 """
 vizhi_veekura_song_engine.py — Exact Code-Driven Graphic & Motion Replica of Vizhi Veekura (oUOZ3OZac1I)
 =======================================================================================================
-Uses ONLY 2-3 clean movie stills + 100% code-generated graphic backgrounds, lighting,
-textures, motion curves, 35mm film sprockets, rotating star-trail skies, 3D-shaded moon,
-animated neon paint ribbons, sepia center-split reveals, neon emerald/blue/magenta backlit
-silhouettes, and exact condensed + italic Hinglish typography.
+v2 Precision Match:
+  - Pure clean movie video intro (ZERO text/lyrics until singing starts!)
+  - Real AI background-removed couple cutouts (ZERO rectangular courtyard photos, ZERO red blocks)
+  - Left-to-Right sweeping monochrome/amber vertical filter curtains
+  - Rotating concentric star-trails + diagonal shooting meteor streaks
+  - Organic 3D cratered Moon + huge shallow-DOF blurred Moon (zero checkerboard)
+  - 35mm scrolling left film sprockets + emerald/cobalt/magenta backlit silhouettes
+  - Vertical scrolling lyric handovers + tilted kinetic beats + DIN Condensed Bold & Georgia Italic
 """
 
 import os
 import gc
 import json
 import math
-import time
 import random
 import subprocess
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+
+from motion_ae_runtime import StreamingVideoDecoder
 
 if not hasattr(Image, "ANTIALIAS"):
     Image.ANTIALIAS = Image.Resampling.LANCZOS
@@ -55,12 +60,6 @@ def load_vizhi_font(style: str, size: int) -> ImageFont.ImageFont:
             "/System/Library/Fonts/Supplemental/Times New Roman Bold Italic.ttf",
             "./fonts/Arial.ttf",
         ],
-        "clean_caps": [
-            "/System/Library/Fonts/Supplemental/DIN Alternate Bold.ttf",
-            "/System/Library/Fonts/Supplemental/Futura.ttc",
-            "/System/Library/Fonts/Supplemental/Georgia.ttf",
-            "./fonts/Arial.ttf",
-        ],
     }
 
     for path in candidates.get(style, candidates["condensed"]):
@@ -93,18 +92,17 @@ def lerp(a: float, b: float, t: float) -> float:
 
 
 # ---------------------------------------------------------------------------
-# 2. PRECOMPUTED PROCEDURAL TEXTURES (Star Trails, Moon, Proscenium, Sprockets)
+# 2. CODE-GENERATED SKY, METEORS, 3D MOON, SPROCKETS & ROUNDED FILM MASK
 # ---------------------------------------------------------------------------
 
 def build_star_arcs_meta(dim: int = 1280) -> List[Tuple[int, float, float, Tuple[int, int, int, int], int]]:
-    """Precomputes 85 long-exposure concentric star-trail arc parameters for 5ms vector drawing."""
     rng = random.Random(2026)
     arcs = []
-    for _ in range(85):
-        rad = rng.randint(int(dim * 0.08), int(dim * 0.62))
+    for _ in range(90):
+        rad = rng.randint(int(dim * 0.08), int(dim * 0.64))
         a0 = rng.uniform(0.0, 360.0)
         arc_len = rng.uniform(12.0, 44.0)
-        alpha = rng.randint(55, 175)
+        alpha = rng.randint(48, 168)
         w_line = 2 if rng.random() > 0.25 else 3
         col = (215, 252, 255, alpha) if rng.random() > 0.2 else (130, 235, 245, alpha)
         arcs.append((rad, a0, arc_len, col, w_line))
@@ -118,9 +116,23 @@ def draw_rotating_star_trails(frame: Image.Image, t: float, arcs_meta: List[Any]
         s_a = (a0 + spin) % 360.0
         d.arc((cx - rad, cy - rad, cx + rad, cy + rad), start=s_a, end=s_a + arc_len, fill=col, width=w_line)
 
+    # Diagonal shooting meteor streaks passing smoothly across sky (`ref_detail_sky_motion.jpg`)
+    w, h = frame.size
+    for mi in range(2):
+        phase = ((t * 0.48 + mi * 0.52) % 1.0)
+        if phase < 0.42:
+            mp = phase / 0.42
+            x1 = lerp(w * (0.68 + mi * 0.14), w * (0.28 + mi * 0.18), mp)
+            y1 = lerp(h * 0.02, h * 0.38, mp)
+            x0 = x1 + 65
+            y0 = y1 - 52
+            a_m = int(200 * math.sin(mp * math.pi))
+            d.line([(x0, y0), (x1, y1)], fill=(235, 252, 255, a_m), width=2)
+            d.ellipse((x1 - 3, y1 - 3, x1 + 3, y1 + 3), fill=(255, 255, 255, a_m))
 
-def build_3d_moon_sprite(size: int = 380) -> Image.Image:
-    """Procedural 3D-lit cratered Moon sphere with realistic terminator shading & halo."""
+
+def build_3d_moon_sprite(size: int = 340) -> Image.Image:
+    """Organic 3D-lit cratered Moon sphere (zero grid/checkerboard artifacts)."""
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     r = size * 0.42
     cx = cy = size * 0.5
@@ -128,9 +140,8 @@ def build_3d_moon_sprite(size: int = 380) -> Image.Image:
     ny = (yy - cy) / r
     r2 = nx * nx + ny * ny
     inside = r2 <= 1.0
-
     nz = np.sqrt(np.clip(1.0 - r2, 0.0, 1.0))
-    # Organic lunar maria + realistic impact craters (zero checkerboard pattern)
+
     tex = np.full((size, size), 0.78, dtype=np.float32)
     rng = np.random.default_rng(19)
     for _ in range(28):
@@ -147,9 +158,8 @@ def build_3d_moon_sprite(size: int = 380) -> Image.Image:
         tex += 0.09 * rim - 0.08 * pit
     tex += rng.normal(0.0, 0.025, size=(size, size)).astype(np.float32)
 
-    # Directional lighting from upper-left
     lx, ly, lz = -0.45, -0.35, 0.82
-    diff = np.clip(nx * lx + ny * ly + nz * lz, 0.05, 1.0) ** 0.72
+    diff = np.clip(nx * lx + ny * ly + nz * lz, 0.06, 1.0) ** 0.72
     lum = np.clip(tex * diff * 248.0, 0, 255)
 
     rgba = np.zeros((size, size, 4), dtype=np.uint8)
@@ -160,7 +170,6 @@ def build_3d_moon_sprite(size: int = 380) -> Image.Image:
     rgba[:, :, 3] = np.where(inside, (edge_soft * 255.0).astype(np.uint8), 0)
 
     moon = Image.fromarray(rgba, "RGBA")
-    # Soft outer moonlight aura
     halo = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     hd = ImageDraw.Draw(halo, "RGBA")
     hr = int(r * 1.08)
@@ -171,56 +180,16 @@ def build_3d_moon_sprite(size: int = 380) -> Image.Image:
 
 
 def build_sprocket_strip(w_strip: int = 86, h: int = 720) -> Image.Image:
-    """Scrolling 35mm black film margin tile (2x height for seamless vertical loop)."""
     tile = Image.new("RGBA", (w_strip, h * 2), (6, 7, 10, 255))
     d = ImageDraw.Draw(tile, "RGBA")
-    # Subtle warm emulsion vertical edge line
     d.line([(w_strip - 2, 0), (w_strip - 2, h * 2)], fill=(95, 78, 52, 165), width=2)
-    # Rounded sprocket holes every 144px
     pitch = 144
     hw, hh = int(w_strip * 0.56), 86
     hx0 = (w_strip - hw) // 2
     for y0 in range(0, h * 2, pitch):
-        # Warm film gate glow rim + dark cutout perforation
         d.rounded_rectangle((hx0 - 2, y0 + 20, hx0 + hw + 2, y0 + 20 + hh), radius=10, fill=(38, 30, 24, 240), outline=(88, 68, 48, 130), width=2)
         d.rounded_rectangle((hx0 + 2, y0 + 24, hx0 + hw - 2, y0 + 16 + hh), radius=8, fill=(14, 14, 16, 255))
     return tile
-
-
-def build_cinema_hall_overlay(w: int, h: int) -> Tuple[Image.Image, Image.Image]:
-    """Generates (1) vintage baroque cinema proscenium arches & (2) crimson theater chairs foreground."""
-    # Proscenium theater arches
-    arch = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ad = ImageDraw.Draw(arch, "RGBA")
-    # Outer ornate balconies silhouette on left & right edges
-    for side in (-1, 1):
-        for tier in range(3):
-            y_b = int(h * (0.14 + tier * 0.22))
-            x_in = int(w * (0.18 + tier * 0.03))
-            if side == -1:
-                ad.polygon([(0, y_b - 35), (x_in, y_b + 10), (x_in - 18, y_b + 95), (0, y_b + 85)], fill=(4, 18, 26, 215), outline=(42, 165, 185, 95))
-            else:
-                ad.polygon([(w, y_b - 35), (w - x_in, y_b + 10), (w - x_in + 18, y_b + 95), (w, y_b + 85)], fill=(4, 18, 26, 215), outline=(42, 165, 185, 95))
-    # Top theater arch drape
-    ad.pieslice((int(w * 0.06), -int(h * 0.35), int(w * 0.94), int(h * 0.36)), start=180, end=360, fill=(5, 22, 30, 185))
-    arch = arch.filter(ImageFilter.GaussianBlur(2))
-
-    # Red theater seats rows at bottom 24%
-    chairs = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    cd = ImageDraw.Draw(chairs, "RGBA")
-    rng = random.Random(303)
-    for row_i in range(4):
-        ry = int(h * (0.76 + row_i * 0.06))
-        cw = int(34 + row_i * 9)
-        ch = int(36 + row_i * 8)
-        r_col = (115 - row_i * 14, 14, 22, 235)
-        for cx in range(-10, w + cw, int(cw * 1.18)):
-            if w * 0.42 < cx < w * 0.58 and row_i <= 1:
-                continue  # leave center aisle clear for couple silhouette
-            off = (row_i % 2) * (cw // 2)
-            cd.rounded_rectangle((cx + off, ry, cx + off + cw, ry + ch), radius=8, fill=r_col, outline=(165, 32, 42, 130), width=1)
-    chairs = chairs.filter(ImageFilter.GaussianBlur(1))
-    return arch, chairs
 
 
 def build_rounded_corner_mask(w: int, h: int, radius: int = 24) -> np.ndarray:
@@ -230,181 +199,256 @@ def build_rounded_corner_mask(w: int, h: int, radius: int = 24) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# 3. STYLIZE 3 CLEAN MOVIE STILLS INTO BACKLIT DUOTONES & SILHOUETTES
+# 3. CLEAN CUTOUT PREPROCESSOR (Color-Graded + Backlit Silhouette)
 # ---------------------------------------------------------------------------
 
-def prepare_movie_stills(still_paths: List[str], w: int, h: int) -> Dict[str, Any]:
+def prepare_clean_cutouts(cutout_paths: List[str], w: int, h: int) -> List[Dict[str, Image.Image]]:
     """
-    Takes the 3 clean text-free movie stills and builds:
-      - soft-edge atmospheric stills (`bg_still_i`)
-      - high-contrast monochrome cutouts/silhouettes for glowing neon Worlds (`sil_still_i`)
+    Takes AI background-removed RGBA cutouts (`cutout_1_pair.png`, `cutout_2_bike.png`, `cutout_3_gaze.png`)
+    and creates crisp cinema-graded RGBA cutouts AND deep silhouette overlays for neon stage worlds!
     """
-    stills = []
-    for p in still_paths:
-        im = Image.open(p).convert("RGB").resize((w, h), Image.Resampling.LANCZOS)
-        # Soft atmospheric blur vignette + high-contrast S-curve for theater silhouette feel
-        arr = np.array(im, dtype=np.float32)
-        lum = (0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2])
-        # Deep shadow contrast LUT for silhouette drama
-        lum_hc = np.clip((lum - 115.0) * 1.48 + 105.0, 0, 255)
-        stills.append({"rgb": arr, "lum_hc": lum_hc, "pil": im})
+    out = []
+    for idx, p in enumerate(cutout_paths):
+        im = Image.open(p).convert("RGBA")
+        # Target natural bottom-aligned hero size cleanly without stretching
+        max_h = int(h * (0.58 if idx == 0 else 0.78))
+        max_w = int(w * (0.56 if idx == 0 else 0.78))
+        sc = min(max_w / max(1, im.width), max_h / max(1, im.height))
+        nw, nh = max(20, int(im.width * sc)), max(20, int(im.height * sc))
+        resized = im.resize((nw, nh), Image.Resampling.LANCZOS)
 
-    # Build elliptical radial-feathered romantic couple vignette from still_0 (`still_1_couple.jpg`)
-    c0 = stills[0]["pil"].copy()
-    card_w, card_h = int(w * 0.46), int(h * 0.56)
-    c0_crop = c0.crop((int(w * 0.15), int(h * 0.08), int(w * 0.85), int(h * 0.94))).resize((card_w, card_h), Image.Resampling.LANCZOS).convert("RGBA")
-    mask = Image.new("L", (card_w, card_h), 0)
-    ImageDraw.Draw(mask).ellipse((24, 18, card_w - 24, card_h - 10), fill=235)
-    mask = mask.filter(ImageFilter.GaussianBlur(34))
-    c0_crop.putalpha(mask)
+        # Moody theatrical color-graded cutout (subtle contrast + cool/warm shadow balance)
+        graded_rgb = ImageEnhance.Color(resized.convert("RGB")).enhance(0.75)
+        graded_rgb = ImageEnhance.Contrast(graded_rgb).enhance(1.18)
+        graded_rgba = graded_rgb.convert("RGBA")
+        alpha = resized.split()[3]
+        # Feather bottom edge slightly so cutout stands naturally inside crimson mist / stage floor
+        a_np = np.array(alpha, dtype=np.float32)
+        fade_rows = max(12, int(nh * 0.14))
+        grad_bot = np.linspace(1.0, 0.18, fade_rows, dtype=np.float32)[:, None]
+        a_np[-fade_rows:, :] *= grad_bot
+        alpha_soft = Image.fromarray(np.clip(a_np, 0, 255).astype(np.uint8), "L")
+        graded_rgba.putalpha(alpha_soft)
 
-    return {"stills": stills, "couple_card": c0_crop}
+        # Deep high-contrast rim-lit silhouette version for neon concert worlds (`sprocket_neon_silhouette`)
+        sil_arr = np.array(graded_rgba.convert("RGB"), dtype=np.float32)
+        lum = 0.299 * sil_arr[:, :, 0] + 0.587 * sil_arr[:, :, 1] + 0.114 * sil_arr[:, :, 2]
+        # Crush body deep black while keeping edge rim highlights subtle
+        rim = np.clip((lum - 135.0) * 0.65, 0, 140)
+        sil_rgb = np.stack([rim * 0.85, rim * 0.95, rim * 1.05], axis=2).astype(np.uint8)
+        sil_rgba = Image.fromarray(sil_rgb, "RGB").convert("RGBA")
+        sil_rgba.putalpha(alpha_soft)
 
+        # Monochrome sepia/B&W version for Left->Right filter sweeps
+        bw_rgb = ImageEnhance.Color(graded_rgba.convert("RGB")).enhance(0.10).convert("RGBA")
+        bw_rgba = bw_rgb.copy()
+        bw_rgba.putalpha(alpha_soft)
 
-def colorize_neon_backdrop(lum_arr: np.ndarray, tint_rgb: Tuple[int, int, int], stage_glow: np.ndarray, w: int, h: int) -> np.ndarray:
-    """
-    Recreates Vizhi Veekura's Emerald-Green / Electric-Blue / Neon-Magenta backlit silhouette shots:
-    Deep crushed dark foreground subjects + glowing neon radial stage bloom behind them.
-    """
-    norm = (lum_arr / 255.0)
-    shadow_crush = np.clip((norm - 0.18) * 1.35, 0.0, 1.0)
-    intensity = shadow_crush * (0.52 + 0.78 * stage_glow)
-    bloom = (stage_glow ** 2.2) * 0.45
-
-    out = np.empty((h, w, 3), dtype=np.float32)
-    out[:, :, 0] = intensity * tint_rgb[0] + bloom * tint_rgb[0]
-    out[:, :, 1] = intensity * tint_rgb[1] + bloom * tint_rgb[1]
-    out[:, :, 2] = intensity * tint_rgb[2] + bloom * tint_rgb[2]
-    return np.clip(out, 0, 255).astype(np.uint8)
+        out.append({"graded": graded_rgba, "silhouette": sil_rgba, "bw": bw_rgba})
+    return out
 
 
 # ---------------------------------------------------------------------------
-# 4. SIGNATURE CODE EFFECTS: NEON PAINT RIBBON, BOKEH, HINGLISH TYPOGRAPHY
+# 4. SIGNATURE CODE EFFECTS: NEON PAINT RIBBONS & MATCHED HINGLISH LYRICS
 # ---------------------------------------------------------------------------
 
-def draw_neon_paint_ribbon(canvas: Image.Image, local_t: float, color_rgba: Tuple[int, int, int, int], seed: int = 1):
-    """Animated sweeping Bézier paint ribbon (`trans_ref_1.jpg` & `trans_ref_2.jpg` style)."""
-    if local_t > 1.8:
+def draw_neon_paint_ribbon(canvas: Image.Image, local_t: float, color_rgba: Tuple[int, int, int, int], seed: int = 1, zigzag: bool = False):
+    if local_t > 1.7:
         return
     w, h = canvas.size
-    p = min(1.0, local_t / 1.1)
-    fade = 1.0 if local_t < 1.1 else max(0.0, 1.0 - (local_t - 1.1) / 0.7)
+    p = min(1.0, local_t / 1.05)
+    fade = 1.0 if local_t < 1.05 else max(0.0, 1.0 - (local_t - 1.05) / 0.65)
     if fade <= 0.02:
         return
 
     rng = random.Random(seed)
-    p0 = (-w * 0.05, rng.uniform(h * 0.55, h * 0.90))
-    p1 = (w * rng.uniform(0.32, 0.65), rng.uniform(h * 0.08, h * 0.35))
-    p2 = (w * 1.06, rng.uniform(h * 0.25, h * 0.78))
-
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov, "RGBA")
     pts = []
-    steps = max(2, int(28 * p))
-    for i in range(steps + 1):
-        u = i / 28.0
-        bx = (1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u ** 2 * p2[0]
-        by = (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u ** 2 * p2[1]
-        pts.append((bx, by))
+    if zigzag:
+        # Expressive hand-drawn zig-zag coral streak (`ref_detail_sky_motion.jpg` row 2 cols 4-5)
+        ctrl_pts = [
+            (w * 0.25, h * 0.12),
+            (w * 0.52, h * 0.08),
+            (w * 0.38, h * 0.28),
+            (w * 0.64, h * 0.24),
+            (w * 0.45, h * 0.52),
+        ]
+        max_k = max(2, int(round(len(ctrl_pts) * p)))
+        pts = ctrl_pts[:max_k]
+    else:
+        p0 = (-w * 0.05, rng.uniform(h * 0.50, h * 0.88))
+        p1 = (w * rng.uniform(0.32, 0.66), rng.uniform(h * 0.08, h * 0.34))
+        p2 = (w * 1.06, rng.uniform(h * 0.24, h * 0.78))
+        steps = max(2, int(28 * p))
+        for i in range(steps + 1):
+            u = i / 28.0
+            bx = (1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u ** 2 * p2[0]
+            by = (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u ** 2 * p2[1]
+            pts.append((bx, by))
+
     if len(pts) >= 2:
         col = (color_rgba[0], color_rgba[1], color_rgba[2], int(color_rgba[3] * fade))
-        od.line(pts, fill=col, width=18, joint="curve")
-        od.line(pts, fill=(255, 255, 255, int(110 * fade)), width=5, joint="curve")
-        ov = ov.filter(ImageFilter.GaussianBlur(3))
+        od.line(pts, fill=col, width=16 if not zigzag else 11, joint="curve")
+        od.line(pts, fill=(255, 255, 255, int(115 * fade)), width=4, joint="curve")
+        ov = ov.filter(ImageFilter.GaussianBlur(2))
         canvas.alpha_composite(ov)
 
 
-def draw_vizhi_hinglish_lyric(
+def _render_lyric_block(
     canvas: Image.Image,
     main_txt: str,
     sub_txt: str,
-    local_t: float,
-    dur: float,
-    layout_idx: int = 0,
-    left_margin_px: int = 0,
+    cx: int,
+    cy: int,
+    alpha: int,
+    wipe_p: float,
+    tilt_deg: float,
+    max_w: int,
 ):
-    """
-    100% Matched Vizhi Veekura Typography:
-      - Primary: Tall DIN Condensed Bold, bright #FFFFFF with subtle soft glow + left-to-right wipe
-      - Secondary: Delicate Georgia Bold Italic tucked cleanly below/offset
-    """
-    if not main_txt:
+    if not main_txt or alpha <= 4:
         return
-    w, h = canvas.size
-    safe_left = left_margin_px + int(w * 0.05)
-    cx = (safe_left + (w - int(w * 0.05))) // 2
+    h = canvas.size[1]
+    f_main = load_vizhi_font("condensed", max(64, int(h * 0.135)))
+    f_sub = load_vizhi_font("italic", max(26, int(h * 0.045)))
 
-    # Position presets mirroring Vizhi Veekura frames cleanly (upper sky / mid / lower-mid)
-    y_modes = [int(h * 0.24), int(h * 0.44), int(h * 0.34), int(h * 0.50)]
-    base_y = y_modes[layout_idx % len(y_modes)]
-    if layout_idx % 5 == 4:
-        cx = int(cx + w * 0.12)  # occasional right-weighted asymmetric beat like trans_ref_2
-
-    # Typewriter / horizontal reveal wipe + subtle breathe
-    reveal_p = ease_out_cubic(min(1.0, local_t / min(0.52, dur * 0.35)))
-    fade_out = 1.0 if (dur - local_t) > 0.22 else max(0.0, (dur - local_t) / 0.22)
-    alpha = int(255 * min(1.0, local_t / 0.12) * fade_out)
-    if alpha <= 4:
-        return
-
-    f_main = load_vizhi_font("condensed", max(62, int(h * 0.132)))
-    f_sub = load_vizhi_font("italic", max(26, int(h * 0.044)))
-
-    # Scale down cleanly if line has many letters
     d_tmp = ImageDraw.Draw(canvas, "RGBA")
     mb = d_tmp.textbbox((0, 0), main_txt, font=f_main)
     mw, mh = mb[2] - mb[0], mb[3] - mb[1]
-    max_allowed_w = (w - safe_left - int(w * 0.08))
-    if mw > max_allowed_w:
-        new_sz = max(36, int(f_main.size * (max_allowed_w / max(1, mw))))
+    if mw > max_w:
+        new_sz = max(36, int(f_main.size * (max_w / max(1, mw))))
         f_main = load_vizhi_font("condensed", new_sz)
         mb = d_tmp.textbbox((0, 0), main_txt, font=f_main)
         mw, mh = mb[2] - mb[0], mb[3] - mb[1]
 
-    # Render crisp text overlay to alpha layer so horizontal wipe is pixel-smooth
-    pad = 40
-    txt_layer = Image.new("RGBA", (mw + pad * 2, mh + pad * 2 + 56), (0, 0, 0, 0))
-    td = ImageDraw.Draw(txt_layer, "RGBA")
-    # Soft backlit outer glow
-    glow_layer = Image.new("RGBA", txt_layer.size, (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow_layer, "RGBA")
-    gd.text((pad, pad), main_txt, font=f_main, fill=(145, 240, 255, int(alpha * 0.55)))
-    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(7))
-    txt_layer.alpha_composite(glow_layer)
-
-    # Crisp dark drop shadow + sharp pure white display letters
-    td.text((pad + 3, pad + 4), main_txt, font=f_main, fill=(0, 0, 0, int(alpha * 0.72)))
-    td.text((pad, pad), main_txt, font=f_main, fill=(255, 255, 255, alpha))
-
-    # Clip horizontally for signature Vizhi Veekura left-to-right wipe
-    vis_w = max(8, int((mw + pad * 2) * reveal_p))
-    wiped = txt_layer.crop((0, 0, vis_w, txt_layer.height))
-    drift_y = int(lerp(6, -6, ease_in_out_quint(min(1.0, local_t / max(0.2, dur)))))
-    dest_x = int(cx - mw // 2 - pad)
-    dest_y = int(base_y - mh // 2 - pad + drift_y)
-    canvas.alpha_composite(wiped, dest=(max(0, dest_x), max(0, dest_y)))
-
-    # Secondary small italic phrase tucked cleanly below right/center after 0.18s
-    if sub_txt and local_t > 0.15:
-        sub_p = ease_out_cubic(min(1.0, (local_t - 0.15) / 0.35))
-        sa = int(alpha * 0.92 * sub_p)
+    pad = 42
+    sb_w = 0
+    if sub_txt:
         sb = d_tmp.textbbox((0, 0), sub_txt, font=f_sub)
-        sw = sb[2] - sb[0]
-        sx = int(cx - sw // 2 + (w * 0.04 if layout_idx % 2 == 1 else 0))
-        sy = int(base_y + mh // 2 + 16 + drift_y)
-        d_tmp.text((sx + 2, sy + 2), sub_txt, font=f_sub, fill=(0, 0, 0, int(sa * 0.75)))
-        d_tmp.text((sx, sy), sub_txt, font=f_sub, fill=(242, 248, 255, sa))
+        sb_w = sb[2] - sb[0]
+
+    layer_w = max(mw, sb_w) + pad * 2
+    layer_h = mh + pad * 2 + 64
+    txt_layer = Image.new("RGBA", (layer_w, layer_h), (0, 0, 0, 0))
+
+    # Subtle outer cyan-white bloom
+    glow = Image.new("RGBA", (layer_w, layer_h), (0, 0, 0, 0))
+    ImageDraw.Draw(glow, "RGBA").text((layer_w // 2, pad + mh // 2), main_txt, font=f_main, fill=(140, 240, 255, int(alpha * 0.50)), anchor="mm")
+    glow = glow.filter(ImageFilter.GaussianBlur(7))
+    txt_layer.alpha_composite(glow)
+
+    td = ImageDraw.Draw(txt_layer, "RGBA")
+    td.text((layer_w // 2 + 3, pad + mh // 2 + 4), main_txt, font=f_main, fill=(0, 0, 0, int(alpha * 0.72)), anchor="mm")
+    td.text((layer_w // 2, pad + mh // 2), main_txt, font=f_main, fill=(255, 255, 255, alpha), anchor="mm")
+
+    if sub_txt:
+        sy = pad + mh + 22
+        td.text((layer_w // 2 + 2, sy + 2), sub_txt, font=f_sub, fill=(0, 0, 0, int(alpha * 0.75)), anchor="mm")
+        td.text((layer_w // 2, sy), sub_txt, font=f_sub, fill=(242, 248, 255, int(alpha * 0.92)), anchor="mm")
+
+    # Apply horizontal wipe reveal
+    vis_w = max(8, int(layer_w * max(0.05, min(1.0, wipe_p))))
+    wiped = txt_layer.crop((0, 0, vis_w, layer_h))
+    if wiped.width < layer_w:
+        padded = Image.new("RGBA", (layer_w, layer_h), (0, 0, 0, 0))
+        padded.paste(wiped, (0, 0))
+        wiped = padded
+    if abs(tilt_deg) > 0.2:
+        wiped = wiped.rotate(tilt_deg, resample=Image.Resampling.BICUBIC, expand=True)
+
+    dx = int(cx - wiped.width // 2)
+    dy = int(cy - wiped.height // 2)
+    canvas.alpha_composite(wiped, dest=(max(-200, dx), max(-120, dy)))
+
+
+def draw_vizhi_hinglish_lyric(
+    canvas: Image.Image,
+    cur_beat: Dict[str, Any],
+    prev_beat: Optional[Dict[str, Any]],
+    t: float,
+    layout_idx: int,
+    left_margin_px: int,
+    scroll_handover: bool = False,
+):
+    """
+    Exact Vizhi Veekura kinetic text motion:
+      - Normal worlds: horizontal wipe-in + gentle drift + optional 6-deg tilt (`பல்லால` style)
+      - Sprocket gradient scroll: previous beat scrolls downward smoothly while new beat glides in!
+    """
+    w, h = canvas.size
+    safe_left = left_margin_px + int(w * 0.05)
+    max_w = w - safe_left - int(w * 0.06)
+    cx = (safe_left + (w - int(w * 0.05))) // 2
+
+    start_t = float(cur_beat["start"])
+    end_t = float(cur_beat["end"])
+    dur = max(0.5, end_t - start_t)
+    local_t = t - start_t
+
+    if scroll_handover:
+        # Incoming beat slides smoothly up/down into center while previous scrolls downward (`ref_detail_sprocket_motion` rows 3-4!)
+        p_in = ease_out_cubic(min(1.0, local_t / 0.55))
+        cy_cur = int(lerp(h * 0.26, h * 0.42, p_in))
+        a_cur = int(255 * p_in)
+        _render_lyric_block(
+            canvas,
+            str(cur_beat["main"]),
+            str(cur_beat.get("sub", "")),
+            cx=cx,
+            cy=cy_cur,
+            alpha=a_cur,
+            wipe_p=min(1.0, local_t / 0.42),
+            tilt_deg=0.0,
+            max_w=max_w,
+        )
+        if prev_beat is not None and local_t < 1.1:
+            p_old = ease_out_cubic(local_t / 1.1)
+            cy_old = int(lerp(h * 0.42, h * 0.78, p_old))
+            a_old = int(235 * (1.0 - p_old))
+            _render_lyric_block(
+                canvas,
+                str(prev_beat["main"]),
+                str(prev_beat.get("sub", "")),
+                cx=cx + int(w * 0.06),
+                cy=cy_old,
+                alpha=a_old,
+                wipe_p=1.0,
+                tilt_deg=0.0,
+                max_w=max_w,
+            )
+    else:
+        y_modes = [int(h * 0.26), int(h * 0.34), int(h * 0.44), int(h * 0.30)]
+        cy = y_modes[layout_idx % len(y_modes)]
+        if layout_idx % 5 == 4:
+            cx = int(cx + w * 0.08)
+        tilt = -6.0 if (layout_idx % 4 == 2) else (4.0 if layout_idx % 7 == 5 else 0.0)
+        wipe_p = ease_out_cubic(min(1.0, local_t / min(0.48, dur * 0.32)))
+        fade_out = 1.0 if (dur - local_t) > 0.20 else max(0.0, (dur - local_t) / 0.20)
+        alpha = int(255 * min(1.0, local_t / 0.10) * fade_out)
+        drift_y = int(lerp(6, -6, ease_in_out_quint(min(1.0, local_t / dur))))
+        _render_lyric_block(
+            canvas,
+            str(cur_beat["main"]),
+            str(cur_beat.get("sub", "")),
+            cx=cx,
+            cy=cy + drift_y,
+            alpha=alpha,
+            wipe_p=wipe_p,
+            tilt_deg=tilt,
+            max_w=max_w,
+        )
 
 
 # ---------------------------------------------------------------------------
-# 5. MASTER VIZHI-STYLE FULL SONG RENDERER (FFmpeg Rawvideo Pipe -> Zero Bloat)
+# 5. MASTER VIZHI-STYLE FULL SONG RENDERER v2
 # ---------------------------------------------------------------------------
 
 def render_vizhi_style_hinglish_song(
     audio_mp3: str,
     lyrics_json: str,
-    still_paths: List[str],
+    cutout_paths: List[str],
     output_mp4: str,
+    intro_video_mp4: Optional[str] = None,
     fps: int = 24,
     target_size: Tuple[int, int] = (1280, 720),
     max_duration: Optional[float] = None,
@@ -413,7 +457,6 @@ def render_vizhi_style_hinglish_song(
     with open(lyrics_json, "r", encoding="utf-8") as f:
         beats = json.load(f)
 
-    # Probe exact song duration
     dur_probe = float(
         subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", audio_mp3],
@@ -423,65 +466,94 @@ def render_vizhi_style_hinglish_song(
     total_dur = min(dur_probe, max_duration) if max_duration else dur_probe
     total_frames = int(round(total_dur * fps))
 
-    print(f"🎬 [Vizhi-Style Song Engine] Precomputing graphic plates & stylizing {len(still_paths)} movie stills...")
-    star_arcs = build_star_arcs_meta(w)
-    moon_sprite = build_3d_moon_sprite(380)
-    moon_blur = moon_sprite.resize((520, 520), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(10))
-    sprocket_tile = build_sprocket_strip(86, h)
-    arch_ov, chair_ov = build_cinema_hall_overlay(w, h)
-    corner_mask = build_rounded_corner_mask(w, h, radius=24)
-    assets = prepare_movie_stills(still_paths, w, h)
-    stills = assets["stills"]
-    couple_card = assets["couple_card"]
+    # First lyric vocal timestamp -> ZERO text on screen before first_lyric_t!
+    clean_beats = [b for b in beats if float(b["start"]) < 205.5]
+    first_lyric_t = float(clean_beats[0]["start"]) if clean_beats else 21.5
 
-    # Base radial cyan gradient & stage glow LUTs (precomputed once!)
+    print(f"🎬 [Vizhi-Style v2] Precomputing code sky/moon/sprockets + {len(cutout_paths)} clean BG-removed cutouts (intro video until {first_lyric_t:.1f}s)...")
+    star_arcs = build_star_arcs_meta(w)
+    moon_sprite = build_3d_moon_sprite(340)
+    moon_blur = moon_sprite.resize((520, 520), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(11))
+    moon_tiny = moon_sprite.resize((90, 90), Image.Resampling.BILINEAR)
+    sprocket_tile = build_sprocket_strip(86, h)
+    corner_mask = build_rounded_corner_mask(w, h, radius=24)
+    cutouts = prepare_clean_cutouts(cutout_paths, w, h)
+
+    intro_decoder = None
+    if intro_video_mp4 and os.path.exists(intro_video_mp4):
+        intro_decoder = StreamingVideoDecoder(intro_video_mp4, w, h, fps)
+
+    # Precomputed sky gradients & radial stage spotlight
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     sky_dist = np.sqrt(((xx - w * 0.5) / (w * 0.58)) ** 2 + ((yy - h * 0.25) / (h * 0.65)) ** 2)
     sky_glow = np.clip(1.0 - sky_dist * 0.85, 0.0, 1.0) ** 1.4
-    stage_dist = np.sqrt(((xx - w * 0.5) / (w * 0.48)) ** 2 + ((yy - h * 0.44) / (h * 0.52)) ** 2)
-    stage_glow = np.clip(1.0 - stage_dist, 0.0, 1.0) ** 1.4
-    horizon = np.clip((yy - h * 0.62) / (h * 0.38), 0.0, 1.0)
+    horizon = np.clip((yy - h * 0.68) / (h * 0.32), 0.0, 1.0)
 
-    # Teal Star-Trail Sky base + crimson lower horizon
+    # Deep teal star-trail sky fading smoothly into deep velvet burgundy horizon (NO red square blocks!)
     teal_base = np.zeros((h, w, 3), dtype=np.float32)
-    teal_base[:, :, 0] = 6 + 18 * sky_glow + 88 * (horizon ** 1.6)
-    teal_base[:, :, 1] = 44 + 145 * sky_glow * (1.0 - 0.7 * horizon)
-    teal_base[:, :, 2] = 64 + 168 * sky_glow * (1.0 - 0.7 * horizon)
+    teal_base[:, :, 0] = 6 + 18 * sky_glow + 84 * (horizon ** 1.55)
+    teal_base[:, :, 1] = 42 + 148 * sky_glow * (1.0 - 0.72 * horizon)
+    teal_base[:, :, 2] = 62 + 172 * sky_glow * (1.0 - 0.72 * horizon)
     teal_sky_pil = Image.fromarray(np.clip(teal_base, 0, 255).astype(np.uint8), "RGB")
 
-    # Section timeline schedule matching Vizhi Veekura structure cleanly over Kaise Hua
-    def get_world(t_sec: float) -> Tuple[str, int]:
-        if t_sec < 21.0:
-            return "intro_cinema_hall", 0
-        if t_sec < 40.2:
-            return "star_trail_sky", 0
-        if t_sec < 58.2:
-            return "moon_matte_window", 1
-        if t_sec < 85.5:
-            return "sprocket_neon_silhouette", 0
-        if t_sec < 108.5:
-            return "center_sepia_split", 2
-        if t_sec < 131.5:
-            return "star_trail_sky", 1
-        if t_sec < 151.5:
-            return "sprocket_gradient_scroll", 2
-        if t_sec < 175.0:
-            return "moon_matte_window", 2
-        if t_sec < 205.5:
-            return "sprocket_neon_silhouette", 1
-        if t_sec < 230.0:
-            return "center_sepia_split", 0
-        return "outro_vinyl", 0
+    # Stage glow gradient for neon silhouette backdrops
+    st_dist = np.sqrt(((xx - w * 0.52) / (w * 0.44)) ** 2 + ((yy - h * 0.42) / (h * 0.50)) ** 2)
+    st_glow = np.clip(1.0 - st_dist, 0.0, 1.0) ** 1.55
 
+    # Precompute 3 subtle concert stage blurred top floodlights (soft atmospheric, ZERO polka dots!)
+    top_flood = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    tfd = ImageDraw.Draw(top_flood, "RGBA")
+    for fx in (w * 0.32, w * 0.52, w * 0.70):
+        tfd.ellipse((int(fx - 95), -40, int(fx + 95), 110), fill=(255, 255, 255, 95))
+    top_flood = top_flood.filter(ImageFilter.GaussianBlur(36))
+
+    # Precompute solid neon backdrop stages so frame loop runs super fast
     neon_colors = [
-        (20, 255, 118),   # emerald green
+        (18, 255, 118),   # emerald green
         (24, 128, 255),   # electric cobalt blue
         (215, 38, 255),   # royal violet magenta
         (16, 225, 210),   # neon cyan
     ]
+    neon_bgs = []
+    for nc in neon_colors:
+        bg_arr = np.zeros((h, w, 3), dtype=np.float32)
+        for ch in range(3):
+            bg_arr[:, :, ch] = (st_glow * 0.85 + (st_glow ** 2.4) * 0.45) * nc[ch]
+        neon_bgs.append(Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA"))
 
-    # Pre-clean beats (ignore bogus end-outro lines after 228s)
-    clean_beats = [b for b in beats if float(b["start"]) < 228.5]
+    # Emerald-green sky for moon + sprocket world (`ref_detail_sprocket_motion` row 2)
+    green_sky_arr = np.zeros((h, w, 3), dtype=np.float32)
+    green_sky_arr[:, :, 0] = 16 + 38 * sky_glow
+    green_sky_arr[:, :, 1] = 148 + 95 * sky_glow
+    green_sky_arr[:, :, 2] = 68 + 85 * sky_glow
+    green_sky_pil = Image.fromarray(np.clip(green_sky_arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+
+    def get_world(t_sec: float) -> Tuple[str, int]:
+        if t_sec < first_lyric_t:
+            return "intro_video_clean", 0
+        if t_sec < 39.8:
+            return "star_trail_sky", 0
+        if t_sec < 49.5:
+            return "filter_sweep_wipe", 1
+        if t_sec < 61.0:
+            return "moon_2d_3d_sky", 1
+        if t_sec < 85.5:
+            return "sprocket_neon_silhouette", 0
+        if t_sec < 108.5:
+            return "filter_sweep_wipe", 2
+        if t_sec < 131.5:
+            return "star_trail_sky", 1
+        if t_sec < 141.5:
+            return "sprocket_green_moon", 1
+        if t_sec < 155.0:
+            return "sprocket_gradient_scroll", 0
+        if t_sec < 175.0:
+            return "moon_2d_3d_sky", 2
+        if t_sec < 205.5:
+            return "sprocket_neon_silhouette", 1
+        if t_sec < 232.0:
+            return "filter_sweep_wipe", 0
+        return "outro_vinyl", 0
 
     temp_v = output_mp4 + ".video_only.mp4"
     ffmpeg_cmd = [
@@ -496,33 +568,25 @@ def render_vizhi_style_hinglish_song(
     proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     f_bodoni_sm = load_vizhi_font("bodoni", 26)
-    f_bodoni_md = load_vizhi_font("bodoni", 38)
     f_bodoni_lg = load_vizhi_font("bodoni", 104)
-
-    # Precompute 3 soft Gaussian stage bokeh orb sprites once (<1ms/frame paste!)
-    bokeh_orbs = []
-    for br in (36, 50, 66):
-        sz_b = br * 4
-        bo = Image.new("RGBA", (sz_b, sz_b), (0, 0, 0, 0))
-        ImageDraw.Draw(bo, "RGBA").ellipse((sz_b // 2 - br, sz_b // 2 - br, sz_b // 2 + br, sz_b // 2 + br), fill=(255, 255, 255, 82))
-        bokeh_orbs.append(bo.filter(ImageFilter.GaussianBlur(18)))
 
     beat_cursor = 0
     last_world = None
     world_enter_t = 0.0
     neon_idx = 0
     last_beat_id = -1
+    prev_beat: Optional[Dict[str, Any]] = None
 
     try:
         for f_idx in range(total_frames):
             t = f_idx / float(fps)
-            world, still_idx = get_world(t)
+            world, cut_idx = get_world(t)
             if world != last_world:
                 world_enter_t = t
                 last_world = world
 
-            # Locate current sung lyric beat
             while beat_cursor < len(clean_beats) and t > float(clean_beats[beat_cursor]["end"]):
+                prev_beat = clean_beats[beat_cursor]
                 beat_cursor += 1
             cur_beat = None
             cur_beat_idx = -1
@@ -535,107 +599,109 @@ def render_vizhi_style_hinglish_song(
 
             local_world_t = t - world_enter_t
             left_margin = 0
+            cut_pack = cutouts[cut_idx % len(cutouts)]
 
-            # --- RENDER CHOSEN CODE-GENERATED WORLD ---
-            if world == "intro_cinema_hall":
-                # Subtle teal-graded vintage hall silhouettes over still 0
-                arr_bg = colorize_neon_backdrop(stills[0]["lum_hc"], (18, 165, 190), stage_glow, w, h)
-                frame = Image.fromarray(arr_bg, "RGB").filter(ImageFilter.GaussianBlur(4)).convert("RGBA")
-                # Soft cyan proscenium arches + foreground theater seats + small romantic cutout
-                frame.alpha_composite(arch_ov)
-                sc_c = 0.56 + 0.04 * (t / 21.0)
-                cw, ch = int(couple_card.width * sc_c), int(couple_card.height * sc_c)
-                c_small = couple_card.resize((cw, ch), Image.Resampling.BILINEAR)
-                frame.alpha_composite(c_small, (w // 2 - cw // 2, int(h * 0.44)))
-                frame.alpha_composite(chair_ov)
+            # --- 1. CLEAN MOVIE VIDEO INTRO (0.0 -> first_lyric_t, ZERO text!) ---
+            if world == "intro_video_clean":
+                v_arr = intro_decoder.read_frame() if intro_decoder is not None else None
+                if v_arr is not None:
+                    # Subtle Vizhi-style teal-cinema grade over clean Kabir Singh video clip
+                    v_f = v_arr.astype(np.float32)
+                    v_f[:, :, 0] *= 0.86
+                    v_f[:, :, 1] *= 1.02
+                    v_f[:, :, 2] *= 1.08
+                    frame = Image.fromarray(np.clip(v_f, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+                else:
+                    frame = teal_sky_pil.copy().convert("RGBA")
 
-                # Intro typography timeline (100% Vizhi Veekura Title Opening)
-                d = ImageDraw.Draw(frame, "RGBA")
-                if 1.5 <= t < 5.5:
-                    a_i = int(255 * min(1.0, (t - 1.5) / 0.6) * min(1.0, (5.5 - t) / 0.6))
-                    d.text((w // 2, int(h * 0.44)), "K A B I R   S I N G H", font=f_bodoni_sm, fill=(210, 248, 255, a_i), anchor="mm")
-                    d.text((w // 2, int(h * 0.51)), "SHAHID KAPOOR  •  KIARA ADVANI", font=f_bodoni_sm, fill=(255, 255, 255, int(a_i * 0.85)), anchor="mm")
-                elif 5.8 <= t < 10.2:
-                    a_i = int(255 * min(1.0, (t - 5.8) / 0.6) * min(1.0, (10.2 - t) / 0.6))
-                    d.text((w // 2, int(h * 0.46)), "A   V I S H A L   M I S H R A   M U S I C A L", font=f_bodoni_md, fill=(255, 255, 255, a_i), anchor="mm")
-                    d.text((w // 2, int(h * 0.53)), "LYRICS : MANOJ MUNTASHIR", font=f_bodoni_sm, fill=(185, 242, 255, a_i), anchor="mm")
-                elif 10.6 <= t < 20.8:
-                    a_i = int(255 * min(1.0, (t - 10.6) / 0.8) * min(1.0, (20.8 - t) / 0.7))
-                    d.text((w // 2 + 2, int(h * 0.34) + 3), "K A I S E", font=f_bodoni_lg, fill=(0, 30, 40, int(a_i * 0.8)), anchor="mm")
-                    d.text((w // 2, int(h * 0.34)), "K A I S E", font=f_bodoni_lg, fill=(240, 252, 255, a_i), anchor="mm")
-                    d.text((w // 2 + 2, int(h * 0.49) + 3), "H U A", font=f_bodoni_lg, fill=(0, 30, 40, int(a_i * 0.8)), anchor="mm")
-                    d.text((w // 2, int(h * 0.49)), "H U A", font=f_bodoni_lg, fill=(240, 252, 255, a_i), anchor="mm")
-
+            # --- 2. ROTATING STAR-TRAIL SKY + BG-REMOVED COUPLE CUTOUT ---
             elif world == "star_trail_sky":
                 frame = teal_sky_pil.copy().convert("RGBA")
                 draw_rotating_star_trails(frame, t, star_arcs, int(w * 0.50), int(h * 0.22))
 
-                # Animated glowing neon paint ribbons whipping across sky on new lines
                 if cur_beat is not None:
                     bt = t - float(cur_beat["start"])
-                    r_col = (255, 118, 68, 175) if cur_beat_idx % 2 == 0 else (85, 245, 130, 165)
+                    r_col = (255, 118, 68, 180) if cur_beat_idx % 2 == 0 else (85, 245, 130, 170)
                     draw_neon_paint_ribbon(frame, bt, r_col, seed=cur_beat_idx + 5)
 
-                # Bottom theater seats + lower-center couple card silhouette
-                sc_p = 0.50 + 0.04 * math.sin(t * 0.6)
-                cw, ch = int(couple_card.width * sc_p), int(couple_card.height * sc_p)
-                c_img = couple_card.resize((cw, ch), Image.Resampling.BILINEAR)
-                frame.alpha_composite(chair_ov)
-                frame.alpha_composite(c_img, (w // 2 - cw // 2, int(h * 0.50)))
+                # Clean background-removed cutout standing center bottom!
+                fg = cut_pack["graded"]
+                sc_p = 0.88 + 0.05 * math.sin(t * 0.55)
+                fw, fh = int(fg.width * sc_p), int(fg.height * sc_p)
+                fg_r = fg.resize((fw, fh), Image.Resampling.BILINEAR)
+                frame.alpha_composite(fg_r, (w // 2 - fw // 2, h - fh))
 
-            elif world == "moon_matte_window":
+            # --- 3. LEFT-TO-RIGHT SWEEPING VERTICAL FILTER CURTAIN (`ref_detail_filter_sweep`) ---
+            elif world == "filter_sweep_wipe":
+                # Color side: teal star-trail + graded cutout
+                color_frame = teal_sky_pil.copy().convert("RGBA")
+                draw_rotating_star_trails(color_frame, t, star_arcs, int(w * 0.50), int(h * 0.22))
+                fg_c = cut_pack["graded"]
+                sc_f = 1.02 + 0.04 * ease_in_out_quint(min(1.0, local_world_t / 8.0))
+                fw, fh = int(fg_c.width * sc_f), int(fg_c.height * sc_f)
+                color_frame.alpha_composite(fg_c.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))
+
+                # Monochrome side: crisp B&W/sepia version of same frame
+                bw_frame = ImageEnhance.Color(color_frame.convert("RGB")).enhance(0.10)
+                bw_frame = ImageEnhance.Contrast(bw_frame).enhance(1.18).convert("RGBA")
+
+                # Animate sweeping vertical filter curtain moving LEFT -> RIGHT cleanly!
+                sweep_cycle = (local_world_t * 0.22) % 1.0
+                # Curtain spans width ~38% of frame sliding smoothly left-to-right across 0..w
+                band_w = int(w * 0.38)
+                x_left = int(lerp(-band_w * 0.3, w - band_w * 0.5, ease_in_out_quint(sweep_cycle)))
+                x_right = min(w, x_left + band_w)
+                frame = color_frame
+                if x_right > max(0, x_left):
+                    xl = max(0, x_left)
+                    bw_slice = bw_frame.crop((xl, 0, x_right, h))
+                    frame.paste(bw_slice, (xl, 0))
+                    d_sw = ImageDraw.Draw(frame, "RGBA")
+                    d_sw.line([(xl, 0), (xl, h)], fill=(255, 245, 225, 175), width=2)
+                    d_sw.line([(x_right, 0), (x_right, h)], fill=(255, 245, 225, 175), width=2)
+
+            # --- 4. DUAL-MOON SKY + ZIG-ZAG PAINT RIBBONS (`ref_detail_sky_motion` rows 2-4) ---
+            elif world == "moon_2d_3d_sky":
                 frame = teal_sky_pil.copy().convert("RGBA")
                 draw_rotating_star_trails(frame, t, star_arcs, int(w * 0.50), int(h * 0.22))
 
-                # Floating tilted frosted grey matte window holding soft stylized movie frame
-                mw, mh = int(w * 0.58), int(h * 0.52)
-                card_src = stills[still_idx]["pil"].resize((mw, mh), Image.Resampling.BILINEAR)
-                card_gray = ImageEnhance.Color(card_src).enhance(0.28)
-                card_gray = ImageEnhance.Brightness(card_gray).enhance(0.76).convert("RGBA")
-                cd = ImageDraw.Draw(card_gray, "RGBA")
-                cd.rectangle((0, 0, mw - 1, mh - 1), outline=(225, 245, 255, 130), width=3)
-                pan_x = int(math.sin(t * 0.8) * 18)
-                frame.alpha_composite(card_gray, (w // 2 - mw // 2 + pan_x, int(h * 0.24)))
+                if cur_beat is not None:
+                    draw_neon_paint_ribbon(frame, t - float(cur_beat["start"]), (255, 95, 58, 190), seed=cur_beat_idx + 11, zigzag=True)
 
-                # 3D cratered Moon drifting lower-left + giant out-of-focus foreground Moon sweeping right
-                mx = int(-60 + (local_world_t * 14) % 180)
-                frame.alpha_composite(moon_sprite, (mx, int(h * 0.56)))
-                bx = int(w - 260 - math.sin(local_world_t * 0.65) * 90)
-                frame.alpha_composite(moon_blur, (bx, int(h * 0.08)))
+                # Small crisp 3D cratered Moon lower-left + huge blurred foreground Moon right
+                mx = int(-40 + (local_world_t * 16) % 180)
+                frame.alpha_composite(moon_sprite, (mx, int(h * 0.58)))
+                bx = int(w - 280 - math.sin(local_world_t * 0.7) * 95)
+                frame.alpha_composite(moon_blur, (bx, int(h * 0.06)))
 
-            elif world == "center_sepia_split":
-                # Teal backdrop with central vertical monochrome sepia split pillar (`grid_ref_1` row 3 col 3)
-                arr_t = colorize_neon_backdrop(stills[still_idx]["lum_hc"], (18, 175, 195), stage_glow, w, h)
-                frame = Image.fromarray(arr_t, "RGB").convert("RGBA")
-                # Vertical center sepia strip animated height
-                strip_p = ease_out_cubic(min(1.0, local_world_t / 0.8))
-                sw_s = int(w * 0.27)
-                sh_s = max(10, int(h * strip_p))
-                sx_s = (w - sw_s) // 2
-                mono = ImageEnhance.Color(stills[still_idx]["pil"]).enhance(0.12)
-                mono_crop = mono.crop((sx_s, 0, sx_s + sw_s, sh_s)).convert("RGBA")
-                frame.alpha_composite(mono_crop, (sx_s, 0))
-                ImageDraw.Draw(frame, "RGBA").line([(sx_s, 0), (sx_s, sh_s)], fill=(255, 255, 255, 110), width=2)
-                ImageDraw.Draw(frame, "RGBA").line([(sx_s + sw_s, 0), (sx_s + sw_s, sh_s)], fill=(255, 255, 255, 110), width=2)
-
+            # --- 5. 35MM SPROCKET + BACKLIT NEON SILHOUETTE (`ref_detail_sprocket_motion` row 1) ---
             elif world == "sprocket_neon_silhouette":
                 left_margin = 86
-                tint = neon_colors[neon_idx % len(neon_colors)]
-                arr_n = colorize_neon_backdrop(stills[still_idx]["lum_hc"], tint, stage_glow, w, h)
-                frame = Image.fromarray(arr_n, "RGB").convert("RGBA")
-                # Soft dreamy Gaussian stage bokeh floodlights behind silhouetted couple
-                for bi in range(6):
-                    orb = bokeh_orbs[bi % 3]
-                    bx = int(w * (0.28 + 0.11 * bi) + math.sin(t * 1.1 + bi) * 28) - orb.width // 2
-                    by = int(h * (0.22 + 0.08 * (bi % 3)) + math.cos(t * 0.9 + bi) * 16) - orb.height // 2
-                    frame.alpha_composite(orb, (max(0, min(w - orb.width, bx)), max(0, min(h - orb.height, by))))
-                # Scrolling 35mm film sprocket strip on left edge
+                frame = neon_bgs[neon_idx % len(neon_bgs)].copy()
+                frame.alpha_composite(top_flood)
+                # Place clean BG-removed dark silhouette cutout centered in front of radial stage light!
+                fg_sil = cut_pack["silhouette"]
+                sc_s = 1.04 + 0.05 * math.sin(t * 0.8)
+                fw, fh = int(fg_sil.width * sc_s), int(fg_sil.height * sc_s)
+                frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (left_margin + (w - left_margin - fw) // 2, h - fh))
                 sp_off = int((t * 130) % h)
                 frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))
 
+            # --- 6. 35MM SPROCKET + EMERALD GREEN MOON (`ref_detail_sprocket_motion` row 2) ---
+            elif world == "sprocket_green_moon":
+                left_margin = 86
+                frame = green_sky_pil.copy()
+                draw_rotating_star_trails(frame, t, star_arcs, int(w * 0.54), int(h * 0.24))
+                if cur_beat is not None:
+                    draw_neon_paint_ribbon(frame, t - float(cur_beat["start"]), (255, 88, 175, 190), seed=cur_beat_idx + 17, zigzag=True)
+                frame.alpha_composite(moon_tiny, (130, int(h * 0.72)))
+                frame.alpha_composite(moon_sprite, (int(w * 0.24 + math.sin(t * 0.4) * 30), int(h * 0.54)))
+                sp_off = int((t * 130) % h)
+                frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))
+
+            # --- 7. 35MM SPROCKET + COBALT/VIOLET VERTICAL SCROLL (`ref_detail_sprocket_motion` rows 3-4) ---
             elif world == "sprocket_gradient_scroll":
                 left_margin = 86
-                # Smooth Cobalt -> Violet -> Teal gradient sky + star-trails + sweeping white ribbon
                 grad = np.zeros((h, w, 3), dtype=np.float32)
                 shift_c = 0.5 + 0.5 * math.sin(t * 0.45)
                 grad[:, :, 0] = 24 + 98 * shift_c * sky_glow
@@ -648,17 +714,18 @@ def render_vizhi_style_hinglish_song(
                 sp_off = int((t * 130) % h)
                 frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))
 
+            # --- 8. OUTRO CREDITS & SPINNING VINYL ---
             else:
-                # Outro Credits + Minimalist Spinning Vinyl End-Card (grid_ref_2 row 4 cols 2-3!)
                 if t < total_dur - 5.5:
-                    arr_end = colorize_neon_backdrop(stills[0]["lum_hc"], (18, 155, 185), stage_glow, w, h)
-                    frame = Image.fromarray(arr_end, "RGB").filter(ImageFilter.GaussianBlur(3)).convert("RGBA")
+                    frame = neon_bgs[3].copy()
+                    fg_sil = cutouts[0]["silhouette"]
+                    fw, fh = int(fg_sil.width * 0.92), int(fg_sil.height * 0.92)
+                    frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))
                     ed = ImageDraw.Draw(frame, "RGBA")
                     a_e = int(255 * min(1.0, local_world_t / 0.8))
-                    ed.text((w // 2, int(h * 0.38)), "K A I S E   H U A", font=f_bodoni_lg, fill=(245, 252, 255, a_e), anchor="mm")
-                    ed.text((w // 2, int(h * 0.54)), "VISHAL MISHRA   •   MANOJ MUNTASHIR   •   KABIR SINGH", font=f_bodoni_sm, fill=(200, 240, 255, a_e), anchor="mm")
+                    ed.text((w // 2, int(h * 0.36)), "K A I S E   H U A", font=f_bodoni_lg, fill=(245, 252, 255, a_e), anchor="mm")
+                    ed.text((w // 2, int(h * 0.52)), "VISHAL MISHRA   •   MANOJ MUNTASHIR   •   KABIR SINGH", font=f_bodoni_sm, fill=(200, 240, 255, a_e), anchor="mm")
                 else:
-                    # Clean signature white spinning vinyl disc outro
                     frame = Image.new("RGBA", (w, h), (252, 252, 252, 255))
                     vd = ImageDraw.Draw(frame, "RGBA")
                     vx, vy, vr = w // 2, h // 2, 130
@@ -667,40 +734,34 @@ def render_vizhi_style_hinglish_song(
                         vd.ellipse((vx - gr, vy - gr, vx + gr, vy + gr), outline=(55, 55, 62, 190), width=1)
                     vd.ellipse((vx - 40, vy - 40, vx + 40, vy + 40), fill=(225, 82, 48, 255))
                     vd.ellipse((vx - 9, vy - 9, vx + 9, vy + 9), fill=(252, 252, 252, 255))
-                    # Spinning highlight wedge
                     sa = int((t * 140) % 360)
                     vd.arc((vx - 115, vy - 115, vx + 115, vy + 115), start=sa, end=sa + 45, fill=(220, 220, 230, 120), width=4)
 
-            # --- LAYER SYNCHRONIZED HINGLISH KINETIC LYRICS ---
-            if world not in ("intro_cinema_hall", "outro_vinyl") and cur_beat is not None:
-                bt = t - float(cur_beat["start"])
-                bdur = float(cur_beat["end"]) - float(cur_beat["start"])
+            # --- LAYER SYNCHRONIZED HINGLISH KINETIC LYRICS (NEVER during intro_video_clean!) ---
+            if world not in ("intro_video_clean", "outro_vinyl") and cur_beat is not None:
                 draw_vizhi_hinglish_lyric(
                     frame,
-                    str(cur_beat["main"]),
-                    str(cur_beat.get("sub", "")),
-                    bt,
-                    bdur,
+                    cur_beat=cur_beat,
+                    prev_beat=prev_beat,
+                    t=t,
                     layout_idx=cur_beat_idx,
                     left_margin_px=left_margin,
+                    scroll_handover=(world == "sprocket_gradient_scroll"),
                 )
 
             # --- FILM BURN / CORAL FLASH ON WORLD TRANSITIONS ---
             out_rgb = np.array(frame.convert("RGB"), dtype=np.float32)
-            if local_world_t < 0.45 and t > 2.0:
-                p_fl = 1.0 - (local_world_t / 0.45)
+            if local_world_t < 0.42 and t > first_lyric_t:
+                p_fl = 1.0 - (local_world_t / 0.42)
                 if world == "sprocket_neon_silhouette":
-                    # Golden amber light-leak burn matching trans_ref_2 row 3 cols 2-3!
-                    out_rgb[:, :, 0] += p_fl * 185.0
-                    out_rgb[:, :, 1] += p_fl * 115.0
-                    out_rgb[:, :, 2] += p_fl * 22.0
+                    out_rgb[:, :, 0] += p_fl * 180.0
+                    out_rgb[:, :, 1] += p_fl * 112.0
+                    out_rgb[:, :, 2] += p_fl * 20.0
                 else:
-                    # Soft coral-rose / white flash matching trans_ref_1 row 4 col 6!
-                    out_rgb[:, :, 0] += p_fl * 125.0
-                    out_rgb[:, :, 1] += p_fl * 78.0
-                    out_rgb[:, :, 2] += p_fl * 78.0
+                    out_rgb[:, :, 0] += p_fl * 120.0
+                    out_rgb[:, :, 1] += p_fl * 75.0
+                    out_rgb[:, :, 2] += p_fl * 75.0
 
-            # Apply Vizhi Veekura signature rounded CRT/cinema corners
             out_rgb *= corner_mask
             out_u8 = np.clip(out_rgb, 0, 255).astype(np.uint8)
             proc.stdin.write(out_u8.tobytes())
@@ -709,6 +770,8 @@ def render_vizhi_style_hinglish_song(
             if f_idx % 48 == 0:
                 gc.collect()
     finally:
+        if intro_decoder is not None:
+            intro_decoder.close()
         if proc.stdin:
             try:
                 proc.stdin.close()
@@ -716,7 +779,7 @@ def render_vizhi_style_hinglish_song(
                 pass
         proc.wait()
 
-    print(f"🎵 [Vizhi-Style Song Engine] Muxing original audio into -> {output_mp4}...")
+    print(f"🎵 [Vizhi-Style v2] Muxing original audio into -> {output_mp4}...")
     subprocess.run(
         [
             "ffmpeg", "-y",
