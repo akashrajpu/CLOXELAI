@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-18T04:47:24.267821+00:00",
+  "updated_at": "2026-12-18T05:06:09.363687+00:00",
   "stats": {
     "total_full_scripts": 9,
     "total_scene_sectors": 42,
     "total_asset_blueprints": 43,
     "total_fx_presets": 33,
-    "total_sentiment_fx": 73,
-    "total_keywords": 978
+    "total_sentiment_fx": 80,
+    "total_keywords": 997
   },
   "keyword_index": {
     "india": [
@@ -1352,7 +1352,8 @@
     "to": [
       "sec_94a1cfb710",
       "sec_3feb8f39e9",
-      "sfx_prepare_compact_floating_photos_18510f71"
+      "sfx_prepare_compact_floating_photos_18510f71",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "months": [
       "sec_94a1cfb710"
@@ -1525,7 +1526,9 @@
       "sec_acd85c3731",
       "asset_e411763610",
       "sec_2e30138f38",
-      "asset_24c855d04d"
+      "asset_24c855d04d",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "white": [
       "sec_94a1cfb710",
@@ -2000,7 +2003,8 @@
       "sfx_render_polaroid_evidence_71ea242e",
       "sfx_render_prism_split_compare_6bb63fda",
       "sfx_render_vizhi_style_hinglish_song_249854c8",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "quality": [
       "sec_7baa9a9c47",
@@ -2405,7 +2409,9 @@
       "sec_5a12feccea"
     ],
     "every": [
-      "sec_5a12feccea"
+      "sec_5a12feccea",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "commit": [
       "sec_5a12feccea"
@@ -2526,7 +2532,8 @@
       "sfx_fx_industrial_grit_0add582d",
       "sfx_fx_cyber_rebel_2c1784b2",
       "sfx_fx_executive_gold_3910ee3c",
-      "sfx_fx_street_manifesto_848ea105"
+      "sfx_fx_street_manifesto_848ea105",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "restore": [
       "sec_426af47153"
@@ -2893,7 +2900,8 @@
       "sfx_prepare_compact_floating_photos_18510f71",
       "sfx_draw_vizhi_hinglish_lyric_bd2828b1",
       "sfx_render_vizhi_style_hinglish_song_249854c8",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "falling": [
       "sec_2e30138f38",
@@ -3081,7 +3089,9 @@
       "sfx_fx_vizhi_drifting_moons_82c5b8ed",
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
-      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2"
+      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "newspaper": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -3199,7 +3209,9 @@
     "split": [
       "sfx_fx_comic_halftone_4bc48b8c",
       "sfx_edu_comparison_split_29d57c33",
-      "sfx_render_prism_split_compare_6bb63fda"
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "panel": [
       "sfx_fx_comic_halftone_4bc48b8c"
@@ -3326,7 +3338,9 @@
       "sfx_fx_vizhi_drifting_moons_82c5b8ed",
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
-      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2"
+      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "love": [
       "sfx_fx_polaroid_trio_4d12b685",
@@ -3340,7 +3354,10 @@
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "polaroid": [
       "sfx_fx_polaroid_trio_4d12b685",
@@ -3610,7 +3627,10 @@
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "singh": [
       "sfx_fx_faded_letters_sandook_46f5d91f",
@@ -3621,19 +3641,26 @@
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "sad": [
       "sfx_fx_faded_letters_sandook_46f5d91f",
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
-      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2"
+      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "heartbreak": [
       "sfx_fx_faded_letters_sandook_46f5d91f",
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
-      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2"
+      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "faded": [
       "sfx_fx_faded_letters_sandook_46f5d91f"
@@ -4683,7 +4710,10 @@
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "human": [
       "sfx_bl_dusk_rim_spotlight_7f7989d1",
@@ -5437,7 +5467,9 @@
       "sfx_build_3d_moon_sprite_17dd11be",
       "sfx_colorize_neon_backdrop_ebd795f7",
       "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
-      "sfx_build_3d_moon_sprite_b40185cf"
+      "sfx_build_3d_moon_sprite_b40185cf",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "kaisehua": [
       "sfx_build_star_arcs_meta_4e9d0757",
@@ -5461,7 +5493,9 @@
       "sfx_colorize_neon_backdrop_ebd795f7",
       "sfx_draw_vizhi_hinglish_lyric_79a3bb21",
       "sfx_build_3d_moon_sprite_b40185cf",
-      "sfx_draw_vizhi_hinglish_lyric_bd2828b1"
+      "sfx_draw_vizhi_hinglish_lyric_bd2828b1",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "visual": [
       "sfx_build_star_arcs_meta_4e9d0757",
@@ -5643,7 +5677,10 @@
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "prepare": [
       "sfx_prepare_clean_cutouts_252c4bb6",
@@ -5670,7 +5707,8 @@
       "sfx_prepare_compact_floating_photos_18510f71"
     ],
     "no": [
-      "sfx_prepare_compact_floating_photos_18510f71"
+      "sfx_prepare_compact_floating_photos_18510f71",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "feather": [
       "sfx_prepare_clean_cutouts_252c4bb6",
@@ -5685,7 +5723,8 @@
     ],
     "song": [
       "sfx_render_vizhi_style_hinglish_song_249854c8",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "movie": [
       "sfx_prepare_compact_floating_photos_18510f71",
@@ -5761,7 +5800,9 @@
       "sfx_render_vizhi_style_hinglish_song_249854c8",
       "sfx_fx_vizhi_zdepth_star_sky_59cd1c9e",
       "sfx_fx_vizhi_compact_sweep_card_c1593a3f",
-      "sfx_fx_vizhi_drifting_moons_82c5b8ed"
+      "sfx_fx_vizhi_drifting_moons_82c5b8ed",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "vignette": [
       "sfx_prepare_compact_floating_photos_18510f71"
@@ -5851,18 +5892,26 @@
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "edition": [
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ],
     "emo": [
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
-      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2"
+      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
     ],
     "wine": [
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
@@ -5933,6 +5982,79 @@
     ],
     "chhichhore": [
       "sfx_render_love_emotional_song_1c6587b6"
+    ],
+    "per": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
+    ],
+    "line": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
+    ],
+    "12": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
+    ],
+    "circular": [
+      "sfx_fx_emo_circular_lens_portal_f7178031"
+    ],
+    "lens": [
+      "sfx_fx_emo_circular_lens_portal_f7178031"
+    ],
+    "portal": [
+      "sfx_fx_emo_circular_lens_portal_f7178031"
+    ],
+    "switch": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
+    ],
+    "diverse": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
+    ],
+    "templates": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_render_love_emotional_song_6e9a3d8f"
+    ],
+    "iris": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
+    ],
+    "dual": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
+    ],
+    "tone": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
+    ],
+    "change": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
+    ],
+    "distinct": [
+      "sfx_fx_emo_circular_lens_portal_f7178031",
+      "sfx_fx_emo_dual_tone_split_3d0102fa"
+    ],
+    "33": [
+      "sfx_render_love_emotional_song_6e9a3d8f"
+    ],
+    "rapid": [
+      "sfx_render_love_emotional_song_6e9a3d8f"
+    ],
+    "scenes": [
+      "sfx_render_love_emotional_song_6e9a3d8f"
+    ],
+    "repeated": [
+      "sfx_render_love_emotional_song_6e9a3d8f"
+    ],
+    "look": [
+      "sfx_render_love_emotional_song_6e9a3d8f"
     ]
   },
   "sectors": {
@@ -12667,6 +12789,111 @@
         "python_code": "def fx_emo_bokeh_orbs_indigo(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    ok = (\"emo_bokeh_orbs\", h)\n    if ok not in _STATIC_CACHE:\n        sz = max(96, int(h * 0.36))\n        yy, xx = np.mgrid[0:sz, 0:sz].astype(np.float32)\n        r = sz * 0.40\n        dist = np.sqrt(((xx - sz * 0.5) / r) ** 2 + ((yy - sz * 0.5) / r) ** 2)\n        core = np.clip(1.0 - dist, 0.0, 1.0) ** 1.4\n        ring = np.exp(-((dist - 0.84) / 0.10) ** 2) * 0.65\n        inten = np.clip(core * 0.72 + ring, 0.0, 1.0)\n        rgba = np.dstack([\n            np.clip(255 * (0.65 + 0.35 * inten), 0, 255).astype(np.uint8),\n            np.clip(194 * (0.65 + 0.35 * inten), 0, 255).astype(np.uint8),\n            np.clip(122 * (0.65 + 0.35 * inten), 0, 255).astype(np.uint8),\n            np.where(dist < 1.15, np.clip(inten * 210, 0, 255), 0).astype(np.uint8),\n        ])\n        _STATIC_CACHE[ok] = Image.fromarray(rgba, \"RGBA\")\n    orb = _STATIC_CACHE[ok]\n    canvas = Image.new(\"RGBA\", (w, h), (22, 24, 58, 255))\n    d = ImageDraw.Draw(canvas, \"RGBA\")\n    pm = 0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, p)))\n    ox = int((-orb.width * 0.15) + (w * 0.45) * pm) if seed % 2 == 0 else int((w * 0.75) - (w * 0.45) * pm)\n    _paste_rgba(canvas, orb, ox, int(h * 0.54))\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(36, int(h * 0.12)), condensed=True)\n        d.text((w // 2, int(h * 0.34)), disp, font=f, fill=(255, 246, 236, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
         "usage_count": 1,
         "created_at": "2026-12-18T04:47:24.267807+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_emo_circular_lens_portal_f7178031",
+        "fn_name": "fx_emo_circular_lens_portal",
+        "code_hash": "f717803189e1",
+        "sentiment": "romantic_love",
+        "purpose": "Per-line rapid Love-Emotional scene template (fx_emo_circular_lens_portal).",
+        "mood_tags": [
+          "per_line_scene_switch",
+          "love_emotional",
+          "diverse_templates",
+          "borderless_iris",
+          "dual_tone_split"
+        ],
+        "scene_cues": [
+          "change scene on every lyric line",
+          "distinct template per line"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Khairiyat Per-Line 12-Scene Edition - Arijit Singh",
+        "keywords": [
+          "khairiyat",
+          "per",
+          "line",
+          "12",
+          "edition",
+          "arijit",
+          "singh",
+          "romantic",
+          "love",
+          "fx",
+          "emo",
+          "circular",
+          "lens",
+          "portal",
+          "switch",
+          "emotional",
+          "diverse",
+          "templates",
+          "borderless",
+          "iris",
+          "dual",
+          "tone",
+          "split",
+          "change",
+          "on",
+          "every",
+          "lyric",
+          "distinct",
+          "template"
+        ],
+        "python_code": "def fx_emo_circular_lens_portal(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    pk = (\"emo_iris_portal\", w, h, id(raw_rgb))\n    if pk not in _STATIC_CACHE:\n        idim = int(h * 0.54)\n        yy, xx = np.mgrid[0:idim, 0:idim].astype(np.float32)\n        dist = np.sqrt(((xx - idim * 0.5) / (idim * 0.46)) ** 2 + ((yy - idim * 0.5) / (idim * 0.46)) ** 2)\n        alpha = Image.fromarray(np.clip((1.0 - np.clip(dist, 0.0, 1.0)) ** 0.6 * 255.0, 0, 255).astype(np.uint8), \"L\")\n        iris = ImageEnhance.Brightness(raw_rgb.resize((idim, idim), Image.Resampling.LANCZOS)).enhance(1.12).convert(\"RGBA\")\n        iris.putalpha(alpha)\n        _STATIC_CACHE[pk] = (iris, idim)\n    iris, idim = _STATIC_CACHE[pk]\n    canvas = Image.new(\"RGBA\", (w, h), (38, 12, 28, 255))\n    ix = int(w * 0.14) if seed % 2 == 0 else int(w - idim - w * 0.12)\n    _paste_rgba(canvas, iris, ix, int(h * 0.52 - idim // 2))\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        tx = int(w * 0.70) if seed % 2 == 0 else int(w * 0.30)\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        ImageDraw.Draw(canvas, \"RGBA\").text((tx, int(h * 0.46)), disp, font=f, fill=(255, 246, 236, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-18T05:06:09.363602+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_emo_dual_tone_split_3d0102fa",
+        "fn_name": "fx_emo_dual_tone_split",
+        "code_hash": "3d0102fa4f68",
+        "sentiment": "romantic_love",
+        "purpose": "Per-line rapid Love-Emotional scene template (fx_emo_dual_tone_split).",
+        "mood_tags": [
+          "per_line_scene_switch",
+          "love_emotional",
+          "diverse_templates",
+          "borderless_iris",
+          "dual_tone_split"
+        ],
+        "scene_cues": [
+          "change scene on every lyric line",
+          "distinct template per line"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Khairiyat Per-Line 12-Scene Edition - Arijit Singh",
+        "keywords": [
+          "khairiyat",
+          "per",
+          "line",
+          "12",
+          "edition",
+          "arijit",
+          "singh",
+          "romantic",
+          "love",
+          "fx",
+          "emo",
+          "dual",
+          "tone",
+          "split",
+          "switch",
+          "emotional",
+          "diverse",
+          "templates",
+          "borderless",
+          "iris",
+          "change",
+          "on",
+          "every",
+          "lyric",
+          "distinct",
+          "template"
+        ],
+        "python_code": "def fx_emo_dual_tone_split(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    sk = (\"emo_dual_split\", w, h, id(raw_rgb))\n    if sk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        mix = np.clip((xx - w * 0.44) / 36.0, 0.0, 1.0)[:, :, None]\n        left = np.full((h, w, 3), (48, 14, 34), dtype=np.float32)\n        right = np.full((h, w, 3), (18, 24, 52), dtype=np.float32)\n        bg = Image.fromarray(np.clip(left * (1.0 - mix) + right * mix, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n        cw, ch = int(w * 0.52), int(h * 0.48)\n        ym, xm = np.mgrid[0:ch, 0:cw].astype(np.float32)\n        ax = np.minimum(np.clip(xm / 32.0, 0.0, 1.0), np.clip((cw - 1 - xm) / 32.0, 0.0, 1.0))\n        ay = np.minimum(np.clip(ym / 28.0, 0.0, 1.0), np.clip((ch - 1 - ym) / 28.0, 0.0, 1.0))\n        mask = Image.fromarray(np.clip(np.sin(ax * 1.57) * np.sin(ay * 1.57) * 255.0, 0, 255).astype(np.uint8), \"L\")\n        card = raw_rgb.resize((cw, ch), Image.Resampling.LANCZOS).convert(\"RGBA\")\n        card.putalpha(mask)\n        _STATIC_CACHE[sk] = (bg, card, cw, ch)\n    bg, card, cw, ch = _STATIC_CACHE[sk]\n    canvas = bg.copy()\n    cx_c = int(w * 0.34 - cw // 2) if seed % 2 == 0 else int(w * 0.66 - cw // 2)\n    _paste_rgba(canvas, card, cx_c, int(h * 0.61 - ch // 2))\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        ImageDraw.Draw(canvas, \"RGBA\").text((w // 2, int(h * 0.21)), disp, font=f, fill=(255, 248, 240, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-18T05:06:09.363673+00:00"
       }
     ],
     "hustle_motivational": [
@@ -14097,6 +14324,113 @@
         "python_code": "def fx_emo_bokeh_orbs_indigo(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    ok = (\"emo_bokeh_orbs\", h)\n    if ok not in _STATIC_CACHE:\n        sz = max(96, int(h * 0.36))\n        yy, xx = np.mgrid[0:sz, 0:sz].astype(np.float32)\n        r = sz * 0.40\n        dist = np.sqrt(((xx - sz * 0.5) / r) ** 2 + ((yy - sz * 0.5) / r) ** 2)\n        core = np.clip(1.0 - dist, 0.0, 1.0) ** 1.4\n        ring = np.exp(-((dist - 0.84) / 0.10) ** 2) * 0.65\n        inten = np.clip(core * 0.72 + ring, 0.0, 1.0)\n        rgba = np.dstack([\n            np.clip(255 * (0.65 + 0.35 * inten), 0, 255).astype(np.uint8),\n            np.clip(194 * (0.65 + 0.35 * inten), 0, 255).astype(np.uint8),\n            np.clip(122 * (0.65 + 0.35 * inten), 0, 255).astype(np.uint8),\n            np.where(dist < 1.15, np.clip(inten * 210, 0, 255), 0).astype(np.uint8),\n        ])\n        _STATIC_CACHE[ok] = Image.fromarray(rgba, \"RGBA\")\n    orb = _STATIC_CACHE[ok]\n    canvas = Image.new(\"RGBA\", (w, h), (22, 24, 58, 255))\n    d = ImageDraw.Draw(canvas, \"RGBA\")\n    pm = 0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, p)))\n    ox = int((-orb.width * 0.15) + (w * 0.45) * pm) if seed % 2 == 0 else int((w * 0.75) - (w * 0.45) * pm)\n    _paste_rgba(canvas, orb, ox, int(h * 0.54))\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(36, int(h * 0.12)), condensed=True)\n        d.text((w // 2, int(h * 0.34)), disp, font=f, fill=(255, 246, 236, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
         "usage_count": 1,
         "created_at": "2026-12-18T04:47:24.244356+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_emo_circular_lens_portal_f7178031",
+        "fn_name": "fx_emo_circular_lens_portal",
+        "code_hash": "f717803189e1",
+        "sentiment": "sad_heartbreak",
+        "purpose": "Per-line rapid Love-Emotional scene template (fx_emo_circular_lens_portal).",
+        "mood_tags": [
+          "per_line_scene_switch",
+          "love_emotional",
+          "diverse_templates",
+          "borderless_iris",
+          "dual_tone_split"
+        ],
+        "scene_cues": [
+          "change scene on every lyric line",
+          "distinct template per line"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Khairiyat Per-Line 12-Scene Edition - Arijit Singh",
+        "keywords": [
+          "khairiyat",
+          "per",
+          "line",
+          "12",
+          "edition",
+          "arijit",
+          "singh",
+          "sad",
+          "heartbreak",
+          "fx",
+          "emo",
+          "circular",
+          "lens",
+          "portal",
+          "switch",
+          "love",
+          "emotional",
+          "diverse",
+          "templates",
+          "borderless",
+          "iris",
+          "dual",
+          "tone",
+          "split",
+          "change",
+          "on",
+          "every",
+          "lyric",
+          "distinct",
+          "template"
+        ],
+        "python_code": "def fx_emo_circular_lens_portal(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    pk = (\"emo_iris_portal\", w, h, id(raw_rgb))\n    if pk not in _STATIC_CACHE:\n        idim = int(h * 0.54)\n        yy, xx = np.mgrid[0:idim, 0:idim].astype(np.float32)\n        dist = np.sqrt(((xx - idim * 0.5) / (idim * 0.46)) ** 2 + ((yy - idim * 0.5) / (idim * 0.46)) ** 2)\n        alpha = Image.fromarray(np.clip((1.0 - np.clip(dist, 0.0, 1.0)) ** 0.6 * 255.0, 0, 255).astype(np.uint8), \"L\")\n        iris = ImageEnhance.Brightness(raw_rgb.resize((idim, idim), Image.Resampling.LANCZOS)).enhance(1.12).convert(\"RGBA\")\n        iris.putalpha(alpha)\n        _STATIC_CACHE[pk] = (iris, idim)\n    iris, idim = _STATIC_CACHE[pk]\n    canvas = Image.new(\"RGBA\", (w, h), (38, 12, 28, 255))\n    ix = int(w * 0.14) if seed % 2 == 0 else int(w - idim - w * 0.12)\n    _paste_rgba(canvas, iris, ix, int(h * 0.52 - idim // 2))\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        tx = int(w * 0.70) if seed % 2 == 0 else int(w * 0.30)\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        ImageDraw.Draw(canvas, \"RGBA\").text((tx, int(h * 0.46)), disp, font=f, fill=(255, 246, 236, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-18T05:06:09.341522+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_emo_dual_tone_split_3d0102fa",
+        "fn_name": "fx_emo_dual_tone_split",
+        "code_hash": "3d0102fa4f68",
+        "sentiment": "sad_heartbreak",
+        "purpose": "Per-line rapid Love-Emotional scene template (fx_emo_dual_tone_split).",
+        "mood_tags": [
+          "per_line_scene_switch",
+          "love_emotional",
+          "diverse_templates",
+          "borderless_iris",
+          "dual_tone_split"
+        ],
+        "scene_cues": [
+          "change scene on every lyric line",
+          "distinct template per line"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Khairiyat Per-Line 12-Scene Edition - Arijit Singh",
+        "keywords": [
+          "khairiyat",
+          "per",
+          "line",
+          "12",
+          "edition",
+          "arijit",
+          "singh",
+          "sad",
+          "heartbreak",
+          "fx",
+          "emo",
+          "dual",
+          "tone",
+          "split",
+          "switch",
+          "love",
+          "emotional",
+          "diverse",
+          "templates",
+          "borderless",
+          "iris",
+          "change",
+          "on",
+          "every",
+          "lyric",
+          "distinct",
+          "template"
+        ],
+        "python_code": "def fx_emo_dual_tone_split(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    sk = (\"emo_dual_split\", w, h, id(raw_rgb))\n    if sk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        mix = np.clip((xx - w * 0.44) / 36.0, 0.0, 1.0)[:, :, None]\n        left = np.full((h, w, 3), (48, 14, 34), dtype=np.float32)\n        right = np.full((h, w, 3), (18, 24, 52), dtype=np.float32)\n        bg = Image.fromarray(np.clip(left * (1.0 - mix) + right * mix, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n        cw, ch = int(w * 0.52), int(h * 0.48)\n        ym, xm = np.mgrid[0:ch, 0:cw].astype(np.float32)\n        ax = np.minimum(np.clip(xm / 32.0, 0.0, 1.0), np.clip((cw - 1 - xm) / 32.0, 0.0, 1.0))\n        ay = np.minimum(np.clip(ym / 28.0, 0.0, 1.0), np.clip((ch - 1 - ym) / 28.0, 0.0, 1.0))\n        mask = Image.fromarray(np.clip(np.sin(ax * 1.57) * np.sin(ay * 1.57) * 255.0, 0, 255).astype(np.uint8), \"L\")\n        card = raw_rgb.resize((cw, ch), Image.Resampling.LANCZOS).convert(\"RGBA\")\n        card.putalpha(mask)\n        _STATIC_CACHE[sk] = (bg, card, cw, ch)\n    bg, card, cw, ch = _STATIC_CACHE[sk]\n    canvas = bg.copy()\n    cx_c = int(w * 0.34 - cw // 2) if seed % 2 == 0 else int(w * 0.66 - cw // 2)\n    _paste_rgba(canvas, card, cx_c, int(h * 0.61 - ch // 2))\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        ImageDraw.Draw(canvas, \"RGBA\").text((w // 2, int(h * 0.21)), disp, font=f, fill=(255, 248, 240, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-18T05:06:09.341600+00:00"
       }
     ],
     "educational_coding": [
@@ -15510,6 +15844,158 @@
         "python_code": "def render_love_emotional_song(\n    audio_mp3: str,\n    lyrics_json: str,\n    cutout_paths: List[str],\n    full_photo_paths: List[str],\n    output_mp4: str,\n    intro_video_mp4: Optional[str] = None,\n    song_title_caps: str = \"K H A I R I Y A T\",\n    credits_line: str = \"ARIJIT SINGH   •   PRITAM   •   CHHICHHORE\",\n    fps: int = 24,\n    target_size: Tuple[int, int] = (1280, 720),\n    max_duration: Optional[float] = 223.0,\n) -> str:\n    w, h = target_size\n    with open(lyrics_json, \"r\", encoding=\"utf-8\") as f:\n        beats = json.load(f)\n\n    dur_probe = float(\n        subprocess.check_output(\n            [\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\", \"-of\", \"default=noprint_wrappers=1:nokey=1\", audio_mp3],\n            text=True,\n        ).strip()\n    )\n    total_dur = min(dur_probe, max_duration) if max_duration else dur_probe\n    total_frames = int(round(total_dur * fps))\n\n    # Reserve last 6.0s cleanly for Warm Rose-Gold Credits + Amber Vinyl Outro (zero abrupt cut!)\n    outro_start = max(120.0, total_dur - 6.0)\n    clean_beats = [b for b in beats if float(b[\"start\"]) < outro_start - 0.5]\n    first_lyric_t = float(clean_beats[0][\"start\"]) if clean_beats else 22.5\n\n    print(\n        f\"💔 [Love-Emotional AE Engine] Rendering {total_dur:.2f}s ({len(clean_beats)} lyrics) | \"\n        f\"Clean intro until {first_lyric_t:.1f}s | Rain/Embers + Bokeh Orbs + Z-Depth + Compact Memories...\"\n    )\n\n    rain_embers_meta = build_rain_and_embers_meta(w, h)\n    orb_gold = build_bokeh_orb_sprite(290, (255, 194, 118))\n    orb_rose_blur = build_bokeh_orb_sprite(460, (238, 114, 152)).filter(ImageFilter.GaussianBlur(12))\n    orb_tiny = build_bokeh_orb_sprite(110, (255, 224, 178))\n    sprocket_tile = build_warm_sprocket_strip(86, h)\n    corner_mask = build_rounded_corner_mask(w, h, radius=24)\n\n    cutouts = prepare_emo_cutouts(cutout_paths, w, h)\n    compact_cards = prepare_emo_compact_cards(full_photo_paths, w, h)\n\n    intro_decoder = None\n    if intro_video_mp4 and os.path.exists(intro_video_mp4):\n        intro_decoder = StreamingVideoDecoder(intro_video_mp4, w, h, fps)\n\n    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n    sky_dist = np.sqrt(((xx - w * 0.5) / (w * 0.58)) ** 2 + ((yy - h * 0.25) / (h * 0.65)) ** 2)\n    sky_glow = np.clip(1.0 - sky_dist * 0.85, 0.0, 1.0) ** 1.4\n    horizon = np.clip((yy - h * 0.65) / (h * 0.35), 0.0, 1.0)\n\n    # Sky 1: Deep Velvet Burgundy-Plum & Warm Candlelight Mist (NO cyan/teal!)\n    wine_base = np.zeros((h, w, 3), dtype=np.float32)\n    wine_base[:, :, 0] = 32 + 108 * sky_glow + 62 * (horizon ** 1.4)\n    wine_base[:, :, 1] = 10 + 36 * sky_glow + 18 * horizon\n    wine_base[:, :, 2] = 24 + 54 * sky_glow * (1.0 - 0.55 * horizon) + 12 * horizon\n    wine_sky_pil = Image.fromarray(np.clip(wine_base, 0, 255).astype(np.uint8), \"RGB\")\n\n    # Sky 2: Rainy Midnight Indigo & Amber Dusk (for monochrome Bokeh / scroll worlds)\n    indigo_base = np.zeros((h, w, 3), dtype=np.float32)\n    indigo_base[:, :, 0] = 16 + 44 * sky_glow + 58 * (horizon ** 1.5)\n    indigo_base[:, :, 1] = 20 + 52 * sky_glow\n    indigo_base[:, :, 2] = 48 + 112 * sky_glow * (1.0 - 0.5 * horizon)\n    indigo_sky_pil = Image.fromarray(np.clip(indigo_base, 0, 255).astype(np.uint8), \"RGB\")\n\n    # Precomputed Diagonal Volumetric Tungsten Stage Rays for Silhouette World (distinct from top dot flood!)\n    ray_angle = (xx * 0.55 + yy * 0.83) / float(w)\n    ray_beams = (\n        np.exp(-((ray_angle - 0.25) / 0.14) ** 2) * 0.55\n        + np.exp(-((ray_angle - 0.55) / 0.18) ** 2) * 0.85\n        + np.exp(-((ray_angle - 0.82) / 0.12) ** 2) * 0.45\n    )\n    st_dist = np.sqrt(((xx - w * 0.52) / (w * 0.44)) ** 2 + ((yy - h * 0.45) / (h * 0.50)) ** 2)\n    st_glow = np.clip(1.0 - st_dist, 0.0, 1.0) ** 1.5\n    stage_colors = [\n        (255, 168, 86),    # Warm candlelight tungsten gold\n        (232, 82, 134),    # Dusty crimson rose\n        (168, 122, 245),   # Melancholic twilight lavender\n        (242, 126, 98),    # Sunset coral amber\n    ]\n    stage_bgs = []\n    for nc in stage_colors:\n        bg_arr = np.zeros((h, w, 3), dtype=np.float32)\n        illum = st_glow * 0.65 + ray_beams * 0.42\n        for ch in range(3):\n            bg_arr[:, :, ch] = illum * nc[ch]\n        stage_bgs.append(Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\"))\n\n    worlds_timeline = [\n        (0.0,           first_lyric_t, \"intro_video_clean\",          0),\n        (first_lyric_t, 44.5,          \"wine_rain_zdepth\",           0),  # Shraddha cutout + rain/embers + text BEHIND\n        (44.5,          66.0,          \"compact_memory_sweep\",       0),  # Canteen photo (compact borderless) + 1x slow sweep\n        (66.0,          88.0,          \"bokeh_orbs_indigo\",          0),  # Amber & Rose glass Bokeh orbs drifting L->R / R->L\n        (88.0,          116.0,         \"sprocket_ray_silhouette\",    1),  # Sushant backlit volumetric ray silhouette + text BEHIND\n        (116.0,         140.0,         \"compact_memory_sweep\",       1),  # Midnight road bicycle (compact borderless) + 1x slow sweep\n        (140.0,         166.0,         \"sprocket_dusk_scroll\",       0),  # Vertical scrolling chorus over rose-indigo rain\n        (166.0,         188.0,         \"wine_rain_zdepth\",           1),  # Sushant emotional cutout + heartbeat wave BEHIND\n        (188.0,         outro_start,   \"bokeh_orbs_indigo\",          1),  # Reverse drifting Bokeh orbs + golden streaks\n        (outro_start,   total_dur + 1, \"outro_amber_vinyl\",          0),  # Warm credits & spinning amber vinyl right to 3:43\n    ]\n\n    FADE_HALF = 0.22\n    f_bodoni_sm = load_emo_font(\"bodoni\", 25)\n    f_bodoni_lg = load_emo_font(\"bodoni\", 96)\n    cached_intro_frame: Optional[Image.Image] = None\n\n    def render_world_rgba(\n        world_info: Tuple[float, float, str, int],\n        t: float,\n        cur_beat: Optional[Dict[str, Any]],\n        cur_beat_idx: int,\n        prev_beat: Optional[Dict[str, Any]],\n        stage_idx: int,\n        render_intro_new: bool = True,\n    ) -> Image.Image:\n        w_start, w_end, world, asset_idx = world_info\n        w_dur = max(1.0, w_end - w_start)\n        local_t = max(0.0, t - w_start)\n        p_world = max(0.0, min(1.0, local_t / w_dur))\n\n        left_margin = 0\n        cut_pack = cutouts[asset_idx % len(cutouts)]\n        card_pack = compact_cards[asset_idx % len(compact_cards)]\n\n        if world == \"intro_video_clean\":\n            nonlocal cached_intro_frame\n            v_arr = None\n            if render_intro_new and intro_decoder is not None:\n                v_arr = intro_decoder.read_frame()\n            if v_arr is not None:\n                # Warm nostalgic amber-cinema color balance\n                v_f = v_arr.astype(np.float32)\n                v_f[:, :, 0] *= 1.05\n                v_f[:, :, 1] *= 0.96\n                v_f[:, :, 2] *= 0.88\n                cached_intro_frame = Image.fromarray(np.clip(v_f, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n                frame = cached_intro_frame.copy()\n            elif cached_intro_frame is not None:\n                frame = cached_intro_frame.copy()\n            else:\n                frame = wine_sky_pil.copy().convert(\"RGBA\")\n\n        elif world == \"wine_rain_zdepth\":\n            frame = wine_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)\n            draw_heartbeat_pulse_line(frame, t, local_t, int(h * 0.56), color_rgb=(255, 162, 128))\n\n            # Z-DEPTH LAYER BEHIND FOREGROUND CUTOUT\n            if cur_beat is not None:\n                bt = t - float(cur_beat[\"start\"])\n                r_col = (255, 182, 118, 175) if cur_beat_idx % 2 == 0 else (242, 112, 152, 175)\n                draw_rose_gold_ink_ribbon(frame, bt, r_col, seed=cur_beat_idx + 9)\n                draw_emo_hinglish_lyric(\n                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,\n                    layout_idx=cur_beat_idx, left_margin_px=0, behind_cutout=True,\n                )\n\n            fg = cut_pack[\"graded\"]\n            sc_p = 0.92 + 0.05 * ease_in_out_sine(p_world)\n            fw, fh = int(fg.width * sc_p), int(fg.height * sc_p)\n            frame.alpha_composite(fg.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n\n        elif world == \"compact_memory_sweep\":\n            color_frame = indigo_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(color_frame, t, rain_embers_meta, embers_only=True)\n\n            cw, ch = card_pack[\"size\"]\n            cx_card = (w - cw) // 2\n            cy_card = int(h * 0.56 - ch // 2 + math.sin(p_world * math.pi) * (-6))\n            color_frame.alpha_composite(card_pack[\"color\"], (cx_card, cy_card))\n\n            # Fading nostalgic sepia/charcoal monochrome plate\n            bw_sky = indigo_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(bw_sky, t, rain_embers_meta, embers_only=True)\n            bw_sky = ImageEnhance.Contrast(ImageEnhance.Color(bw_sky.convert(\"RGB\")).enhance(0.10)).enhance(1.16).convert(\"RGBA\")\n            bw_sky.alpha_composite(card_pack[\"bw\"], (cx_card, cy_card))\n\n            # ONE slow smooth Left -> Right memory filter sweep over full scene duration\n            p_sweep = ease_in_out_sine(p_world)\n            band_w = int(w * 0.42)\n            x_left = int(lerp(-band_w * 0.85, w + band_w * 0.05, p_sweep))\n            x_right = min(w, x_left + band_w)\n            frame = color_frame\n            xl = max(0, x_left)\n            if x_right > xl:\n                frame.paste(bw_sky.crop((xl, 0, x_right, h)), (xl, 0))\n                d_sw = ImageDraw.Draw(frame, \"RGBA\")\n                if x_left >= 0:\n                    d_sw.line([(xl, 0), (xl, h)], fill=(255, 224, 192, 160), width=2)\n                if x_right < w:\n                    d_sw.line([(x_right, 0), (x_right, h)], fill=(255, 224, 192, 160), width=2)\n\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(\n                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,\n                    layout_idx=cur_beat_idx, left_margin_px=0, above_compact_card=True,\n                )\n\n        elif world == \"bokeh_orbs_indigo\":\n            frame = indigo_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)\n            if cur_beat is not None:\n                draw_rose_gold_ink_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 190, 128, 180), seed=cur_beat_idx + 13)\n\n            # Smooth monotonic Left->Right / Right->Left glass Bokeh orbs (NO grey craters!)\n            p_m = ease_in_out_sine(p_world)\n            if asset_idx % 2 == 0:\n                ox1 = int(lerp(-40, w * 0.30, p_m))\n                oy1 = int(lerp(h * 0.62, h * 0.54, p_m))\n                ox2 = int(lerp(w * 0.84, w * 0.48, p_m))\n                oy2 = int(h * 0.08)\n                otx = int(lerp(w * 0.14, w * 0.36, p_m))\n            else:\n                ox1 = int(lerp(w * 0.72, w * 0.34, p_m))\n                oy1 = int(lerp(h * 0.54, h * 0.62, p_m))\n                ox2 = int(lerp(-120, w * 0.24, p_m))\n                oy2 = int(h * 0.10)\n                otx = int(lerp(w * 0.78, w * 0.52, p_m))\n\n            frame.alpha_composite(orb_tiny, (otx, int(h * 0.22)))\n            frame.alpha_composite(orb_gold, (ox1, oy1))\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(\n                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,\n                    layout_idx=cur_beat_idx, left_margin_px=0,\n                )\n            frame.alpha_composite(orb_rose_blur, (ox2, oy2))\n\n        elif world == \"sprocket_ray_silhouette\":\n            left_margin = 86\n            frame = stage_bgs[stage_idx % len(stage_bgs)].copy()\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(\n                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,\n                    layout_idx=cur_beat_idx, left_margin_px=left_margin, behind_cutout=True,\n                )\n            fg_sil = cut_pack[\"silhouette\"]\n            sc_s = 1.00 + 0.05 * ease_in_out_sine(p_world)\n            fw, fh = int(fg_sil.width * sc_s), int(fg_sil.height * sc_s)\n            frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (left_margin + (w - left_margin - fw) // 2, h - fh))\n            sp_off = int((t * 110) % h)\n            frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))\n\n        elif world == \"sprocket_dusk_scroll\":\n            left_margin = 86\n            grad = np.zeros((h, w, 3), dtype=np.float32)\n            sh = ease_in_out_sine(p_world)\n            # Crimson-violet to warm amber twilight gradient shift\n            grad[:, :, 0] = 48 + 125 * sh * sky_glow\n            grad[:, :, 1] = 24 + 68 * sh * sky_glow\n            grad[:, :, 2] = 68 + 85 * (1.0 - sh) * sky_glow\n            frame = Image.fromarray(np.clip(grad, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)\n            if cur_beat is not None:\n                draw_rose_gold_ink_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 224, 185, 190), seed=cur_beat_idx + 21)\n                draw_emo_hinglish_lyric(\n                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,\n                    layout_idx=cur_beat_idx, left_margin_px=left_margin, scroll_handover=True,\n                )\n            sp_off = int((t * 110) % h)\n            frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))\n\n        else:  # \"outro_amber_vinyl\"\n            if t < total_dur - 2.6:\n                frame = stage_bgs[0].copy()\n                draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)\n                ed = ImageDraw.Draw(frame, \"RGBA\")\n                a_e = int(255 * min(1.0, local_t / 0.7))\n                ed.text((w // 2, int(h * 0.34)), song_title_caps, font=f_bodoni_lg, fill=(255, 248, 240, a_e), anchor=\"mm\")\n                ed.text((w // 2, int(h * 0.49)), credits_line, font=f_bodoni_sm, fill=(255, 214, 185, a_e), anchor=\"mm\")\n                fg_sil = cutouts[1][\"silhouette\"]\n                fw, fh = int(fg_sil.width * 0.90), int(fg_sil.height * 0.90)\n                frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n            else:\n                frame = Image.new(\"RGBA\", (w, h), (250, 242, 234, 255))\n                vd = ImageDraw.Draw(frame, \"RGBA\")\n                vx, vy, vr = w // 2, h // 2, 130\n                vd.ellipse((vx - vr, vy - vr, vx + vr, vy + vr), fill=(32, 20, 26, 255), outline=(78, 52, 58, 255), width=4)\n                for gr in (110, 92, 74):\n                    vd.ellipse((vx - gr, vy - gr, vx + gr, vy + gr), outline=(68, 44, 52, 190), width=1)\n                vd.ellipse((vx - 40, vy - 40, vx + 40, vy + 40), fill=(214, 92, 108, 255))\n                vd.ellipse((vx - 9, vy - 9, vx + 9, vy + 9), fill=(250, 242, 234, 255))\n                sa = int((t * 140) % 360)\n                vd.arc((vx - 115, vy - 115, vx + 115, vy + 115), start=sa, end=sa + 45, fill=(245, 220, 205, 130), width=4)\n\n        return frame\n\n    temp_v = output_mp4 + \".video_only.mp4\"\n    ffmpeg_cmd = [\n        \"ffmpeg\", \"-y\",\n        \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n        \"-s\", f\"{w}x{h}\", \"-pix_fmt\", \"rgb24\", \"-r\", str(fps),\n        \"-i\", \"pipe:0\",\n        \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\",\n        \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\",\n        temp_v,\n    ]\n    proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n\n    beat_cursor = 0\n    stage_idx = 0\n    last_beat_id = -1\n    prev_beat: Optional[Dict[str, Any]] = None\n    tl_idx = 0\n\n    try:\n        for f_idx in range(total_frames):\n            t = f_idx / float(fps)\n\n            while tl_idx < len(worlds_timeline) - 1 and t >= worlds_timeline[tl_idx][1]:\n                tl_idx += 1\n\n            while beat_cursor < len(clean_beats) and t > float(clean_beats[beat_cursor][\"end\"]):\n                prev_beat = clean_beats[beat_cursor]\n                beat_cursor += 1\n            cur_beat = None\n            cur_beat_idx = -1\n            if beat_cursor < len(clean_beats) and float(clean_beats[beat_cursor][\"start\"]) <= t <= float(clean_beats[beat_cursor][\"end\"]):\n                cur_beat = clean_beats[beat_cursor]\n                cur_beat_idx = beat_cursor\n                if cur_beat_idx != last_beat_id:\n                    last_beat_id = cur_beat_idx\n                    stage_idx = (stage_idx + 1) % len(stage_colors)\n\n            cur_w_info = worlds_timeline[tl_idx]\n            w_start, w_end, cur_w_name, _ = cur_w_info\n\n            frame = None\n            if tl_idx < len(worlds_timeline) - 1 and t >= (w_end - FADE_HALF):\n                next_w_info = worlds_timeline[tl_idx + 1]\n                p_fade = ease_in_out_sine((t - (w_end - FADE_HALF)) / (2.0 * FADE_HALF))\n                f_a = render_world_rgba(cur_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=(cur_w_name == \"intro_video_clean\"))\n                f_b = render_world_rgba(next_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=False)\n                frame = Image.blend(f_a, f_b, p_fade)\n                del f_a, f_b\n            elif tl_idx > 0 and t < (w_start + FADE_HALF):\n                prev_w_info = worlds_timeline[tl_idx - 1]\n                p_fade = ease_in_out_sine((t - (w_start - FADE_HALF)) / (2.0 * FADE_HALF))\n                f_a = render_world_rgba(prev_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=False)\n                f_b = render_world_rgba(cur_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=(cur_w_name == \"intro_video_clean\"))\n                frame = Image.blend(f_a, f_b, p_fade)\n                del f_a, f_b\n\n            if frame is None:\n                frame = render_world_rgba(cur_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=True)\n\n            out_rgb = np.array(frame.convert(\"RGB\"), dtype=np.float32) * corner_mask\n            out_u8 = np.clip(out_rgb, 0, 255).astype(np.uint8)\n            proc.stdin.write(out_u8.tobytes())\n\n            del frame, out_rgb, out_u8\n            if f_idx % 48 == 0:\n                gc.collect()\n    finally:\n        if intro_decoder is not None:\n            intro_decoder.close()\n        if proc.stdin:\n            try:\n                proc.stdin.close()\n            except Exception:\n                pass\n        proc.wait()\n\n    print(f\"💔 [Love-Emotional AE Engine] Muxing trimmed audio -> {output_mp4}...\")\n    subprocess.run(\n        [\n            \"ffmpeg\", \"-y\",\n            \"-i\", temp_v,\n            \"-i\", audio_mp3,\n            \"-map\", \"0:v:0\", \"-map\", \"1:a:0\",\n            \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\",\n            \"-shortest\", \"-movflags\", \"+faststart\",\n            output_mp4,\n        ],\n        check=True,\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.DEVNULL,\n    )\n    if os.path.exists(temp_v):\n        try:\n            os.remove(temp_v)\n        except Exception:\n            pass\n    gc.collect()\n    return output_mp4",
         "usage_count": 1,
         "created_at": "2026-12-18T04:47:24.218694+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_emo_circular_lens_portal_f7178031",
+        "fn_name": "fx_emo_circular_lens_portal",
+        "code_hash": "f717803189e1",
+        "sentiment": "love_emotional_ae",
+        "purpose": "Per-line rapid Love-Emotional scene template (fx_emo_circular_lens_portal).",
+        "mood_tags": [
+          "per_line_scene_switch",
+          "love_emotional",
+          "diverse_templates",
+          "borderless_iris",
+          "dual_tone_split"
+        ],
+        "scene_cues": [
+          "change scene on every lyric line",
+          "distinct template per line"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Khairiyat Per-Line 12-Scene Edition - Arijit Singh",
+        "keywords": [
+          "khairiyat",
+          "per",
+          "line",
+          "12",
+          "edition",
+          "arijit",
+          "singh",
+          "love",
+          "emotional",
+          "ae",
+          "fx",
+          "emo",
+          "circular",
+          "lens",
+          "portal",
+          "switch",
+          "diverse",
+          "templates",
+          "borderless",
+          "iris",
+          "dual",
+          "tone",
+          "split",
+          "change",
+          "on",
+          "every",
+          "lyric",
+          "distinct",
+          "template"
+        ],
+        "python_code": "def fx_emo_circular_lens_portal(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    pk = (\"emo_iris_portal\", w, h, id(raw_rgb))\n    if pk not in _STATIC_CACHE:\n        idim = int(h * 0.54)\n        yy, xx = np.mgrid[0:idim, 0:idim].astype(np.float32)\n        dist = np.sqrt(((xx - idim * 0.5) / (idim * 0.46)) ** 2 + ((yy - idim * 0.5) / (idim * 0.46)) ** 2)\n        alpha = Image.fromarray(np.clip((1.0 - np.clip(dist, 0.0, 1.0)) ** 0.6 * 255.0, 0, 255).astype(np.uint8), \"L\")\n        iris = ImageEnhance.Brightness(raw_rgb.resize((idim, idim), Image.Resampling.LANCZOS)).enhance(1.12).convert(\"RGBA\")\n        iris.putalpha(alpha)\n        _STATIC_CACHE[pk] = (iris, idim)\n    iris, idim = _STATIC_CACHE[pk]\n    canvas = Image.new(\"RGBA\", (w, h), (38, 12, 28, 255))\n    ix = int(w * 0.14) if seed % 2 == 0 else int(w - idim - w * 0.12)\n    _paste_rgba(canvas, iris, ix, int(h * 0.52 - idim // 2))\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        tx = int(w * 0.70) if seed % 2 == 0 else int(w * 0.30)\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        ImageDraw.Draw(canvas, \"RGBA\").text((tx, int(h * 0.46)), disp, font=f, fill=(255, 246, 236, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-18T05:06:09.318301+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_emo_dual_tone_split_3d0102fa",
+        "fn_name": "fx_emo_dual_tone_split",
+        "code_hash": "3d0102fa4f68",
+        "sentiment": "love_emotional_ae",
+        "purpose": "Per-line rapid Love-Emotional scene template (fx_emo_dual_tone_split).",
+        "mood_tags": [
+          "per_line_scene_switch",
+          "love_emotional",
+          "diverse_templates",
+          "borderless_iris",
+          "dual_tone_split"
+        ],
+        "scene_cues": [
+          "change scene on every lyric line",
+          "distinct template per line"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Khairiyat Per-Line 12-Scene Edition - Arijit Singh",
+        "keywords": [
+          "khairiyat",
+          "per",
+          "line",
+          "12",
+          "edition",
+          "arijit",
+          "singh",
+          "love",
+          "emotional",
+          "ae",
+          "fx",
+          "emo",
+          "dual",
+          "tone",
+          "split",
+          "switch",
+          "diverse",
+          "templates",
+          "borderless",
+          "iris",
+          "change",
+          "on",
+          "every",
+          "lyric",
+          "distinct",
+          "template"
+        ],
+        "python_code": "def fx_emo_dual_tone_split(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    sk = (\"emo_dual_split\", w, h, id(raw_rgb))\n    if sk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        mix = np.clip((xx - w * 0.44) / 36.0, 0.0, 1.0)[:, :, None]\n        left = np.full((h, w, 3), (48, 14, 34), dtype=np.float32)\n        right = np.full((h, w, 3), (18, 24, 52), dtype=np.float32)\n        bg = Image.fromarray(np.clip(left * (1.0 - mix) + right * mix, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n        cw, ch = int(w * 0.52), int(h * 0.48)\n        ym, xm = np.mgrid[0:ch, 0:cw].astype(np.float32)\n        ax = np.minimum(np.clip(xm / 32.0, 0.0, 1.0), np.clip((cw - 1 - xm) / 32.0, 0.0, 1.0))\n        ay = np.minimum(np.clip(ym / 28.0, 0.0, 1.0), np.clip((ch - 1 - ym) / 28.0, 0.0, 1.0))\n        mask = Image.fromarray(np.clip(np.sin(ax * 1.57) * np.sin(ay * 1.57) * 255.0, 0, 255).astype(np.uint8), \"L\")\n        card = raw_rgb.resize((cw, ch), Image.Resampling.LANCZOS).convert(\"RGBA\")\n        card.putalpha(mask)\n        _STATIC_CACHE[sk] = (bg, card, cw, ch)\n    bg, card, cw, ch = _STATIC_CACHE[sk]\n    canvas = bg.copy()\n    cx_c = int(w * 0.34 - cw // 2) if seed % 2 == 0 else int(w * 0.66 - cw // 2)\n    _paste_rgba(canvas, card, cx_c, int(h * 0.61 - ch // 2))\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        ImageDraw.Draw(canvas, \"RGBA\").text((w // 2, int(h * 0.21)), disp, font=f, fill=(255, 248, 240, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-18T05:06:09.318623+00:00"
+      },
+      {
+        "fx_id": "sfx_render_love_emotional_song_6e9a3d8f",
+        "fn_name": "render_love_emotional_song",
+        "code_hash": "6e9a3d8f9cfa",
+        "sentiment": "love_emotional_ae",
+        "purpose": "Per-line 12-scene dynamic Love-Emotional AE engine: switches scene, palette & still cleanly at every new lyric line.",
+        "mood_tags": [
+          "per_line_scene_switch",
+          "12_templates",
+          "love_emotional",
+          "khairiyat_style"
+        ],
+        "scene_cues": [
+          "33 rapid scenes",
+          "no back-to-back repeated look"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Khairiyat Per-Line 12-Scene Edition - Arijit Singh",
+        "keywords": [
+          "khairiyat",
+          "per",
+          "line",
+          "12",
+          "edition",
+          "arijit",
+          "singh",
+          "love",
+          "emotional",
+          "ae",
+          "render",
+          "song",
+          "switch",
+          "templates",
+          "style",
+          "33",
+          "rapid",
+          "scenes",
+          "no",
+          "back",
+          "to",
+          "repeated",
+          "look"
+        ],
+        "python_code": "def render_love_emotional_song(\n    audio_mp3: str,\n    lyrics_json: str,\n    cutout_paths: List[str],\n    full_photo_paths: List[str],\n    output_mp4: str,\n    intro_video_mp4: Optional[str] = None,\n    song_title_caps: str = \"K H A I R I Y A T\",\n    credits_line: str = \"ARIJIT SINGH   •   PRITAM   •   CHHICHHORE\",\n    fps: int = 24,\n    target_size: Tuple[int, int] = (1280, 720),\n    max_duration: Optional[float] = 223.0,\n) -> str:\n    w, h = target_size\n    with open(lyrics_json, \"r\", encoding=\"utf-8\") as f:\n        beats = json.load(f)\n\n    dur_probe = float(\n        subprocess.check_output(\n            [\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\", \"-of\", \"default=noprint_wrappers=1:nokey=1\", audio_mp3],\n            text=True,\n        ).strip()\n    )\n    total_dur = min(dur_probe, max_duration) if max_duration else dur_probe\n    total_frames = int(round(total_dur * fps))\n\n    outro_start = max(120.0, total_dur - 5.5)\n    clean_beats = [b for b in beats if float(b[\"start\"]) < outro_start - 0.5]\n    first_lyric_t = float(clean_beats[0][\"start\"]) if clean_beats else 22.5\n\n    rain_embers_meta = build_rain_and_embers_meta(w, h)\n    orb_gold = build_bokeh_orb_sprite(280, (255, 194, 118))\n    orb_rose_blur = build_bokeh_orb_sprite(440, (238, 114, 152)).filter(ImageFilter.GaussianBlur(12))\n    orb_tiny = build_bokeh_orb_sprite(105, (255, 224, 178))\n    sprocket_tile = build_warm_sprocket_strip(86, h)\n    corner_mask = build_rounded_corner_mask(w, h, radius=24)\n\n    cutouts = prepare_emo_cutouts(cutout_paths, w, h)\n    photo_pool = prepare_emo_photo_pool(full_photo_paths, w, h)\n\n    intro_decoder = None\n    if intro_video_mp4 and os.path.exists(intro_video_mp4):\n        intro_decoder = StreamingVideoDecoder(intro_video_mp4, w, h, fps)\n\n    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n    sky_dist = np.sqrt(((xx - w * 0.5) / (w * 0.58)) ** 2 + ((yy - h * 0.25) / (h * 0.65)) ** 2)\n    sky_glow = np.clip(1.0 - sky_dist * 0.85, 0.0, 1.0) ** 1.4\n    horizon = np.clip((yy - h * 0.65) / (h * 0.35), 0.0, 1.0)\n\n    def make_grad(c_dark, c_bright, c_bot):\n        arr = np.zeros((h, w, 3), dtype=np.float32)\n        for ch in range(3):\n            arr[:, :, ch] = c_dark[ch] + c_bright[ch] * sky_glow + c_bot[ch] * (horizon ** 1.45)\n        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), \"RGB\")\n\n    wine_sky_pil = make_grad((30, 8, 22), (108, 34, 52), (55, 16, 20))\n    indigo_sky_pil = make_grad((14, 18, 44), (44, 52, 112), (48, 22, 38))\n    forest_gold_pil = make_grad((12, 24, 22), (46, 78, 52), (72, 42, 20))\n    rose_violet_pil = make_grad((28, 12, 38), (128, 54, 96), (48, 24, 34))\n\n    # Vertical split backdrop (Rose-Plum left | Twilight Slate-Gold right)\n    x_mix = np.clip((xx - w * 0.44) / 36.0, 0.0, 1.0)\n    w_arr = np.array(wine_sky_pil, dtype=np.float32)\n    f_arr = np.array(indigo_sky_pil, dtype=np.float32)\n    split_sky_pil = Image.fromarray(np.clip(w_arr * (1.0 - x_mix[:, :, None]) + f_arr * x_mix[:, :, None], 0, 255).astype(np.uint8), \"RGB\")\n\n    # Volumetric diagonal rays for 35mm silhouette stages\n    ray_angle = (xx * 0.55 + yy * 0.83) / float(w)\n    ray_beams = np.exp(-((ray_angle - 0.25) / 0.14) ** 2) * 0.55 + np.exp(-((ray_angle - 0.55) / 0.18) ** 2) * 0.85\n    st_dist = np.sqrt(((xx - w * 0.52) / (w * 0.44)) ** 2 + ((yy - h * 0.45) / (h * 0.50)) ** 2)\n    st_glow = np.clip(1.0 - st_dist, 0.0, 1.0) ** 1.5\n    stage_colors = [(255, 168, 86), (232, 82, 134), (168, 122, 245), (242, 126, 98)]\n    stage_bgs = []\n    for nc in stage_colors:\n        bg_arr = np.zeros((h, w, 3), dtype=np.float32)\n        illum = st_glow * 0.65 + ray_beams * 0.42\n        for ch in range(3):\n            bg_arr[:, :, ch] = illum * nc[ch]\n        stage_bgs.append(Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\"))\n\n    # 12 Distinct AE Scene Templates rotated so EVERY new lyric line switches scene & photo!\n    SCENE_ROTATION = [\n        \"wine_rain_zdepth\",\n        \"compact_memory_sweep\",\n        \"circular_lens_portal\",\n        \"tungsten_ray_silhouette\",\n        \"dual_tone_split_memory\",\n        \"bokeh_orbs_indigo\",\n        \"analog_35mm_trio_glide\",\n        \"candle_forest_sweep\",\n        \"rose_aurora_zdepth\",\n        \"rain_glass_bokeh_card\",\n        \"crimson_dusk_scroll\",\n        \"mirror_reflection_dream\",\n    ]\n\n    # Build PER-LINE Timeline! Every beat boundary triggers a scene change!\n    worlds_timeline: List[Tuple[float, float, str, int, int, Optional[Dict[str, Any]]]] = []\n    worlds_timeline.append((0.0, first_lyric_t, \"intro_video_clean\", 0, 0, None))\n\n    num_photos = max(1, len(photo_pool))\n    for k, b in enumerate(clean_beats):\n        seg_start = float(b[\"start\"])\n        next_start = float(clean_beats[k + 1][\"start\"]) if k + 1 < len(clean_beats) else outro_start\n        gap_after = next_start - float(b[\"end\"])\n        scene_name = SCENE_ROTATION[k % len(SCENE_ROTATION)]\n        # Pick distinct movie photo index coprime/offset to template so combinations stay varied across all 29 lines!\n        photo_idx = (k * 5 + 3) % num_photos\n        cut_idx = k % 2\n\n        if gap_after > 5.0:\n            # Vocal line has its own scene right up to end+1.2s, THEN instrumental bridge switches scene too!\n            mid_cut = min(next_start - 0.5, float(b[\"end\"]) + 1.2)\n            worlds_timeline.append((seg_start, mid_cut, scene_name, photo_idx, cut_idx, b))\n            br_scene = SCENE_ROTATION[(k + 6) % len(SCENE_ROTATION)]\n            worlds_timeline.append((mid_cut, next_start, br_scene, (photo_idx + 1) % num_photos, (cut_idx + 1) % 2, None))\n        else:\n            worlds_timeline.append((seg_start, next_start, scene_name, photo_idx, cut_idx, b))\n\n    worlds_timeline.append((outro_start, total_dur + 1.0, \"outro_amber_vinyl\", 0, 1, None))\n\n    print(\n        f\"🔥 [Per-Line Dynamic AE] Built {len(worlds_timeline)} rapid scenes across {total_dur:.1f}s \"\n        f\"(switches AT EVERY LYRIC LINE across {len(SCENE_ROTATION)} distinct templates + {num_photos} clean photos)!\"\n    )\n\n    # Crisp fast crossfade dissolve (0.26s) right on new line entrance!\n    FADE_HALF = 0.13\n    f_bodoni_sm = load_emo_font(\"bodoni\", 25)\n    f_bodoni_lg = load_emo_font(\"bodoni\", 96)\n    cached_intro_frame: Optional[Image.Image] = None\n\n    def render_world_rgba(\n        world_info: Tuple[float, float, str, int, int, Optional[Dict[str, Any]]],\n        t: float,\n        cur_beat: Optional[Dict[str, Any]],\n        cur_beat_idx: int,\n        prev_beat: Optional[Dict[str, Any]],\n        stage_idx: int,\n        render_intro_new: bool = True,\n    ) -> Image.Image:\n        w_start, w_end, world, p_idx, c_idx, _ = world_info\n        w_dur = max(0.8, w_end - w_start)\n        local_t = max(0.0, t - w_start)\n        p_world = max(0.0, min(1.0, local_t / w_dur))\n\n        left_margin = 0\n        cut_pack = cutouts[c_idx % len(cutouts)]\n        card_pack = photo_pool[p_idx % len(photo_pool)]\n        card_alt1 = photo_pool[(p_idx + 3) % len(photo_pool)]\n        card_alt2 = photo_pool[(p_idx + 7) % len(photo_pool)]\n\n        if world == \"intro_video_clean\":\n            nonlocal cached_intro_frame\n            v_arr = intro_decoder.read_frame() if (render_intro_new and intro_decoder is not None) else None\n            if v_arr is not None:\n                v_f = v_arr.astype(np.float32)\n                v_f[:, :, 0] *= 1.05\n                v_f[:, :, 1] *= 0.96\n                v_f[:, :, 2] *= 0.88\n                cached_intro_frame = Image.fromarray(np.clip(v_f, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n                frame = cached_intro_frame.copy()\n            elif cached_intro_frame is not None:\n                frame = cached_intro_frame.copy()\n            else:\n                frame = wine_sky_pil.copy().convert(\"RGBA\")\n\n        elif world == \"wine_rain_zdepth\":\n            frame = wine_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)\n            draw_heartbeat_pulse_line(frame, t, int(h * 0.56), color_rgb=(255, 162, 128))\n            if cur_beat is not None:\n                draw_rose_gold_ink_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 182, 118, 175), seed=cur_beat_idx + 9)\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, behind_cutout=True)\n            fg = cut_pack[\"graded\"]\n            sc_p = 0.92 + 0.05 * ease_in_out_sine(p_world)\n            fw, fh = int(fg.width * sc_p), int(fg.height * sc_p)\n            frame.alpha_composite(fg.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n\n        elif world == \"rose_aurora_zdepth\":\n            frame = rose_violet_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)\n            if cur_beat is not None:\n                draw_rose_gold_ink_ribbon(frame, t - float(cur_beat[\"start\"]), (248, 142, 186, 185), seed=cur_beat_idx + 17)\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, behind_cutout=True, font_style=\"bodoni\")\n            fg = cut_pack[\"graded\"]\n            sc_p = 0.94 + 0.05 * ease_in_out_sine(p_world)\n            fw, fh = int(fg.width * sc_p), int(fg.height * sc_p)\n            frame.alpha_composite(fg.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n\n        elif world in (\"compact_memory_sweep\", \"candle_forest_sweep\"):\n            base_sky = indigo_sky_pil if world == \"compact_memory_sweep\" else forest_gold_pil\n            frame = base_sky.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)\n            cw, ch = card_pack[\"size\"]\n            cx_c = (w - cw) // 2\n            cy_c = int(h * 0.61 - ch // 2 + math.sin(p_world * math.pi) * (-5))\n            frame.alpha_composite(card_pack[\"color\"], (cx_c, cy_c))\n\n            bw_sky = base_sky.copy().convert(\"RGBA\")\n            bw_sky = ImageEnhance.Contrast(ImageEnhance.Color(bw_sky.convert(\"RGB\")).enhance(0.10)).enhance(1.16).convert(\"RGBA\")\n            bw_sky.alpha_composite(card_pack[\"bw\"], (cx_c, cy_c))\n\n            # 1x slow smooth Left -> Right sweep across this line\n            p_s = ease_in_out_sine(p_world)\n            bw_w = int(w * 0.42)\n            x_l = int(lerp(-bw_w * 0.85, w + bw_w * 0.05, p_s))\n            x_r = min(w, x_l + bw_w)\n            xl = max(0, x_l)\n            if x_r > xl:\n                frame.paste(bw_sky.crop((xl, 0, x_r, h)), (xl, 0))\n                d_sw = ImageDraw.Draw(frame, \"RGBA\")\n                if x_l >= 0: d_sw.line([(xl, 0), (xl, h)], fill=(255, 224, 192, 160), width=2)\n                if x_r < w:  d_sw.line([(x_r, 0), (x_r, h)], fill=(255, 224, 192, 160), width=2)\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True)\n\n        elif world == \"circular_lens_portal\":\n            frame = wine_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)\n            idim = card_pack[\"iris_d\"]\n            ix = int(lerp(w * 0.14, w * 0.18, p_world)) if p_idx % 2 == 0 else int(w - idim - w * 0.14)\n            iy = int(h * 0.52 - idim // 2)\n            frame.alpha_composite(card_pack[\"iris\"], (ix, iy))\n            # Soft glowing gold halo ring subtly pulsing around iris portal\n            ov = Image.new(\"RGBA\", (w, h), (0, 0, 0, 0))\n            ImageDraw.Draw(ov, \"RGBA\").ellipse((ix + 12, iy + 12, ix + idim - 12, iy + idim - 12), outline=(255, 198, 138, 110), width=3)\n            frame.alpha_composite(ov.filter(ImageFilter.GaussianBlur(2)))\n            if cur_beat is not None:\n                # Place lyric cleanly on the opposite open side of the iris portal!\n                tx = int(w * 0.68) if p_idx % 2 == 0 else int(w * 0.32)\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, custom_pos=(tx, int(h * 0.46)), font_style=\"bodoni\")\n\n        elif world == \"dual_tone_split_memory\":\n            frame = split_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)\n            cw, ch = card_pack[\"size\"]\n            # Off-center feathered card balanced asymmetrically with stacked typography!\n            cx_c = int(w * 0.34 - cw // 2) if p_idx % 2 == 0 else int(w * 0.66 - cw // 2)\n            cy_c = int(h * 0.61 - ch // 2)\n            frame.alpha_composite(card_pack[\"color\"], (cx_c, cy_c))\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True)\n\n        elif world == \"bokeh_orbs_indigo\":\n            frame = indigo_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)\n            if cur_beat is not None:\n                draw_rose_gold_ink_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 190, 128, 180), seed=cur_beat_idx + 13)\n            p_m = ease_in_out_sine(p_world)\n            if p_idx % 2 == 0:\n                ox1, oy1 = int(lerp(-40, w * 0.30, p_m)), int(lerp(h * 0.62, h * 0.54, p_m))\n                ox2, oy2 = int(lerp(w * 0.84, w * 0.48, p_m)), int(h * 0.08)\n                otx = int(lerp(w * 0.14, w * 0.36, p_m))\n            else:\n                ox1, oy1 = int(lerp(w * 0.72, w * 0.34, p_m)), int(lerp(h * 0.54, h * 0.62, p_m))\n                ox2, oy2 = int(lerp(-120, w * 0.24, p_m)), int(h * 0.10)\n                otx = int(lerp(w * 0.78, w * 0.52, p_m))\n            frame.alpha_composite(orb_tiny, (otx, int(h * 0.22)))\n            frame.alpha_composite(orb_gold, (ox1, oy1))\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0)\n            frame.alpha_composite(orb_rose_blur, (ox2, oy2))\n\n        elif world == \"analog_35mm_trio_glide\":\n            frame = wine_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)\n            sw, sh = card_pack[\"strip_size\"]\n            base_x = int(lerp(-60, 80, ease_in_out_sine(p_world)))\n            y_strip = int(h * 0.54)\n            for si, st_pack in enumerate((card_pack, card_alt1, card_alt2)):\n                px = base_x + 48 + si * (sw + 36)\n                py = y_strip + (si % 2) * 18\n                if -sw < px < w:\n                    frame.alpha_composite(st_pack[\"strip\"], (px, py))\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True, font_style=\"bodoni\")\n\n        elif world == \"tungsten_ray_silhouette\":\n            left_margin = 86\n            frame = stage_bgs[stage_idx % len(stage_bgs)].copy()\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, left_margin, behind_cutout=True)\n            fg_sil = cut_pack[\"silhouette\"]\n            sc_s = 1.00 + 0.05 * ease_in_out_sine(p_world)\n            fw, fh = int(fg_sil.width * sc_s), int(fg_sil.height * sc_s)\n            frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (left_margin + (w - left_margin - fw) // 2, h - fh))\n            sp_off = int((t * 110) % h)\n            frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))\n\n        elif world == \"crimson_dusk_scroll\":\n            left_margin = 86\n            grad = np.zeros((h, w, 3), dtype=np.float32)\n            sh = ease_in_out_sine(p_world)\n            grad[:, :, 0] = 48 + 125 * sh * sky_glow\n            grad[:, :, 1] = 24 + 68 * sh * sky_glow\n            grad[:, :, 2] = 68 + 85 * (1.0 - sh) * sky_glow\n            frame = Image.fromarray(np.clip(grad, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)\n            if cur_beat is not None:\n                draw_rose_gold_ink_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 224, 185, 190), seed=cur_beat_idx + 21)\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, left_margin, scroll_handover=True)\n            sp_off = int((t * 110) % h)\n            frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))\n\n        elif world == \"mirror_reflection_dream\":\n            frame = indigo_sky_pil.copy().convert(\"RGBA\")\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)\n            cw, ch = card_pack[\"size\"]\n            cx_c = (w - cw) // 2\n            cy_c = int(h * 0.56 - ch // 2)\n            frame.alpha_composite(card_pack[\"color\"], (cx_c, cy_c))\n            # Subtle moody upside-down blurred mirror water reflection below card\n            refl = card_pack[\"color\"].transpose(Image.Transpose.FLIP_TOP_BOTTOM).filter(ImageFilter.GaussianBlur(5))\n            r_arr = np.array(refl, dtype=np.float32)\n            r_arr[:, :, 3] *= np.linspace(0.38, 0.0, refl.height, dtype=np.float32)[:, None]\n            frame.alpha_composite(Image.fromarray(np.clip(r_arr, 0, 255).astype(np.uint8), \"RGBA\"), (cx_c, cy_c + ch - 28))\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True)\n\n        elif world == \"rain_glass_bokeh_card\":\n            # Soft out-of-focus cinematic ambient backdrop of alternate still + crisp floating memory!\n            frame = card_alt1[\"blur_bg\"].copy()\n            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)\n            cw, ch = card_pack[\"size\"]\n            cx_c = int(w * 0.50 - cw // 2)\n            cy_c = int(h * 0.61 - ch // 2)\n            frame.alpha_composite(card_pack[\"color\"], (cx_c, cy_c))\n            if cur_beat is not None:\n                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True, font_style=\"bodoni\")\n\n        else:  # \"outro_amber_vinyl\"\n            if t < total_dur - 2.6:\n                frame = stage_bgs[0].copy()\n                draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)\n                ed = ImageDraw.Draw(frame, \"RGBA\")\n                a_e = int(255 * min(1.0, local_t / 0.6))\n                ed.text((w // 2, int(h * 0.34)), song_title_caps, font=f_bodoni_lg, fill=(255, 248, 240, a_e), anchor=\"mm\")\n                ed.text((w // 2, int(h * 0.49)), credits_line, font=f_bodoni_sm, fill=(255, 214, 185, a_e), anchor=\"mm\")\n                fg_sil = cutouts[1][\"silhouette\"]\n                fw, fh = int(fg_sil.width * 0.90), int(fg_sil.height * 0.90)\n                frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n            else:\n                frame = Image.new(\"RGBA\", (w, h), (250, 242, 234, 255))\n                vd = ImageDraw.Draw(frame, \"RGBA\")\n                vx, vy, vr = w // 2, h // 2, 130\n                vd.ellipse((vx - vr, vy - vr, vx + vr, vy + vr), fill=(32, 20, 26, 255), outline=(78, 52, 58, 255), width=4)\n                for gr in (110, 92, 74):\n                    vd.ellipse((vx - gr, vy - gr, vx + gr, vy + gr), outline=(68, 44, 52, 190), width=1)\n                vd.ellipse((vx - 40, vy - 40, vx + 40, vy + 40), fill=(214, 92, 108, 255))\n                vd.ellipse((vx - 9, vy - 9, vx + 9, vy + 9), fill=(250, 242, 234, 255))\n                sa = int((t * 140) % 360)\n                vd.arc((vx - 115, vy - 115, vx + 115, vy + 115), start=sa, end=sa + 45, fill=(245, 220, 205, 130), width=4)\n\n        return frame\n\n    temp_v = output_mp4 + \".video_only.mp4\"\n    ffmpeg_cmd = [\n        \"ffmpeg\", \"-y\",\n        \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n        \"-s\", f\"{w}x{h}\", \"-pix_fmt\", \"rgb24\", \"-r\", str(fps),\n        \"-i\", \"pipe:0\",\n        \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\",\n        \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\",\n        temp_v,\n    ]\n    proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n\n    beat_cursor = 0\n    stage_idx = 0\n    last_beat_id = -1\n    prev_beat: Optional[Dict[str, Any]] = None\n    tl_idx = 0\n\n    try:\n        for f_idx in range(total_frames):\n            t = f_idx / float(fps)\n\n            while tl_idx < len(worlds_timeline) - 1 and t >= worlds_timeline[tl_idx][1]:\n                tl_idx += 1\n\n            while beat_cursor < len(clean_beats) and t > float(clean_beats[beat_cursor][\"end\"]):\n                prev_beat = clean_beats[beat_cursor]\n                beat_cursor += 1\n            cur_beat = None\n            cur_beat_idx = -1\n            if beat_cursor < len(clean_beats) and float(clean_beats[beat_cursor][\"start\"]) <= t <= float(clean_beats[beat_cursor][\"end\"]):\n                cur_beat = clean_beats[beat_cursor]\n                cur_beat_idx = beat_cursor\n                if cur_beat_idx != last_beat_id:\n                    last_beat_id = cur_beat_idx\n                    stage_idx = (stage_idx + 1) % len(stage_colors)\n\n            cur_w_info = worlds_timeline[tl_idx]\n            w_start, w_end, cur_w_name, _, _, _ = cur_w_info\n\n            frame = None\n            if tl_idx < len(worlds_timeline) - 1 and t >= (w_end - FADE_HALF):\n                next_w_info = worlds_timeline[tl_idx + 1]\n                p_fade = ease_in_out_sine((t - (w_end - FADE_HALF)) / (2.0 * FADE_HALF))\n                f_a = render_world_rgba(cur_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=(cur_w_name == \"intro_video_clean\"))\n                f_b = render_world_rgba(next_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=False)\n                frame = Image.blend(f_a, f_b, p_fade)\n                del f_a, f_b\n            elif tl_idx > 0 and t < (w_start + FADE_HALF):\n                prev_w_info = worlds_timeline[tl_idx - 1]\n                p_fade = ease_in_out_sine((t - (w_start - FADE_HALF)) / (2.0 * FADE_HALF))\n                f_a = render_world_rgba(prev_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=False)\n                f_b = render_world_rgba(cur_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=(cur_w_name == \"intro_video_clean\"))\n                frame = Image.blend(f_a, f_b, p_fade)\n                del f_a, f_b\n\n            if frame is None:\n                frame = render_world_rgba(cur_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=True)\n\n            out_rgb = np.array(frame.convert(\"RGB\"), dtype=np.float32) * corner_mask\n            out_u8 = np.clip(out_rgb, 0, 255).astype(np.uint8)\n            proc.stdin.write(out_u8.tobytes())\n\n            del frame, out_rgb, out_u8\n            if f_idx % 48 == 0:\n                gc.collect()\n    finally:\n        if intro_decoder is not None:\n            intro_decoder.close()\n        if proc.stdin:\n            try:\n                proc.stdin.close()\n            except Exception:\n                pass\n        proc.wait()\n\n    print(f\"💔 [Per-Line Dynamic AE] Muxing 3:43 audio -> {output_mp4}...\")\n    subprocess.run(\n        [\n            \"ffmpeg\", \"-y\",\n            \"-i\", temp_v,\n            \"-i\", audio_mp3,\n            \"-map\", \"0:v:0\", \"-map\", \"1:a:0\",\n            \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\",\n            \"-shortest\", \"-movflags\", \"+faststart\",\n            output_mp4,\n        ],\n        check=True,\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.DEVNULL,\n    )\n    if os.path.exists(temp_v):\n        try:\n            os.remove(temp_v)\n        except Exception:\n            pass\n    gc.collect()\n    return output_mp4",
+        "usage_count": 1,
+        "created_at": "2026-12-18T05:06:09.318840+00:00"
       }
     ]
   },

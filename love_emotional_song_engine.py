@@ -1,15 +1,20 @@
 """
-love_emotional_song_engine.py — Dedicated Love-Emotional AE Motion Graphics Engine
-===================================================================================
-Distinct aesthetic engineered for romantic / heartbreak / longing Hindi songs (e.g., Khairiyat):
-  - Warm Midnight Wine / Velvet Plum / Amber-Rose / Indigo Rain palette (distinct from cyan star-trails)
-  - Clean logo-free movie clip intro (0s -> first vocal beat) with ZERO text until singing starts
-  - 2 unclipped full-character BG-removed cutouts with Z-DEPTH layering (lyrics, ink ribbons & heartbeat pulse BEHIND subject)
-  - 2 compact borderless NO-BG-removed movie memory photos (~56% size, smooth sine-feathered vignette, NO harsh borders)
-  - Slow 1x Left->Right Warm-Color to Sepia-Charcoal Memory Filter Sweep per scene
-  - Soft glowing Amber & Rose-Gold Glass Bokeh Orbs gliding monotonically Left->Right / Right->Left
-  - Falling atmospheric rain streaks + rising candlelight embers + diagonal volumetric tungsten rays + 35mm vintage film perforations
-  - Clean soft optical dissolve transitions + warm amber vinyl ending right at trimmed target end (3:43 / 223s)
+love_emotional_song_engine.py — Dynamic Per-Line 12-Scene Love-Emotional AE Engine
+==================================================================================
+Switches scene cleanly AT EVERY NEW LYRIC LINE so consecutive lyrics never look static or repetitive!
+Features 12 distinct visual templates + 12 logo-free movie stills + 2 unclipped full-character cutouts:
+  1. wine_rain_zdepth          - Velvet Burgundy Rain + Heartbeat ECG + Z-depth lyrics BEHIND cutout
+  2. compact_memory_sweep      - Midnight Indigo Embers + Borderless Compact Card + 1x L->R Filter Sweep
+  3. tungsten_ray_silhouette   - 35mm Warm Sprocket + Diagonal Tungsten Light Rays + Z-depth Silhouette
+  4. bokeh_orbs_indigo         - Glass Amber/Rose Bokeh Orbs drifting monotonically + Rain + Ink Curve
+  5. dual_tone_split_memory    - Split Velvet-Rose / Deep Slate canvas + Off-center Feathered Memory Card
+  6. circular_lens_portal      - Soft Glowing Memory Iris Portal with Golden Orbital Bokeh Dots
+  7. crimson_dusk_scroll       - 35mm Sprocket + Crimson-Amber Aurora + Vertical Scroll Lyric Handover
+  8. mirror_reflection_dream   - Rainy Indigo Twilight Card + Rippling Horizon Reflection
+  9. analog_35mm_trio_glide    - 3 Borderless 35mm Mini-Memories Gliding Calmly Left->Right
+ 10. rose_aurora_zdepth        - Rose-Gold to Twilight-Violet Aurora + Stardust Arcs + Z-depth Cutout
+ 11. candle_forest_sweep       - Warm Deep Forest-Moss & Candlelight Gold + Compact Memory + 1x Sweep
+ 12. rain_glass_bokeh_card     - Out-of-Focus Warm Streetlamp Rain-Glass Bokeh + Compact Couple Card
 """
 
 import os
@@ -89,31 +94,23 @@ def lerp(a: float, b: float, t: float) -> float:
 
 
 # ---------------------------------------------------------------------------
-# 1. LOVE-EMOTIONAL CODE ELEMENTS: RAIN, CANDLELIGHT EMBERS, GLASS BOKEH ORBS
+# 1. PROCEDURAL ATMOSPHERE & MOTION ELEMENTS
 # ---------------------------------------------------------------------------
 
 def build_rain_and_embers_meta(w: int = 1280, h: int = 720) -> Tuple[List[Any], List[Any]]:
     rng = random.Random(7701)
-    rain = []
-    for _ in range(72):
-        x0 = rng.uniform(0, w * 1.15)
-        y0 = rng.uniform(0, h)
-        speed = rng.uniform(220, 420)
-        length = rng.uniform(18, 42)
-        alpha = rng.randint(28, 76)
-        rain.append((x0, y0, speed, length, alpha))
-
-    embers = []
-    for _ in range(38):
-        x0 = rng.uniform(0, w)
-        y0 = rng.uniform(0, h)
-        vy = rng.uniform(18, 48)
-        sway = rng.uniform(10, 26)
-        phase = rng.uniform(0, math.tau)
-        rad = rng.randint(2, 5)
-        col = (255, 198, 132) if rng.random() > 0.35 else (246, 138, 168)
-        alpha = rng.randint(75, 165)
-        embers.append((x0, y0, vy, sway, phase, rad, col, alpha))
+    rain = [
+        (rng.uniform(0, w * 1.15), rng.uniform(0, h), rng.uniform(220, 420), rng.uniform(18, 42), rng.randint(28, 72))
+        for _ in range(72)
+    ]
+    embers = [
+        (
+            rng.uniform(0, w), rng.uniform(0, h), rng.uniform(18, 48), rng.uniform(10, 26),
+            rng.uniform(0, math.tau), rng.randint(2, 4),
+            (255, 198, 132) if rng.random() > 0.35 else (246, 138, 168), rng.randint(65, 145),
+        )
+        for _ in range(36)
+    ]
     return rain, embers
 
 
@@ -132,86 +129,71 @@ def draw_rain_and_embers(frame: Image.Image, t: float, meta: Tuple[List[Any], Li
         ey = (y0 - t * vy) % (h + 40) - 20
         ex = (x0 + math.sin(t * 0.7 + ph) * sway) % w
         pulse = int(alpha * (0.55 + 0.35 * math.sin(t * 1.4 + ph)))
-        r_outer = rad * 3.0
-        d.ellipse((ex - r_outer, ey - r_outer, ex + r_outer, ey + r_outer), fill=(col[0], col[1], col[2], max(8, pulse // 5)))
-        r_mid = rad * 1.6
-        d.ellipse((ex - r_mid, ey - r_mid, ex + r_mid, ey + r_mid), fill=(col[0], col[1], col[2], max(12, pulse // 2)))
-        r_core = max(1, rad * 0.55)
-        d.ellipse((ex - r_core, ey - r_core, ex + r_core, ey + r_core), fill=(255, 245, 232, min(210, pulse)))
+        d.ellipse((ex - rad * 3.0, ey - rad * 3.0, ex + rad * 3.0, ey + rad * 3.0), fill=(col[0], col[1], col[2], max(8, pulse // 5)))
+        d.ellipse((ex - rad * 1.6, ey - rad * 1.6, ex + rad * 1.6, ey + rad * 1.6), fill=(col[0], col[1], col[2], max(12, pulse // 2)))
+        rc = max(1, rad * 0.55)
+        d.ellipse((ex - rc, ey - rc, ex + rc, ey + rc), fill=(255, 245, 232, min(200, pulse)))
 
 
-def draw_heartbeat_pulse_line(canvas: Image.Image, t: float, local_beat_t: float, base_y: int, color_rgb: Tuple[int, int, int] = (255, 165, 130)):
-    """Draws a subtle glowing emotional pulse / ECG ribbon horizontally behind subjects."""
+def draw_heartbeat_pulse_line(canvas: Image.Image, t: float, base_y: int, color_rgb: Tuple[int, int, int] = (255, 165, 130)):
     w, _ = canvas.size
     ov = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     od = ImageDraw.Draw(ov, "RGBA")
     pts = []
-    pulse_center = ((t * 0.35) % 1.2) - 0.1
-    step = 10
-    for x in range(0, w + step, step):
+    pulse_center = ((t * 0.42) % 1.2) - 0.1
+    for x in range(0, w + 12, 12):
         u = x / float(w)
         dist = u - pulse_center
-        # Subtle cardiac waveform spike moving calmly L->R
         env = math.exp(-(dist * 18.0) ** 2)
         wave = env * (-36.0 * math.sin(dist * 70.0)) + 4.0 * math.sin(u * 12.0 + t * 1.6)
         pts.append((x, base_y + wave))
     if len(pts) >= 2:
         od.line(pts, fill=(color_rgb[0], color_rgb[1], color_rgb[2], 95), width=6, joint="curve")
         od.line(pts, fill=(255, 244, 232, 160), width=2, joint="curve")
-        ov = ov.filter(ImageFilter.GaussianBlur(1))
-        canvas.alpha_composite(ov)
+        canvas.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1)))
 
 
 def draw_rose_gold_ink_ribbon(canvas: Image.Image, local_t: float, color_rgba: Tuple[int, int, int, int], seed: int = 1):
-    if local_t > 1.8:
+    if local_t > 2.2:
         return
     w, h = canvas.size
-    p = min(1.0, local_t / 1.1)
-    fade = 1.0 if local_t < 1.1 else max(0.0, 1.0 - (local_t - 1.1) / 0.7)
+    p = min(1.0, local_t / 1.0)
+    fade = 1.0 if local_t < 1.3 else max(0.0, 1.0 - (local_t - 1.3) / 0.9)
     if fade <= 0.02:
         return
     rng = random.Random(seed)
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov, "RGBA")
-    p0 = (-w * 0.04, rng.uniform(h * 0.42, h * 0.80))
-    p1 = (w * rng.uniform(0.32, 0.65), rng.uniform(h * 0.14, h * 0.38))
-    p2 = (w * 1.05, rng.uniform(h * 0.28, h * 0.76))
-    pts = []
+    p0 = (-w * 0.04, rng.uniform(h * 0.38, h * 0.78))
+    p1 = (w * rng.uniform(0.32, 0.65), rng.uniform(h * 0.14, h * 0.42))
+    p2 = (w * 1.05, rng.uniform(h * 0.25, h * 0.76))
     steps = max(2, int(26 * p))
-    for i in range(steps + 1):
-        u = i / 26.0
-        pts.append((
+    pts = [
+        (
             (1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u ** 2 * p2[0],
             (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u ** 2 * p2[1],
-        ))
+        )
+        for u in (i / 26.0 for i in range(steps + 1))
+    ]
     od.line(pts, fill=(color_rgba[0], color_rgba[1], color_rgba[2], int(color_rgba[3] * fade)), width=14, joint="curve")
     od.line(pts, fill=(255, 240, 224, int(130 * fade)), width=3, joint="curve")
-    ov = ov.filter(ImageFilter.GaussianBlur(2))
-    canvas.alpha_composite(ov)
+    canvas.alpha_composite(ov.filter(ImageFilter.GaussianBlur(2)))
 
 
 def build_bokeh_orb_sprite(size: int, rgb: Tuple[int, int, int]) -> Image.Image:
-    """Soft candlelight / rose-gold glass Bokeh orb sprite (distinct from grey lunar craters!)."""
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     r = size * 0.40
-    cx = cy = size * 0.5
-    nx, ny = (xx - cx) / r, (yy - cy) / r
+    nx, ny = (xx - size * 0.5) / r, (yy - size * 0.5) / r
     dist = np.sqrt(nx * nx + ny * ny)
-
-    # Glassy optical bokeh ring + luminous warm core + soft edge feather
     core = np.clip(1.0 - dist, 0.0, 1.0) ** 1.4
     ring = np.exp(-((dist - 0.84) / 0.10) ** 2) * 0.65
     halo = np.exp(-(dist / 1.15) ** 2) * 0.32
     intensity = np.clip(core * 0.72 + ring + halo, 0.0, 1.0)
-
-    # Top-left warm specular sheen
     spec = np.exp(-((nx + 0.38) ** 2 + (ny + 0.38) ** 2) / 0.14) * 0.48
     rgba = np.zeros((size, size, 4), dtype=np.uint8)
     for ch in range(3):
-        val = rgb[ch] * (0.65 + 0.35 * intensity) + spec * 255.0
-        rgba[:, :, ch] = np.clip(val, 0, 255).astype(np.uint8)
-    alpha = np.clip((intensity * 0.82 + halo * 0.45) * 235.0, 0, 255)
-    rgba[:, :, 3] = np.where(dist < 1.24, alpha.astype(np.uint8), 0)
+        rgba[:, :, ch] = np.clip(rgb[ch] * (0.65 + 0.35 * intensity) + spec * 255.0, 0, 255).astype(np.uint8)
+    rgba[:, :, 3] = np.where(dist < 1.24, np.clip((intensity * 0.82 + halo * 0.45) * 235.0, 0, 255).astype(np.uint8), 0)
     return Image.fromarray(rgba, "RGBA").filter(ImageFilter.GaussianBlur(2))
 
 
@@ -219,10 +201,9 @@ def build_warm_sprocket_strip(w_strip: int = 86, h: int = 720) -> Image.Image:
     tile = Image.new("RGBA", (w_strip, h * 2), (14, 7, 11, 255))
     d = ImageDraw.Draw(tile, "RGBA")
     d.line([(w_strip - 2, 0), (w_strip - 2, h * 2)], fill=(185, 128, 86, 175), width=2)
-    pitch = 144
     hw, hh = int(w_strip * 0.56), 86
     hx0 = (w_strip - hw) // 2
-    for y0 in range(0, h * 2, pitch):
+    for y0 in range(0, h * 2, 144):
         d.rounded_rectangle((hx0 - 2, y0 + 20, hx0 + hw + 2, y0 + 20 + hh), radius=10, fill=(52, 26, 28, 240), outline=(145, 92, 68, 130), width=2)
         d.rounded_rectangle((hx0 + 2, y0 + 24, hx0 + hw - 2, y0 + 16 + hh), radius=8, fill=(22, 10, 14, 255))
     return tile
@@ -235,137 +216,142 @@ def build_rounded_corner_mask(w: int, h: int, radius: int = 24) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# 2. DUAL-ASSET PIPELINE (2 CLEAN CUTOUTS + 2 COMPACT BORDERLESS MEMORY CARDS)
+# 2. MULTI-STILL ASSET PROCESSOR (2 Cutouts + Full Pool of 12 Borderless Photos)
 # ---------------------------------------------------------------------------
 
 def prepare_emo_cutouts(cutout_paths: List[str], w: int, h: int) -> List[Dict[str, Image.Image]]:
     out = []
     for p in cutout_paths[:2]:
         im = Image.open(p).convert("RGBA")
-        max_h = int(h * 0.62)
-        max_w = int(w * 0.60)
-        sc = min(max_w / max(1, im.width), max_h / max(1, im.height))
+        sc = min((w * 0.58) / max(1, im.width), (h * 0.62) / max(1, im.height))
         nw, nh = max(20, int(im.width * sc)), max(20, int(im.height * sc))
         resized = im.resize((nw, nh), Image.Resampling.LANCZOS)
 
-        # Warm sepia-amber emotional skin/cloth grade
-        graded_rgb = ImageEnhance.Color(resized.convert("RGB")).enhance(0.84)
-        graded_rgb = ImageEnhance.Contrast(graded_rgb).enhance(1.14)
+        graded_rgb = ImageEnhance.Contrast(ImageEnhance.Color(resized.convert("RGB")).enhance(0.84)).enhance(1.14)
         gr_arr = np.array(graded_rgb, dtype=np.float32)
         gr_arr[:, :, 0] *= 1.07
         gr_arr[:, :, 1] *= 0.96
         gr_arr[:, :, 2] *= 0.88
         graded_rgba = Image.fromarray(np.clip(gr_arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
 
-        alpha = resized.split()[3]
-        a_np = np.array(alpha, dtype=np.float32)
+        a_np = np.array(resized.split()[3], dtype=np.float32)
         fade_rows = max(12, int(nh * 0.14))
-        grad_bot = np.linspace(1.0, 0.16, fade_rows, dtype=np.float32)[:, None]
-        a_np[-fade_rows:, :] *= grad_bot
+        a_np[-fade_rows:, :] *= np.linspace(1.0, 0.16, fade_rows, dtype=np.float32)[:, None]
         alpha_soft = Image.fromarray(np.clip(a_np, 0, 255).astype(np.uint8), "L")
         graded_rgba.putalpha(alpha_soft)
 
         sil_arr = np.array(graded_rgba.convert("RGB"), dtype=np.float32)
         lum = 0.299 * sil_arr[:, :, 0] + 0.587 * sil_arr[:, :, 1] + 0.114 * sil_arr[:, :, 2]
         rim = np.clip((lum - 140.0) * 0.55, 0, 125)
-        sil_rgb = np.stack([rim * 1.08, rim * 0.88, rim * 0.78], axis=2).astype(np.uint8)
-        sil_rgba = Image.fromarray(sil_rgb, "RGB").convert("RGBA")
+        sil_rgba = Image.fromarray(np.stack([rim * 1.08, rim * 0.88, rim * 0.78], axis=2).astype(np.uint8), "RGB").convert("RGBA")
         sil_rgba.putalpha(alpha_soft)
-
         out.append({"graded": graded_rgba, "silhouette": sil_rgba})
     return out
 
 
-def prepare_emo_compact_cards(photo_paths: List[str], w: int, h: int) -> List[Dict[str, Image.Image]]:
-    card_w = int(w * 0.56)
-    card_h = int(h * 0.54)
+def prepare_emo_photo_pool(photo_paths: List[str], w: int, h: int) -> List[Dict[str, Any]]:
+    """
+    Precomputes multiple borderless soft-feathered formats for every distinct movie photo:
+      - `card`: (~56% size, feathered box) for memory sweep & split layouts
+      - `iris`: soft radial circular vignette portal (no edges at all!)
+      - `strip`: compact 35mm-height mini tile for horizontal triple glide
+      - `blur_bg`: dreamy out-of-focus bokeh background wash
+    """
+    card_w, card_h = int(w * 0.52), int(h * 0.48)
     yy, xx = np.mgrid[0:card_h, 0:card_w].astype(np.float32)
-    fx, fy = 44.0, 38.0
-    ax = np.minimum(np.clip(xx / fx, 0.0, 1.0), np.clip((card_w - 1 - xx) / fx, 0.0, 1.0))
-    ay = np.minimum(np.clip(yy / fy, 0.0, 1.0), np.clip((card_h - 1 - yy) / fy, 0.0, 1.0))
-    alpha_mask = (np.sin(ax * (math.pi / 2.0)) * np.sin(ay * (math.pi / 2.0))) ** 0.85
-    alpha_pil = Image.fromarray(np.clip(alpha_mask * 255.0, 0, 255).astype(np.uint8), "L")
+    ax = np.minimum(np.clip(xx / 44.0, 0.0, 1.0), np.clip((card_w - 1 - xx) / 44.0, 0.0, 1.0))
+    ay = np.minimum(np.clip(yy / 38.0, 0.0, 1.0), np.clip((card_h - 1 - yy) / 38.0, 0.0, 1.0))
+    box_alpha = Image.fromarray(np.clip((np.sin(ax * 1.57) * np.sin(ay * 1.57)) ** 0.85 * 255.0, 0, 255).astype(np.uint8), "L")
+
+    iris_d = int(h * 0.54)  # ~388x388 circle portal
+    iy, ix = np.mgrid[0:iris_d, 0:iris_d].astype(np.float32)
+    idist = np.sqrt(((ix - iris_d * 0.5) / (iris_d * 0.46)) ** 2 + ((iy - iris_d * 0.5) / (iris_d * 0.46)) ** 2)
+    iris_alpha = Image.fromarray(np.clip((1.0 - np.clip(idist, 0.0, 1.0)) ** 0.6 * 255.0, 0, 255).astype(np.uint8), "L")
+
+    sw, sh = int(w * 0.28), int(h * 0.28)
+    sy, sx = np.mgrid[0:sh, 0:sw].astype(np.float32)
+    sax = np.minimum(np.clip(sx / 22.0, 0.0, 1.0), np.clip((sw - 1 - sx) / 22.0, 0.0, 1.0))
+    say = np.minimum(np.clip(sy / 20.0, 0.0, 1.0), np.clip((sh - 1 - sy) / 20.0, 0.0, 1.0))
+    strip_alpha = Image.fromarray(np.clip((np.sin(sax * 1.57) * np.sin(say * 1.57)) * 235.0, 0, 235).astype(np.uint8), "L")
 
     plates = []
-    for p in photo_paths[:2]:
+    for p in photo_paths:
         im = Image.open(p).convert("RGB")
+        # 1) Compact feathered card + B&W plate
         sc = max(card_w / max(1, im.width), card_h / max(1, im.height))
         rw, rh = int(im.width * sc), int(im.height * sc)
         im_r = im.resize((rw, rh), Image.Resampling.LANCZOS)
-        crop_rgb = im_r.crop((max(0, (rw - card_w) // 2), max(0, (rh - card_h) // 2), max(0, (rw - card_w) // 2) + card_w, max(0, (rh - card_h) // 2) + card_h))
-
-        # Warm vintage-amber / twilight memory tint (totally different from teal!)
-        arr = np.array(crop_rgb, dtype=np.float32)
+        c_crop = im_r.crop(((rw - card_w) // 2, (rh - card_h) // 2, (rw - card_w) // 2 + card_w, (rh - card_h) // 2 + card_h))
+        arr = np.array(c_crop, dtype=np.float32)
         arr[:, :, 0] *= 1.06
         arr[:, :, 1] *= 0.94
-        arr[:, :, 2] *= 0.84
+        arr[:, :, 2] *= 0.85
         col_rgb = ImageEnhance.Contrast(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")).enhance(1.10)
-        col_rgba = col_rgb.convert("RGBA")
-        col_rgba.putalpha(alpha_pil)
+        col_rgba = col_rgb.convert("RGBA"); col_rgba.putalpha(box_alpha)
+        bw_rgb = ImageEnhance.Contrast(ImageEnhance.Color(col_rgb).enhance(0.10)).enhance(1.18)
+        bw_rgba = bw_rgb.convert("RGBA"); bw_rgba.putalpha(box_alpha)
 
-        # Nostalgic silver-charcoal fading memory filter plate for 1x slow sweep
-        bw_rgb = ImageEnhance.Color(col_rgb).enhance(0.10)
-        bw_rgb = ImageEnhance.Contrast(bw_rgb).enhance(1.18)
-        bw_rgba = bw_rgb.convert("RGBA")
-        bw_rgba.putalpha(alpha_pil)
+        # 2) Circular soft iris portal (gently lifted luminance so faces glow inside dark velvet vignette)
+        isc = max(iris_d / max(1, im.width), iris_d / max(1, im.height))
+        irw, irh = int(im.width * isc), int(im.height * isc)
+        i_im = im.resize((irw, irh), Image.Resampling.LANCZOS).crop(((irw - iris_d) // 2, (irh - iris_d) // 2, (irw - iris_d) // 2 + iris_d, (irh - iris_d) // 2 + iris_d))
+        i_im = ImageEnhance.Brightness(ImageEnhance.Contrast(i_im).enhance(1.12)).enhance(1.14)
+        iris_rgba = i_im.convert("RGBA"); iris_rgba.putalpha(iris_alpha)
 
-        plates.append({"color": col_rgba, "bw": bw_rgba, "size": (card_w, card_h)})
+        # 3) Mini soft-edged strip frame
+        st_im = col_rgb.resize((sw, sh), Image.Resampling.BILINEAR).convert("RGBA"); st_im.putalpha(strip_alpha)
+
+        # 4) Soft atmospheric bokeh blur background
+        blur_bg = ImageEnhance.Brightness(col_rgb.resize((w // 4, h // 4)).filter(ImageFilter.GaussianBlur(8))).enhance(0.45).resize((w, h), Image.Resampling.BILINEAR).convert("RGBA")
+
+        plates.append({
+            "color": col_rgba, "bw": bw_rgba, "size": (card_w, card_h),
+            "iris": iris_rgba, "iris_d": iris_d,
+            "strip": st_im, "strip_size": (sw, sh),
+            "blur_bg": blur_bg,
+        })
     return plates
 
 
 # ---------------------------------------------------------------------------
-# 3. KINETIC ROMANTIC-EMOTIONAL TYPOGRAPHY (Warm Ivory + Rose-Gold Bloom)
+# 3. KINETIC ROMANTIC-EMOTIONAL TYPOGRAPHY
 # ---------------------------------------------------------------------------
 
 def _render_emo_lyric_block(
-    canvas: Image.Image,
-    main_txt: str,
-    sub_txt: str,
-    cx: int,
-    cy: int,
-    alpha: int,
-    wipe_p: float,
-    tilt_deg: float,
-    max_w: int,
-    scale_mul: float = 1.0,
+    canvas: Image.Image, main_txt: str, sub_txt: str, cx: int, cy: int,
+    alpha: int, wipe_p: float, tilt_deg: float, max_w: int, scale_mul: float = 1.0,
+    style: str = "condensed",
 ):
     if not main_txt or alpha <= 4:
         return
     h = canvas.size[1]
-    f_main = load_emo_font("condensed", max(64, int(h * 0.132 * scale_mul)))
-    f_sub = load_emo_font("italic", max(26, int(h * 0.044 * min(1.15, scale_mul))))
+    f_main = load_emo_font(style, max(60, int(h * 0.130 * scale_mul)))
+    f_sub = load_emo_font("italic", max(25, int(h * 0.044 * min(1.15, scale_mul))))
 
     d_tmp = ImageDraw.Draw(canvas, "RGBA")
     mb = d_tmp.textbbox((0, 0), main_txt, font=f_main)
     mw, mh = mb[2] - mb[0], mb[3] - mb[1]
     if mw > max_w:
-        f_main = load_emo_font("condensed", max(36, int(f_main.size * (max_w / max(1, mw)))))
+        f_main = load_emo_font(style, max(34, int(f_main.size * (max_w / max(1, mw)))))
         mb = d_tmp.textbbox((0, 0), main_txt, font=f_main)
         mw, mh = mb[2] - mb[0], mb[3] - mb[1]
 
     pad = 42
-    sb_w = 0
-    if sub_txt:
-        sb = d_tmp.textbbox((0, 0), sub_txt, font=f_sub)
-        sb_w = sb[2] - sb[0]
-
+    sb_w = d_tmp.textbbox((0, 0), sub_txt, font=f_sub)[2] if sub_txt else 0
     layer_w = max(mw, sb_w) + pad * 2
     layer_h = mh + pad * 2 + 64
     txt_layer = Image.new("RGBA", (layer_w, layer_h), (0, 0, 0, 0))
 
-    # Warm rose-amber halo glow instead of cyan
     glow = Image.new("RGBA", (layer_w, layer_h), (0, 0, 0, 0))
     ImageDraw.Draw(glow, "RGBA").text((layer_w // 2, pad + mh // 2), main_txt, font=f_main, fill=(255, 168, 128, int(alpha * 0.50)), anchor="mm")
-    glow = glow.filter(ImageFilter.GaussianBlur(7))
-    txt_layer.alpha_composite(glow)
+    txt_layer.alpha_composite(glow.filter(ImageFilter.GaussianBlur(7)))
 
     td = ImageDraw.Draw(txt_layer, "RGBA")
-    td.text((layer_w // 2 + 3, pad + mh // 2 + 4), main_txt, font=f_main, fill=(10, 4, 8, int(alpha * 0.75)), anchor="mm")
+    td.text((layer_w // 2 + 3, pad + mh // 2 + 4), main_txt, font=f_main, fill=(10, 4, 8, int(alpha * 0.78)), anchor="mm")
     td.text((layer_w // 2, pad + mh // 2), main_txt, font=f_main, fill=(255, 248, 240, alpha), anchor="mm")
-
     if sub_txt:
         sy = pad + mh + 22
-        td.text((layer_w // 2 + 2, sy + 2), sub_txt, font=f_sub, fill=(10, 4, 8, int(alpha * 0.78)), anchor="mm")
+        td.text((layer_w // 2 + 2, sy + 2), sub_txt, font=f_sub, fill=(10, 4, 8, int(alpha * 0.80)), anchor="mm")
         td.text((layer_w // 2, sy), sub_txt, font=f_sub, fill=(255, 224, 206, int(alpha * 0.94)), anchor="mm")
 
     vis_w = max(8, int(layer_w * max(0.05, min(1.0, wipe_p))))
@@ -377,26 +363,21 @@ def _render_emo_lyric_block(
     if abs(tilt_deg) > 0.2:
         wiped = wiped.rotate(tilt_deg, resample=Image.Resampling.BICUBIC, expand=True)
 
-    dx = int(cx - wiped.width // 2)
-    dy = int(cy - wiped.height // 2)
-    canvas.alpha_composite(wiped, dest=(max(-200, dx), max(-120, dy)))
+    dx = max(14, int(cx - wiped.width // 2))
+    dy = max(12, int(cy - wiped.height // 2))
+    canvas.alpha_composite(wiped, dest=(dx, dy))
 
 
 def draw_emo_hinglish_lyric(
-    canvas: Image.Image,
-    cur_beat: Dict[str, Any],
-    prev_beat: Optional[Dict[str, Any]],
-    t: float,
-    layout_idx: int,
-    left_margin_px: int,
-    scroll_handover: bool = False,
-    behind_cutout: bool = False,
-    above_compact_card: bool = False,
+    canvas: Image.Image, cur_beat: Dict[str, Any], prev_beat: Optional[Dict[str, Any]],
+    t: float, layout_idx: int, left_margin_px: int,
+    scroll_handover: bool = False, behind_cutout: bool = False, above_compact_card: bool = False,
+    custom_pos: Optional[Tuple[int, int]] = None, font_style: str = "condensed",
 ):
     w, h = canvas.size
     safe_left = left_margin_px + int(w * 0.05)
     max_w = w - safe_left - int(w * 0.06)
-    cx = (safe_left + (w - int(w * 0.05))) // 2
+    cx = custom_pos[0] if custom_pos else (safe_left + (w - int(w * 0.05))) // 2
 
     start_t = float(cur_beat["start"])
     end_t = float(cur_beat["end"])
@@ -404,46 +385,47 @@ def draw_emo_hinglish_lyric(
     local_t = t - start_t
 
     if scroll_handover:
-        p_in = ease_out_cubic(min(1.0, local_t / 0.55))
-        cy_cur = int(lerp(h * 0.26, h * 0.42, p_in))
+        p_in = ease_out_cubic(min(1.0, local_t / 0.50))
         _render_emo_lyric_block(
             canvas, str(cur_beat["main"]), str(cur_beat.get("sub", "")),
-            cx=cx, cy=cy_cur, alpha=int(255 * p_in), wipe_p=min(1.0, local_t / 0.42), tilt_deg=0.0, max_w=max_w,
+            cx=cx, cy=int(lerp(h * 0.26, h * 0.42, p_in)),
+            alpha=int(255 * p_in), wipe_p=min(1.0, local_t / 0.38), tilt_deg=0.0, max_w=max_w, style=font_style,
         )
-        if prev_beat is not None and local_t < 1.1:
-            p_old = ease_out_cubic(local_t / 1.1)
+        if prev_beat is not None and local_t < 1.0:
+            p_old = ease_out_cubic(local_t / 1.0)
             _render_emo_lyric_block(
                 canvas, str(prev_beat["main"]), str(prev_beat.get("sub", "")),
                 cx=cx + int(w * 0.06), cy=int(lerp(h * 0.42, h * 0.78, p_old)),
-                alpha=int(235 * (1.0 - p_old)), wipe_p=1.0, tilt_deg=0.0, max_w=max_w,
+                alpha=int(235 * (1.0 - p_old)), wipe_p=1.0, tilt_deg=0.0, max_w=max_w, style=font_style,
             )
     else:
-        if above_compact_card:
-            y_modes = [int(h * 0.16), int(h * 0.19), int(h * 0.17), int(h * 0.20)]
-            scale_mul = 0.92
+        if custom_pos:
+            cy = custom_pos[1]
+            scale_mul = 0.84
+            max_w = int(w * 0.44)
+        elif above_compact_card:
+            cy = [int(h * 0.21), int(h * 0.22), int(h * 0.20), int(h * 0.22)][layout_idx % 4]
+            scale_mul = 0.86
         elif behind_cutout:
-            y_modes = [int(h * 0.26), int(h * 0.30), int(h * 0.28), int(h * 0.31)]
-            scale_mul = 1.24
+            cy = [int(h * 0.28), int(h * 0.31), int(h * 0.29), int(h * 0.32)][layout_idx % 4]
+            scale_mul = 1.15
         else:
-            y_modes = [int(h * 0.24), int(h * 0.30), int(h * 0.38), int(h * 0.28)]
-            scale_mul = 1.0
+            cy = [int(h * 0.27), int(h * 0.32), int(h * 0.38), int(h * 0.29)][layout_idx % 4]
+            scale_mul = 0.96
 
-        cy = y_modes[layout_idx % len(y_modes)]
-        if layout_idx % 5 == 4 and not behind_cutout:
-            cx = int(cx + w * 0.06)
-        tilt = -5.5 if (layout_idx % 4 == 2) else (4.0 if layout_idx % 7 == 5 else 0.0)
-        wipe_p = ease_out_cubic(min(1.0, local_t / min(0.50, dur * 0.32)))
-        fade_out = 1.0 if (dur - local_t) > 0.22 else max(0.0, (dur - local_t) / 0.22)
-        alpha = int(255 * min(1.0, local_t / 0.12) * fade_out)
-        drift_y = int(lerp(5, -5, ease_in_out_sine(min(1.0, local_t / dur))))
+        tilt = -5.0 if (layout_idx % 4 == 2 and not custom_pos) else (3.5 if layout_idx % 5 == 4 and not custom_pos else 0.0)
+        wipe_p = ease_out_cubic(min(1.0, local_t / min(0.45, dur * 0.30)))
+        fade_out = 1.0 if (dur - local_t) > 0.18 else max(0.0, (dur - local_t) / 0.18)
+        alpha = int(255 * min(1.0, local_t / 0.10) * fade_out)
+        drift_y = int(lerp(4, -4, ease_in_out_sine(min(1.0, local_t / dur))))
         _render_emo_lyric_block(
             canvas, str(cur_beat["main"]), str(cur_beat.get("sub", "")),
-            cx=cx, cy=cy + drift_y, alpha=alpha, wipe_p=wipe_p, tilt_deg=tilt, max_w=max_w, scale_mul=scale_mul,
+            cx=cx, cy=cy + drift_y, alpha=alpha, wipe_p=wipe_p, tilt_deg=tilt, max_w=max_w, scale_mul=scale_mul, style=font_style,
         )
 
 
 # ---------------------------------------------------------------------------
-# 4. MASTER LOVE-EMOTIONAL FULL SONG RENDERER (TRIMMED CLEANLY AT 223s / 3:43)
+# 4. MASTER PER-LINE 12-SCENE LOVE-EMOTIONAL RENDERER (CHANGES AT EVERY LINE!)
 # ---------------------------------------------------------------------------
 
 def render_love_emotional_song(
@@ -472,25 +454,19 @@ def render_love_emotional_song(
     total_dur = min(dur_probe, max_duration) if max_duration else dur_probe
     total_frames = int(round(total_dur * fps))
 
-    # Reserve last 6.0s cleanly for Warm Rose-Gold Credits + Amber Vinyl Outro (zero abrupt cut!)
-    outro_start = max(120.0, total_dur - 6.0)
+    outro_start = max(120.0, total_dur - 5.5)
     clean_beats = [b for b in beats if float(b["start"]) < outro_start - 0.5]
     first_lyric_t = float(clean_beats[0]["start"]) if clean_beats else 22.5
 
-    print(
-        f"💔 [Love-Emotional AE Engine] Rendering {total_dur:.2f}s ({len(clean_beats)} lyrics) | "
-        f"Clean intro until {first_lyric_t:.1f}s | Rain/Embers + Bokeh Orbs + Z-Depth + Compact Memories..."
-    )
-
     rain_embers_meta = build_rain_and_embers_meta(w, h)
-    orb_gold = build_bokeh_orb_sprite(290, (255, 194, 118))
-    orb_rose_blur = build_bokeh_orb_sprite(460, (238, 114, 152)).filter(ImageFilter.GaussianBlur(12))
-    orb_tiny = build_bokeh_orb_sprite(110, (255, 224, 178))
+    orb_gold = build_bokeh_orb_sprite(280, (255, 194, 118))
+    orb_rose_blur = build_bokeh_orb_sprite(440, (238, 114, 152)).filter(ImageFilter.GaussianBlur(12))
+    orb_tiny = build_bokeh_orb_sprite(105, (255, 224, 178))
     sprocket_tile = build_warm_sprocket_strip(86, h)
     corner_mask = build_rounded_corner_mask(w, h, radius=24)
 
     cutouts = prepare_emo_cutouts(cutout_paths, w, h)
-    compact_cards = prepare_emo_compact_cards(full_photo_paths, w, h)
+    photo_pool = prepare_emo_photo_pool(full_photo_paths, w, h)
 
     intro_decoder = None
     if intro_video_mp4 and os.path.exists(intro_video_mp4):
@@ -501,35 +477,29 @@ def render_love_emotional_song(
     sky_glow = np.clip(1.0 - sky_dist * 0.85, 0.0, 1.0) ** 1.4
     horizon = np.clip((yy - h * 0.65) / (h * 0.35), 0.0, 1.0)
 
-    # Sky 1: Deep Velvet Burgundy-Plum & Warm Candlelight Mist (NO cyan/teal!)
-    wine_base = np.zeros((h, w, 3), dtype=np.float32)
-    wine_base[:, :, 0] = 32 + 108 * sky_glow + 62 * (horizon ** 1.4)
-    wine_base[:, :, 1] = 10 + 36 * sky_glow + 18 * horizon
-    wine_base[:, :, 2] = 24 + 54 * sky_glow * (1.0 - 0.55 * horizon) + 12 * horizon
-    wine_sky_pil = Image.fromarray(np.clip(wine_base, 0, 255).astype(np.uint8), "RGB")
+    def make_grad(c_dark, c_bright, c_bot):
+        arr = np.zeros((h, w, 3), dtype=np.float32)
+        for ch in range(3):
+            arr[:, :, ch] = c_dark[ch] + c_bright[ch] * sky_glow + c_bot[ch] * (horizon ** 1.45)
+        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
 
-    # Sky 2: Rainy Midnight Indigo & Amber Dusk (for monochrome Bokeh / scroll worlds)
-    indigo_base = np.zeros((h, w, 3), dtype=np.float32)
-    indigo_base[:, :, 0] = 16 + 44 * sky_glow + 58 * (horizon ** 1.5)
-    indigo_base[:, :, 1] = 20 + 52 * sky_glow
-    indigo_base[:, :, 2] = 48 + 112 * sky_glow * (1.0 - 0.5 * horizon)
-    indigo_sky_pil = Image.fromarray(np.clip(indigo_base, 0, 255).astype(np.uint8), "RGB")
+    wine_sky_pil = make_grad((30, 8, 22), (108, 34, 52), (55, 16, 20))
+    indigo_sky_pil = make_grad((14, 18, 44), (44, 52, 112), (48, 22, 38))
+    forest_gold_pil = make_grad((12, 24, 22), (46, 78, 52), (72, 42, 20))
+    rose_violet_pil = make_grad((28, 12, 38), (128, 54, 96), (48, 24, 34))
 
-    # Precomputed Diagonal Volumetric Tungsten Stage Rays for Silhouette World (distinct from top dot flood!)
+    # Vertical split backdrop (Rose-Plum left | Twilight Slate-Gold right)
+    x_mix = np.clip((xx - w * 0.44) / 36.0, 0.0, 1.0)
+    w_arr = np.array(wine_sky_pil, dtype=np.float32)
+    f_arr = np.array(indigo_sky_pil, dtype=np.float32)
+    split_sky_pil = Image.fromarray(np.clip(w_arr * (1.0 - x_mix[:, :, None]) + f_arr * x_mix[:, :, None], 0, 255).astype(np.uint8), "RGB")
+
+    # Volumetric diagonal rays for 35mm silhouette stages
     ray_angle = (xx * 0.55 + yy * 0.83) / float(w)
-    ray_beams = (
-        np.exp(-((ray_angle - 0.25) / 0.14) ** 2) * 0.55
-        + np.exp(-((ray_angle - 0.55) / 0.18) ** 2) * 0.85
-        + np.exp(-((ray_angle - 0.82) / 0.12) ** 2) * 0.45
-    )
+    ray_beams = np.exp(-((ray_angle - 0.25) / 0.14) ** 2) * 0.55 + np.exp(-((ray_angle - 0.55) / 0.18) ** 2) * 0.85
     st_dist = np.sqrt(((xx - w * 0.52) / (w * 0.44)) ** 2 + ((yy - h * 0.45) / (h * 0.50)) ** 2)
     st_glow = np.clip(1.0 - st_dist, 0.0, 1.0) ** 1.5
-    stage_colors = [
-        (255, 168, 86),    # Warm candlelight tungsten gold
-        (232, 82, 134),    # Dusty crimson rose
-        (168, 122, 245),   # Melancholic twilight lavender
-        (242, 126, 98),    # Sunset coral amber
-    ]
+    stage_colors = [(255, 168, 86), (232, 82, 134), (168, 122, 245), (242, 126, 98)]
     stage_bgs = []
     for nc in stage_colors:
         bg_arr = np.zeros((h, w, 3), dtype=np.float32)
@@ -538,26 +508,60 @@ def render_love_emotional_song(
             bg_arr[:, :, ch] = illum * nc[ch]
         stage_bgs.append(Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA"))
 
-    worlds_timeline = [
-        (0.0,           first_lyric_t, "intro_video_clean",          0),
-        (first_lyric_t, 44.5,          "wine_rain_zdepth",           0),  # Shraddha cutout + rain/embers + text BEHIND
-        (44.5,          66.0,          "compact_memory_sweep",       0),  # Canteen photo (compact borderless) + 1x slow sweep
-        (66.0,          88.0,          "bokeh_orbs_indigo",          0),  # Amber & Rose glass Bokeh orbs drifting L->R / R->L
-        (88.0,          116.0,         "sprocket_ray_silhouette",    1),  # Sushant backlit volumetric ray silhouette + text BEHIND
-        (116.0,         140.0,         "compact_memory_sweep",       1),  # Midnight road bicycle (compact borderless) + 1x slow sweep
-        (140.0,         166.0,         "sprocket_dusk_scroll",       0),  # Vertical scrolling chorus over rose-indigo rain
-        (166.0,         188.0,         "wine_rain_zdepth",           1),  # Sushant emotional cutout + heartbeat wave BEHIND
-        (188.0,         outro_start,   "bokeh_orbs_indigo",          1),  # Reverse drifting Bokeh orbs + golden streaks
-        (outro_start,   total_dur + 1, "outro_amber_vinyl",          0),  # Warm credits & spinning amber vinyl right to 3:43
+    # 12 Distinct AE Scene Templates rotated so EVERY new lyric line switches scene & photo!
+    SCENE_ROTATION = [
+        "wine_rain_zdepth",
+        "compact_memory_sweep",
+        "circular_lens_portal",
+        "tungsten_ray_silhouette",
+        "dual_tone_split_memory",
+        "bokeh_orbs_indigo",
+        "analog_35mm_trio_glide",
+        "candle_forest_sweep",
+        "rose_aurora_zdepth",
+        "rain_glass_bokeh_card",
+        "crimson_dusk_scroll",
+        "mirror_reflection_dream",
     ]
 
-    FADE_HALF = 0.22
+    # Build PER-LINE Timeline! Every beat boundary triggers a scene change!
+    worlds_timeline: List[Tuple[float, float, str, int, int, Optional[Dict[str, Any]]]] = []
+    worlds_timeline.append((0.0, first_lyric_t, "intro_video_clean", 0, 0, None))
+
+    num_photos = max(1, len(photo_pool))
+    for k, b in enumerate(clean_beats):
+        seg_start = float(b["start"])
+        next_start = float(clean_beats[k + 1]["start"]) if k + 1 < len(clean_beats) else outro_start
+        gap_after = next_start - float(b["end"])
+        scene_name = SCENE_ROTATION[k % len(SCENE_ROTATION)]
+        # Pick distinct movie photo index coprime/offset to template so combinations stay varied across all 29 lines!
+        photo_idx = (k * 5 + 3) % num_photos
+        cut_idx = k % 2
+
+        if gap_after > 5.0:
+            # Vocal line has its own scene right up to end+1.2s, THEN instrumental bridge switches scene too!
+            mid_cut = min(next_start - 0.5, float(b["end"]) + 1.2)
+            worlds_timeline.append((seg_start, mid_cut, scene_name, photo_idx, cut_idx, b))
+            br_scene = SCENE_ROTATION[(k + 6) % len(SCENE_ROTATION)]
+            worlds_timeline.append((mid_cut, next_start, br_scene, (photo_idx + 1) % num_photos, (cut_idx + 1) % 2, None))
+        else:
+            worlds_timeline.append((seg_start, next_start, scene_name, photo_idx, cut_idx, b))
+
+    worlds_timeline.append((outro_start, total_dur + 1.0, "outro_amber_vinyl", 0, 1, None))
+
+    print(
+        f"🔥 [Per-Line Dynamic AE] Built {len(worlds_timeline)} rapid scenes across {total_dur:.1f}s "
+        f"(switches AT EVERY LYRIC LINE across {len(SCENE_ROTATION)} distinct templates + {num_photos} clean photos)!"
+    )
+
+    # Crisp fast crossfade dissolve (0.26s) right on new line entrance!
+    FADE_HALF = 0.13
     f_bodoni_sm = load_emo_font("bodoni", 25)
     f_bodoni_lg = load_emo_font("bodoni", 96)
     cached_intro_frame: Optional[Image.Image] = None
 
     def render_world_rgba(
-        world_info: Tuple[float, float, str, int],
+        world_info: Tuple[float, float, str, int, int, Optional[Dict[str, Any]]],
         t: float,
         cur_beat: Optional[Dict[str, Any]],
         cur_beat_idx: int,
@@ -565,22 +569,21 @@ def render_love_emotional_song(
         stage_idx: int,
         render_intro_new: bool = True,
     ) -> Image.Image:
-        w_start, w_end, world, asset_idx = world_info
-        w_dur = max(1.0, w_end - w_start)
+        w_start, w_end, world, p_idx, c_idx, _ = world_info
+        w_dur = max(0.8, w_end - w_start)
         local_t = max(0.0, t - w_start)
         p_world = max(0.0, min(1.0, local_t / w_dur))
 
         left_margin = 0
-        cut_pack = cutouts[asset_idx % len(cutouts)]
-        card_pack = compact_cards[asset_idx % len(compact_cards)]
+        cut_pack = cutouts[c_idx % len(cutouts)]
+        card_pack = photo_pool[p_idx % len(photo_pool)]
+        card_alt1 = photo_pool[(p_idx + 3) % len(photo_pool)]
+        card_alt2 = photo_pool[(p_idx + 7) % len(photo_pool)]
 
         if world == "intro_video_clean":
             nonlocal cached_intro_frame
-            v_arr = None
-            if render_intro_new and intro_decoder is not None:
-                v_arr = intro_decoder.read_frame()
+            v_arr = intro_decoder.read_frame() if (render_intro_new and intro_decoder is not None) else None
             if v_arr is not None:
-                # Warm nostalgic amber-cinema color balance
                 v_f = v_arr.astype(np.float32)
                 v_f[:, :, 0] *= 1.05
                 v_f[:, :, 1] *= 0.96
@@ -595,98 +598,120 @@ def render_love_emotional_song(
         elif world == "wine_rain_zdepth":
             frame = wine_sky_pil.copy().convert("RGBA")
             draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)
-            draw_heartbeat_pulse_line(frame, t, local_t, int(h * 0.56), color_rgb=(255, 162, 128))
-
-            # Z-DEPTH LAYER BEHIND FOREGROUND CUTOUT
+            draw_heartbeat_pulse_line(frame, t, int(h * 0.56), color_rgb=(255, 162, 128))
             if cur_beat is not None:
-                bt = t - float(cur_beat["start"])
-                r_col = (255, 182, 118, 175) if cur_beat_idx % 2 == 0 else (242, 112, 152, 175)
-                draw_rose_gold_ink_ribbon(frame, bt, r_col, seed=cur_beat_idx + 9)
-                draw_emo_hinglish_lyric(
-                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,
-                    layout_idx=cur_beat_idx, left_margin_px=0, behind_cutout=True,
-                )
-
+                draw_rose_gold_ink_ribbon(frame, t - float(cur_beat["start"]), (255, 182, 118, 175), seed=cur_beat_idx + 9)
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, behind_cutout=True)
             fg = cut_pack["graded"]
             sc_p = 0.92 + 0.05 * ease_in_out_sine(p_world)
             fw, fh = int(fg.width * sc_p), int(fg.height * sc_p)
             frame.alpha_composite(fg.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))
 
-        elif world == "compact_memory_sweep":
-            color_frame = indigo_sky_pil.copy().convert("RGBA")
-            draw_rain_and_embers(color_frame, t, rain_embers_meta, embers_only=True)
-
-            cw, ch = card_pack["size"]
-            cx_card = (w - cw) // 2
-            cy_card = int(h * 0.56 - ch // 2 + math.sin(p_world * math.pi) * (-6))
-            color_frame.alpha_composite(card_pack["color"], (cx_card, cy_card))
-
-            # Fading nostalgic sepia/charcoal monochrome plate
-            bw_sky = indigo_sky_pil.copy().convert("RGBA")
-            draw_rain_and_embers(bw_sky, t, rain_embers_meta, embers_only=True)
-            bw_sky = ImageEnhance.Contrast(ImageEnhance.Color(bw_sky.convert("RGB")).enhance(0.10)).enhance(1.16).convert("RGBA")
-            bw_sky.alpha_composite(card_pack["bw"], (cx_card, cy_card))
-
-            # ONE slow smooth Left -> Right memory filter sweep over full scene duration
-            p_sweep = ease_in_out_sine(p_world)
-            band_w = int(w * 0.42)
-            x_left = int(lerp(-band_w * 0.85, w + band_w * 0.05, p_sweep))
-            x_right = min(w, x_left + band_w)
-            frame = color_frame
-            xl = max(0, x_left)
-            if x_right > xl:
-                frame.paste(bw_sky.crop((xl, 0, x_right, h)), (xl, 0))
-                d_sw = ImageDraw.Draw(frame, "RGBA")
-                if x_left >= 0:
-                    d_sw.line([(xl, 0), (xl, h)], fill=(255, 224, 192, 160), width=2)
-                if x_right < w:
-                    d_sw.line([(x_right, 0), (x_right, h)], fill=(255, 224, 192, 160), width=2)
-
+        elif world == "rose_aurora_zdepth":
+            frame = rose_violet_pil.copy().convert("RGBA")
+            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)
             if cur_beat is not None:
-                draw_emo_hinglish_lyric(
-                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,
-                    layout_idx=cur_beat_idx, left_margin_px=0, above_compact_card=True,
-                )
+                draw_rose_gold_ink_ribbon(frame, t - float(cur_beat["start"]), (248, 142, 186, 185), seed=cur_beat_idx + 17)
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, behind_cutout=True, font_style="bodoni")
+            fg = cut_pack["graded"]
+            sc_p = 0.94 + 0.05 * ease_in_out_sine(p_world)
+            fw, fh = int(fg.width * sc_p), int(fg.height * sc_p)
+            frame.alpha_composite(fg.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))
+
+        elif world in ("compact_memory_sweep", "candle_forest_sweep"):
+            base_sky = indigo_sky_pil if world == "compact_memory_sweep" else forest_gold_pil
+            frame = base_sky.copy().convert("RGBA")
+            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)
+            cw, ch = card_pack["size"]
+            cx_c = (w - cw) // 2
+            cy_c = int(h * 0.61 - ch // 2 + math.sin(p_world * math.pi) * (-5))
+            frame.alpha_composite(card_pack["color"], (cx_c, cy_c))
+
+            bw_sky = base_sky.copy().convert("RGBA")
+            bw_sky = ImageEnhance.Contrast(ImageEnhance.Color(bw_sky.convert("RGB")).enhance(0.10)).enhance(1.16).convert("RGBA")
+            bw_sky.alpha_composite(card_pack["bw"], (cx_c, cy_c))
+
+            # 1x slow smooth Left -> Right sweep across this line
+            p_s = ease_in_out_sine(p_world)
+            bw_w = int(w * 0.42)
+            x_l = int(lerp(-bw_w * 0.85, w + bw_w * 0.05, p_s))
+            x_r = min(w, x_l + bw_w)
+            xl = max(0, x_l)
+            if x_r > xl:
+                frame.paste(bw_sky.crop((xl, 0, x_r, h)), (xl, 0))
+                d_sw = ImageDraw.Draw(frame, "RGBA")
+                if x_l >= 0: d_sw.line([(xl, 0), (xl, h)], fill=(255, 224, 192, 160), width=2)
+                if x_r < w:  d_sw.line([(x_r, 0), (x_r, h)], fill=(255, 224, 192, 160), width=2)
+            if cur_beat is not None:
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True)
+
+        elif world == "circular_lens_portal":
+            frame = wine_sky_pil.copy().convert("RGBA")
+            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)
+            idim = card_pack["iris_d"]
+            ix = int(lerp(w * 0.14, w * 0.18, p_world)) if p_idx % 2 == 0 else int(w - idim - w * 0.14)
+            iy = int(h * 0.52 - idim // 2)
+            frame.alpha_composite(card_pack["iris"], (ix, iy))
+            # Soft glowing gold halo ring subtly pulsing around iris portal
+            ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(ov, "RGBA").ellipse((ix + 12, iy + 12, ix + idim - 12, iy + idim - 12), outline=(255, 198, 138, 110), width=3)
+            frame.alpha_composite(ov.filter(ImageFilter.GaussianBlur(2)))
+            if cur_beat is not None:
+                # Place lyric cleanly on the opposite open side of the iris portal!
+                tx = int(w * 0.68) if p_idx % 2 == 0 else int(w * 0.32)
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, custom_pos=(tx, int(h * 0.46)), font_style="bodoni")
+
+        elif world == "dual_tone_split_memory":
+            frame = split_sky_pil.copy().convert("RGBA")
+            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)
+            cw, ch = card_pack["size"]
+            # Off-center feathered card balanced asymmetrically with stacked typography!
+            cx_c = int(w * 0.34 - cw // 2) if p_idx % 2 == 0 else int(w * 0.66 - cw // 2)
+            cy_c = int(h * 0.61 - ch // 2)
+            frame.alpha_composite(card_pack["color"], (cx_c, cy_c))
+            if cur_beat is not None:
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True)
 
         elif world == "bokeh_orbs_indigo":
             frame = indigo_sky_pil.copy().convert("RGBA")
             draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)
             if cur_beat is not None:
                 draw_rose_gold_ink_ribbon(frame, t - float(cur_beat["start"]), (255, 190, 128, 180), seed=cur_beat_idx + 13)
-
-            # Smooth monotonic Left->Right / Right->Left glass Bokeh orbs (NO grey craters!)
             p_m = ease_in_out_sine(p_world)
-            if asset_idx % 2 == 0:
-                ox1 = int(lerp(-40, w * 0.30, p_m))
-                oy1 = int(lerp(h * 0.62, h * 0.54, p_m))
-                ox2 = int(lerp(w * 0.84, w * 0.48, p_m))
-                oy2 = int(h * 0.08)
+            if p_idx % 2 == 0:
+                ox1, oy1 = int(lerp(-40, w * 0.30, p_m)), int(lerp(h * 0.62, h * 0.54, p_m))
+                ox2, oy2 = int(lerp(w * 0.84, w * 0.48, p_m)), int(h * 0.08)
                 otx = int(lerp(w * 0.14, w * 0.36, p_m))
             else:
-                ox1 = int(lerp(w * 0.72, w * 0.34, p_m))
-                oy1 = int(lerp(h * 0.54, h * 0.62, p_m))
-                ox2 = int(lerp(-120, w * 0.24, p_m))
-                oy2 = int(h * 0.10)
+                ox1, oy1 = int(lerp(w * 0.72, w * 0.34, p_m)), int(lerp(h * 0.54, h * 0.62, p_m))
+                ox2, oy2 = int(lerp(-120, w * 0.24, p_m)), int(h * 0.10)
                 otx = int(lerp(w * 0.78, w * 0.52, p_m))
-
             frame.alpha_composite(orb_tiny, (otx, int(h * 0.22)))
             frame.alpha_composite(orb_gold, (ox1, oy1))
             if cur_beat is not None:
-                draw_emo_hinglish_lyric(
-                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,
-                    layout_idx=cur_beat_idx, left_margin_px=0,
-                )
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0)
             frame.alpha_composite(orb_rose_blur, (ox2, oy2))
 
-        elif world == "sprocket_ray_silhouette":
+        elif world == "analog_35mm_trio_glide":
+            frame = wine_sky_pil.copy().convert("RGBA")
+            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)
+            sw, sh = card_pack["strip_size"]
+            base_x = int(lerp(-60, 80, ease_in_out_sine(p_world)))
+            y_strip = int(h * 0.54)
+            for si, st_pack in enumerate((card_pack, card_alt1, card_alt2)):
+                px = base_x + 48 + si * (sw + 36)
+                py = y_strip + (si % 2) * 18
+                if -sw < px < w:
+                    frame.alpha_composite(st_pack["strip"], (px, py))
+            if cur_beat is not None:
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True, font_style="bodoni")
+
+        elif world == "tungsten_ray_silhouette":
             left_margin = 86
             frame = stage_bgs[stage_idx % len(stage_bgs)].copy()
             draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)
             if cur_beat is not None:
-                draw_emo_hinglish_lyric(
-                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,
-                    layout_idx=cur_beat_idx, left_margin_px=left_margin, behind_cutout=True,
-                )
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, left_margin, behind_cutout=True)
             fg_sil = cut_pack["silhouette"]
             sc_s = 1.00 + 0.05 * ease_in_out_sine(p_world)
             fw, fh = int(fg_sil.width * sc_s), int(fg_sil.height * sc_s)
@@ -694,11 +719,10 @@ def render_love_emotional_song(
             sp_off = int((t * 110) % h)
             frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))
 
-        elif world == "sprocket_dusk_scroll":
+        elif world == "crimson_dusk_scroll":
             left_margin = 86
             grad = np.zeros((h, w, 3), dtype=np.float32)
             sh = ease_in_out_sine(p_world)
-            # Crimson-violet to warm amber twilight gradient shift
             grad[:, :, 0] = 48 + 125 * sh * sky_glow
             grad[:, :, 1] = 24 + 68 * sh * sky_glow
             grad[:, :, 2] = 68 + 85 * (1.0 - sh) * sky_glow
@@ -706,19 +730,42 @@ def render_love_emotional_song(
             draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)
             if cur_beat is not None:
                 draw_rose_gold_ink_ribbon(frame, t - float(cur_beat["start"]), (255, 224, 185, 190), seed=cur_beat_idx + 21)
-                draw_emo_hinglish_lyric(
-                    frame, cur_beat=cur_beat, prev_beat=prev_beat, t=t,
-                    layout_idx=cur_beat_idx, left_margin_px=left_margin, scroll_handover=True,
-                )
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, left_margin, scroll_handover=True)
             sp_off = int((t * 110) % h)
             frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))
+
+        elif world == "mirror_reflection_dream":
+            frame = indigo_sky_pil.copy().convert("RGBA")
+            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)
+            cw, ch = card_pack["size"]
+            cx_c = (w - cw) // 2
+            cy_c = int(h * 0.56 - ch // 2)
+            frame.alpha_composite(card_pack["color"], (cx_c, cy_c))
+            # Subtle moody upside-down blurred mirror water reflection below card
+            refl = card_pack["color"].transpose(Image.Transpose.FLIP_TOP_BOTTOM).filter(ImageFilter.GaussianBlur(5))
+            r_arr = np.array(refl, dtype=np.float32)
+            r_arr[:, :, 3] *= np.linspace(0.38, 0.0, refl.height, dtype=np.float32)[:, None]
+            frame.alpha_composite(Image.fromarray(np.clip(r_arr, 0, 255).astype(np.uint8), "RGBA"), (cx_c, cy_c + ch - 28))
+            if cur_beat is not None:
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True)
+
+        elif world == "rain_glass_bokeh_card":
+            # Soft out-of-focus cinematic ambient backdrop of alternate still + crisp floating memory!
+            frame = card_alt1["blur_bg"].copy()
+            draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=False)
+            cw, ch = card_pack["size"]
+            cx_c = int(w * 0.50 - cw // 2)
+            cy_c = int(h * 0.61 - ch // 2)
+            frame.alpha_composite(card_pack["color"], (cx_c, cy_c))
+            if cur_beat is not None:
+                draw_emo_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True, font_style="bodoni")
 
         else:  # "outro_amber_vinyl"
             if t < total_dur - 2.6:
                 frame = stage_bgs[0].copy()
                 draw_rain_and_embers(frame, t, rain_embers_meta, embers_only=True)
                 ed = ImageDraw.Draw(frame, "RGBA")
-                a_e = int(255 * min(1.0, local_t / 0.7))
+                a_e = int(255 * min(1.0, local_t / 0.6))
                 ed.text((w // 2, int(h * 0.34)), song_title_caps, font=f_bodoni_lg, fill=(255, 248, 240, a_e), anchor="mm")
                 ed.text((w // 2, int(h * 0.49)), credits_line, font=f_bodoni_sm, fill=(255, 214, 185, a_e), anchor="mm")
                 fg_sil = cutouts[1]["silhouette"]
@@ -776,7 +823,7 @@ def render_love_emotional_song(
                     stage_idx = (stage_idx + 1) % len(stage_colors)
 
             cur_w_info = worlds_timeline[tl_idx]
-            w_start, w_end, cur_w_name, _ = cur_w_info
+            w_start, w_end, cur_w_name, _, _, _ = cur_w_info
 
             frame = None
             if tl_idx < len(worlds_timeline) - 1 and t >= (w_end - FADE_HALF):
@@ -814,7 +861,7 @@ def render_love_emotional_song(
                 pass
         proc.wait()
 
-    print(f"💔 [Love-Emotional AE Engine] Muxing trimmed audio -> {output_mp4}...")
+    print(f"💔 [Per-Line Dynamic AE] Muxing 3:43 audio -> {output_mp4}...")
     subprocess.run(
         [
             "ffmpeg", "-y",

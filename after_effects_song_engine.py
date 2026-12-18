@@ -368,6 +368,7 @@ REQUIREMENTS FOR YOUR 4 NEW `fx_*` FUNCTIONS:
    - Vertical monochrome/sepia filter sweeps MUST glide slowly ONLY ONCE (`1x` via `0.5 - 0.5*cos(pi*p)`) Left -> Right across `p` (never 3-4 rapid loops).
    - Orbs/3D moons MUST drift smoothly & monotonically Left->Right or Right->Left (`p` curve), never jittering or snapping.
    - Keep transitions soft and natural without jarring whole-screen slide cuts.
+   - Change scenes briskly on EVERY new lyric line (never hold the exact same scene/still across 3-4 consecutive lines; rotate templates, palettes & photo stills constantly!).
 7. Fast execution (< 50ms/frame): cache heavy static paper/photo frames in `_STATIC_CACHE`, NO nested `for x in range(w): for y in range(h):` pixel loops! Pass 3-tuple RGB `(r,g,b)` to `repo` tint functions (NEVER 4-tuple RGBA to `accent`).
 8. Output RAW PYTHON CODE ONLY (starting directly with `def fx_...`), defining 4 distinct `def fx_...` functions plus a metadata dict `FX_METADATA = {{"fx_...": {{"mood_tags": [...], "scene_cues": [...], "keywords": [...]}}}}`. No markdown fences!"""
 
