@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-19T07:32:16.607202+00:00",
+  "updated_at": "2026-12-19T08:06:23.783210+00:00",
   "stats": {
     "total_full_scripts": 9,
     "total_scene_sectors": 42,
     "total_asset_blueprints": 43,
     "total_fx_presets": 33,
-    "total_sentiment_fx": 84,
-    "total_keywords": 1018
+    "total_sentiment_fx": 93,
+    "total_keywords": 1031
   },
   "keyword_index": {
     "india": [
@@ -187,7 +187,11 @@
       "sfx_fx_golden_scrapbook_5415f661",
       "sfx_bl_archival_dossier_dof_b6f4b871",
       "sec_1d6c8e1075",
-      "fx_7224018cc6"
+      "fx_7224018cc6",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "paper": [
       "sec_7f2c4ef328",
@@ -217,7 +221,12 @@
       "fx_b9e7a87816",
       "sec_5a12feccea",
       "fx_e44a965c15",
-      "sfx_fx_crimson_noir_fe21919e"
+      "sfx_fx_crimson_noir_fe21919e",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "dolly": [
       "sec_7f2c4ef328",
@@ -677,7 +686,12 @@
       "sec_dc9dfc29e7",
       "fx_28db6f133c",
       "sec_12265f4234",
-      "fx_313e62cb46"
+      "fx_313e62cb46",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "out": [
       "sec_b4d2efa363",
@@ -876,7 +890,11 @@
       "fx_e885c66f84",
       "fx_5f6723f1b9",
       "fx_905e86b3c9",
-      "fx_0792b61608"
+      "fx_0792b61608",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "pop": [
       "fx_9c668000b2",
@@ -1031,7 +1049,12 @@
       "fx_3927d87c3e",
       "sec_2e30138f38",
       "sfx_fx_moose_newspaper_41c562f5",
-      "sfx_edu_editorial_photo_742665d9"
+      "sfx_edu_editorial_photo_742665d9",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "red": [
       "sec_5da7dd49f0",
@@ -1225,7 +1248,12 @@
       "sfx_fx_sonic_afterburner_8e489e40",
       "sfx_fx_kinetic_overdrive_1c7a2401",
       "sec_6ee8d5b532",
-      "sec_68ffa5b643"
+      "sec_68ffa5b643",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "stars": [
       "sec_ff44f7da1f",
@@ -2006,7 +2034,8 @@
       "sfx_render_vizhi_style_hinglish_song_249854c8",
       "sfx_render_love_emotional_song_1c6587b6",
       "sfx_render_love_emotional_song_6e9a3d8f",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "quality": [
       "sec_7baa9a9c47",
@@ -2143,7 +2172,11 @@
       "sfx_fx_vizhi_compact_sweep_card_c1593a3f",
       "sfx_fx_vizhi_drifting_moons_82c5b8ed",
       "sfx_render_love_emotional_song_1c6587b6",
-      "sfx_fx_fest_marigold_sweep_card_99f7b5bd"
+      "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "camera": [
       "fx_2a5b16e45a",
@@ -2904,7 +2937,11 @@
       "sfx_draw_vizhi_hinglish_lyric_bd2828b1",
       "sfx_render_vizhi_style_hinglish_song_249854c8",
       "sfx_render_love_emotional_song_1c6587b6",
-      "sfx_render_love_emotional_song_6e9a3d8f"
+      "sfx_render_love_emotional_song_6e9a3d8f",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "falling": [
       "sec_2e30138f38",
@@ -3097,7 +3134,11 @@
       "sfx_fx_emo_dual_tone_split_3d0102fa",
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
-      "sfx_fx_fest_chakra_portal_46368ab3"
+      "sfx_fx_fest_chakra_portal_46368ab3",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "newspaper": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -3221,13 +3262,25 @@
       "sfx_edu_comparison_split_29d57c33",
       "sfx_render_prism_split_compare_6bb63fda",
       "sfx_fx_emo_circular_lens_portal_f7178031",
-      "sfx_fx_emo_dual_tone_split_3d0102fa"
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "panel": [
-      "sfx_fx_comic_halftone_4bc48b8c"
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "panels": [
-      "sfx_fx_comic_halftone_4bc48b8c"
+      "sfx_fx_comic_halftone_4bc48b8c",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "yellow": [
       "sfx_fx_comic_halftone_4bc48b8c"
@@ -3289,7 +3342,8 @@
       "sfx_render_vizhi_style_hinglish_song_249854c8",
       "sfx_fx_vizhi_zdepth_star_sky_59cd1c9e",
       "sfx_fx_vizhi_compact_sweep_card_c1593a3f",
-      "sfx_fx_vizhi_drifting_moons_82c5b8ed"
+      "sfx_fx_vizhi_drifting_moons_82c5b8ed",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "ghost": [
       "sfx_fx_prism_rgb_clone_cee753a2"
@@ -3544,7 +3598,11 @@
       "sfx_render_crown_heritage_archive_5bfd19fb",
       "sfx_render_radar_hud_strike_8f3ce951",
       "sfx_render_polaroid_evidence_71ea242e",
-      "sfx_render_prism_split_compare_6bb63fda"
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "warrior": [
       "sfx_fx_crown_gallery_7f496b7d",
@@ -3553,7 +3611,11 @@
       "sfx_render_crown_heritage_archive_5bfd19fb",
       "sfx_render_radar_hud_strike_8f3ce951",
       "sfx_render_polaroid_evidence_71ea242e",
-      "sfx_render_prism_split_compare_6bb63fda"
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "crown": [
       "sfx_fx_crown_gallery_7f496b7d",
@@ -3867,7 +3929,12 @@
       "sfx_bl_tactical_map_stage_00c7da37",
       "sfx_bl_motion_blur_whip_transition_4834e0ef",
       "sfx_build_3d_moon_sprite_17dd11be",
-      "sfx_build_3d_moon_sprite_b40185cf"
+      "sfx_build_3d_moon_sprite_b40185cf",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "passion": [
       "sfx_fx_crimson_noir_fe21919e"
@@ -3996,7 +4063,8 @@
       "sfx_fx_blueprint_ambition_f9b1cf47",
       "sfx_fx_blueprint_dominance_725b1b2d",
       "asset_1b019ef421",
-      "asset_512b953d3c"
+      "asset_512b953d3c",
+      "sfx_fx_brass_3col_film_grid_0a45128a"
     ],
     "technical": [
       "sfx_fx_blueprint_ambition_f9b1cf47",
@@ -4234,7 +4302,8 @@
       "sfx_fx_sonic_afterburner_8e489e40"
     ],
     "cuts": [
-      "sfx_fx_sonic_afterburner_8e489e40"
+      "sfx_fx_sonic_afterburner_8e489e40",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "supersonic": [
       "sfx_fx_sonic_afterburner_8e489e40"
@@ -4659,7 +4728,11 @@
     ],
     "radial": [
       "sfx_bl_archival_dossier_dof_b6f4b871",
-      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+      "sfx_bl_motion_blur_whip_transition_4834e0ef",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "wipe": [
       "sfx_bl_archival_dossier_dof_b6f4b871",
@@ -4675,7 +4748,12 @@
     ],
     "whip": [
       "sfx_bl_tactical_map_stage_00c7da37",
-      "sfx_bl_motion_blur_whip_transition_4834e0ef"
+      "sfx_bl_motion_blur_whip_transition_4834e0ef",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "strategy": [
       "sfx_bl_tactical_map_stage_00c7da37"
@@ -4754,7 +4832,8 @@
       "sfx_bl_dusk_rim_spotlight_7f7989d1"
     ],
     "cinema": [
-      "sfx_bl_dusk_rim_spotlight_7f7989d1"
+      "sfx_bl_dusk_rim_spotlight_7f7989d1",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8"
     ],
     "dissolve": [
       "sfx_bl_dusk_rim_spotlight_7f7989d1",
@@ -5467,7 +5546,8 @@
       "sec_cd054ab883"
     ],
     "live": [
-      "sec_ed8ced3472"
+      "sec_ed8ced3472",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "force": [
       "sec_ed8ced3472"
@@ -5620,7 +5700,8 @@
       "sfx_colorize_neon_backdrop_ebd795f7"
     ],
     "film": [
-      "sfx_colorize_neon_backdrop_ebd795f7"
+      "sfx_colorize_neon_backdrop_ebd795f7",
+      "sfx_fx_brass_3col_film_grid_0a45128a"
     ],
     "emerald": [
       "sfx_colorize_neon_backdrop_ebd795f7",
@@ -5704,7 +5785,12 @@
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "prepare": [
       "sfx_prepare_clean_cutouts_252c4bb6",
@@ -5752,7 +5838,8 @@
       "sfx_render_vizhi_style_hinglish_song_249854c8",
       "sfx_render_love_emotional_song_1c6587b6",
       "sfx_render_love_emotional_song_6e9a3d8f",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "movie": [
       "sfx_prepare_compact_floating_photos_18510f71",
@@ -5900,7 +5987,8 @@
       "sfx_fx_vizhi_drifting_moons_82c5b8ed",
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
-      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2"
+      "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "drifting": [
       "sfx_fx_vizhi_zdepth_star_sky_59cd1c9e",
@@ -5936,7 +6024,12 @@
       "sfx_render_love_emotional_song_1c6587b6",
       "sfx_fx_emo_circular_lens_portal_f7178031",
       "sfx_fx_emo_dual_tone_split_3d0102fa",
-      "sfx_render_love_emotional_song_6e9a3d8f"
+      "sfx_render_love_emotional_song_6e9a3d8f",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "emo": [
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
@@ -5993,7 +6086,11 @@
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
     ],
     "orbs": [
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
@@ -6025,7 +6122,8 @@
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "line": [
       "sfx_fx_emo_circular_lens_portal_f7178031",
@@ -6034,7 +6132,8 @@
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "12": [
       "sfx_fx_emo_circular_lens_portal_f7178031",
@@ -6093,7 +6192,8 @@
     ],
     "rapid": [
       "sfx_render_love_emotional_song_6e9a3d8f",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "scenes": [
       "sfx_render_love_emotional_song_6e9a3d8f",
@@ -6109,13 +6209,23 @@
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "malli": [
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "festival": [
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
@@ -6133,19 +6243,34 @@
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "haasan": [
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "thejo": [
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "folk": [
       "sfx_fx_fest_coral_chakra_zdepth_18bae61e",
@@ -6198,7 +6323,8 @@
       "sfx_fx_fest_chakra_portal_46368ab3"
     ],
     "56": [
-      "sfx_render_festival_folk_song_182b86cb"
+      "sfx_render_festival_folk_song_182b86cb",
+      "sfx_render_brass_clan_song_b311a802"
     ],
     "festive": [
       "sfx_render_festival_folk_song_182b86cb"
@@ -6211,6 +6337,81 @@
     ],
     "dynamic": [
       "sfx_render_festival_folk_song_182b86cb"
+    ],
+    "brass": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
+    ],
+    "clan": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
+    ],
+    "ca5dwsmbrtq": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_render_brass_clan_song_b311a802"
+    ],
+    "multi": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
+    ],
+    "negative": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
+    ],
+    "docu": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
+    ],
+    "pill": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
+    ],
+    "column": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
+    ],
+    "rounded": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
+    ],
+    "rajput": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
+    ],
+    "3col": [
+      "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+      "sfx_fx_brass_parchment_split_6d788ce3",
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_brass_glass_docu_pill_25006df2"
+    ],
+    "moving": [
+      "sfx_render_brass_clan_song_b311a802"
+    ],
+    "subclips": [
+      "sfx_render_brass_clan_song_b311a802"
     ]
   },
   "sectors": {
@@ -14249,6 +14450,252 @@
         "python_code": "def render_prism_split_compare(sc, t, p, photo1, photo2, seed, p_global):\n    accent = (225, 45, 55)\n    canvas = _cached_bg(\"parchment_paper\", accent)\n    _bg_drift_word(canvas, sc[\"bg_word\"], p, seed, False, accent)\n    draw = ImageDraw.Draw(canvas, \"RGBA\")\n\n    nodes = [str(x).upper()[:24] for x in (sc.get(\"nodes\") or [\"PHASE 1\", \"PHASE 2\", \"OUTCOME\"])[:3]]\n    cols = [(22, 118, 210), (225, 115, 25), (16, 155, 95)]\n    cw, ch, gap = 330, 340, 40\n    sx = (W - (len(nodes) * cw + (len(nodes) - 1) * gap)) // 2\n    for i, nm in enumerate(nodes):\n        en = _ease(max(0.0, (p - i * 0.1) / 0.28))\n        x = sx + i * (cw + gap)\n        y = 186 + int((1.0 - en) * 55)\n        cc = cols[i % len(cols)]\n        draw.rounded_rectangle([x + 8, y + 10, x + cw + 8, y + ch + 10], radius=16, fill=(20, 20, 24, 80))\n        draw.rounded_rectangle([x, y, x + cw, y + ch], radius=16, fill=(252, 248, 240, 245), outline=(25, 25, 30, 215), width=3)\n        draw.rounded_rectangle([x, y, x + cw, y + 64], radius=16, fill=(*cc, 245))\n        draw.rectangle([x, y + 46, x + cw, y + 64], fill=(*cc, 245))\n        draw.text((x + cw // 2, y + 32), f\"INTEL 0{i + 1}\", font=load_font(26, \"condensed\"), fill=(255, 255, 255, 255), anchor=\"mm\")\n        f_b = load_font(26, \"sans\")\n        wds = nm.split()\n        mid = len(wds) // 2 or 1\n        disp = \"\\n\".join([\" \".join(wds[:mid]), \" \".join(wds[mid:])]).strip()\n        draw.multiline_text((x + cw // 2, y + 205), disp, font=f_b, fill=(22, 24, 30, 255), anchor=\"mm\", align=\"center\", spacing=8)\n\n    mae.draw_highlighter_headline(canvas, sc[\"headline\"], sc[\"kicker\"], sc[\"headline\"].split()[0], accent, t, False)\n    mae.draw_year_badge(canvas, sc[\"year\"], accent, t)\n    _draw_hindi_subtitle(canvas, sc[\"narration_hi\"], t, p_global, accent)\n    return canvas.convert(\"RGB\")",
         "usage_count": 1,
         "created_at": "2026-12-16T14:03:39.809825+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+        "fn_name": "fx_brass_radial_whip_cinema",
+        "code_hash": "4640b4d855ae",
+        "sentiment": "royal_warrior",
+        "purpose": "Editorial Brass-Clan AE template replicated from cA5DWsMbrTQ (fx_brass_radial_whip_cinema).",
+        "mood_tags": [
+          "brass_sepia",
+          "whip_zoom_blur",
+          "multi_panel_split",
+          "parchment_negative_space",
+          "glass_docu_pill"
+        ],
+        "scene_cues": [
+          "radial whip zoom",
+          "parchment editorial split",
+          "3-column split panels",
+          "rounded glass pill card"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Pavazha Malli (Brass-Clan cA5DWsMbrTQ Edition) - Shruti Haasan & Thejo",
+        "keywords": [
+          "pavazha",
+          "malli",
+          "brass",
+          "clan",
+          "ca5dwsmbrtq",
+          "edition",
+          "shruti",
+          "haasan",
+          "thejo",
+          "royal",
+          "warrior",
+          "fx",
+          "radial",
+          "whip",
+          "cinema",
+          "sepia",
+          "zoom",
+          "blur",
+          "multi",
+          "panel",
+          "split",
+          "parchment",
+          "negative",
+          "space",
+          "glass",
+          "docu",
+          "pill",
+          "editorial",
+          "column",
+          "panels",
+          "rounded",
+          "card",
+          "rajput",
+          "style",
+          "3col"
+        ],
+        "python_code": "def fx_brass_radial_whip_cinema(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    bk = (\"brass_whip_base\", w, h, id(raw_rgb))\n    if bk not in _STATIC_CACHE:\n        c = ImageEnhance.Contrast(ImageEnhance.Color(raw_rgb.resize((w, h), Image.Resampling.LANCZOS)).enhance(0.42)).enhance(1.24)\n        arr = np.array(c, dtype=np.float32)\n        arr = np.clip((arr - 10.0) * 1.06, 0, 255)\n        arr[:, :, 0] *= 1.08; arr[:, :, 1] *= 1.01; arr[:, :, 2] *= 0.80\n        _STATIC_CACHE[bk] = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), \"RGB\")\n    base_rgb = _STATIC_CACHE[bk]\n    whip = max(0.0, 1.0 - p * 3.0)\n    canvas = base_rgb\n    if whip > 0.05:\n        b = np.array(base_rgb, dtype=np.float32) * 0.45\n        sc = 1.0 + 0.14 * whip\n        nw, nh = int(w * sc), int(h * sc)\n        zm = base_rgb.resize((nw, nh), Image.Resampling.BILINEAR).crop(((nw - w) // 2, (nh - h) // 2, (nw + w) // 2, (nh + h) // 2))\n        canvas = Image.fromarray(np.clip(b + np.array(zm, dtype=np.float32) * 0.55, 0, 255).astype(np.uint8), \"RGB\")\n    canvas = canvas.convert(\"RGBA\")\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        d = ImageDraw.Draw(canvas, \"RGBA\")\n        f = repo[\"load_font\"](max(34, int(h * 0.105)), condensed=True)\n        d.rounded_rectangle((int(w * 0.12), int(h * 0.72), int(w * 0.88), int(h * 0.90)), radius=8, fill=(12, 10, 8, 215), outline=(182, 148, 86, 175), width=2)\n        d.text((w // 2, int(h * 0.81)), disp, font=f, fill=(248, 240, 218, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:06:23.782919+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_brass_parchment_split_6d788ce3",
+        "fn_name": "fx_brass_parchment_split",
+        "code_hash": "6d788ce3bb39",
+        "sentiment": "royal_warrior",
+        "purpose": "Editorial Brass-Clan AE template replicated from cA5DWsMbrTQ (fx_brass_parchment_split).",
+        "mood_tags": [
+          "brass_sepia",
+          "whip_zoom_blur",
+          "multi_panel_split",
+          "parchment_negative_space",
+          "glass_docu_pill"
+        ],
+        "scene_cues": [
+          "radial whip zoom",
+          "parchment editorial split",
+          "3-column split panels",
+          "rounded glass pill card"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Pavazha Malli (Brass-Clan cA5DWsMbrTQ Edition) - Shruti Haasan & Thejo",
+        "keywords": [
+          "pavazha",
+          "malli",
+          "brass",
+          "clan",
+          "ca5dwsmbrtq",
+          "edition",
+          "shruti",
+          "haasan",
+          "thejo",
+          "royal",
+          "warrior",
+          "fx",
+          "parchment",
+          "split",
+          "sepia",
+          "whip",
+          "zoom",
+          "blur",
+          "multi",
+          "panel",
+          "negative",
+          "space",
+          "glass",
+          "docu",
+          "pill",
+          "radial",
+          "editorial",
+          "column",
+          "panels",
+          "rounded",
+          "card",
+          "rajput",
+          "style",
+          "3col"
+        ],
+        "python_code": "def fx_brass_parchment_split(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    sk = (\"brass_split\", w, h, id(raw_rgb), seed % 2)\n    if sk not in _STATIC_CACHE:\n        sx = int(w * 0.42)\n        is_light = (seed % 2 == 0)\n        bg_c = (222, 204, 164) if is_light else (22, 18, 14)\n        canvas = Image.new(\"RGB\", (w, h), bg_c)\n        vid = ImageEnhance.Contrast(ImageEnhance.Color(raw_rgb.resize((w, h), Image.Resampling.LANCZOS)).enhance(0.08 if is_light else 0.42)).enhance(1.30)\n        x0 = (w - sx) // 2\n        canvas.paste(vid.crop((x0, 0, x0 + sx, h)), (0, 0))\n        ImageDraw.Draw(canvas).rectangle((sx - 4, 0, sx + 4, h), fill=(10, 8, 6))\n        _STATIC_CACHE[sk] = (canvas.convert(\"RGBA\"), sx, is_light)\n    bg, sx, is_light = _STATIC_CACHE[sk]\n    canvas = bg.copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        col = (22, 18, 14, 245) if is_light else (248, 240, 218, 245)\n        ImageDraw.Draw(canvas, \"RGBA\").text((sx + (w - sx) // 2, int(h * 0.48)), disp, font=f, fill=col, anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:06:23.783028+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_brass_3col_film_grid_0a45128a",
+        "fn_name": "fx_brass_3col_film_grid",
+        "code_hash": "0a45128a157c",
+        "sentiment": "royal_warrior",
+        "purpose": "Editorial Brass-Clan AE template replicated from cA5DWsMbrTQ (fx_brass_3col_film_grid).",
+        "mood_tags": [
+          "brass_sepia",
+          "whip_zoom_blur",
+          "multi_panel_split",
+          "parchment_negative_space",
+          "glass_docu_pill"
+        ],
+        "scene_cues": [
+          "radial whip zoom",
+          "parchment editorial split",
+          "3-column split panels",
+          "rounded glass pill card"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Pavazha Malli (Brass-Clan cA5DWsMbrTQ Edition) - Shruti Haasan & Thejo",
+        "keywords": [
+          "pavazha",
+          "malli",
+          "brass",
+          "clan",
+          "ca5dwsmbrtq",
+          "edition",
+          "shruti",
+          "haasan",
+          "thejo",
+          "royal",
+          "warrior",
+          "fx",
+          "3col",
+          "film",
+          "grid",
+          "sepia",
+          "whip",
+          "zoom",
+          "blur",
+          "multi",
+          "panel",
+          "split",
+          "parchment",
+          "negative",
+          "space",
+          "glass",
+          "docu",
+          "pill",
+          "radial",
+          "editorial",
+          "column",
+          "panels",
+          "rounded",
+          "card",
+          "rajput"
+        ],
+        "python_code": "def fx_brass_3col_film_grid(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    gk = (\"brass_3col\", w, h, id(raw_rgb))\n    if gk not in _STATIC_CACHE:\n        gw = 10\n        cw = (w - gw * 2) // 3\n        canvas = Image.new(\"RGB\", (w, h), (8, 7, 6))\n        im_base = raw_rgb.resize((w, h), Image.Resampling.LANCZOS)\n        p1 = ImageEnhance.Contrast(ImageEnhance.Color(im_base).enhance(0.42)).enhance(1.25)\n        p2 = ImageEnhance.Contrast(ImageEnhance.Color(im_base).enhance(0.05)).enhance(1.34)\n        p3 = ImageEnhance.Contrast(im_base).enhance(1.18).filter(ImageFilter.GaussianBlur(3))\n        x0 = (w - cw) // 2\n        for idx, pan in enumerate((p1, p2, p3)):\n            canvas.paste(pan.crop((x0, 0, x0 + cw, h)), (idx * (cw + gw), 0))\n        _STATIC_CACHE[gk] = canvas.convert(\"RGBA\")\n    canvas = _STATIC_CACHE[gk].copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        d = ImageDraw.Draw(canvas, \"RGBA\")\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        d.rounded_rectangle((int(w * 0.10), int(h * 0.14), int(w * 0.90), int(h * 0.32)), radius=8, fill=(12, 10, 8, 220), outline=(182, 148, 86, 175), width=2)\n        d.text((w // 2, int(h * 0.23)), disp, font=f, fill=(248, 240, 218, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:06:23.783110+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_brass_glass_docu_pill_25006df2",
+        "fn_name": "fx_brass_glass_docu_pill",
+        "code_hash": "25006df2ead2",
+        "sentiment": "royal_warrior",
+        "purpose": "Editorial Brass-Clan AE template replicated from cA5DWsMbrTQ (fx_brass_glass_docu_pill).",
+        "mood_tags": [
+          "brass_sepia",
+          "whip_zoom_blur",
+          "multi_panel_split",
+          "parchment_negative_space",
+          "glass_docu_pill"
+        ],
+        "scene_cues": [
+          "radial whip zoom",
+          "parchment editorial split",
+          "3-column split panels",
+          "rounded glass pill card"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Pavazha Malli (Brass-Clan cA5DWsMbrTQ Edition) - Shruti Haasan & Thejo",
+        "keywords": [
+          "pavazha",
+          "malli",
+          "brass",
+          "clan",
+          "ca5dwsmbrtq",
+          "edition",
+          "shruti",
+          "haasan",
+          "thejo",
+          "royal",
+          "warrior",
+          "fx",
+          "glass",
+          "docu",
+          "pill",
+          "sepia",
+          "whip",
+          "zoom",
+          "blur",
+          "multi",
+          "panel",
+          "split",
+          "parchment",
+          "negative",
+          "space",
+          "radial",
+          "editorial",
+          "column",
+          "panels",
+          "rounded",
+          "card",
+          "rajput",
+          "style",
+          "3col"
+        ],
+        "python_code": "def fx_brass_glass_docu_pill(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    pk = (\"brass_glass_pill\", w, h, id(raw_rgb))\n    if pk not in _STATIC_CACHE:\n        c = ImageEnhance.Contrast(ImageEnhance.Color(raw_rgb.resize((w, h), Image.Resampling.LANCZOS)).enhance(0.42)).enhance(1.24)\n        bg = c.filter(ImageFilter.GaussianBlur(10)).convert(\"RGBA\")\n        pw, ph = int(w * 0.46), int(h * 0.40)\n        mask = Image.new(\"L\", (pw, ph), 0)\n        ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=30, fill=232)\n        pill = c.resize((pw, ph), Image.Resampling.BILINEAR).convert(\"RGBA\")\n        pill.alpha_composite(Image.new(\"RGBA\", (pw, ph), (16, 14, 12, 130)))\n        pill.putalpha(mask)\n        _paste_rgba(bg, pill, (w - pw) // 2, (h - ph) // 2)\n        _STATIC_CACHE[pk] = bg\n    canvas = _STATIC_CACHE[pk].copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(28, int(h * 0.085)), condensed=False)\n        ImageDraw.Draw(canvas, \"RGBA\").text((w // 2, h // 2), disp, font=f, fill=(248, 240, 218, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:06:23.783188+00:00"
       }
     ],
     "sad_heartbreak": [
@@ -16369,6 +16816,308 @@
         "python_code": "def render_festival_folk_song(\n    audio_mp3: str,\n    lyrics_json: str,\n    cutout_paths: List[str],\n    full_photo_paths: List[str],\n    output_mp4: str,\n    intro_video_mp4: Optional[str] = None,\n    song_title_caps: str = \"P A V A Z H A   M A L L I\",\n    credits_line: str = \"SHRUTI HAASAN   •   KAYADU   •   THEJO BHARATHWAJ   •   THINK INDIE\",\n    fps: int = 24,\n    target_size: Tuple[int, int] = (1280, 720),\n    max_duration: Optional[float] = 258.5,\n) -> str:\n    w, h = target_size\n    with open(lyrics_json, \"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n    beats = data[\"beats\"] if isinstance(data, dict) else data\n\n    dur_probe = float(\n        subprocess.check_output(\n            [\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\", \"-of\", \"default=noprint_wrappers=1:nokey=1\", audio_mp3],\n            text=True,\n        ).strip()\n    )\n    total_dur = min(dur_probe, max_duration) if max_duration else dur_probe\n    total_frames = int(round(total_dur * fps))\n\n    outro_start = max(120.0, total_dur - 4.5)\n    clean_beats = [b for b in beats if float(b[\"start\"]) < outro_start - 0.3]\n    first_lyric_t = float(clean_beats[0][\"start\"]) if clean_beats else 8.8\n\n    petals_meta = build_festival_particles_meta(w, h)\n    orb_marigold = build_lantern_orb_sprite(280, (255, 196, 78))\n    orb_coral_blur = build_lantern_orb_sprite(430, (242, 72, 96)).filter(ImageFilter.GaussianBlur(12))\n    orb_jasmine = build_lantern_orb_sprite(105, (255, 242, 206))\n    sprocket_tile = build_brass_sprocket_strip(86, h)\n    corner_mask = build_rounded_corner_mask(w, h, radius=24)\n\n    cutouts = prepare_fest_cutouts(cutout_paths, w, h)\n    photo_pool = prepare_fest_photo_pool(full_photo_paths, w, h)\n\n    intro_decoder = None\n    if intro_video_mp4 and os.path.exists(intro_video_mp4):\n        intro_decoder = StreamingVideoDecoder(intro_video_mp4, w, h, fps)\n\n    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n    sky_dist = np.sqrt(((xx - w * 0.5) / (w * 0.58)) ** 2 + ((yy - h * 0.25) / (h * 0.65)) ** 2)\n    sky_glow = np.clip(1.0 - sky_dist * 0.85, 0.0, 1.0) ** 1.4\n    horizon = np.clip((yy - h * 0.65) / (h * 0.35), 0.0, 1.0)\n\n    def make_grad(c_dark, c_bright, c_bot):\n        arr = np.zeros((h, w, 3), dtype=np.float32)\n        for ch in range(3):\n            arr[:, :, ch] = c_dark[ch] + c_bright[ch] * sky_glow + c_bot[ch] * (horizon ** 1.45)\n        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), \"RGB\")\n\n    coral_sky_pil = make_grad((46, 10, 14), (168, 42, 48), (92, 34, 12))      # Pavazha Coral Vermilion + Gold\n    peacock_sky_pil = make_grad((8, 38, 34), (24, 104, 82), (82, 48, 14))     # Temple Peacock Emerald + Brass\n    jasmine_sky_pil = make_grad((48, 12, 36), (144, 40, 88), (64, 24, 18))    # Jasmine Magenta Silk\n    turmeric_sky_pil = make_grad((38, 26, 6), (142, 98, 22), (68, 18, 18))    # Haldi / Turmeric Temple Brass\n\n    x_mix = np.clip((xx - w * 0.44) / 36.0, 0.0, 1.0)\n    c_arr = np.array(coral_sky_pil, dtype=np.float32)\n    p_arr = np.array(peacock_sky_pil, dtype=np.float32)\n    split_sky_pil = Image.fromarray(np.clip(c_arr * (1.0 - x_mix[:, :, None]) + p_arr * x_mix[:, :, None], 0, 255).astype(np.uint8), \"RGB\")\n\n    ray_angle = (xx * 0.55 + yy * 0.83) / float(w)\n    ray_beams = np.exp(-((ray_angle - 0.25) / 0.14) ** 2) * 0.55 + np.exp(-((ray_angle - 0.55) / 0.18) ** 2) * 0.85\n    st_dist = np.sqrt(((xx - w * 0.52) / (w * 0.44)) ** 2 + ((yy - h * 0.45) / (h * 0.50)) ** 2)\n    st_glow = np.clip(1.0 - st_dist, 0.0, 1.0) ** 1.5\n    stage_colors = [(255, 194, 62), (242, 68, 86), (26, 208, 152), (255, 142, 68)]\n    stage_bgs = []\n    for nc in stage_colors:\n        bg_arr = np.zeros((h, w, 3), dtype=np.float32)\n        illum = st_glow * 0.65 + ray_beams * 0.42\n        for ch in range(3):\n            bg_arr[:, :, ch] = illum * nc[ch]\n        stage_bgs.append(Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\"))\n\n    SCENE_ROTATION = [\n        \"coral_chakra_zdepth\",\n        \"marigold_compact_sweep\",\n        \"chakra_portal_iris\",\n        \"temple_brass_ray_silhouette\",\n        \"silk_duotone_split\",\n        \"lantern_orbs_peacock\",\n        \"folk_35mm_trio_glide\",\n        \"emerald_peacock_sweep\",\n        \"turmeric_gold_aurora_zdepth\",\n        \"jasmine_petal_glass_card\",\n        \"festival_dusk_scroll\",\n        \"mirror_temple_reflection\",\n    ]\n\n    worlds_timeline: List[Tuple[float, float, str, int, int, Optional[Dict[str, Any]]]] = []\n    worlds_timeline.append((0.0, first_lyric_t, \"intro_video_clean\", 0, 0, None))\n\n    num_photos = max(1, len(photo_pool))\n    for k, b in enumerate(clean_beats):\n        seg_start = float(b[\"start\"])\n        next_start = float(clean_beats[k + 1][\"start\"]) if k + 1 < len(clean_beats) else outro_start\n        gap_after = next_start - float(b[\"end\"])\n        scene_name = SCENE_ROTATION[k % len(SCENE_ROTATION)]\n        photo_idx = (k * 5 + 3) % num_photos\n        cut_idx = k % 2\n\n        if gap_after > 5.0:\n            mid_cut = min(next_start - 0.5, float(b[\"end\"]) + 1.0)\n            worlds_timeline.append((seg_start, mid_cut, scene_name, photo_idx, cut_idx, b))\n            br_scene = SCENE_ROTATION[(k + 6) % len(SCENE_ROTATION)]\n            worlds_timeline.append((mid_cut, next_start, br_scene, (photo_idx + 1) % num_photos, (cut_idx + 1) % 2, None))\n        else:\n            worlds_timeline.append((seg_start, next_start, scene_name, photo_idx, cut_idx, b))\n\n    worlds_timeline.append((outro_start, total_dur + 1.0, \"outro_festival_vinyl\", 0, 0, None))\n\n    print(\n        f\"🌺 [Pavazha Malli Festival AE] Built {len(worlds_timeline)} per-line scenes across {total_dur:.1f}s \"\n        f\"(Coral/Marigold/Peacock/Brass palette + Chakra Mandalas + {num_photos} clean stills)!\"\n    )\n\n    FADE_HALF = 0.12\n    f_bodoni_sm = load_fest_font(\"bodoni\", 22)\n    f_bodoni_lg = load_fest_font(\"bodoni\", 88)\n    cached_intro_frame: Optional[Image.Image] = None\n\n    def render_world_rgba(\n        world_info: Tuple[float, float, str, int, int, Optional[Dict[str, Any]]],\n        t: float, cur_beat: Optional[Dict[str, Any]], cur_beat_idx: int, prev_beat: Optional[Dict[str, Any]],\n        stage_idx: int, render_intro_new: bool = True,\n    ) -> Image.Image:\n        w_start, w_end, world, p_idx, c_idx, _ = world_info\n        w_dur = max(0.8, w_end - w_start)\n        local_t = max(0.0, t - w_start)\n        p_world = max(0.0, min(1.0, local_t / w_dur))\n\n        left_margin = 0\n        cut_pack = cutouts[c_idx % len(cutouts)]\n        card_pack = photo_pool[p_idx % len(photo_pool)]\n        card_alt1 = photo_pool[(p_idx + 3) % len(photo_pool)]\n        card_alt2 = photo_pool[(p_idx + 7) % len(photo_pool)]\n\n        if world == \"intro_video_clean\":\n            nonlocal cached_intro_frame\n            v_arr = intro_decoder.read_frame() if (render_intro_new and intro_decoder is not None) else None\n            if v_arr is not None:\n                v_f = v_arr.astype(np.float32)\n                v_f[:, :, 0] *= 1.06\n                v_f[:, :, 1] *= 1.01\n                v_f[:, :, 2] *= 0.90\n                cached_intro_frame = Image.fromarray(np.clip(v_f, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n                frame = cached_intro_frame.copy()\n            elif cached_intro_frame is not None:\n                frame = cached_intro_frame.copy()\n            else:\n                frame = coral_sky_pil.copy().convert(\"RGBA\")\n\n        elif world == \"coral_chakra_zdepth\":\n            frame = coral_sky_pil.copy().convert(\"RGBA\")\n            draw_festival_chakra_mandala(frame, t, w // 2, int(h * 0.48), max_r=310, color_rgb=(255, 208, 122))\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            draw_percussion_ripples(frame, local_t, w // 2, int(h * 0.50), (255, 214, 112))\n            if cur_beat is not None:\n                draw_saffron_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 198, 78, 180), seed=cur_beat_idx + 5)\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, behind_cutout=True)\n            fg = cut_pack[\"graded\"]\n            sc_p = 0.92 + 0.05 * ease_in_out_sine(p_world)\n            fw, fh = int(fg.width * sc_p), int(fg.height * sc_p)\n            frame.alpha_composite(fg.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n\n        elif world == \"turmeric_gold_aurora_zdepth\":\n            frame = turmeric_sky_pil.copy().convert(\"RGBA\")\n            draw_festival_chakra_mandala(frame, -t, w // 2, int(h * 0.46), max_r=280, color_rgb=(255, 132, 92))\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            if cur_beat is not None:\n                draw_saffron_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 108, 92, 185), seed=cur_beat_idx + 17)\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, behind_cutout=True, font_style=\"bodoni\")\n            fg = cut_pack[\"graded\"]\n            sc_p = 0.94 + 0.05 * ease_in_out_sine(p_world)\n            fw, fh = int(fg.width * sc_p), int(fg.height * sc_p)\n            frame.alpha_composite(fg.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n\n        elif world in (\"marigold_compact_sweep\", \"emerald_peacock_sweep\"):\n            base_sky = jasmine_sky_pil if world == \"marigold_compact_sweep\" else peacock_sky_pil\n            frame = base_sky.copy().convert(\"RGBA\")\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            cw, ch = card_pack[\"size\"]\n            cx_c = (w - cw) // 2\n            cy_c = int(h * 0.61 - ch // 2 + math.sin(p_world * math.pi) * (-5))\n            frame.alpha_composite(card_pack[\"color\"], (cx_c, cy_c))\n\n            bw_sky = ImageEnhance.Contrast(ImageEnhance.Color(base_sky.convert(\"RGB\")).enhance(0.10)).enhance(1.16).convert(\"RGBA\")\n            bw_sky.alpha_composite(card_pack[\"bw\"], (cx_c, cy_c))\n\n            p_s = ease_in_out_sine(p_world)\n            bw_w = int(w * 0.42)\n            x_l = int(lerp(-bw_w * 0.85, w + bw_w * 0.05, p_s))\n            x_r = min(w, x_l + bw_w)\n            xl = max(0, x_l)\n            if x_r > xl:\n                frame.paste(bw_sky.crop((xl, 0, x_r, h)), (xl, 0))\n                d_sw = ImageDraw.Draw(frame, \"RGBA\")\n                if x_l >= 0: d_sw.line([(xl, 0), (xl, h)], fill=(255, 224, 168, 165), width=2)\n                if x_r < w:  d_sw.line([(x_r, 0), (x_r, h)], fill=(255, 224, 168, 165), width=2)\n            if cur_beat is not None:\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True)\n\n        elif world == \"chakra_portal_iris\":\n            frame = coral_sky_pil.copy().convert(\"RGBA\")\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            idim = card_pack[\"iris_d\"]\n            ix = int(w * 0.14) if p_idx % 2 == 0 else int(w - idim - w * 0.14)\n            iy = int(h * 0.52 - idim // 2)\n            frame.alpha_composite(card_pack[\"iris\"], (ix, iy))\n            draw_festival_chakra_mandala(frame, t, ix + idim // 2, iy + idim // 2, max_r=int(idim * 0.56), color_rgb=(255, 222, 138))\n            if cur_beat is not None:\n                tx = int(w * 0.70) if p_idx % 2 == 0 else int(w * 0.30)\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, custom_pos=(tx, int(h * 0.46)), font_style=\"bodoni\")\n\n        elif world == \"silk_duotone_split\":\n            frame = split_sky_pil.copy().convert(\"RGBA\")\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            cw, ch = card_pack[\"size\"]\n            cx_c = int(w * 0.34 - cw // 2) if p_idx % 2 == 0 else int(w * 0.66 - cw // 2)\n            cy_c = int(h * 0.61 - ch // 2)\n            frame.alpha_composite(card_pack[\"color\"], (cx_c, cy_c))\n            if cur_beat is not None:\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True)\n\n        elif world == \"lantern_orbs_peacock\":\n            frame = peacock_sky_pil.copy().convert(\"RGBA\")\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            if cur_beat is not None:\n                draw_saffron_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 204, 88, 185), seed=cur_beat_idx + 11)\n            p_m = ease_in_out_sine(p_world)\n            if p_idx % 2 == 0:\n                ox1, oy1 = int(lerp(-40, w * 0.30, p_m)), int(lerp(h * 0.62, h * 0.54, p_m))\n                ox2, oy2 = int(lerp(w * 0.84, w * 0.48, p_m)), int(h * 0.08)\n                otx = int(lerp(w * 0.14, w * 0.36, p_m))\n            else:\n                ox1, oy1 = int(lerp(w * 0.72, w * 0.34, p_m)), int(lerp(h * 0.54, h * 0.62, p_m))\n                ox2, oy2 = int(lerp(-120, w * 0.24, p_m)), int(h * 0.10)\n                otx = int(lerp(w * 0.78, w * 0.52, p_m))\n            frame.alpha_composite(orb_jasmine, (otx, int(h * 0.22)))\n            frame.alpha_composite(orb_marigold, (ox1, oy1))\n            if cur_beat is not None:\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0)\n            frame.alpha_composite(orb_coral_blur, (ox2, oy2))\n\n        elif world == \"folk_35mm_trio_glide\":\n            frame = turmeric_sky_pil.copy().convert(\"RGBA\")\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            sw, sh = card_pack[\"strip_size\"]\n            base_x = int(lerp(-60, 80, ease_in_out_sine(p_world)))\n            y_strip = int(h * 0.54)\n            for si, st_pack in enumerate((card_pack, card_alt1, card_alt2)):\n                px = base_x + 48 + si * (sw + 36)\n                py = y_strip + (si % 2) * 18\n                if -sw < px < w:\n                    frame.alpha_composite(st_pack[\"strip\"], (px, py))\n            if cur_beat is not None:\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True, font_style=\"bodoni\")\n\n        elif world == \"temple_brass_ray_silhouette\":\n            left_margin = 86\n            frame = stage_bgs[stage_idx % len(stage_bgs)].copy()\n            draw_festival_chakra_mandala(frame, t, left_margin + (w - left_margin) // 2, int(h * 0.52), max_r=320, color_rgb=(255, 224, 148))\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            if cur_beat is not None:\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, left_margin, behind_cutout=True)\n            fg_sil = cut_pack[\"silhouette\"]\n            sc_s = 1.00 + 0.05 * ease_in_out_sine(p_world)\n            fw, fh = int(fg_sil.width * sc_s), int(fg_sil.height * sc_s)\n            frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (left_margin + (w - left_margin - fw) // 2, h - fh))\n            sp_off = int((t * 115) % h)\n            frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))\n\n        elif world == \"festival_dusk_scroll\":\n            left_margin = 86\n            grad = np.zeros((h, w, 3), dtype=np.float32)\n            sh = ease_in_out_sine(p_world)\n            grad[:, :, 0] = 68 + 135 * sh * sky_glow\n            grad[:, :, 1] = 28 + 85 * (1.0 - sh) * sky_glow\n            grad[:, :, 2] = 24 + 62 * (1.0 - sh) * sky_glow\n            frame = Image.fromarray(np.clip(grad, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            if cur_beat is not None:\n                draw_saffron_ribbon(frame, t - float(cur_beat[\"start\"]), (255, 232, 168, 195), seed=cur_beat_idx + 21)\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, left_margin, scroll_handover=True)\n            sp_off = int((t * 115) % h)\n            frame.alpha_composite(sprocket_tile.crop((0, sp_off, 86, sp_off + h)), (0, 0))\n\n        elif world == \"mirror_temple_reflection\":\n            frame = jasmine_sky_pil.copy().convert(\"RGBA\")\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            cw, ch = card_pack[\"size\"]\n            cx_c = (w - cw) // 2\n            cy_c = int(h * 0.56 - ch // 2)\n            frame.alpha_composite(card_pack[\"color\"], (cx_c, cy_c))\n            refl = card_pack[\"color\"].transpose(Image.Transpose.FLIP_TOP_BOTTOM).filter(ImageFilter.GaussianBlur(5))\n            r_arr = np.array(refl, dtype=np.float32)\n            r_arr[:, :, 3] *= np.linspace(0.36, 0.0, refl.height, dtype=np.float32)[:, None]\n            frame.alpha_composite(Image.fromarray(np.clip(r_arr, 0, 255).astype(np.uint8), \"RGBA\"), (cx_c, cy_c + ch - 28))\n            if cur_beat is not None:\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True)\n\n        elif world == \"jasmine_petal_glass_card\":\n            frame = card_alt1[\"blur_bg\"].copy()\n            draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n            cw, ch = card_pack[\"size\"]\n            frame.alpha_composite(card_pack[\"color\"], (int(w * 0.50 - cw // 2), int(h * 0.61 - ch // 2)))\n            if cur_beat is not None:\n                draw_fest_hinglish_lyric(frame, cur_beat, prev_beat, t, cur_beat_idx, 0, above_compact_card=True, font_style=\"bodoni\")\n\n        else:  # \"outro_festival_vinyl\"\n            if t < total_dur - 2.3:\n                frame = stage_bgs[0].copy()\n                draw_festival_chakra_mandala(frame, t, w // 2, int(h * 0.45), max_r=310, color_rgb=(255, 224, 148))\n                draw_jasmine_petals_and_sparks(frame, t, petals_meta)\n                ed = ImageDraw.Draw(frame, \"RGBA\")\n                a_e = int(255 * min(1.0, local_t / 0.55))\n                ed.text((w // 2, int(h * 0.34)), song_title_caps, font=f_bodoni_lg, fill=(255, 248, 232, a_e), anchor=\"mm\")\n                ed.text((w // 2, int(h * 0.48)), credits_line, font=f_bodoni_sm, fill=(255, 220, 152, a_e), anchor=\"mm\")\n                fg_sil = cutouts[0][\"silhouette\"]\n                fw, fh = int(fg_sil.width * 0.88), int(fg_sil.height * 0.88)\n                frame.alpha_composite(fg_sil.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n            else:\n                # Signature Turmeric-Ivory Lotus Paper End Card + Coral Vinyl Record!\n                frame = Image.new(\"RGBA\", (w, h), (252, 244, 214, 255))\n                vd = ImageDraw.Draw(frame, \"RGBA\")\n                vx, vy, vr = w // 2, h // 2, 130\n                vd.ellipse((vx - vr, vy - vr, vx + vr, vy + vr), fill=(26, 16, 14, 255), outline=(88, 58, 32, 255), width=4)\n                for gr in (110, 92, 74):\n                    vd.ellipse((vx - gr, vy - gr, vx + gr, vy + gr), outline=(72, 48, 28, 190), width=1)\n                vd.ellipse((vx - 40, vy - 40, vx + 40, vy + 40), fill=(214, 62, 68, 255))\n                vd.ellipse((vx - 9, vy - 9, vx + 9, vy + 9), fill=(252, 244, 214, 255))\n                sa = int((t * 150) % 360)\n                vd.arc((vx - 115, vy - 115, vx + 115, vy + 115), start=sa, end=sa + 45, fill=(255, 216, 148, 145), width=4)\n\n        return frame\n\n    temp_v = output_mp4 + \".video_only.mp4\"\n    ffmpeg_cmd = [\n        \"ffmpeg\", \"-y\",\n        \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n        \"-s\", f\"{w}x{h}\", \"-pix_fmt\", \"rgb24\", \"-r\", str(fps),\n        \"-i\", \"pipe:0\",\n        \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\",\n        \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\",\n        temp_v,\n    ]\n    proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n\n    beat_cursor = 0\n    stage_idx = 0\n    last_beat_id = -1\n    prev_beat: Optional[Dict[str, Any]] = None\n    tl_idx = 0\n\n    try:\n        for f_idx in range(total_frames):\n            t = f_idx / float(fps)\n\n            while tl_idx < len(worlds_timeline) - 1 and t >= worlds_timeline[tl_idx][1]:\n                tl_idx += 1\n\n            while beat_cursor < len(clean_beats) and t > float(clean_beats[beat_cursor][\"end\"]):\n                prev_beat = clean_beats[beat_cursor]\n                beat_cursor += 1\n            cur_beat = None\n            cur_beat_idx = -1\n            if beat_cursor < len(clean_beats) and float(clean_beats[beat_cursor][\"start\"]) <= t <= float(clean_beats[beat_cursor][\"end\"]):\n                cur_beat = clean_beats[beat_cursor]\n                cur_beat_idx = beat_cursor\n                if cur_beat_idx != last_beat_id:\n                    last_beat_id = cur_beat_idx\n                    stage_idx = (stage_idx + 1) % len(stage_colors)\n\n            cur_w_info = worlds_timeline[tl_idx]\n            w_start, w_end, cur_w_name, _, _, _ = cur_w_info\n\n            frame = None\n            if tl_idx < len(worlds_timeline) - 1 and t >= (w_end - FADE_HALF):\n                next_w_info = worlds_timeline[tl_idx + 1]\n                p_fade = ease_in_out_sine((t - (w_end - FADE_HALF)) / (2.0 * FADE_HALF))\n                f_a = render_world_rgba(cur_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=(cur_w_name == \"intro_video_clean\"))\n                f_b = render_world_rgba(next_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=False)\n                frame = Image.blend(f_a, f_b, p_fade)\n                del f_a, f_b\n            elif tl_idx > 0 and t < (w_start + FADE_HALF):\n                prev_w_info = worlds_timeline[tl_idx - 1]\n                p_fade = ease_in_out_sine((t - (w_start - FADE_HALF)) / (2.0 * FADE_HALF))\n                f_a = render_world_rgba(prev_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=False)\n                f_b = render_world_rgba(cur_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=(cur_w_name == \"intro_video_clean\"))\n                frame = Image.blend(f_a, f_b, p_fade)\n                del f_a, f_b\n\n            if frame is None:\n                frame = render_world_rgba(cur_w_info, t, cur_beat, cur_beat_idx, prev_beat, stage_idx, render_intro_new=True)\n\n            out_rgb = np.array(frame.convert(\"RGB\"), dtype=np.float32) * corner_mask\n            out_u8 = np.clip(out_rgb, 0, 255).astype(np.uint8)\n            proc.stdin.write(out_u8.tobytes())\n\n            del frame, out_rgb, out_u8\n            if f_idx % 48 == 0:\n                gc.collect()\n    finally:\n        if intro_decoder is not None:\n            intro_decoder.close()\n        if proc.stdin:\n            try:\n                proc.stdin.close()\n            except Exception:\n                pass\n        proc.wait()\n\n    print(f\"🌺 [Pavazha Malli Festival AE] Muxing 4:18 trimmed audio -> {output_mp4}...\")\n    subprocess.run(\n        [\n            \"ffmpeg\", \"-y\",\n            \"-i\", temp_v,\n            \"-i\", audio_mp3,\n            \"-map\", \"0:v:0\", \"-map\", \"1:a:0\",\n            \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\",\n            \"-shortest\", \"-movflags\", \"+faststart\",\n            output_mp4,\n        ],\n        check=True,\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.DEVNULL,\n    )\n    if os.path.exists(temp_v):\n        try:\n            os.remove(temp_v)\n        except Exception:\n            pass\n    gc.collect()\n    return output_mp4",
         "usage_count": 1,
         "created_at": "2026-12-19T07:32:16.607172+00:00"
+      }
+    ],
+    "brass_clan_power_ae": [
+      {
+        "fx_id": "sfx_fx_brass_radial_whip_cinema_4640b4d8",
+        "fn_name": "fx_brass_radial_whip_cinema",
+        "code_hash": "4640b4d855ae",
+        "sentiment": "brass_clan_power_ae",
+        "purpose": "Editorial Brass-Clan AE template replicated from cA5DWsMbrTQ (fx_brass_radial_whip_cinema).",
+        "mood_tags": [
+          "brass_sepia",
+          "whip_zoom_blur",
+          "multi_panel_split",
+          "parchment_negative_space",
+          "glass_docu_pill"
+        ],
+        "scene_cues": [
+          "radial whip zoom",
+          "parchment editorial split",
+          "3-column split panels",
+          "rounded glass pill card"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Pavazha Malli (Brass-Clan cA5DWsMbrTQ Edition) - Shruti Haasan & Thejo",
+        "keywords": [
+          "pavazha",
+          "malli",
+          "brass",
+          "clan",
+          "ca5dwsmbrtq",
+          "edition",
+          "shruti",
+          "haasan",
+          "thejo",
+          "power",
+          "ae",
+          "fx",
+          "radial",
+          "whip",
+          "cinema",
+          "sepia",
+          "zoom",
+          "blur",
+          "multi",
+          "panel",
+          "split",
+          "parchment",
+          "negative",
+          "space",
+          "glass",
+          "docu",
+          "pill",
+          "editorial",
+          "column",
+          "panels",
+          "rounded",
+          "card",
+          "rajput",
+          "style",
+          "3col"
+        ],
+        "python_code": "def fx_brass_radial_whip_cinema(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    bk = (\"brass_whip_base\", w, h, id(raw_rgb))\n    if bk not in _STATIC_CACHE:\n        c = ImageEnhance.Contrast(ImageEnhance.Color(raw_rgb.resize((w, h), Image.Resampling.LANCZOS)).enhance(0.42)).enhance(1.24)\n        arr = np.array(c, dtype=np.float32)\n        arr = np.clip((arr - 10.0) * 1.06, 0, 255)\n        arr[:, :, 0] *= 1.08; arr[:, :, 1] *= 1.01; arr[:, :, 2] *= 0.80\n        _STATIC_CACHE[bk] = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), \"RGB\")\n    base_rgb = _STATIC_CACHE[bk]\n    whip = max(0.0, 1.0 - p * 3.0)\n    canvas = base_rgb\n    if whip > 0.05:\n        b = np.array(base_rgb, dtype=np.float32) * 0.45\n        sc = 1.0 + 0.14 * whip\n        nw, nh = int(w * sc), int(h * sc)\n        zm = base_rgb.resize((nw, nh), Image.Resampling.BILINEAR).crop(((nw - w) // 2, (nh - h) // 2, (nw + w) // 2, (nh + h) // 2))\n        canvas = Image.fromarray(np.clip(b + np.array(zm, dtype=np.float32) * 0.55, 0, 255).astype(np.uint8), \"RGB\")\n    canvas = canvas.convert(\"RGBA\")\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        d = ImageDraw.Draw(canvas, \"RGBA\")\n        f = repo[\"load_font\"](max(34, int(h * 0.105)), condensed=True)\n        d.rounded_rectangle((int(w * 0.12), int(h * 0.72), int(w * 0.88), int(h * 0.90)), radius=8, fill=(12, 10, 8, 215), outline=(182, 148, 86, 175), width=2)\n        d.text((w // 2, int(h * 0.81)), disp, font=f, fill=(248, 240, 218, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:06:23.747038+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_brass_parchment_split_6d788ce3",
+        "fn_name": "fx_brass_parchment_split",
+        "code_hash": "6d788ce3bb39",
+        "sentiment": "brass_clan_power_ae",
+        "purpose": "Editorial Brass-Clan AE template replicated from cA5DWsMbrTQ (fx_brass_parchment_split).",
+        "mood_tags": [
+          "brass_sepia",
+          "whip_zoom_blur",
+          "multi_panel_split",
+          "parchment_negative_space",
+          "glass_docu_pill"
+        ],
+        "scene_cues": [
+          "radial whip zoom",
+          "parchment editorial split",
+          "3-column split panels",
+          "rounded glass pill card"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Pavazha Malli (Brass-Clan cA5DWsMbrTQ Edition) - Shruti Haasan & Thejo",
+        "keywords": [
+          "pavazha",
+          "malli",
+          "brass",
+          "clan",
+          "ca5dwsmbrtq",
+          "edition",
+          "shruti",
+          "haasan",
+          "thejo",
+          "power",
+          "ae",
+          "fx",
+          "parchment",
+          "split",
+          "sepia",
+          "whip",
+          "zoom",
+          "blur",
+          "multi",
+          "panel",
+          "negative",
+          "space",
+          "glass",
+          "docu",
+          "pill",
+          "radial",
+          "editorial",
+          "column",
+          "panels",
+          "rounded",
+          "card",
+          "rajput",
+          "style",
+          "3col"
+        ],
+        "python_code": "def fx_brass_parchment_split(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    sk = (\"brass_split\", w, h, id(raw_rgb), seed % 2)\n    if sk not in _STATIC_CACHE:\n        sx = int(w * 0.42)\n        is_light = (seed % 2 == 0)\n        bg_c = (222, 204, 164) if is_light else (22, 18, 14)\n        canvas = Image.new(\"RGB\", (w, h), bg_c)\n        vid = ImageEnhance.Contrast(ImageEnhance.Color(raw_rgb.resize((w, h), Image.Resampling.LANCZOS)).enhance(0.08 if is_light else 0.42)).enhance(1.30)\n        x0 = (w - sx) // 2\n        canvas.paste(vid.crop((x0, 0, x0 + sx, h)), (0, 0))\n        ImageDraw.Draw(canvas).rectangle((sx - 4, 0, sx + 4, h), fill=(10, 8, 6))\n        _STATIC_CACHE[sk] = (canvas.convert(\"RGBA\"), sx, is_light)\n    bg, sx, is_light = _STATIC_CACHE[sk]\n    canvas = bg.copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        col = (22, 18, 14, 245) if is_light else (248, 240, 218, 245)\n        ImageDraw.Draw(canvas, \"RGBA\").text((sx + (w - sx) // 2, int(h * 0.48)), disp, font=f, fill=col, anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:06:23.747470+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_brass_3col_film_grid_0a45128a",
+        "fn_name": "fx_brass_3col_film_grid",
+        "code_hash": "0a45128a157c",
+        "sentiment": "brass_clan_power_ae",
+        "purpose": "Editorial Brass-Clan AE template replicated from cA5DWsMbrTQ (fx_brass_3col_film_grid).",
+        "mood_tags": [
+          "brass_sepia",
+          "whip_zoom_blur",
+          "multi_panel_split",
+          "parchment_negative_space",
+          "glass_docu_pill"
+        ],
+        "scene_cues": [
+          "radial whip zoom",
+          "parchment editorial split",
+          "3-column split panels",
+          "rounded glass pill card"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Pavazha Malli (Brass-Clan cA5DWsMbrTQ Edition) - Shruti Haasan & Thejo",
+        "keywords": [
+          "pavazha",
+          "malli",
+          "brass",
+          "clan",
+          "ca5dwsmbrtq",
+          "edition",
+          "shruti",
+          "haasan",
+          "thejo",
+          "power",
+          "ae",
+          "fx",
+          "3col",
+          "film",
+          "grid",
+          "sepia",
+          "whip",
+          "zoom",
+          "blur",
+          "multi",
+          "panel",
+          "split",
+          "parchment",
+          "negative",
+          "space",
+          "glass",
+          "docu",
+          "pill",
+          "radial",
+          "editorial",
+          "column",
+          "panels",
+          "rounded",
+          "card",
+          "rajput"
+        ],
+        "python_code": "def fx_brass_3col_film_grid(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    gk = (\"brass_3col\", w, h, id(raw_rgb))\n    if gk not in _STATIC_CACHE:\n        gw = 10\n        cw = (w - gw * 2) // 3\n        canvas = Image.new(\"RGB\", (w, h), (8, 7, 6))\n        im_base = raw_rgb.resize((w, h), Image.Resampling.LANCZOS)\n        p1 = ImageEnhance.Contrast(ImageEnhance.Color(im_base).enhance(0.42)).enhance(1.25)\n        p2 = ImageEnhance.Contrast(ImageEnhance.Color(im_base).enhance(0.05)).enhance(1.34)\n        p3 = ImageEnhance.Contrast(im_base).enhance(1.18).filter(ImageFilter.GaussianBlur(3))\n        x0 = (w - cw) // 2\n        for idx, pan in enumerate((p1, p2, p3)):\n            canvas.paste(pan.crop((x0, 0, x0 + cw, h)), (idx * (cw + gw), 0))\n        _STATIC_CACHE[gk] = canvas.convert(\"RGBA\")\n    canvas = _STATIC_CACHE[gk].copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        d = ImageDraw.Draw(canvas, \"RGBA\")\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        d.rounded_rectangle((int(w * 0.10), int(h * 0.14), int(w * 0.90), int(h * 0.32)), radius=8, fill=(12, 10, 8, 220), outline=(182, 148, 86, 175), width=2)\n        d.text((w // 2, int(h * 0.23)), disp, font=f, fill=(248, 240, 218, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:06:23.747562+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_brass_glass_docu_pill_25006df2",
+        "fn_name": "fx_brass_glass_docu_pill",
+        "code_hash": "25006df2ead2",
+        "sentiment": "brass_clan_power_ae",
+        "purpose": "Editorial Brass-Clan AE template replicated from cA5DWsMbrTQ (fx_brass_glass_docu_pill).",
+        "mood_tags": [
+          "brass_sepia",
+          "whip_zoom_blur",
+          "multi_panel_split",
+          "parchment_negative_space",
+          "glass_docu_pill"
+        ],
+        "scene_cues": [
+          "radial whip zoom",
+          "parchment editorial split",
+          "3-column split panels",
+          "rounded glass pill card"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Pavazha Malli (Brass-Clan cA5DWsMbrTQ Edition) - Shruti Haasan & Thejo",
+        "keywords": [
+          "pavazha",
+          "malli",
+          "brass",
+          "clan",
+          "ca5dwsmbrtq",
+          "edition",
+          "shruti",
+          "haasan",
+          "thejo",
+          "power",
+          "ae",
+          "fx",
+          "glass",
+          "docu",
+          "pill",
+          "sepia",
+          "whip",
+          "zoom",
+          "blur",
+          "multi",
+          "panel",
+          "split",
+          "parchment",
+          "negative",
+          "space",
+          "radial",
+          "editorial",
+          "column",
+          "panels",
+          "rounded",
+          "card",
+          "rajput",
+          "style",
+          "3col"
+        ],
+        "python_code": "def fx_brass_glass_docu_pill(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    pk = (\"brass_glass_pill\", w, h, id(raw_rgb))\n    if pk not in _STATIC_CACHE:\n        c = ImageEnhance.Contrast(ImageEnhance.Color(raw_rgb.resize((w, h), Image.Resampling.LANCZOS)).enhance(0.42)).enhance(1.24)\n        bg = c.filter(ImageFilter.GaussianBlur(10)).convert(\"RGBA\")\n        pw, ph = int(w * 0.46), int(h * 0.40)\n        mask = Image.new(\"L\", (pw, ph), 0)\n        ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=30, fill=232)\n        pill = c.resize((pw, ph), Image.Resampling.BILINEAR).convert(\"RGBA\")\n        pill.alpha_composite(Image.new(\"RGBA\", (pw, ph), (16, 14, 12, 130)))\n        pill.putalpha(mask)\n        _paste_rgba(bg, pill, (w - pw) // 2, (h - ph) // 2)\n        _STATIC_CACHE[pk] = bg\n    canvas = _STATIC_CACHE[pk].copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(28, int(h * 0.085)), condensed=False)\n        ImageDraw.Draw(canvas, \"RGBA\").text((w // 2, h // 2), disp, font=f, fill=(248, 240, 218, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:06:23.747641+00:00"
+      },
+      {
+        "fx_id": "sfx_render_brass_clan_song_b311a802",
+        "fn_name": "render_brass_clan_song",
+        "code_hash": "b311a8021191",
+        "sentiment": "brass_clan_power_ae",
+        "purpose": "Master Brass-Clan cA5DWsMbrTQ AE engine: brass-sepia color filter, radial whip zoom blur, 3-panel cinema splits, parchment splits, vintage newspaper, glass docu pills, and noir chiaroscuro cutouts.",
+        "mood_tags": [
+          "brass_clan_style",
+          "cA5DWsMbrTQ_clone",
+          "per_line_56_cuts",
+          "whip_zoom_blur"
+        ],
+        "scene_cues": [
+          "56 rapid cuts",
+          "live moving subclips",
+          "brass sepia filter"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Pavazha Malli (Brass-Clan cA5DWsMbrTQ Edition) - Shruti Haasan & Thejo",
+        "keywords": [
+          "pavazha",
+          "malli",
+          "brass",
+          "clan",
+          "ca5dwsmbrtq",
+          "edition",
+          "shruti",
+          "haasan",
+          "thejo",
+          "power",
+          "ae",
+          "render",
+          "song",
+          "style",
+          "clone",
+          "per",
+          "line",
+          "56",
+          "cuts",
+          "whip",
+          "zoom",
+          "blur",
+          "rapid",
+          "live",
+          "moving",
+          "subclips",
+          "sepia",
+          "filter",
+          "editorial"
+        ],
+        "python_code": "def render_brass_clan_song(\n    audio_mp3: str,\n    lyrics_json: str,\n    cutout_paths: List[str],\n    clip_paths: List[str],\n    full_photo_paths: List[str],\n    output_mp4: str,\n    intro_video_mp4: Optional[str] = None,\n    badge_title: str = \"PAVAZHA MALLI\",\n    credits_line: str = \"SHRUTI HAASAN   •   KAYADU   •   THEJO BHARATHWAJ   •   THINK INDIE\",\n    fps: int = 24,\n    target_size: Tuple[int, int] = (1280, 720),\n    max_duration: Optional[float] = 258.5,\n) -> str:\n    w, h = target_size\n    with open(lyrics_json, \"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n    beats = data[\"beats\"] if isinstance(data, dict) else data\n\n    dur_probe = float(\n        subprocess.check_output(\n            [\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\", \"-of\", \"default=noprint_wrappers=1:nokey=1\", audio_mp3],\n            text=True,\n        ).strip()\n    )\n    total_dur = min(dur_probe, max_duration) if max_duration else dur_probe\n    total_frames = int(round(total_dur * fps))\n\n    outro_start = max(120.0, total_dur - 4.5)\n    clean_beats = [b for b in beats if float(b[\"start\"]) < outro_start - 0.3]\n    first_lyric_t = float(clean_beats[0][\"start\"]) if clean_beats else 8.8\n\n    parchment_bg = build_parchment_texture(w, h, (222, 204, 164))\n    parchment_dark = build_parchment_texture(w, h, (24, 20, 16))\n    stills = [Image.open(p).convert(\"RGB\").resize((w, h), Image.Resampling.LANCZOS) for p in full_photo_paths]\n\n    # 2 Unclipped BG-removed hero cutouts sculpted with antique brass/noir chiaroscuro lighting\n    cutouts = []\n    for p in cutout_paths[:2]:\n        im = Image.open(p).convert(\"RGBA\")\n        sc = min((w * 0.56) / max(1, im.width), (h * 0.68) / max(1, im.height))\n        rw, rh = int(im.width * sc), int(im.height * sc)\n        r_im = im.resize((rw, rh), Image.Resampling.LANCZOS)\n        graded = apply_brass_sepia_filter(r_im.convert(\"RGB\")).convert(\"RGBA\")\n        a_np = np.array(r_im.split()[3], dtype=np.float32)\n        fade = max(12, int(rh * 0.14))\n        a_np[-fade:, :] *= np.linspace(1.0, 0.12, fade, dtype=np.float32)[:, None]\n        graded.putalpha(Image.fromarray(np.clip(a_np, 0, 255).astype(np.uint8), \"L\"))\n        cutouts.append(graded)\n\n    # Rounded pill mask for documentary floating glass card (`45.6s..47.2s`)\n    pw_p, ph_p = int(w * 0.44), int(h * 0.40)\n    pill_mask = Image.new(\"L\", (pw_p, ph_p), 0)\n    ImageDraw.Draw(pill_mask).rounded_rectangle((0, 0, pw_p - 1, ph_p - 1), radius=34, fill=232)\n\n    # Noir gold chiaroscuro spotlight background\n    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n    spot = np.exp(-(((xx - w * 0.5) / (w * 0.34)) ** 2 + ((yy - h * 0.48) / (h * 0.42)) ** 2))\n    noir_spot_arr = np.zeros((h, w, 3), dtype=np.float32)\n    noir_spot_arr[:, :, 0] = 6 + 98 * spot\n    noir_spot_arr[:, :, 1] = 5 + 78 * spot\n    noir_spot_arr[:, :, 2] = 4 + 42 * spot\n    noir_spot_bg = Image.fromarray(np.clip(noir_spot_arr, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n\n    clip_pool = LiveSubclipPool(clip_paths, w, h, max_cached=4)\n\n    # Decode intro video clip sequentially into simple list (only ~216 frames)\n    intro_frames: List[Image.Image] = []\n    if intro_video_mp4 and os.path.exists(intro_video_mp4):\n        raw = subprocess.check_output([\n            \"ffmpeg\", \"-v\", \"error\", \"-i\", intro_video_mp4,\n            \"-f\", \"rawvideo\", \"-pix_fmt\", \"rgb24\", \"-s\", f\"{w}x{h}\", \"pipe:1\"\n        ])\n        stride = w * h * 3\n        intro_frames = [\n            apply_brass_sepia_filter(Image.frombytes(\"RGB\", (w, h), raw[i * stride:(i + 1) * stride]))\n            for i in range(max(1, len(raw) // stride))\n        ]\n\n    # Precomputed subtle 35mm film grain overlay\n    rng_g = np.random.default_rng(7)\n    grain_layer = rng_g.normal(0.0, 5.5, size=(h, w, 1)).astype(np.float32)\n\n    BRASS_SCENES = [\n        \"radial_whip_cinema\",\n        \"asymmetric_parchment_split\",\n        \"multi_panel_split_3col\",\n        \"blurred_courtyard_glass_pill\",\n        \"noir_gold_cutout_spotlight\",\n        \"vintage_newspaper_sheet\",\n        \"monochrome_collage_2col\",\n        \"typewriter_cream_ledger\",\n    ]\n\n    # Build RAPID PER-LINE TIMELINE switching right on EVERY vocal line!\n    timeline: List[Tuple[float, float, str, int, int, int, Optional[Dict[str, Any]]]] = []\n    timeline.append((0.0, first_lyric_t, \"intro_clean_brass\", 0, 0, 0, None))\n\n    num_clips = len(clip_paths)\n    num_stills = len(stills)\n    for k, b in enumerate(clean_beats):\n        seg_s = float(b[\"start\"])\n        next_s = float(clean_beats[k + 1][\"start\"]) if k + 1 < len(clean_beats) else outro_start\n        gap_after = next_s - float(b[\"end\"])\n        sc_name = BRASS_SCENES[k % len(BRASS_SCENES)]\n        c_id = (k * 3 + 1) % num_clips\n        st_id = (k * 5 + 2) % num_stills\n        cut_id = k % len(cutouts)\n\n        if gap_after > 5.0:\n            mid = min(next_s - 0.5, float(b[\"end\"]) + 0.9)\n            timeline.append((seg_s, mid, sc_name, c_id, st_id, cut_id, b))\n            br_sc = BRASS_SCENES[(k + 4) % len(BRASS_SCENES)]\n            timeline.append((mid, next_s, br_sc, (c_id + 1) % num_clips, (st_id + 1) % num_stills, (cut_id + 1) % 2, None))\n        else:\n            timeline.append((seg_s, next_s, sc_name, c_id, st_id, cut_id, b))\n\n    timeline.append((outro_start, total_dur + 1.0, \"outro_brass_crest\", 0, 0, 0, None))\n\n    print(f\"⚔️ [Brass-Clan AE Engine] Built {len(timeline)} rapid editorial cuts matching cA5DWsMbrTQ across {total_dur:.1f}s!\")\n\n    temp_v = output_mp4 + \".video_only.mp4\"\n    proc = subprocess.Popen([\n        \"ffmpeg\", \"-y\",\n        \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n        \"-s\", f\"{w}x{h}\", \"-pix_fmt\", \"rgb24\", \"-r\", str(fps),\n        \"-i\", \"pipe:0\",\n        \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\",\n        \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\",\n        temp_v,\n    ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n\n    f_crest_lg = load_brass_font(\"serif\", 82)\n    f_crest_sm = load_brass_font(\"typewriter\", 22)\n    tl_idx = 0\n    beat_cursor = 0\n\n    try:\n        for f_idx in range(total_frames):\n            t = f_idx / float(fps)\n            while tl_idx < len(timeline) - 1 and t >= timeline[tl_idx][1]:\n                tl_idx += 1\n\n            while beat_cursor < len(clean_beats) and t > float(clean_beats[beat_cursor][\"end\"]):\n                beat_cursor += 1\n            cur_beat = None\n            if beat_cursor < len(clean_beats) and float(clean_beats[beat_cursor][\"start\"]) <= t <= float(clean_beats[beat_cursor][\"end\"]):\n                cur_beat = clean_beats[beat_cursor]\n\n            w_s, w_e, world, clip_i, still_i, cut_i, seg_beat = timeline[tl_idx]\n            dur = max(0.5, w_e - w_s)\n            local_t = max(0.0, t - w_s)\n            p_w = max(0.0, min(1.0, local_t / dur))\n\n            # Active text for this scene: live cur_beat, or hold subtle empty during instrumental breaks\n            m_txt = str(cur_beat[\"main\"]) if cur_beat else \"\"\n            s_txt = str(cur_beat.get(\"sub\", \"\")) if cur_beat else \"\"\n\n            if world == \"intro_clean_brass\":\n                # Clean real courtyard footage graded in cA5DWsMbrTQ antique brass sepia — ZERO text!\n                if intro_frames:\n                    base_im = intro_frames[f_idx % len(intro_frames)]\n                else:\n                    base_im = parchment_dark.copy()\n                frame = base_im.convert(\"RGBA\")\n\n            elif world == \"radial_whip_cinema\":\n                # Live moving subclip graded Antique Brass-Sepia + AE Radial Whip Zoom Blur on beat entry!\n                raw_vid = clip_pool.get_frame(clip_i, local_t, fps)\n                graded = apply_brass_sepia_filter(raw_vid)\n                whip = max(0.0, 1.0 - local_t / 0.34)\n                # Subtle push-zoom + rack-focus snap\n                zoom = 1.0 + 0.06 * ease_in_out_cubic(p_w)\n                zw, zh = int(w * zoom), int(h * zoom)\n                graded = graded.resize((zw, zh), Image.Resampling.BILINEAR).crop(((zw - w) // 2, (zh - h) // 2, (zw + w) // 2, (zh + h) // 2))\n                if whip > 0.05:\n                    graded = apply_radial_whip_blur(graded, whip * 1.15)\n                frame = graded.convert(\"RGBA\")\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, int(h * 0.78), local_t, dur, int(w * 0.86), dark_ink=False, with_dark_bar=True, font_style=\"condensed\")\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"asymmetric_parchment_split\":\n                # 42% moving sepia/mono video Left + 58% Clean Parchment (#DECCA4) or Dark Noir (#181410) Right!\n                is_light = (still_i % 2 == 0)\n                split_x = int(w * 0.42)\n                frame = (parchment_bg if is_light else parchment_dark).copy().convert(\"RGBA\")\n                raw_vid = clip_pool.get_frame(clip_i, local_t, fps)\n                vid_col = apply_ink_mono_filter(raw_vid) if is_light else apply_brass_sepia_filter(raw_vid)\n                # Center-crop vertical slice into left 42%\n                sx0 = (w - split_x) // 2\n                frame.paste(vid_col.crop((sx0, 0, sx0 + split_x, h)), (0, 0))\n                d = ImageDraw.Draw(frame, \"RGBA\")\n                d.rectangle((split_x - 5, 0, split_x + 5, h), fill=(10, 8, 6, 255))\n                rx_mid = split_x + (w - split_x) // 2\n                draw_editorial_caption(frame, m_txt, s_txt, rx_mid, int(h * 0.46), local_t, dur, w - split_x - 56, dark_ink=is_light, font_style=\"condensed\", scale=0.96)\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"multi_panel_split_3col\":\n                # 3 dynamic vertical cinema panes with 10px pitch-black ink gutters (`18.0s`, `34.5s`, `82.5s`)\n                frame = Image.new(\"RGBA\", (w, h), (8, 7, 6, 255))\n                gw = 10\n                col_w = (w - gw * 2) // 3\n                c1 = apply_brass_sepia_filter(clip_pool.get_frame(clip_i, local_t, fps))\n                c2 = apply_ink_mono_filter(clip_pool.get_frame(clip_i + 4, local_t, fps))\n                c3 = apply_radial_whip_blur(apply_brass_sepia_filter(clip_pool.get_frame(clip_i + 9, local_t, fps)), max(0.25, 1.0 - local_t / 0.5))\n                for idx_c, panel_im in enumerate((c1, c2, c3)):\n                    sx = (w - col_w) // 2\n                    px = idx_c * (col_w + gw)\n                    frame.paste(panel_im.crop((sx, 0, sx + col_w, h)), (px, 0))\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, int(h * 0.24), local_t, dur, int(w * 0.86), dark_ink=False, with_dark_bar=True, font_style=\"condensed\")\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"blurred_courtyard_glass_pill\":\n                # Radial zoom-blurred live footage BG + centered rounded glass documentary card (`45.6s..47.2s`)\n                raw_vid = clip_pool.get_frame(clip_i, local_t, fps)\n                bg_blur = apply_radial_whip_blur(apply_brass_sepia_filter(raw_vid), 1.35).filter(ImageFilter.GaussianBlur(4))\n                frame = bg_blur.convert(\"RGBA\")\n\n                # Floating centered rounded glass documentary frame with subtle crisp live clip + lyric\n                alt_vid = apply_brass_sepia_filter(clip_pool.get_frame(clip_i + 2, local_t, fps))\n                pill_crop = alt_vid.resize((pw_p, ph_p), Image.Resampling.BILINEAR).convert(\"RGBA\")\n                # Subtly flash/tint dark-charcoal to warm-cream tint matching cA5DWsMbrTQ `46.0s..46.8s`\n                tint_ov = Image.new(\"RGBA\", (pw_p, ph_p), (18, 15, 12, 130))\n                pill_crop.alpha_composite(tint_ov)\n                pill_crop.putalpha(pill_mask)\n                px0, py0 = (w - pw_p) // 2, (h - ph_p) // 2\n                frame.alpha_composite(pill_crop, (px0, py0))\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, h // 2, local_t, dur, pw_p - 44, dark_ink=False, font_style=\"serif\", scale=0.78)\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"noir_gold_cutout_spotlight\":\n                # Pitch-black noir void with chiaroscuro antique brass spotlight + unclipped foreground cutout!\n                frame = noir_spot_bg.copy()\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, int(h * 0.19), local_t, dur, int(w * 0.86), dark_ink=False, font_style=\"serif\", scale=1.02)\n                fg = cutouts[cut_i % len(cutouts)]\n                sc_c = 0.94 + 0.05 * ease_in_out_cubic(p_w)\n                fw, fh = int(fg.width * sc_c), int(fg.height * sc_c)\n                frame.alpha_composite(fg.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"vintage_newspaper_sheet\":\n                st = stills[still_i % num_stills]\n                frame = render_vintage_newspaper_page(parchment_bg, st, m_txt, s_txt, local_t, dur, seed=still_i)\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"monochrome_collage_2col\":\n                # Dual crisp noir B&W action panels side-by-side (`85.5s`) + bold ink banner\n                frame = Image.new(\"RGBA\", (w, h), (10, 8, 7, 255))\n                gw = 12\n                hw = (w - gw) // 2\n                left_v = apply_ink_mono_filter(clip_pool.get_frame(clip_i, local_t, fps))\n                right_v = apply_brass_sepia_filter(clip_pool.get_frame(clip_i + 6, local_t, fps))\n                sx = (w - hw) // 2\n                frame.paste(left_v.crop((sx, 0, sx + hw, h)), (0, 0))\n                frame.paste(right_v.crop((sx, 0, sx + hw, h)), (hw + gw, 0))\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, int(h * 0.78), local_t, dur, int(w * 0.88), dark_ink=False, with_dark_bar=True, font_style=\"condensed\")\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"typewriter_cream_ledger\":\n                # Vintage ruled cream document card (`5.0s`) with word-snapping ink typewriter headline!\n                frame = parchment_bg.copy().convert(\"RGBA\")\n                d = ImageDraw.Draw(frame, \"RGBA\")\n                for ry in range(int(h * 0.14), int(h * 0.86), 44):\n                    d.line([(w * 0.08, ry), (w * 0.92, ry)], fill=(64, 52, 36, 48), width=2)\n                d.rectangle((w * 0.06, h * 0.08, w * 0.94, h * 0.92), outline=(42, 34, 24, 150), width=3)\n                reveal_n = max(1, int(len(m_txt) * ease_out_expo(min(1.0, local_t / 0.45)))) if m_txt else 0\n                draw_editorial_caption(frame, m_txt[:reveal_n], s_txt, w // 2, int(h * 0.48), local_t, dur, int(w * 0.78), dark_ink=True, font_style=\"typewriter\", scale=0.92)\n                stamp_crimson_badge(frame, badge_title)\n\n            else:  # \"outro_brass_crest\"\n                frame = parchment_dark.copy().convert(\"RGBA\")\n                d = ImageDraw.Draw(frame, \"RGBA\")\n                a_o = int(255 * min(1.0, local_t / 0.55))\n                d.text((w // 2, int(h * 0.40)), badge_title, font=f_crest_lg, fill=(224, 192, 118, a_o), anchor=\"mm\")\n                d.text((w // 2, int(h * 0.54)), credits_line, font=f_crest_sm, fill=(214, 34, 34, a_o), anchor=\"mm\")\n                d.line([(w * 0.25, int(h * 0.47)), (w * 0.75, int(h * 0.47))], fill=(186, 148, 82, a_o // 2), width=2)\n\n            # Apply uniform subtle 35mm cinema grain & soft letterbox frame\n            rgb_np = np.array(frame.convert(\"RGB\"), dtype=np.float32) + grain_layer\n            out_u8 = np.clip(rgb_np, 0, 255).astype(np.uint8)\n            proc.stdin.write(out_u8.tobytes())\n\n            del frame, rgb_np, out_u8\n            if f_idx % 48 == 0:\n                gc.collect()\n    finally:\n        if proc.stdin:\n            try:\n                proc.stdin.close()\n            except Exception:\n                pass\n        proc.wait()\n\n    print(f\"⚔️ [Brass-Clan AE Engine] Muxing trimmed audio -> {output_mp4}...\")\n    subprocess.run([\n        \"ffmpeg\", \"-y\",\n        \"-i\", temp_v, \"-i\", audio_mp3,\n        \"-map\", \"0:v:0\", \"-map\", \"1:a:0\",\n        \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\",\n        \"-shortest\", \"-movflags\", \"+faststart\",\n        output_mp4,\n    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n    if os.path.exists(temp_v):\n        try:\n            os.remove(temp_v)\n        except Exception:\n            pass\n    gc.collect()\n    return output_mp4",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:06:23.747786+00:00"
       }
     ]
   },
