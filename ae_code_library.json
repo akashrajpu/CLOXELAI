@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-19T08:06:23.783210+00:00",
+  "updated_at": "2026-12-19T08:33:04.616012+00:00",
   "stats": {
     "total_full_scripts": 9,
     "total_scene_sectors": 42,
     "total_asset_blueprints": 43,
     "total_fx_presets": 33,
-    "total_sentiment_fx": 93,
-    "total_keywords": 1031
+    "total_sentiment_fx": 100,
+    "total_keywords": 1056
   },
   "keyword_index": {
     "india": [
@@ -191,7 +191,11 @@
       "sfx_fx_brass_radial_whip_cinema_4640b4d8",
       "sfx_fx_brass_parchment_split_6d788ce3",
       "sfx_fx_brass_3col_film_grid_0a45128a",
-      "sfx_fx_brass_glass_docu_pill_25006df2"
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "paper": [
       "sec_7f2c4ef328",
@@ -1476,7 +1480,11 @@
       "sec_347a8ac30e",
       "fx_c16f506410",
       "sec_cd054ab883",
-      "sec_ed8ced3472"
+      "sec_ed8ced3472",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "parallax": [
       "sec_94a1cfb710",
@@ -1579,7 +1587,11 @@
     "art": [
       "asset_6646ad265f",
       "sec_12265f4234",
-      "asset_02f9c2001d"
+      "asset_02f9c2001d",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "sci": [
       "asset_6646ad265f"
@@ -2035,7 +2047,8 @@
       "sfx_render_love_emotional_song_1c6587b6",
       "sfx_render_love_emotional_song_6e9a3d8f",
       "sfx_render_festival_folk_song_182b86cb",
-      "sfx_render_brass_clan_song_b311a802"
+      "sfx_render_brass_clan_song_b311a802",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "quality": [
       "sec_7baa9a9c47",
@@ -2341,7 +2354,10 @@
       "fx_4c498fc44e",
       "fx_79c7110fc2",
       "fx_f1d8ebd675",
-      "fx_905e86b3c9"
+      "fx_905e86b3c9",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
     ],
     "यहाँ": [
       "sec_93f56bfa54",
@@ -3061,7 +3077,11 @@
       "sfx_fx_polaroid_trio_4d12b685",
       "sfx_fx_supercar_hud_0731ce60",
       "sfx_fx_neon_crt_aura_031093d9",
-      "sfx_fx_crown_gallery_7f496b7d"
+      "sfx_fx_crown_gallery_7f496b7d",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "stefflon": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -3138,7 +3158,10 @@
       "sfx_fx_brass_radial_whip_cinema_4640b4d8",
       "sfx_fx_brass_parchment_split_6d788ce3",
       "sfx_fx_brass_3col_film_grid_0a45128a",
-      "sfx_fx_brass_glass_docu_pill_25006df2"
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
     ],
     "newspaper": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -3172,7 +3195,10 @@
     ],
     "torn": [
       "sfx_fx_moose_newspaper_41c562f5",
-      "sfx_fx_golden_scrapbook_5415f661"
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
     ],
     "callout": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -3266,7 +3292,10 @@
       "sfx_fx_brass_radial_whip_cinema_4640b4d8",
       "sfx_fx_brass_parchment_split_6d788ce3",
       "sfx_fx_brass_3col_film_grid_0a45128a",
-      "sfx_fx_brass_glass_docu_pill_25006df2"
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
     ],
     "panel": [
       "sfx_fx_comic_halftone_4bc48b8c",
@@ -3602,7 +3631,10 @@
       "sfx_fx_brass_radial_whip_cinema_4640b4d8",
       "sfx_fx_brass_parchment_split_6d788ce3",
       "sfx_fx_brass_3col_film_grid_0a45128a",
-      "sfx_fx_brass_glass_docu_pill_25006df2"
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
     ],
     "warrior": [
       "sfx_fx_crown_gallery_7f496b7d",
@@ -3615,7 +3647,11 @@
       "sfx_fx_brass_radial_whip_cinema_4640b4d8",
       "sfx_fx_brass_parchment_split_6d788ce3",
       "sfx_fx_brass_3col_film_grid_0a45128a",
-      "sfx_fx_brass_glass_docu_pill_25006df2"
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "crown": [
       "sfx_fx_crown_gallery_7f496b7d",
@@ -3839,7 +3875,8 @@
       "sfx_render_vizhi_style_hinglish_song_249854c8"
     ],
     "golden": [
-      "sfx_fx_golden_scrapbook_5415f661"
+      "sfx_fx_golden_scrapbook_5415f661",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "nostalgic": [
       "sfx_fx_golden_scrapbook_5415f661"
@@ -3918,7 +3955,8 @@
       "sec_8f210cb798",
       "fx_16ff2acefe",
       "sec_74b2582beb",
-      "sec_544965ea6a"
+      "sec_544965ea6a",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "passionate": [
       "sfx_fx_crimson_noir_fe21919e"
@@ -4303,7 +4341,8 @@
     ],
     "cuts": [
       "sfx_fx_sonic_afterburner_8e489e40",
-      "sfx_render_brass_clan_song_b311a802"
+      "sfx_render_brass_clan_song_b311a802",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "supersonic": [
       "sfx_fx_sonic_afterburner_8e489e40"
@@ -4372,7 +4411,10 @@
     "sunset": [
       "sfx_fx_stratosphere_hustle_3c0971b7",
       "asset_91a026949f",
-      "asset_abaf127a7e"
+      "asset_abaf127a7e",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
     ],
     "flight": [
       "sfx_fx_stratosphere_hustle_3c0971b7"
@@ -5460,7 +5502,8 @@
       "sec_b4f4152f57"
     ],
     "graphics": [
-      "asset_1b019ef421"
+      "asset_1b019ef421",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "roots": [
       "sec_1d6c8e1075"
@@ -5790,7 +5833,11 @@
       "sfx_fx_brass_parchment_split_6d788ce3",
       "sfx_fx_brass_3col_film_grid_0a45128a",
       "sfx_fx_brass_glass_docu_pill_25006df2",
-      "sfx_render_brass_clan_song_b311a802"
+      "sfx_render_brass_clan_song_b311a802",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "prepare": [
       "sfx_prepare_clean_cutouts_252c4bb6",
@@ -5839,7 +5886,8 @@
       "sfx_render_love_emotional_song_1c6587b6",
       "sfx_render_love_emotional_song_6e9a3d8f",
       "sfx_render_festival_folk_song_182b86cb",
-      "sfx_render_brass_clan_song_b311a802"
+      "sfx_render_brass_clan_song_b311a802",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "movie": [
       "sfx_prepare_compact_floating_photos_18510f71",
@@ -5878,7 +5926,8 @@
       "sfx_prepare_clean_cutouts_252c4bb6"
     ],
     "photos": [
-      "sfx_prepare_compact_floating_photos_18510f71"
+      "sfx_prepare_compact_floating_photos_18510f71",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "remove": [
       "sfx_prepare_compact_floating_photos_18510f71"
@@ -6029,7 +6078,11 @@
       "sfx_fx_brass_parchment_split_6d788ce3",
       "sfx_fx_brass_3col_film_grid_0a45128a",
       "sfx_fx_brass_glass_docu_pill_25006df2",
-      "sfx_render_brass_clan_song_b311a802"
+      "sfx_render_brass_clan_song_b311a802",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "emo": [
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
@@ -6080,7 +6133,10 @@
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
     ],
     "glass": [
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
@@ -6123,7 +6179,8 @@
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
       "sfx_render_festival_folk_song_182b86cb",
-      "sfx_render_brass_clan_song_b311a802"
+      "sfx_render_brass_clan_song_b311a802",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "line": [
       "sfx_fx_emo_circular_lens_portal_f7178031",
@@ -6133,7 +6190,8 @@
       "sfx_fx_fest_marigold_sweep_card_99f7b5bd",
       "sfx_fx_fest_chakra_portal_46368ab3",
       "sfx_render_festival_folk_song_182b86cb",
-      "sfx_render_brass_clan_song_b311a802"
+      "sfx_render_brass_clan_song_b311a802",
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ],
     "12": [
       "sfx_fx_emo_circular_lens_portal_f7178031",
@@ -6412,6 +6470,124 @@
     ],
     "subclips": [
       "sfx_render_brass_clan_song_b311a802"
+    ],
+    "shoorveer": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "maharana": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "pratap": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "fresh": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "rapperiya": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "baalam": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "jagirdar": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "rv": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "ink": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "mask": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "slash": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
+    ],
+    "blazing": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
+    ],
+    "splatter": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
+    ],
+    "sword": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
+    ],
+    "qxcby2nbnrs": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "haldighati": [
+      "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
+    ],
+    "duel": [
+      "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103"
+    ],
+    "external": [
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "artworks": [
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "68": [
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "paintings": [
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "only": [
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "splatters": [
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "sunbeam": [
+      "sfx_render_shoorveer_maharana_song_460353e7"
+    ],
+    "crest": [
+      "sfx_render_shoorveer_maharana_song_460353e7"
     ]
   },
   "sectors": {
@@ -14696,6 +14872,172 @@
         "python_code": "def fx_brass_glass_docu_pill(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    pk = (\"brass_glass_pill\", w, h, id(raw_rgb))\n    if pk not in _STATIC_CACHE:\n        c = ImageEnhance.Contrast(ImageEnhance.Color(raw_rgb.resize((w, h), Image.Resampling.LANCZOS)).enhance(0.42)).enhance(1.24)\n        bg = c.filter(ImageFilter.GaussianBlur(10)).convert(\"RGBA\")\n        pw, ph = int(w * 0.46), int(h * 0.40)\n        mask = Image.new(\"L\", (pw, ph), 0)\n        ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=30, fill=232)\n        pill = c.resize((pw, ph), Image.Resampling.BILINEAR).convert(\"RGBA\")\n        pill.alpha_composite(Image.new(\"RGBA\", (pw, ph), (16, 14, 12, 130)))\n        pill.putalpha(mask)\n        _paste_rgba(bg, pill, (w - pw) // 2, (h - ph) // 2)\n        _STATIC_CACHE[pk] = bg\n    canvas = _STATIC_CACHE[pk].copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(28, int(h * 0.085)), condensed=False)\n        ImageDraw.Draw(canvas, \"RGBA\").text((w // 2, h // 2), disp, font=f, fill=(248, 240, 218, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
         "usage_count": 1,
         "created_at": "2026-12-19T08:06:23.783188+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+        "fn_name": "fx_shoorveer_parchment_ink_mask",
+        "code_hash": "3707f55a1f3f",
+        "sentiment": "royal_warrior",
+        "purpose": "Maharana Pratap warrior AE template matching QXCby2NBnrs graphics (fx_shoorveer_parchment_ink_mask).",
+        "mood_tags": [
+          "shoorveer",
+          "maharana_pratap",
+          "parchment_ink_mask",
+          "diagonal_slash",
+          "blazing_embers"
+        ],
+        "scene_cues": [
+          "torn ink splatter parchment",
+          "diagonal sword slash split",
+          "blazing sunset warrior cutout"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Shoorveer Maharana Pratap (Fresh Art AE Edition) - Rapperiya Baalam Ft. Jagirdar RV",
+        "keywords": [
+          "shoorveer",
+          "maharana",
+          "pratap",
+          "fresh",
+          "art",
+          "ae",
+          "edition",
+          "rapperiya",
+          "baalam",
+          "ft",
+          "jagirdar",
+          "rv",
+          "royal",
+          "warrior",
+          "fx",
+          "parchment",
+          "ink",
+          "mask",
+          "diagonal",
+          "slash",
+          "blazing",
+          "embers",
+          "torn",
+          "splatter",
+          "sword",
+          "split",
+          "sunset",
+          "qxcby2nbnrs",
+          "haldighati"
+        ],
+        "python_code": "def fx_shoorveer_parchment_ink_mask(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    mk = (\"sh_parch_ink\", w, h, id(raw_rgb), seed % 3)\n    if mk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        vign = np.sqrt(((xx - w * 0.5) / (w * 0.62)) ** 2 + ((yy - h * 0.5) / (h * 0.62)) ** 2)\n        shade = 1.06 - 0.28 * np.clip(vign, 0.0, 1.4)\n        bg = Image.fromarray(np.clip(np.dstack([224 * shade, 206 * shade, 170 * shade]), 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n        nx, ny = (xx - w * 0.5) / (w * 0.38), (yy - h * 0.48) / (h * 0.36)\n        ang = np.arctan2(ny, nx)\n        dist = np.sqrt(nx * nx + ny * ny) - 0.16 * np.sin(ang * 5.0 + seed)\n        alpha = Image.fromarray(np.clip((1.0 - dist) * 4.5 * 255.0, 0, 255).astype(np.uint8), \"L\").filter(ImageFilter.GaussianBlur(3))\n        art = raw_rgb.resize((w, h), Image.Resampling.LANCZOS).convert(\"RGBA\")\n        art.putalpha(alpha)\n        _paste_rgba(bg, art, 0, 0)\n        _STATIC_CACHE[mk] = bg\n    canvas = _STATIC_CACHE[mk].copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        d = ImageDraw.Draw(canvas, \"RGBA\")\n        f = repo[\"load_font\"](max(34, int(h * 0.105)), condensed=True)\n        d.rounded_rectangle((int(w * 0.12), int(h * 0.72), int(w * 0.88), int(h * 0.90)), radius=12, fill=(24, 12, 8, 215), outline=(192, 54, 28, 185), width=2)\n        d.text((w // 2, int(h * 0.81)), disp, font=f, fill=(255, 242, 208, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:33:04.615688+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+        "fn_name": "fx_shoorveer_diagonal_slash_duel",
+        "code_hash": "71ef31036d79",
+        "sentiment": "royal_warrior",
+        "purpose": "Maharana Pratap warrior AE template matching QXCby2NBnrs graphics (fx_shoorveer_diagonal_slash_duel).",
+        "mood_tags": [
+          "shoorveer",
+          "maharana_pratap",
+          "parchment_ink_mask",
+          "diagonal_slash",
+          "blazing_embers"
+        ],
+        "scene_cues": [
+          "torn ink splatter parchment",
+          "diagonal sword slash split",
+          "blazing sunset warrior cutout"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Shoorveer Maharana Pratap (Fresh Art AE Edition) - Rapperiya Baalam Ft. Jagirdar RV",
+        "keywords": [
+          "shoorveer",
+          "maharana",
+          "pratap",
+          "fresh",
+          "art",
+          "ae",
+          "edition",
+          "rapperiya",
+          "baalam",
+          "ft",
+          "jagirdar",
+          "rv",
+          "royal",
+          "warrior",
+          "fx",
+          "diagonal",
+          "slash",
+          "duel",
+          "parchment",
+          "ink",
+          "mask",
+          "blazing",
+          "embers",
+          "torn",
+          "splatter",
+          "sword",
+          "split",
+          "sunset",
+          "qxcby2nbnrs",
+          "haldighati"
+        ],
+        "python_code": "def fx_shoorveer_diagonal_slash_duel(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    dk = (\"sh_diag_slash\", w, h, id(raw_rgb))\n    if dk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        mask = (xx / w * 1.15 + yy / h * 0.25) > 0.70\n        a_im = raw_rgb.resize((w, h), Image.Resampling.LANCZOS)\n        b_im = ImageEnhance.Color(a_im).enhance(0.35).transpose(Image.Transpose.FLIP_LEFT_RIGHT)\n        comp = Image.fromarray(np.where(mask[:, :, None], np.array(b_im), np.array(a_im)), \"RGB\").convert(\"RGBA\")\n        d = ImageDraw.Draw(comp, \"RGBA\")\n        xt, xb = int(w * 0.70 / 1.15), int((0.70 - 0.25) * w / 1.15)\n        d.line([(xt, 0), (xb, h)], fill=(196, 28, 22, 180), width=12)\n        d.line([(xt, 0), (xb, h)], fill=(255, 224, 142, 235), width=5)\n        _STATIC_CACHE[dk] = comp\n    canvas = _STATIC_CACHE[dk].copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        d = ImageDraw.Draw(canvas, \"RGBA\")\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        d.rounded_rectangle((int(w * 0.12), int(h * 0.72), int(w * 0.88), int(h * 0.90)), radius=12, fill=(24, 12, 8, 215), outline=(192, 54, 28, 185), width=2)\n        d.text((w // 2, int(h * 0.81)), disp, font=f, fill=(255, 242, 208, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:33:04.615790+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+        "fn_name": "fx_shoorveer_blazing_embers",
+        "code_hash": "cdaa9adeb399",
+        "sentiment": "royal_warrior",
+        "purpose": "Maharana Pratap warrior AE template matching QXCby2NBnrs graphics (fx_shoorveer_blazing_embers).",
+        "mood_tags": [
+          "shoorveer",
+          "maharana_pratap",
+          "parchment_ink_mask",
+          "diagonal_slash",
+          "blazing_embers"
+        ],
+        "scene_cues": [
+          "torn ink splatter parchment",
+          "diagonal sword slash split",
+          "blazing sunset warrior cutout"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Shoorveer Maharana Pratap (Fresh Art AE Edition) - Rapperiya Baalam Ft. Jagirdar RV",
+        "keywords": [
+          "shoorveer",
+          "maharana",
+          "pratap",
+          "fresh",
+          "art",
+          "ae",
+          "edition",
+          "rapperiya",
+          "baalam",
+          "ft",
+          "jagirdar",
+          "rv",
+          "royal",
+          "warrior",
+          "fx",
+          "blazing",
+          "embers",
+          "parchment",
+          "ink",
+          "mask",
+          "diagonal",
+          "slash",
+          "torn",
+          "splatter",
+          "sword",
+          "split",
+          "sunset",
+          "qxcby2nbnrs",
+          "haldighati"
+        ],
+        "python_code": "def fx_shoorveer_blazing_embers(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    bk = (\"sh_fire_bg\", w, h, id(raw_rgb))\n    if bk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        sd = np.sqrt(((xx - w * 0.5) / (w * 0.55)) ** 2 + ((yy - h * 0.35) / (h * 0.65)) ** 2)\n        glow = np.clip(1.0 - sd, 0.0, 1.0) ** 1.35\n        fb = np.zeros((h, w, 3), dtype=np.float32)\n        fb[:, :, 0] = 68 + 178 * glow; fb[:, :, 1] = 16 + 98 * (glow ** 1.6); fb[:, :, 2] = 10 + 22 * (glow ** 2.0)\n        bg = Image.blend(Image.fromarray(np.clip(fb, 0, 255).astype(np.uint8), \"RGB\"), raw_rgb.resize((w, h), Image.Resampling.LANCZOS), 0.48).convert(\"RGBA\")\n        _STATIC_CACHE[bk] = bg\n    canvas = _STATIC_CACHE[bk].copy()\n    d = ImageDraw.Draw(canvas, \"RGBA\")\n    for i in range(22):\n        ex = (i * 67 + t * 35) % w\n        ey = (i * 53 - t * 65) % h\n        d.ellipse((ex - 4, ey - 4, ex + 4, ey + 4), fill=(255, 210, 100, 160))\n    hero = _fit_hero(cut_rgba, int(h * 0.72), \"sh_hero\")\n    _paste_rgba(canvas, hero, int(w * 0.05), h - hero.height)\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        d.text((int(w * 0.66), int(h * 0.48)), disp, font=f, fill=(255, 242, 208, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:33:04.615950+00:00"
       }
     ],
     "sad_heartbreak": [
@@ -17118,6 +17460,235 @@
         "python_code": "def render_brass_clan_song(\n    audio_mp3: str,\n    lyrics_json: str,\n    cutout_paths: List[str],\n    clip_paths: List[str],\n    full_photo_paths: List[str],\n    output_mp4: str,\n    intro_video_mp4: Optional[str] = None,\n    badge_title: str = \"PAVAZHA MALLI\",\n    credits_line: str = \"SHRUTI HAASAN   •   KAYADU   •   THEJO BHARATHWAJ   •   THINK INDIE\",\n    fps: int = 24,\n    target_size: Tuple[int, int] = (1280, 720),\n    max_duration: Optional[float] = 258.5,\n) -> str:\n    w, h = target_size\n    with open(lyrics_json, \"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n    beats = data[\"beats\"] if isinstance(data, dict) else data\n\n    dur_probe = float(\n        subprocess.check_output(\n            [\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\", \"-of\", \"default=noprint_wrappers=1:nokey=1\", audio_mp3],\n            text=True,\n        ).strip()\n    )\n    total_dur = min(dur_probe, max_duration) if max_duration else dur_probe\n    total_frames = int(round(total_dur * fps))\n\n    outro_start = max(120.0, total_dur - 4.5)\n    clean_beats = [b for b in beats if float(b[\"start\"]) < outro_start - 0.3]\n    first_lyric_t = float(clean_beats[0][\"start\"]) if clean_beats else 8.8\n\n    parchment_bg = build_parchment_texture(w, h, (222, 204, 164))\n    parchment_dark = build_parchment_texture(w, h, (24, 20, 16))\n    stills = [Image.open(p).convert(\"RGB\").resize((w, h), Image.Resampling.LANCZOS) for p in full_photo_paths]\n\n    # 2 Unclipped BG-removed hero cutouts sculpted with antique brass/noir chiaroscuro lighting\n    cutouts = []\n    for p in cutout_paths[:2]:\n        im = Image.open(p).convert(\"RGBA\")\n        sc = min((w * 0.56) / max(1, im.width), (h * 0.68) / max(1, im.height))\n        rw, rh = int(im.width * sc), int(im.height * sc)\n        r_im = im.resize((rw, rh), Image.Resampling.LANCZOS)\n        graded = apply_brass_sepia_filter(r_im.convert(\"RGB\")).convert(\"RGBA\")\n        a_np = np.array(r_im.split()[3], dtype=np.float32)\n        fade = max(12, int(rh * 0.14))\n        a_np[-fade:, :] *= np.linspace(1.0, 0.12, fade, dtype=np.float32)[:, None]\n        graded.putalpha(Image.fromarray(np.clip(a_np, 0, 255).astype(np.uint8), \"L\"))\n        cutouts.append(graded)\n\n    # Rounded pill mask for documentary floating glass card (`45.6s..47.2s`)\n    pw_p, ph_p = int(w * 0.44), int(h * 0.40)\n    pill_mask = Image.new(\"L\", (pw_p, ph_p), 0)\n    ImageDraw.Draw(pill_mask).rounded_rectangle((0, 0, pw_p - 1, ph_p - 1), radius=34, fill=232)\n\n    # Noir gold chiaroscuro spotlight background\n    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n    spot = np.exp(-(((xx - w * 0.5) / (w * 0.34)) ** 2 + ((yy - h * 0.48) / (h * 0.42)) ** 2))\n    noir_spot_arr = np.zeros((h, w, 3), dtype=np.float32)\n    noir_spot_arr[:, :, 0] = 6 + 98 * spot\n    noir_spot_arr[:, :, 1] = 5 + 78 * spot\n    noir_spot_arr[:, :, 2] = 4 + 42 * spot\n    noir_spot_bg = Image.fromarray(np.clip(noir_spot_arr, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n\n    clip_pool = LiveSubclipPool(clip_paths, w, h, max_cached=4)\n\n    # Decode intro video clip sequentially into simple list (only ~216 frames)\n    intro_frames: List[Image.Image] = []\n    if intro_video_mp4 and os.path.exists(intro_video_mp4):\n        raw = subprocess.check_output([\n            \"ffmpeg\", \"-v\", \"error\", \"-i\", intro_video_mp4,\n            \"-f\", \"rawvideo\", \"-pix_fmt\", \"rgb24\", \"-s\", f\"{w}x{h}\", \"pipe:1\"\n        ])\n        stride = w * h * 3\n        intro_frames = [\n            apply_brass_sepia_filter(Image.frombytes(\"RGB\", (w, h), raw[i * stride:(i + 1) * stride]))\n            for i in range(max(1, len(raw) // stride))\n        ]\n\n    # Precomputed subtle 35mm film grain overlay\n    rng_g = np.random.default_rng(7)\n    grain_layer = rng_g.normal(0.0, 5.5, size=(h, w, 1)).astype(np.float32)\n\n    BRASS_SCENES = [\n        \"radial_whip_cinema\",\n        \"asymmetric_parchment_split\",\n        \"multi_panel_split_3col\",\n        \"blurred_courtyard_glass_pill\",\n        \"noir_gold_cutout_spotlight\",\n        \"vintage_newspaper_sheet\",\n        \"monochrome_collage_2col\",\n        \"typewriter_cream_ledger\",\n    ]\n\n    # Build RAPID PER-LINE TIMELINE switching right on EVERY vocal line!\n    timeline: List[Tuple[float, float, str, int, int, int, Optional[Dict[str, Any]]]] = []\n    timeline.append((0.0, first_lyric_t, \"intro_clean_brass\", 0, 0, 0, None))\n\n    num_clips = len(clip_paths)\n    num_stills = len(stills)\n    for k, b in enumerate(clean_beats):\n        seg_s = float(b[\"start\"])\n        next_s = float(clean_beats[k + 1][\"start\"]) if k + 1 < len(clean_beats) else outro_start\n        gap_after = next_s - float(b[\"end\"])\n        sc_name = BRASS_SCENES[k % len(BRASS_SCENES)]\n        c_id = (k * 3 + 1) % num_clips\n        st_id = (k * 5 + 2) % num_stills\n        cut_id = k % len(cutouts)\n\n        if gap_after > 5.0:\n            mid = min(next_s - 0.5, float(b[\"end\"]) + 0.9)\n            timeline.append((seg_s, mid, sc_name, c_id, st_id, cut_id, b))\n            br_sc = BRASS_SCENES[(k + 4) % len(BRASS_SCENES)]\n            timeline.append((mid, next_s, br_sc, (c_id + 1) % num_clips, (st_id + 1) % num_stills, (cut_id + 1) % 2, None))\n        else:\n            timeline.append((seg_s, next_s, sc_name, c_id, st_id, cut_id, b))\n\n    timeline.append((outro_start, total_dur + 1.0, \"outro_brass_crest\", 0, 0, 0, None))\n\n    print(f\"⚔️ [Brass-Clan AE Engine] Built {len(timeline)} rapid editorial cuts matching cA5DWsMbrTQ across {total_dur:.1f}s!\")\n\n    temp_v = output_mp4 + \".video_only.mp4\"\n    proc = subprocess.Popen([\n        \"ffmpeg\", \"-y\",\n        \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n        \"-s\", f\"{w}x{h}\", \"-pix_fmt\", \"rgb24\", \"-r\", str(fps),\n        \"-i\", \"pipe:0\",\n        \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\",\n        \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\",\n        temp_v,\n    ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n\n    f_crest_lg = load_brass_font(\"serif\", 82)\n    f_crest_sm = load_brass_font(\"typewriter\", 22)\n    tl_idx = 0\n    beat_cursor = 0\n\n    try:\n        for f_idx in range(total_frames):\n            t = f_idx / float(fps)\n            while tl_idx < len(timeline) - 1 and t >= timeline[tl_idx][1]:\n                tl_idx += 1\n\n            while beat_cursor < len(clean_beats) and t > float(clean_beats[beat_cursor][\"end\"]):\n                beat_cursor += 1\n            cur_beat = None\n            if beat_cursor < len(clean_beats) and float(clean_beats[beat_cursor][\"start\"]) <= t <= float(clean_beats[beat_cursor][\"end\"]):\n                cur_beat = clean_beats[beat_cursor]\n\n            w_s, w_e, world, clip_i, still_i, cut_i, seg_beat = timeline[tl_idx]\n            dur = max(0.5, w_e - w_s)\n            local_t = max(0.0, t - w_s)\n            p_w = max(0.0, min(1.0, local_t / dur))\n\n            # Active text for this scene: live cur_beat, or hold subtle empty during instrumental breaks\n            m_txt = str(cur_beat[\"main\"]) if cur_beat else \"\"\n            s_txt = str(cur_beat.get(\"sub\", \"\")) if cur_beat else \"\"\n\n            if world == \"intro_clean_brass\":\n                # Clean real courtyard footage graded in cA5DWsMbrTQ antique brass sepia — ZERO text!\n                if intro_frames:\n                    base_im = intro_frames[f_idx % len(intro_frames)]\n                else:\n                    base_im = parchment_dark.copy()\n                frame = base_im.convert(\"RGBA\")\n\n            elif world == \"radial_whip_cinema\":\n                # Live moving subclip graded Antique Brass-Sepia + AE Radial Whip Zoom Blur on beat entry!\n                raw_vid = clip_pool.get_frame(clip_i, local_t, fps)\n                graded = apply_brass_sepia_filter(raw_vid)\n                whip = max(0.0, 1.0 - local_t / 0.34)\n                # Subtle push-zoom + rack-focus snap\n                zoom = 1.0 + 0.06 * ease_in_out_cubic(p_w)\n                zw, zh = int(w * zoom), int(h * zoom)\n                graded = graded.resize((zw, zh), Image.Resampling.BILINEAR).crop(((zw - w) // 2, (zh - h) // 2, (zw + w) // 2, (zh + h) // 2))\n                if whip > 0.05:\n                    graded = apply_radial_whip_blur(graded, whip * 1.15)\n                frame = graded.convert(\"RGBA\")\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, int(h * 0.78), local_t, dur, int(w * 0.86), dark_ink=False, with_dark_bar=True, font_style=\"condensed\")\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"asymmetric_parchment_split\":\n                # 42% moving sepia/mono video Left + 58% Clean Parchment (#DECCA4) or Dark Noir (#181410) Right!\n                is_light = (still_i % 2 == 0)\n                split_x = int(w * 0.42)\n                frame = (parchment_bg if is_light else parchment_dark).copy().convert(\"RGBA\")\n                raw_vid = clip_pool.get_frame(clip_i, local_t, fps)\n                vid_col = apply_ink_mono_filter(raw_vid) if is_light else apply_brass_sepia_filter(raw_vid)\n                # Center-crop vertical slice into left 42%\n                sx0 = (w - split_x) // 2\n                frame.paste(vid_col.crop((sx0, 0, sx0 + split_x, h)), (0, 0))\n                d = ImageDraw.Draw(frame, \"RGBA\")\n                d.rectangle((split_x - 5, 0, split_x + 5, h), fill=(10, 8, 6, 255))\n                rx_mid = split_x + (w - split_x) // 2\n                draw_editorial_caption(frame, m_txt, s_txt, rx_mid, int(h * 0.46), local_t, dur, w - split_x - 56, dark_ink=is_light, font_style=\"condensed\", scale=0.96)\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"multi_panel_split_3col\":\n                # 3 dynamic vertical cinema panes with 10px pitch-black ink gutters (`18.0s`, `34.5s`, `82.5s`)\n                frame = Image.new(\"RGBA\", (w, h), (8, 7, 6, 255))\n                gw = 10\n                col_w = (w - gw * 2) // 3\n                c1 = apply_brass_sepia_filter(clip_pool.get_frame(clip_i, local_t, fps))\n                c2 = apply_ink_mono_filter(clip_pool.get_frame(clip_i + 4, local_t, fps))\n                c3 = apply_radial_whip_blur(apply_brass_sepia_filter(clip_pool.get_frame(clip_i + 9, local_t, fps)), max(0.25, 1.0 - local_t / 0.5))\n                for idx_c, panel_im in enumerate((c1, c2, c3)):\n                    sx = (w - col_w) // 2\n                    px = idx_c * (col_w + gw)\n                    frame.paste(panel_im.crop((sx, 0, sx + col_w, h)), (px, 0))\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, int(h * 0.24), local_t, dur, int(w * 0.86), dark_ink=False, with_dark_bar=True, font_style=\"condensed\")\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"blurred_courtyard_glass_pill\":\n                # Radial zoom-blurred live footage BG + centered rounded glass documentary card (`45.6s..47.2s`)\n                raw_vid = clip_pool.get_frame(clip_i, local_t, fps)\n                bg_blur = apply_radial_whip_blur(apply_brass_sepia_filter(raw_vid), 1.35).filter(ImageFilter.GaussianBlur(4))\n                frame = bg_blur.convert(\"RGBA\")\n\n                # Floating centered rounded glass documentary frame with subtle crisp live clip + lyric\n                alt_vid = apply_brass_sepia_filter(clip_pool.get_frame(clip_i + 2, local_t, fps))\n                pill_crop = alt_vid.resize((pw_p, ph_p), Image.Resampling.BILINEAR).convert(\"RGBA\")\n                # Subtly flash/tint dark-charcoal to warm-cream tint matching cA5DWsMbrTQ `46.0s..46.8s`\n                tint_ov = Image.new(\"RGBA\", (pw_p, ph_p), (18, 15, 12, 130))\n                pill_crop.alpha_composite(tint_ov)\n                pill_crop.putalpha(pill_mask)\n                px0, py0 = (w - pw_p) // 2, (h - ph_p) // 2\n                frame.alpha_composite(pill_crop, (px0, py0))\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, h // 2, local_t, dur, pw_p - 44, dark_ink=False, font_style=\"serif\", scale=0.78)\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"noir_gold_cutout_spotlight\":\n                # Pitch-black noir void with chiaroscuro antique brass spotlight + unclipped foreground cutout!\n                frame = noir_spot_bg.copy()\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, int(h * 0.19), local_t, dur, int(w * 0.86), dark_ink=False, font_style=\"serif\", scale=1.02)\n                fg = cutouts[cut_i % len(cutouts)]\n                sc_c = 0.94 + 0.05 * ease_in_out_cubic(p_w)\n                fw, fh = int(fg.width * sc_c), int(fg.height * sc_c)\n                frame.alpha_composite(fg.resize((fw, fh), Image.Resampling.BILINEAR), (w // 2 - fw // 2, h - fh))\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"vintage_newspaper_sheet\":\n                st = stills[still_i % num_stills]\n                frame = render_vintage_newspaper_page(parchment_bg, st, m_txt, s_txt, local_t, dur, seed=still_i)\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"monochrome_collage_2col\":\n                # Dual crisp noir B&W action panels side-by-side (`85.5s`) + bold ink banner\n                frame = Image.new(\"RGBA\", (w, h), (10, 8, 7, 255))\n                gw = 12\n                hw = (w - gw) // 2\n                left_v = apply_ink_mono_filter(clip_pool.get_frame(clip_i, local_t, fps))\n                right_v = apply_brass_sepia_filter(clip_pool.get_frame(clip_i + 6, local_t, fps))\n                sx = (w - hw) // 2\n                frame.paste(left_v.crop((sx, 0, sx + hw, h)), (0, 0))\n                frame.paste(right_v.crop((sx, 0, sx + hw, h)), (hw + gw, 0))\n                draw_editorial_caption(frame, m_txt, s_txt, w // 2, int(h * 0.78), local_t, dur, int(w * 0.88), dark_ink=False, with_dark_bar=True, font_style=\"condensed\")\n                stamp_crimson_badge(frame, badge_title)\n\n            elif world == \"typewriter_cream_ledger\":\n                # Vintage ruled cream document card (`5.0s`) with word-snapping ink typewriter headline!\n                frame = parchment_bg.copy().convert(\"RGBA\")\n                d = ImageDraw.Draw(frame, \"RGBA\")\n                for ry in range(int(h * 0.14), int(h * 0.86), 44):\n                    d.line([(w * 0.08, ry), (w * 0.92, ry)], fill=(64, 52, 36, 48), width=2)\n                d.rectangle((w * 0.06, h * 0.08, w * 0.94, h * 0.92), outline=(42, 34, 24, 150), width=3)\n                reveal_n = max(1, int(len(m_txt) * ease_out_expo(min(1.0, local_t / 0.45)))) if m_txt else 0\n                draw_editorial_caption(frame, m_txt[:reveal_n], s_txt, w // 2, int(h * 0.48), local_t, dur, int(w * 0.78), dark_ink=True, font_style=\"typewriter\", scale=0.92)\n                stamp_crimson_badge(frame, badge_title)\n\n            else:  # \"outro_brass_crest\"\n                frame = parchment_dark.copy().convert(\"RGBA\")\n                d = ImageDraw.Draw(frame, \"RGBA\")\n                a_o = int(255 * min(1.0, local_t / 0.55))\n                d.text((w // 2, int(h * 0.40)), badge_title, font=f_crest_lg, fill=(224, 192, 118, a_o), anchor=\"mm\")\n                d.text((w // 2, int(h * 0.54)), credits_line, font=f_crest_sm, fill=(214, 34, 34, a_o), anchor=\"mm\")\n                d.line([(w * 0.25, int(h * 0.47)), (w * 0.75, int(h * 0.47))], fill=(186, 148, 82, a_o // 2), width=2)\n\n            # Apply uniform subtle 35mm cinema grain & soft letterbox frame\n            rgb_np = np.array(frame.convert(\"RGB\"), dtype=np.float32) + grain_layer\n            out_u8 = np.clip(rgb_np, 0, 255).astype(np.uint8)\n            proc.stdin.write(out_u8.tobytes())\n\n            del frame, rgb_np, out_u8\n            if f_idx % 48 == 0:\n                gc.collect()\n    finally:\n        if proc.stdin:\n            try:\n                proc.stdin.close()\n            except Exception:\n                pass\n        proc.wait()\n\n    print(f\"⚔️ [Brass-Clan AE Engine] Muxing trimmed audio -> {output_mp4}...\")\n    subprocess.run([\n        \"ffmpeg\", \"-y\",\n        \"-i\", temp_v, \"-i\", audio_mp3,\n        \"-map\", \"0:v:0\", \"-map\", \"1:a:0\",\n        \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\",\n        \"-shortest\", \"-movflags\", \"+faststart\",\n        output_mp4,\n    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n    if os.path.exists(temp_v):\n        try:\n            os.remove(temp_v)\n        except Exception:\n            pass\n    gc.collect()\n    return output_mp4",
         "usage_count": 1,
         "created_at": "2026-12-19T08:06:23.747786+00:00"
+      }
+    ],
+    "shoorveer_epic_warrior_ae": [
+      {
+        "fx_id": "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
+        "fn_name": "fx_shoorveer_parchment_ink_mask",
+        "code_hash": "3707f55a1f3f",
+        "sentiment": "shoorveer_epic_warrior_ae",
+        "purpose": "Maharana Pratap warrior AE template matching QXCby2NBnrs graphics (fx_shoorveer_parchment_ink_mask).",
+        "mood_tags": [
+          "shoorveer",
+          "maharana_pratap",
+          "parchment_ink_mask",
+          "diagonal_slash",
+          "blazing_embers"
+        ],
+        "scene_cues": [
+          "torn ink splatter parchment",
+          "diagonal sword slash split",
+          "blazing sunset warrior cutout"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Shoorveer Maharana Pratap (Fresh Art AE Edition) - Rapperiya Baalam Ft. Jagirdar RV",
+        "keywords": [
+          "shoorveer",
+          "maharana",
+          "pratap",
+          "fresh",
+          "art",
+          "ae",
+          "edition",
+          "rapperiya",
+          "baalam",
+          "ft",
+          "jagirdar",
+          "rv",
+          "epic",
+          "warrior",
+          "fx",
+          "parchment",
+          "ink",
+          "mask",
+          "diagonal",
+          "slash",
+          "blazing",
+          "embers",
+          "torn",
+          "splatter",
+          "sword",
+          "split",
+          "sunset",
+          "qxcby2nbnrs",
+          "haldighati"
+        ],
+        "python_code": "def fx_shoorveer_parchment_ink_mask(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    mk = (\"sh_parch_ink\", w, h, id(raw_rgb), seed % 3)\n    if mk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        vign = np.sqrt(((xx - w * 0.5) / (w * 0.62)) ** 2 + ((yy - h * 0.5) / (h * 0.62)) ** 2)\n        shade = 1.06 - 0.28 * np.clip(vign, 0.0, 1.4)\n        bg = Image.fromarray(np.clip(np.dstack([224 * shade, 206 * shade, 170 * shade]), 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n        nx, ny = (xx - w * 0.5) / (w * 0.38), (yy - h * 0.48) / (h * 0.36)\n        ang = np.arctan2(ny, nx)\n        dist = np.sqrt(nx * nx + ny * ny) - 0.16 * np.sin(ang * 5.0 + seed)\n        alpha = Image.fromarray(np.clip((1.0 - dist) * 4.5 * 255.0, 0, 255).astype(np.uint8), \"L\").filter(ImageFilter.GaussianBlur(3))\n        art = raw_rgb.resize((w, h), Image.Resampling.LANCZOS).convert(\"RGBA\")\n        art.putalpha(alpha)\n        _paste_rgba(bg, art, 0, 0)\n        _STATIC_CACHE[mk] = bg\n    canvas = _STATIC_CACHE[mk].copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        d = ImageDraw.Draw(canvas, \"RGBA\")\n        f = repo[\"load_font\"](max(34, int(h * 0.105)), condensed=True)\n        d.rounded_rectangle((int(w * 0.12), int(h * 0.72), int(w * 0.88), int(h * 0.90)), radius=12, fill=(24, 12, 8, 215), outline=(192, 54, 28, 185), width=2)\n        d.text((w // 2, int(h * 0.81)), disp, font=f, fill=(255, 242, 208, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:33:04.568837+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
+        "fn_name": "fx_shoorveer_diagonal_slash_duel",
+        "code_hash": "71ef31036d79",
+        "sentiment": "shoorveer_epic_warrior_ae",
+        "purpose": "Maharana Pratap warrior AE template matching QXCby2NBnrs graphics (fx_shoorveer_diagonal_slash_duel).",
+        "mood_tags": [
+          "shoorveer",
+          "maharana_pratap",
+          "parchment_ink_mask",
+          "diagonal_slash",
+          "blazing_embers"
+        ],
+        "scene_cues": [
+          "torn ink splatter parchment",
+          "diagonal sword slash split",
+          "blazing sunset warrior cutout"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Shoorveer Maharana Pratap (Fresh Art AE Edition) - Rapperiya Baalam Ft. Jagirdar RV",
+        "keywords": [
+          "shoorveer",
+          "maharana",
+          "pratap",
+          "fresh",
+          "art",
+          "ae",
+          "edition",
+          "rapperiya",
+          "baalam",
+          "ft",
+          "jagirdar",
+          "rv",
+          "epic",
+          "warrior",
+          "fx",
+          "diagonal",
+          "slash",
+          "duel",
+          "parchment",
+          "ink",
+          "mask",
+          "blazing",
+          "embers",
+          "torn",
+          "splatter",
+          "sword",
+          "split",
+          "sunset",
+          "qxcby2nbnrs",
+          "haldighati"
+        ],
+        "python_code": "def fx_shoorveer_diagonal_slash_duel(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    dk = (\"sh_diag_slash\", w, h, id(raw_rgb))\n    if dk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        mask = (xx / w * 1.15 + yy / h * 0.25) > 0.70\n        a_im = raw_rgb.resize((w, h), Image.Resampling.LANCZOS)\n        b_im = ImageEnhance.Color(a_im).enhance(0.35).transpose(Image.Transpose.FLIP_LEFT_RIGHT)\n        comp = Image.fromarray(np.where(mask[:, :, None], np.array(b_im), np.array(a_im)), \"RGB\").convert(\"RGBA\")\n        d = ImageDraw.Draw(comp, \"RGBA\")\n        xt, xb = int(w * 0.70 / 1.15), int((0.70 - 0.25) * w / 1.15)\n        d.line([(xt, 0), (xb, h)], fill=(196, 28, 22, 180), width=12)\n        d.line([(xt, 0), (xb, h)], fill=(255, 224, 142, 235), width=5)\n        _STATIC_CACHE[dk] = comp\n    canvas = _STATIC_CACHE[dk].copy()\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        d = ImageDraw.Draw(canvas, \"RGBA\")\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        d.rounded_rectangle((int(w * 0.12), int(h * 0.72), int(w * 0.88), int(h * 0.90)), radius=12, fill=(24, 12, 8, 215), outline=(192, 54, 28, 185), width=2)\n        d.text((w // 2, int(h * 0.81)), disp, font=f, fill=(255, 242, 208, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:33:04.569789+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+        "fn_name": "fx_shoorveer_blazing_embers",
+        "code_hash": "cdaa9adeb399",
+        "sentiment": "shoorveer_epic_warrior_ae",
+        "purpose": "Maharana Pratap warrior AE template matching QXCby2NBnrs graphics (fx_shoorveer_blazing_embers).",
+        "mood_tags": [
+          "shoorveer",
+          "maharana_pratap",
+          "parchment_ink_mask",
+          "diagonal_slash",
+          "blazing_embers"
+        ],
+        "scene_cues": [
+          "torn ink splatter parchment",
+          "diagonal sword slash split",
+          "blazing sunset warrior cutout"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Shoorveer Maharana Pratap (Fresh Art AE Edition) - Rapperiya Baalam Ft. Jagirdar RV",
+        "keywords": [
+          "shoorveer",
+          "maharana",
+          "pratap",
+          "fresh",
+          "art",
+          "ae",
+          "edition",
+          "rapperiya",
+          "baalam",
+          "ft",
+          "jagirdar",
+          "rv",
+          "epic",
+          "warrior",
+          "fx",
+          "blazing",
+          "embers",
+          "parchment",
+          "ink",
+          "mask",
+          "diagonal",
+          "slash",
+          "torn",
+          "splatter",
+          "sword",
+          "split",
+          "sunset",
+          "qxcby2nbnrs",
+          "haldighati"
+        ],
+        "python_code": "def fx_shoorveer_blazing_embers(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    bk = (\"sh_fire_bg\", w, h, id(raw_rgb))\n    if bk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        sd = np.sqrt(((xx - w * 0.5) / (w * 0.55)) ** 2 + ((yy - h * 0.35) / (h * 0.65)) ** 2)\n        glow = np.clip(1.0 - sd, 0.0, 1.0) ** 1.35\n        fb = np.zeros((h, w, 3), dtype=np.float32)\n        fb[:, :, 0] = 68 + 178 * glow; fb[:, :, 1] = 16 + 98 * (glow ** 1.6); fb[:, :, 2] = 10 + 22 * (glow ** 2.0)\n        bg = Image.blend(Image.fromarray(np.clip(fb, 0, 255).astype(np.uint8), \"RGB\"), raw_rgb.resize((w, h), Image.Resampling.LANCZOS), 0.48).convert(\"RGBA\")\n        _STATIC_CACHE[bk] = bg\n    canvas = _STATIC_CACHE[bk].copy()\n    d = ImageDraw.Draw(canvas, \"RGBA\")\n    for i in range(22):\n        ex = (i * 67 + t * 35) % w\n        ey = (i * 53 - t * 65) % h\n        d.ellipse((ex - 4, ey - 4, ex + 4, ey + 4), fill=(255, 210, 100, 160))\n    hero = _fit_hero(cut_rgba, int(h * 0.72), \"sh_hero\")\n    _paste_rgba(canvas, hero, int(w * 0.05), h - hero.height)\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        d.text((int(w * 0.66), int(h * 0.48)), disp, font=f, fill=(255, 242, 208, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:33:04.570046+00:00"
+      },
+      {
+        "fx_id": "sfx_render_shoorveer_maharana_song_460353e7",
+        "fn_name": "render_shoorveer_maharana_song",
+        "code_hash": "460353e78673",
+        "sentiment": "shoorveer_epic_warrior_ae",
+        "purpose": "Master Shoorveer Maharana Pratap AE engine using 13 fresh external HD artworks + 2 unclipped cutouts with parchment ink-bleed reveals, tilted archival frames, blazing flares, ink droplets & diagonal sword slash splits.",
+        "mood_tags": [
+          "shoorveer",
+          "external_artworks",
+          "68_per_line_cuts",
+          "warrior_graphics"
+        ],
+        "scene_cues": [
+          "external paintings only",
+          "parchment ink mask",
+          "crimson ink splatters",
+          "golden sunbeam crest"
+        ],
+        "repo_primitives_used": [],
+        "learned_from_song": "Shoorveer Maharana Pratap (Fresh Art AE Edition) - Rapperiya Baalam Ft. Jagirdar RV",
+        "keywords": [
+          "shoorveer",
+          "maharana",
+          "pratap",
+          "fresh",
+          "art",
+          "ae",
+          "edition",
+          "rapperiya",
+          "baalam",
+          "ft",
+          "jagirdar",
+          "rv",
+          "epic",
+          "warrior",
+          "render",
+          "song",
+          "external",
+          "artworks",
+          "68",
+          "per",
+          "line",
+          "cuts",
+          "graphics",
+          "paintings",
+          "only",
+          "parchment",
+          "ink",
+          "mask",
+          "crimson",
+          "splatters",
+          "golden",
+          "sunbeam",
+          "crest",
+          "qxcby2nbnrs",
+          "photos"
+        ],
+        "python_code": "def render_shoorveer_maharana_song(\n    audio_mp3: str,\n    lyrics_json: str,\n    external_photo_paths: List[str],\n    cutout_pratap_path: str,\n    cutout_talwar_path: str,\n    map_photo_path: str,\n    output_mp4: str,\n    fps: int = 24,\n    target_size: Tuple[int, int] = (1280, 720),\n    max_duration: Optional[float] = 211.0,\n) -> str:\n    w, h = target_size\n    with open(lyrics_json, \"r\", encoding=\"utf-8\") as f:\n        beats = json.load(f)\n\n    dur_probe = float(\n        subprocess.check_output(\n            [\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\", \"-of\", \"default=noprint_wrappers=1:nokey=1\", audio_mp3],\n            text=True,\n        ).strip()\n    )\n    total_dur = min(dur_probe, max_duration) if max_duration else dur_probe\n    total_frames = int(round(total_dur * fps))\n\n    outro_start = max(120.0, total_dur - 6.0)\n    clean_beats = [b for b in beats if float(b[\"start\"]) < outro_start - 0.5]\n\n    parchment = build_aged_parchment(w, h, (224, 206, 170))\n    parchment_dark = build_aged_parchment(w, h, (42, 22, 16))\n    ink_masks = build_ink_splatter_masks(w, h, variants=4)\n    embers_meta = build_fire_embers_meta(w, h)\n\n    # Load clean external HD artwork (overscaled slightly for silky Ken Burns motion)\n    art_pool: List[Image.Image] = []\n    for p in external_photo_paths:\n        im = Image.open(p).convert(\"RGB\")\n        # Slight warm sepia-saffron heritage polish so all photos feel part of one epic world\n        im = ImageEnhance.Color(im).enhance(1.06)\n        im = ImageEnhance.Contrast(im).enhance(1.10)\n        sc = max((w * 1.08) / im.width, (h * 1.08) / im.height)\n        rw, rh = int(im.width * sc), int(im.height * sc)\n        r_im = im.resize((rw, rh), Image.Resampling.LANCZOS)\n        art_pool.append(r_im.crop(((rw - w) // 2, (rh - h) // 2, (rw + w) // 2, (rh + h) // 2)))\n\n    # Historic map parchment wash (`scan_shoorveer` #3 style)\n    map_bg = parchment.copy()\n    if map_photo_path and os.path.exists(map_photo_path):\n        mp = Image.open(map_photo_path).convert(\"RGB\").resize((w, h), Image.Resampling.LANCZOS)\n        mp_sepia = ImageEnhance.Color(mp).enhance(0.45)\n        map_bg = Image.blend(parchment, mp_sepia, 0.42)\n\n    # Load unclipped Maharana Pratap portrait + Engraved Royal Talwar cutouts\n    pratap_im = Image.open(cutout_pratap_path).convert(\"RGBA\")\n    ps = min((w * 0.48) / pratap_im.width, (h * 0.86) / pratap_im.height)\n    pratap_cut = pratap_im.resize((int(pratap_im.width * ps), int(pratap_im.height * ps)), Image.Resampling.LANCZOS)\n\n    talwar_im = Image.open(cutout_talwar_path).convert(\"RGBA\")\n    ts = (h * 0.72) / max(1, talwar_im.height)\n    talwar_cut = talwar_im.resize((int(talwar_im.width * ts), int(talwar_im.height * ts)), Image.Resampling.LANCZOS)\n\n    # Precompute Crimson Sunset Battlefield Backdrop for `blazing_battle_embers`\n    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n    sd = np.sqrt(((xx - w * 0.5) / (w * 0.55)) ** 2 + ((yy - h * 0.35) / (h * 0.65)) ** 2)\n    glow = np.clip(1.0 - sd, 0.0, 1.0) ** 1.35\n    fire_bg = np.zeros((h, w, 3), dtype=np.float32)\n    fire_bg[:, :, 0] = 68 + 178 * glow\n    fire_bg[:, :, 1] = 16 + 98 * (glow ** 1.6)\n    fire_bg[:, :, 2] = 10 + 22 * (glow ** 2.0)\n    fire_bg_pil = Image.fromarray(np.clip(fire_bg, 0, 255).astype(np.uint8), \"RGB\")\n\n    # Precompute rounded subtle frame for tilted archival card (`scan_shoorveer` #2, #33)\n    cw, ch = int(w * 0.58), int(h * 0.54)\n    matte_mask = Image.new(\"L\", (cw + 24, ch + 24), 255)\n\n    SHOORVEER_SCENES = [\n        \"parchment_ink_reveal\",\n        \"blazing_battle_embers\",\n        \"tilted_archival_card\",\n        \"diagonal_sword_slash_split\",\n        \"crimson_ink_drop_parchment\",\n        \"parchment_ink_reveal\",\n    ]\n\n    # Build RAPID PER-LINE TIMELINE + Title Crest (`17.8s..31.0s` war-horn break) & Finale!\n    timeline: List[Tuple[float, float, str, int, int, Optional[Dict[str, Any]]]] = []\n    num_art = len(art_pool)\n\n    for k, b in enumerate(clean_beats):\n        s_t = float(b[\"start\"])\n        n_t = float(clean_beats[k + 1][\"start\"]) if k + 1 < len(clean_beats) else outro_start\n        gap = n_t - float(b[\"end\"])\n        sc_name = SHOORVEER_SCENES[k % len(SHOORVEER_SCENES)]\n        a_id = (k * 5 + 1) % num_art\n        m_id = k % len(ink_masks)\n\n        if gap > 5.0:\n            mid = min(n_t - 0.5, float(b[\"end\"]) + 0.8)\n            timeline.append((s_t, mid, sc_name, a_id, m_id, b))\n            # During long instrumental war-horn breaks (like 18s..31s & 118s..128s), show epic Golden Title Crest!\n            br_sc = \"golden_sunbeam_crest\" if (16.0 <= mid <= 32.0 or 116.0 <= mid <= 130.0) else \"blazing_battle_embers\"\n            timeline.append((mid, n_t, br_sc, (a_id + 3) % num_art, (m_id + 1) % len(ink_masks), None))\n        else:\n            timeline.append((s_t, n_t, sc_name, a_id, m_id, b))\n\n    timeline.append((outro_start, total_dur + 1.0, \"golden_sunbeam_crest\", 0, 0, None))\n\n    print(\n        f\"⚔️ [Shoorveer Maharana AE] Built {len(timeline)} per-line epic scenes across {total_dur:.1f}s \"\n        f\"using {num_art} fresh external HD artworks + 2 crisp cutouts!\"\n    )\n\n    FADE_HALF = 0.12\n    f_crest_sub = load_hero_font(\"condensed\", 34)\n    f_crest_lg = load_hero_font(\"serif\", 82)\n    f_crest_xl = load_hero_font(\"condensed\", 104)\n\n    def render_scene(\n        w_info: Tuple[float, float, str, int, int, Optional[Dict[str, Any]]],\n        t: float,\n        cur_beat: Optional[Dict[str, Any]],\n    ) -> Image.Image:\n        w_s, w_e, sc, a_idx, mask_i, _ = w_info\n        dur = max(0.5, w_e - w_s)\n        local_t = max(0.0, t - w_s)\n        p_w = max(0.0, min(1.0, local_t / dur))\n\n        art_a = art_pool[a_idx % num_art]\n        art_b = art_pool[(a_idx + 5) % num_art]\n        m_txt = str(cur_beat[\"main\"]) if cur_beat else \"\"\n        s_txt = str(cur_beat.get(\"sub\", \"\")) if cur_beat else \"\"\n\n        if sc == \"parchment_ink_reveal\":\n            # Exact replica of `scan_shoorveer` #6, #8, #14, #17, #25: Parchment + Torn Watercolor Mask Reveal!\n            frame = (map_bg if a_idx % 3 == 0 else parchment).copy().convert(\"RGBA\")\n            # Animate mask spreading open cleanly in first 0.55s\n            rev_sc = lerp(0.45, 1.08, ease_out_expo(min(1.0, local_t / 0.55)))\n            base_mask = ink_masks[mask_i % len(ink_masks)]\n            mw, mh = int(w * rev_sc), int(h * rev_sc)\n            m_scaled = base_mask.resize((mw, mh), Image.Resampling.BILINEAR)\n            m_crop = m_scaled.crop(((mw - w) // 2, (mh - h) // 2, (mw + w) // 2, (mh + h) // 2)) if rev_sc > 1.0 else Image.new(\"L\", (w, h), 0)\n            if rev_sc <= 1.0:\n                m_crop.paste(m_scaled, ((w - mw) // 2, (h - mh) // 2))\n\n            art_rgba = ImageEnhance.Color(art_a).enhance(0.88).convert(\"RGBA\")\n            art_rgba.putalpha(m_crop)\n            frame.alpha_composite(art_rgba)\n            draw_battle_fire_embers(frame, t, embers_meta[:18])\n            # Clean lyric positioned in banner along lower edge (`#6`, #8, #14) so artwork faces never get buried!\n            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.82), local_t, dur, int(w * 0.86), dark_ink=False, with_banner=True, style=\"condensed\")\n\n        elif sc == \"tilted_archival_card\":\n            # Exact replica of `scan_shoorveer` #2, #33: Tilted Matte Archival Photo over Map Parchment!\n            frame = map_bg.copy().convert(\"RGBA\")\n            card_rgb = art_a.resize((cw, ch), Image.Resampling.LANCZOS)\n            # Crisp archival ivory-border card (`+12px` margin) + drop shadow\n            bordered = Image.new(\"RGBA\", (cw + 24, ch + 24), (244, 234, 208, 255))\n            bordered.paste(card_rgb, (12, 12))\n            ang = (-4.8 if a_idx % 2 == 0 else 4.2) + math.sin(p_w * math.pi) * 1.2\n            shadow = Image.new(\"RGBA\", bordered.size, (16, 10, 6, 120)).rotate(ang, resample=Image.Resampling.BICUBIC, expand=True).filter(ImageFilter.GaussianBlur(8))\n            rot_card = bordered.rotate(ang, resample=Image.Resampling.BICUBIC, expand=True)\n\n            px = (w - rot_card.width) // 2\n            py = int(h * 0.42 - rot_card.height // 2)\n            frame.alpha_composite(shadow, (px + 10, py + 12))\n            frame.alpha_composite(rot_card, (px, py))\n            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.84), local_t, dur, int(w * 0.88), dark_ink=True, with_banner=True, style=\"serif\")\n\n        elif sc == \"blazing_battle_embers\":\n            # Exact replica of `scan_shoorveer` #10, #11, #20, #29: Crimson Saffron Sunset + Blazing Sun Flare + Embers + Pratap Cutout!\n            bg_blend = Image.blend(fire_bg_pil, art_a, 0.52).convert(\"RGBA\")\n            frame = bg_blend\n            draw_blazing_sun_flare(frame, int(w * 0.25 if a_idx % 2 == 0 else w * 0.75), int(h * 0.26), intensity=0.82)\n            draw_battle_fire_embers(frame, t, embers_meta)\n\n            # Place Maharana Pratap cutout on Left/Right opposite lyrics (`#20` silhouette / fiery warrior look)\n            sc_p = 0.94 + 0.05 * ease_in_out_sine(p_w)\n            pw_c, ph_c = int(pratap_cut.width * sc_p), int(pratap_cut.height * sc_p)\n            p_res = pratap_cut.resize((pw_c, ph_c), Image.Resampling.BILINEAR)\n            if a_idx % 2 == 0:\n                frame.alpha_composite(p_res, (int(w * 0.05), h - ph_c))\n                tx = int(w * 0.65)\n            else:\n                frame.alpha_composite(p_res, (int(w * 0.95 - pw_c), h - ph_c))\n                tx = int(w * 0.35)\n            draw_shoorveer_caption(frame, m_txt, s_txt, tx, int(h * 0.48), local_t, dur, int(w * 0.52), dark_ink=False, with_banner=False, style=\"condensed\", scale=1.05)\n\n        elif sc == \"crimson_ink_drop_parchment\":\n            # Exact replica of `scan_shoorveer` #28 + Talwar: Crimson Splatter Ink Drops + Antique Sword!\n            frame = parchment.copy().convert(\"RGBA\")\n            draw_crimson_ink_splatters(frame, local_t, seed=a_idx + 28)\n            tx_off = int(w * 0.80) if a_idx % 2 == 0 else int(w * 0.14)\n            frame.alpha_composite(talwar_cut, (tx_off - talwar_cut.width // 2, int(h * 0.14)))\n            cx_txt = int(w * 0.42) if a_idx % 2 == 0 else int(w * 0.58)\n            draw_shoorveer_caption(frame, m_txt, s_txt, cx_txt, int(h * 0.48), local_t, dur, int(w * 0.66), dark_ink=True, with_banner=False, style=\"serif\", scale=1.06)\n\n        elif sc == \"diagonal_sword_slash_split\":\n            # Exact replica of `scan_shoorveer` #34: Diagonal Battle Slash Splitting 2 Paintings + Metallic Glint!\n            split_mask = (xx / w * 1.15 + yy / h * 0.25) > 0.70\n            a_np = np.array(art_a, dtype=np.uint8)\n            b_np = np.array(art_b, dtype=np.uint8)\n            comp = np.where(split_mask[:, :, None], b_np, a_np)\n            frame = Image.fromarray(comp, \"RGB\").convert(\"RGBA\")\n            # Sharp diagonal crimson-gold sword slash line across split\n            d = ImageDraw.Draw(frame, \"RGBA\")\n            x_top = int(w * 0.70 / 1.15)\n            x_bot = int((0.70 - 0.25) * w / 1.15)\n            d.line([(x_top, 0), (x_bot, h)], fill=(255, 224, 142, 235), width=6)\n            d.line([(x_top, 0), (x_bot, h)], fill=(196, 28, 22, 180), width=12)\n            draw_battle_fire_embers(frame, t, embers_meta[:20])\n            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.80), local_t, dur, int(w * 0.86), dark_ink=False, with_banner=True, style=\"condensed\")\n\n        else:  # \"golden_sunbeam_crest\" (`18..31s` & `205..211s` Title Crest!)\n            frame = Image.blend(fire_bg_pil, art_a, 0.42).convert(\"RGBA\")\n            draw_blazing_sun_flare(frame, int(w * 0.52), int(h * 0.22), intensity=0.68)\n            draw_battle_fire_embers(frame, t, embers_meta)\n\n            sc_p = 0.92 + 0.04 * ease_in_out_sine(p_w)\n            pw_c, ph_c = int(pratap_cut.width * sc_p), int(pratap_cut.height * sc_p)\n            frame.alpha_composite(pratap_cut.resize((pw_c, ph_c), Image.Resampling.BILINEAR), (int(w * 0.02), h - ph_c))\n            tw_c, th_c = int(talwar_cut.width * 0.84), int(talwar_cut.height * 0.84)\n            frame.alpha_composite(talwar_cut.resize((tw_c, th_c), Image.Resampling.BILINEAR), (int(w * 0.89 - tw_c // 2), int(h * 0.16)))\n\n            d = ImageDraw.Draw(frame, \"RGBA\")\n            a_o = int(255 * min(1.0, local_t / 0.65))\n            tx_c = int(w * 0.54)\n            d.rounded_rectangle((int(w * 0.30), int(h * 0.26), int(w * 0.78), int(h * 0.77)), radius=18, fill=(18, 8, 6, int(a_o * 0.55)), outline=(235, 168, 72, int(a_o * 0.45)), width=2)\n            for txt, fnt, yy_p, col in (\n                (\"S H O O R V E E R\", f_crest_sub, 0.33, (255, 224, 152, a_o)),\n                (\"MAHARANA\", load_hero_font(\"condensed\", 86), 0.46, (255, 248, 224, a_o)),\n                (\"PRATAP\", load_hero_font(\"serif\", 74), 0.59, (255, 198, 92, a_o)),\n                (\"RAPPERIYA BAALAM • JAGIRDAR RV\", load_hero_font(\"italic\", 19), 0.70, (255, 232, 200, a_o)),\n            ):\n                d.text((tx_c + 3, int(h * yy_p) + 3), txt, font=fnt, fill=(12, 4, 2, int(a_o * 0.88)), anchor=\"mm\")\n                d.text((tx_c, int(h * yy_p)), txt, font=fnt, fill=col, anchor=\"mm\")\n\n        return frame\n\n    temp_v = output_mp4 + \".video_only.mp4\"\n    proc = subprocess.Popen([\n        \"ffmpeg\", \"-y\",\n        \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n        \"-s\", f\"{w}x{h}\", \"-pix_fmt\", \"rgb24\", \"-r\", str(fps),\n        \"-i\", \"pipe:0\",\n        \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\",\n        \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\",\n        temp_v,\n    ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n\n    tl_idx = 0\n    beat_cursor = 0\n    try:\n        for f_idx in range(total_frames):\n            t = f_idx / float(fps)\n            while tl_idx < len(timeline) - 1 and t >= timeline[tl_idx][1]:\n                tl_idx += 1\n            while beat_cursor < len(clean_beats) and t > float(clean_beats[beat_cursor][\"end\"]):\n                beat_cursor += 1\n            cur_beat = None\n            if beat_cursor < len(clean_beats) and float(clean_beats[beat_cursor][\"start\"]) <= t <= float(clean_beats[beat_cursor][\"end\"]):\n                cur_beat = clean_beats[beat_cursor]\n\n            w_info = timeline[tl_idx]\n            w_s, w_e = w_info[0], w_info[1]\n            frame = None\n            if tl_idx < len(timeline) - 1 and t >= (w_e - FADE_HALF):\n                p_f = ease_in_out_sine((t - (w_e - FADE_HALF)) / (2.0 * FADE_HALF))\n                fa = render_scene(w_info, t, cur_beat)\n                fb = render_scene(timeline[tl_idx + 1], t, cur_beat)\n                frame = Image.blend(fa, fb, p_f)\n                del fa, fb\n            elif tl_idx > 0 and t < (w_s + FADE_HALF):\n                p_f = ease_in_out_sine((t - (w_s - FADE_HALF)) / (2.0 * FADE_HALF))\n                fa = render_scene(timeline[tl_idx - 1], t, cur_beat)\n                fb = render_scene(w_info, t, cur_beat)\n                frame = Image.blend(fa, fb, p_f)\n                del fa, fb\n\n            if frame is None:\n                frame = render_scene(w_info, t, cur_beat)\n\n            out_u8 = np.array(frame.convert(\"RGB\"), dtype=np.uint8)\n            proc.stdin.write(out_u8.tobytes())\n            del frame, out_u8\n            if f_idx % 48 == 0:\n                gc.collect()\n    finally:\n        if proc.stdin:\n            try:\n                proc.stdin.close()\n            except Exception:\n                pass\n        proc.wait()\n\n    print(f\"⚔️ [Shoorveer Maharana AE] Muxing original audio -> {output_mp4}...\")\n    subprocess.run([\n        \"ffmpeg\", \"-y\",\n        \"-i\", temp_v, \"-i\", audio_mp3,\n        \"-map\", \"0:v:0\", \"-map\", \"1:a:0\",\n        \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\",\n        \"-shortest\", \"-movflags\", \"+faststart\",\n        output_mp4,\n    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n    if os.path.exists(temp_v):\n        try:\n            os.remove(temp_v)\n        except Exception:\n            pass\n    gc.collect()\n    return output_mp4",
+        "usage_count": 1,
+        "created_at": "2026-12-19T08:33:04.570683+00:00"
       }
     ]
   },
