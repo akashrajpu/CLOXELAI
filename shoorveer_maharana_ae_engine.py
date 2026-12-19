@@ -148,11 +148,11 @@ def build_fire_embers_meta(w: int = 1280, h: int = 720) -> List[Any]:
     rng = random.Random(1540)
     return [
         (
-            rng.uniform(0, w), rng.uniform(0, h), rng.uniform(45, 110), rng.uniform(16, 40),
+            rng.uniform(0, w), rng.uniform(0, h), rng.uniform(18, 42), rng.uniform(8, 22),
             rng.uniform(0, math.tau), rng.randint(2, 5),
-            (255, 196, 72) if rng.random() > 0.4 else (255, 92, 34), rng.randint(120, 220),
+            (255, 196, 72) if rng.random() > 0.4 else (255, 92, 34), rng.randint(110, 195),
         )
-        for _ in range(44)
+        for _ in range(38)
     ]
 
 
@@ -161,10 +161,10 @@ def draw_battle_fire_embers(frame: Image.Image, t: float, embers: List[Any]):
     d = ImageDraw.Draw(frame, "RGBA")
     for x0, y0, vy, sway, ph, rad, col, alpha in embers:
         ey = (y0 - t * vy) % (h + 40) - 20
-        ex = (x0 + t * 28.0 + math.sin(t * 2.2 + ph) * sway) % w
-        pulse = int(alpha * (0.55 + 0.45 * math.sin(t * 3.1 + ph)))
+        ex = (x0 + t * 10.0 + math.sin(t * 1.1 + ph) * sway) % w
+        pulse = int(alpha * (0.55 + 0.40 * math.sin(t * 1.5 + ph)))
         d.ellipse((ex - rad * 2.6, ey - rad * 2.6, ex + rad * 2.6, ey + rad * 2.6), fill=(col[0], col[1], col[2], max(10, pulse // 4)))
-        d.ellipse((ex - rad, ey - rad * 0.7, ex + rad, ey + rad * 0.7), fill=(255, 240, 180, min(230, pulse)))
+        d.ellipse((ex - rad, ey - rad * 0.7, ex + rad, ey + rad * 0.7), fill=(255, 240, 180, min(220, pulse)))
 
 
 def draw_blazing_sun_flare(frame: Image.Image, cx: int, cy: int, intensity: float = 0.75):
@@ -186,11 +186,11 @@ def draw_crimson_ink_splatters(frame: Image.Image, local_t: float, seed: int = 1
     rng = random.Random(seed)
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov, "RGBA")
-    for k in range(14):
-        trig = (k * 0.14)
+    for k in range(12):
+        trig = (k * 0.30)
         if local_t < trig:
             continue
-        p = ease_out_expo(min(1.0, (local_t - trig) / 0.35))
+        p = ease_out_expo(min(1.0, (local_t - trig) / 0.55))
         cx = int(rng.uniform(w * 0.08, w * 0.92))
         cy = int(rng.uniform(h * 0.12, h * 0.88))
         r = int(rng.uniform(18, 72) * p)
@@ -251,15 +251,15 @@ def draw_shoorveer_caption(
             sb = d.textbbox((0, 0), sub_txt, font=f_sub)
             sb_w, sb_h = sb[2] - sb[0], sb[3] - sb[1]
 
-    pop = ease_out_expo(min(1.0, local_t / 0.25))
-    fade_out = 1.0 if (dur - local_t) > 0.12 else max(0.0, (dur - local_t) / 0.12)
-    alpha = int(255 * min(1.0, local_t / 0.06) * fade_out)
+    pop = ease_out_expo(min(1.0, local_t / 0.35))
+    fade_out = 1.0 if (dur - local_t) > 0.15 else max(0.0, (dur - local_t) / 0.15)
+    alpha = int(255 * min(1.0, local_t / 0.08) * fade_out)
     if alpha <= 4:
         return
 
-    cy_cur = max(mh // 2 + 18, cy + int(lerp(16, 0, pop)))
-    if cy_cur + mh // 2 + sb_h + 24 > h:
-        cy_cur = h - mh // 2 - sb_h - 24
+    cy_cur = max(mh // 2 + 20, cy + int(lerp(14, 0, pop)))
+    if cy_cur + mh // 2 + sb_h + 40 > h:
+        cy_cur = h - mh // 2 - sb_h - 40
 
     if with_banner:
         bw = max(mw, sb_w) + 60
@@ -387,35 +387,51 @@ def render_shoorveer_maharana_song(
         "parchment_ink_reveal",
     ]
 
-    # Build RAPID PER-LINE TIMELINE + Title Crest (`17.8s..31.0s` war-horn break) & Finale!
+    # Build CALM, MAJESTIC SCENE TIMELINE (~7-10s per visual scene, NEVER 2s frantic cuts!)
     timeline: List[Tuple[float, float, str, int, int, Optional[Dict[str, Any]]]] = []
     num_art = len(art_pool)
+    first_lyric_t = float(clean_beats[0]["start"]) if clean_beats else 2.2
+    if first_lyric_t > 0.4:
+        timeline.append((0.0, first_lyric_t, "parchment_ink_reveal", 0, 0, None))
 
-    for k, b in enumerate(clean_beats):
-        s_t = float(b["start"])
-        n_t = float(clean_beats[k + 1]["start"]) if k + 1 < len(clean_beats) else outro_start
-        gap = n_t - float(b["end"])
-        sc_name = SHOORVEER_SCENES[k % len(SHOORVEER_SCENES)]
-        a_id = (k * 5 + 1) % num_art
-        m_id = k % len(ink_masks)
+    chap_idx = 0
+    k = 0
+    while k < len(clean_beats):
+        chap_start = float(clean_beats[k]["start"])
+        j = k
+        # Group consecutive couplet lines (~7.0s - 10.0s per visual scene unless a long instrumental gap occurs)
+        while j + 1 < len(clean_beats):
+            gap = float(clean_beats[j + 1]["start"]) - float(clean_beats[j]["end"])
+            span = float(clean_beats[j + 1]["start"]) - chap_start
+            if gap > 4.5 or span >= 7.5:
+                break
+            j += 1
 
-        if gap > 5.0:
-            mid = min(n_t - 0.5, float(b["end"]) + 0.8)
-            timeline.append((s_t, mid, sc_name, a_id, m_id, b))
-            # During long instrumental war-horn breaks (like 18s..31s & 118s..128s), show epic Golden Title Crest!
-            br_sc = "golden_sunbeam_crest" if (16.0 <= mid <= 32.0 or 116.0 <= mid <= 130.0) else "blazing_battle_embers"
-            timeline.append((mid, n_t, br_sc, (a_id + 3) % num_art, (m_id + 1) % len(ink_masks), None))
+        next_t = float(clean_beats[j + 1]["start"]) if (j + 1 < len(clean_beats)) else outro_start
+        gap_after = next_t - float(clean_beats[j]["end"])
+        sc_name = SHOORVEER_SCENES[chap_idx % len(SHOORVEER_SCENES)]
+        a_id = (chap_idx * 5 + 1) % num_art
+        m_id = chap_idx % len(ink_masks)
+
+        if gap_after > 4.5:
+            mid = min(next_t - 0.5, float(clean_beats[j]["end"]) + 0.8)
+            timeline.append((chap_start, mid, sc_name, a_id, m_id, None))
+            br_sc = "golden_sunbeam_crest" if (16.0 <= mid <= 33.0 or 116.0 <= mid <= 138.0) else "blazing_battle_embers"
+            timeline.append((mid, next_t, br_sc, (a_id + 3) % num_art, (m_id + 1) % len(ink_masks), None))
         else:
-            timeline.append((s_t, n_t, sc_name, a_id, m_id, b))
+            timeline.append((chap_start, next_t, sc_name, a_id, m_id, None))
+
+        chap_idx += 1
+        k = j + 1
 
     timeline.append((outro_start, total_dur + 1.0, "golden_sunbeam_crest", 0, 0, None))
 
     print(
-        f"⚔️ [Shoorveer Maharana AE] Built {len(timeline)} per-line epic scenes across {total_dur:.1f}s "
-        f"using {num_art} fresh external HD artworks + 2 crisp cutouts!"
+        f"⚔️ [Shoorveer Maharana AE v2] Built {len(timeline)} calm, synced chapters across {total_dur:.1f}s "
+        f"(~7-9s/scene, 0.0s voice lock across {len(clean_beats)} lyrics)!"
     )
 
-    FADE_HALF = 0.12
+    FADE_HALF = 0.21
     f_crest_sub = load_hero_font("condensed", 34)
     f_crest_lg = load_hero_font("serif", 82)
     f_crest_xl = load_hero_font("condensed", 104)
@@ -434,12 +450,13 @@ def render_shoorveer_maharana_song(
         art_b = art_pool[(a_idx + 5) % num_art]
         m_txt = str(cur_beat["main"]) if cur_beat else ""
         s_txt = str(cur_beat.get("sub", "")) if cur_beat else ""
+        beat_local_t = (t - float(cur_beat["start"])) if cur_beat else local_t
+        beat_dur = max(0.5, float(cur_beat["end"]) - float(cur_beat["start"])) if cur_beat else dur
 
         if sc == "parchment_ink_reveal":
-            # Exact replica of `scan_shoorveer` #6, #8, #14, #17, #25: Parchment + Torn Watercolor Mask Reveal!
+            # Smooth slow watercolor/ink reveal over Mewar parchment (`~1.05s` smooth spread)
             frame = (map_bg if a_idx % 3 == 0 else parchment).copy().convert("RGBA")
-            # Animate mask spreading open cleanly in first 0.55s
-            rev_sc = lerp(0.45, 1.08, ease_out_expo(min(1.0, local_t / 0.55)))
+            rev_sc = lerp(0.50, 1.08, ease_in_out_sine(min(1.0, local_t / 1.05)))
             base_mask = ink_masks[mask_i % len(ink_masks)]
             mw, mh = int(w * rev_sc), int(h * rev_sc)
             m_scaled = base_mask.resize((mw, mh), Image.Resampling.BILINEAR)
@@ -451,35 +468,30 @@ def render_shoorveer_maharana_song(
             art_rgba.putalpha(m_crop)
             frame.alpha_composite(art_rgba)
             draw_battle_fire_embers(frame, t, embers_meta[:18])
-            # Clean lyric positioned in banner along lower edge (`#6`, #8, #14) so artwork faces never get buried!
-            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.82), local_t, dur, int(w * 0.86), dark_ink=False, with_banner=True, style="condensed")
+            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.74), beat_local_t, beat_dur, int(w * 0.86), dark_ink=False, with_banner=True, style="condensed")
 
         elif sc == "tilted_archival_card":
-            # Exact replica of `scan_shoorveer` #2, #33: Tilted Matte Archival Photo over Map Parchment!
             frame = map_bg.copy().convert("RGBA")
             card_rgb = art_a.resize((cw, ch), Image.Resampling.LANCZOS)
-            # Crisp archival ivory-border card (`+12px` margin) + drop shadow
             bordered = Image.new("RGBA", (cw + 24, ch + 24), (244, 234, 208, 255))
             bordered.paste(card_rgb, (12, 12))
-            ang = (-4.8 if a_idx % 2 == 0 else 4.2) + math.sin(p_w * math.pi) * 1.2
+            ang = (-4.5 if a_idx % 2 == 0 else 4.0) + math.sin(p_w * math.pi) * 0.8
             shadow = Image.new("RGBA", bordered.size, (16, 10, 6, 120)).rotate(ang, resample=Image.Resampling.BICUBIC, expand=True).filter(ImageFilter.GaussianBlur(8))
             rot_card = bordered.rotate(ang, resample=Image.Resampling.BICUBIC, expand=True)
 
             px = (w - rot_card.width) // 2
-            py = int(h * 0.42 - rot_card.height // 2)
+            py = int(h * 0.37 - rot_card.height // 2)
             frame.alpha_composite(shadow, (px + 10, py + 12))
             frame.alpha_composite(rot_card, (px, py))
-            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.84), local_t, dur, int(w * 0.88), dark_ink=True, with_banner=True, style="serif")
+            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.76), beat_local_t, beat_dur, int(w * 0.88), dark_ink=True, with_banner=True, style="serif")
 
         elif sc == "blazing_battle_embers":
-            # Exact replica of `scan_shoorveer` #10, #11, #20, #29: Crimson Saffron Sunset + Blazing Sun Flare + Embers + Pratap Cutout!
             bg_blend = Image.blend(fire_bg_pil, art_a, 0.52).convert("RGBA")
             frame = bg_blend
             draw_blazing_sun_flare(frame, int(w * 0.25 if a_idx % 2 == 0 else w * 0.75), int(h * 0.26), intensity=0.82)
             draw_battle_fire_embers(frame, t, embers_meta)
 
-            # Place Maharana Pratap cutout on Left/Right opposite lyrics (`#20` silhouette / fiery warrior look)
-            sc_p = 0.94 + 0.05 * ease_in_out_sine(p_w)
+            sc_p = 0.94 + 0.04 * ease_in_out_sine(p_w)
             pw_c, ph_c = int(pratap_cut.width * sc_p), int(pratap_cut.height * sc_p)
             p_res = pratap_cut.resize((pw_c, ph_c), Image.Resampling.BILINEAR)
             if a_idx % 2 == 0:
@@ -488,32 +500,29 @@ def render_shoorveer_maharana_song(
             else:
                 frame.alpha_composite(p_res, (int(w * 0.95 - pw_c), h - ph_c))
                 tx = int(w * 0.35)
-            draw_shoorveer_caption(frame, m_txt, s_txt, tx, int(h * 0.48), local_t, dur, int(w * 0.52), dark_ink=False, with_banner=False, style="condensed", scale=1.05)
+            draw_shoorveer_caption(frame, m_txt, s_txt, tx, int(h * 0.48), beat_local_t, beat_dur, int(w * 0.52), dark_ink=False, with_banner=False, style="condensed", scale=1.05)
 
         elif sc == "crimson_ink_drop_parchment":
-            # Exact replica of `scan_shoorveer` #28 + Talwar: Crimson Splatter Ink Drops + Antique Sword!
             frame = parchment.copy().convert("RGBA")
             draw_crimson_ink_splatters(frame, local_t, seed=a_idx + 28)
             tx_off = int(w * 0.80) if a_idx % 2 == 0 else int(w * 0.14)
             frame.alpha_composite(talwar_cut, (tx_off - talwar_cut.width // 2, int(h * 0.14)))
             cx_txt = int(w * 0.42) if a_idx % 2 == 0 else int(w * 0.58)
-            draw_shoorveer_caption(frame, m_txt, s_txt, cx_txt, int(h * 0.48), local_t, dur, int(w * 0.66), dark_ink=True, with_banner=False, style="serif", scale=1.06)
+            draw_shoorveer_caption(frame, m_txt, s_txt, cx_txt, int(h * 0.48), beat_local_t, beat_dur, int(w * 0.66), dark_ink=True, with_banner=False, style="serif", scale=1.06)
 
         elif sc == "diagonal_sword_slash_split":
-            # Exact replica of `scan_shoorveer` #34: Diagonal Battle Slash Splitting 2 Paintings + Metallic Glint!
             split_mask = (xx / w * 1.15 + yy / h * 0.25) > 0.70
             a_np = np.array(art_a, dtype=np.uint8)
             b_np = np.array(art_b, dtype=np.uint8)
             comp = np.where(split_mask[:, :, None], b_np, a_np)
             frame = Image.fromarray(comp, "RGB").convert("RGBA")
-            # Sharp diagonal crimson-gold sword slash line across split
             d = ImageDraw.Draw(frame, "RGBA")
             x_top = int(w * 0.70 / 1.15)
             x_bot = int((0.70 - 0.25) * w / 1.15)
             d.line([(x_top, 0), (x_bot, h)], fill=(255, 224, 142, 235), width=6)
             d.line([(x_top, 0), (x_bot, h)], fill=(196, 28, 22, 180), width=12)
             draw_battle_fire_embers(frame, t, embers_meta[:20])
-            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.80), local_t, dur, int(w * 0.86), dark_ink=False, with_banner=True, style="condensed")
+            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.74), beat_local_t, beat_dur, int(w * 0.86), dark_ink=False, with_banner=True, style="condensed")
 
         else:  # "golden_sunbeam_crest" (`18..31s` & `205..211s` Title Crest!)
             frame = Image.blend(fire_bg_pil, art_a, 0.42).convert("RGBA")
