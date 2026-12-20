@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-19T08:52:52.735204+00:00",
+  "updated_at": "2026-12-20T09:01:39.109313+00:00",
   "stats": {
     "total_full_scripts": 9,
     "total_scene_sectors": 42,
     "total_asset_blueprints": 43,
     "total_fx_presets": 33,
-    "total_sentiment_fx": 101,
-    "total_keywords": 1068
+    "total_sentiment_fx": 104,
+    "total_keywords": 1089
   },
   "keyword_index": {
     "india": [
@@ -557,7 +557,8 @@
       "sec_2b3bd09d30"
     ],
     "modern": [
-      "sec_b4d2efa363"
+      "sec_b4d2efa363",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
     ],
     "era": [
       "sec_b4d2efa363"
@@ -914,7 +915,9 @@
       "fx_80a171ae21",
       "fx_cdf1d1d002",
       "fx_498b737a1a",
-      "fx_7224018cc6"
+      "fx_7224018cc6",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
     ],
     "bottom": [
       "fx_9c668000b2",
@@ -1501,7 +1504,8 @@
       "sec_d237c910be",
       "fx_3927d87c3e",
       "sec_2e30138f38",
-      "sfx_bl_3d_parallax_stage_01021506"
+      "sfx_bl_3d_parallax_stage_01021506",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb"
     ],
     "pan": [
       "sec_94a1cfb710",
@@ -2193,7 +2197,8 @@
       "sfx_fx_brass_radial_whip_cinema_4640b4d8",
       "sfx_fx_brass_parchment_split_6d788ce3",
       "sfx_fx_brass_3col_film_grid_0a45128a",
-      "sfx_fx_brass_glass_docu_pill_25006df2"
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
     ],
     "camera": [
       "fx_2a5b16e45a",
@@ -2309,7 +2314,8 @@
       "sfx_fx_global_strike_halo_2504bd8c",
       "sec_6ee8d5b532",
       "fx_5f6723f1b9",
-      "sec_68ffa5b643"
+      "sec_68ffa5b643",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
     ],
     "drift": [
       "sec_e4e3b432c5",
@@ -3029,7 +3035,8 @@
       "sfx_colorize_neon_backdrop_ebd795f7",
       "sfx_prepare_clean_cutouts_252c4bb6",
       "sfx_render_vizhi_style_hinglish_song_249854c8",
-      "sfx_render_love_emotional_song_1c6587b6"
+      "sfx_render_love_emotional_song_1c6587b6",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb"
     ],
     "neural": [
       "sec_52188669f2",
@@ -3168,7 +3175,10 @@
       "sfx_fx_brass_glass_docu_pill_25006df2",
       "sfx_fx_shoorveer_parchment_ink_mask_3707f55a",
       "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
-      "sfx_fx_shoorveer_blazing_embers_cdaa9ade"
+      "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
     ],
     "newspaper": [
       "sfx_fx_moose_newspaper_41c562f5",
@@ -3248,7 +3258,8 @@
       "sfx_fx_fest_chakra_portal_46368ab3"
     ],
     "disc": [
-      "sfx_fx_cassette_vinyl_4b95557d"
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb"
     ],
     "audio": [
       "sfx_fx_cassette_vinyl_4b95557d",
@@ -3271,10 +3282,13 @@
       "sfx_fx_cassette_vinyl_4b95557d"
     ],
     "retro": [
-      "sfx_fx_cassette_vinyl_4b95557d"
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
     ],
     "equalizer": [
-      "sfx_fx_cassette_vinyl_4b95557d"
+      "sfx_fx_cassette_vinyl_4b95557d",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
     ],
     "aggressive": [
       "sfx_fx_comic_halftone_4bc48b8c",
@@ -3366,7 +3380,8 @@
     ],
     "prism": [
       "sfx_fx_prism_rgb_clone_cee753a2",
-      "sfx_render_prism_split_compare_6bb63fda"
+      "sfx_render_prism_split_compare_6bb63fda",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
     ],
     "rgb": [
       "sfx_fx_prism_rgb_clone_cee753a2"
@@ -3392,7 +3407,8 @@
       "sfx_fx_cyber_rebel_2c1784b2",
       "sfx_fx_blueprint_dominance_725b1b2d",
       "sfx_bl_volumetric_cyber_stage_1a664a06",
-      "asset_88ead4261f"
+      "asset_88ead4261f",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
     ],
     "amber": [
       "sfx_fx_prism_rgb_clone_cee753a2",
@@ -3441,7 +3457,9 @@
       "sfx_fx_emo_compact_memory_sweep_e74510c3",
       "sfx_fx_emo_bokeh_orbs_indigo_b45acea2",
       "sfx_fx_emo_circular_lens_portal_f7178031",
-      "sfx_fx_emo_dual_tone_split_3d0102fa"
+      "sfx_fx_emo_dual_tone_split_3d0102fa",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
     ],
     "love": [
       "sfx_fx_polaroid_trio_4d12b685",
@@ -3458,7 +3476,8 @@
       "sfx_render_love_emotional_song_1c6587b6",
       "sfx_fx_emo_circular_lens_portal_f7178031",
       "sfx_fx_emo_dual_tone_split_3d0102fa",
-      "sfx_render_love_emotional_song_6e9a3d8f"
+      "sfx_render_love_emotional_song_6e9a3d8f",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
     ],
     "polaroid": [
       "sfx_fx_polaroid_trio_4d12b685",
@@ -3863,13 +3882,16 @@
       "sfx_fx_midnight_bloom_9b1f3681",
       "sfx_fx_stratosphere_hustle_3c0971b7",
       "asset_91a026949f",
-      "sfx_prepare_clean_cutouts_252c4bb6"
+      "sfx_prepare_clean_cutouts_252c4bb6",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
     ],
     "concentric": [
       "sfx_fx_midnight_bloom_9b1f3681"
     ],
     "rose": [
-      "sfx_fx_midnight_bloom_9b1f3681"
+      "sfx_fx_midnight_bloom_9b1f3681",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
     ],
     "pink": [
       "sfx_fx_midnight_bloom_9b1f3681"
@@ -4111,7 +4133,8 @@
       "sfx_fx_blueprint_dominance_725b1b2d",
       "asset_1b019ef421",
       "asset_512b953d3c",
-      "sfx_fx_brass_3col_film_grid_0a45128a"
+      "sfx_fx_brass_3col_film_grid_0a45128a",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
     ],
     "technical": [
       "sfx_fx_blueprint_ambition_f9b1cf47",
@@ -4436,7 +4459,8 @@
       "sfx_fx_tactical_precision_99284eed"
     ],
     "kinetic": [
-      "sfx_fx_kinetic_overdrive_1c7a2401"
+      "sfx_fx_kinetic_overdrive_1c7a2401",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
     ],
     "overdrive": [
       "sfx_fx_kinetic_overdrive_1c7a2401"
@@ -5850,7 +5874,9 @@
       "sfx_fx_shoorveer_diagonal_slash_duel_71ef3103",
       "sfx_fx_shoorveer_blazing_embers_cdaa9ade",
       "sfx_render_shoorveer_maharana_song_460353e7",
-      "sfx_render_shoorveer_maharana_song_4175f3a1"
+      "sfx_render_shoorveer_maharana_song_4175f3a1",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
     ],
     "prepare": [
       "sfx_prepare_clean_cutouts_252c4bb6",
@@ -6162,7 +6188,9 @@
       "sfx_fx_brass_radial_whip_cinema_4640b4d8",
       "sfx_fx_brass_parchment_split_6d788ce3",
       "sfx_fx_brass_3col_film_grid_0a45128a",
-      "sfx_fx_brass_glass_docu_pill_25006df2"
+      "sfx_fx_brass_glass_docu_pill_25006df2",
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
     ],
     "orbs": [
       "sfx_fx_emo_wine_rain_zdepth_00a24bd4",
@@ -6647,6 +6675,82 @@
     ],
     "lyrics": [
       "sfx_render_shoorveer_maharana_song_4175f3a1"
+    ],
+    "katchi": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "sera": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "sai": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "abhyankkar": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "samyuktha": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e",
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "synth": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
+    ],
+    "solar": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb"
+    ],
+    "outrun": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb"
+    ],
+    "vibrant": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb"
+    ],
+    "ice": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
+    ],
+    "aquarium": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
+    ],
+    "sun": [
+      "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb"
+    ],
+    "glassmorphism": [
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
+    ],
+    "waveform": [
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
+    ],
+    "frosted": [
+      "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e"
+    ],
+    "persp": [
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "y2k": [
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "synthpop": [
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "chrome": [
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "duotone": [
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
+    ],
+    "panorama": [
+      "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4"
     ]
   },
   "sectors": {
@@ -13486,6 +13590,54 @@
         "python_code": "def fx_emo_dual_tone_split(w, h, t, p, cut_rgba, raw_rgb, bg_text, headline, year, lyric, seed, repo):\n    sk = (\"emo_dual_split\", w, h, id(raw_rgb))\n    if sk not in _STATIC_CACHE:\n        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n        mix = np.clip((xx - w * 0.44) / 36.0, 0.0, 1.0)[:, :, None]\n        left = np.full((h, w, 3), (48, 14, 34), dtype=np.float32)\n        right = np.full((h, w, 3), (18, 24, 52), dtype=np.float32)\n        bg = Image.fromarray(np.clip(left * (1.0 - mix) + right * mix, 0, 255).astype(np.uint8), \"RGB\").convert(\"RGBA\")\n        cw, ch = int(w * 0.52), int(h * 0.48)\n        ym, xm = np.mgrid[0:ch, 0:cw].astype(np.float32)\n        ax = np.minimum(np.clip(xm / 32.0, 0.0, 1.0), np.clip((cw - 1 - xm) / 32.0, 0.0, 1.0))\n        ay = np.minimum(np.clip(ym / 28.0, 0.0, 1.0), np.clip((ch - 1 - ym) / 28.0, 0.0, 1.0))\n        mask = Image.fromarray(np.clip(np.sin(ax * 1.57) * np.sin(ay * 1.57) * 255.0, 0, 255).astype(np.uint8), \"L\")\n        card = raw_rgb.resize((cw, ch), Image.Resampling.LANCZOS).convert(\"RGBA\")\n        card.putalpha(mask)\n        _STATIC_CACHE[sk] = (bg, card, cw, ch)\n    bg, card, cw, ch = _STATIC_CACHE[sk]\n    canvas = bg.copy()\n    cx_c = int(w * 0.34 - cw // 2) if seed % 2 == 0 else int(w * 0.66 - cw // 2)\n    _paste_rgba(canvas, card, cx_c, int(h * 0.61 - ch // 2))\n    if lyric or headline:\n        disp = (lyric or headline).strip()\n        f = repo[\"load_font\"](max(32, int(h * 0.10)), condensed=True)\n        ImageDraw.Draw(canvas, \"RGBA\").text((w // 2, int(h * 0.21)), disp, font=f, fill=(255, 248, 240, 245), anchor=\"mm\")\n    return canvas.convert(\"RGB\")",
         "usage_count": 1,
         "created_at": "2026-12-18T05:06:09.363673+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_katchi_retro_grid_persp_horizon_27c846e4",
+        "fn_name": "fx_katchi_retro_grid_persp_horizon",
+        "code_hash": "27c846e4ae88",
+        "sentiment": "romantic_love",
+        "purpose": "Y2K synth-pop vanishing-point perspective floor grid + orbital ring + music video inset",
+        "mood_tags": [
+          "retro",
+          "y2k",
+          "horizon",
+          "grid",
+          "synthpop",
+          "romantic"
+        ],
+        "scene_cues": [
+          "retro_grid_persp_horizon",
+          "chrome_duotone_panorama"
+        ],
+        "repo_primitives_used": [
+          "_draw_equalizer_ribbon",
+          "_composite_glass_card"
+        ],
+        "learned_from_song": "Katchi Sera - Sai Abhyankkar & Samyuktha",
+        "keywords": [
+          "katchi",
+          "sera",
+          "sai",
+          "abhyankkar",
+          "samyuktha",
+          "romantic",
+          "love",
+          "fx",
+          "retro",
+          "grid",
+          "persp",
+          "horizon",
+          "y2k",
+          "synthpop",
+          "chrome",
+          "duotone",
+          "panorama",
+          "orbital",
+          "equalizer"
+        ],
+        "python_code": "def fx_katchi_retro_grid_persp_horizon(\n    w: int, h: int, t: float, p: float,\n    cut_rgba: Optional[Image.Image], raw_rgb: Optional[Image.Image],\n    bg_text: str, headline: str, year: str, lyric: str,\n    seed: int, repo: Dict[str, Any],\n    sub_lyric: str = \"\", energy: float = 0.5, bass: float = 0.5, mv_rgb: Optional[Image.Image] = None,\n) -> Image.Image:\n    \"\"\"Y2K Synth-Pop vanishing-point perspective floor grid + floating orbital rings & cutout.\"\"\"\n    pal = PALETTES[\"retro_horizon\"]\n    canvas = _grad_bg(w, h, pal[\"bg0\"], pal[\"bg1\"], mode=\"vertical\").convert(\"RGBA\")\n    d = ImageDraw.Draw(canvas, \"RGBA\")\n\n    hy = int(h * 0.56)\n    vx = int(w * 0.5)\n    # Perspective rays from horizon center\n    for i in range(-9, 10):\n        bx = vx + int(i * w * 0.14)\n        d.line((vx, hy, bx, h), fill=pal[\"accent\"] + (95,), width=2)\n    # Scrolling horizontal depth rungs\n    scroll = (t * 0.75) % 1.0\n    for k in range(10):\n        z = (k + scroll) / 10.0\n        yy = hy + int((z ** 2.1) * (h - hy))\n        d.line((0, yy, w, yy), fill=pal[\"secondary\"] + (int(45 + 115 * z),), width=1 if z < 0.5 else 2)\n    d.line((0, hy, w, hy), fill=pal[\"secondary\"] + (210,), width=2)\n\n    # Dual symmetrical or asymmetric floating video/still frames above horizon\n    card_src = mv_rgb or raw_rgb\n    if card_src is not None:\n        cw_c, ch_c = int(w * 0.42), int(h * 0.44)\n        x0 = int(w * (0.07 if seed % 2 == 0 else 0.51))\n        y0 = int(h * 0.13)\n        _composite_glass_card(canvas, _cover_crop(card_src, cw_c, ch_c, pan_x=0.5, zoom=1.08),\n                              (x0, y0, x0 + cw_c, y0 + ch_c), pal[\"secondary\"], radius=18)\n\n    _paste_cutout_clean(canvas, cut_rgba, cx_frac=(0.74 if seed % 2 == 0 else 0.26), bottom_frac=0.98, height_frac=0.80, glow_rgb=pal[\"accent\"])\n\n    _draw_equalizer_ribbon(canvas, energy, bass, t, pal[\"secondary\"], pal[\"accent\"])\n    _draw_safe_lyrics_overlay(canvas, lyric, sub_lyric, p, pal[\"secondary\"], pal[\"text_sub\"], energy)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-20T09:01:39.109281+00:00"
       }
     ],
     "hustle_motivational": [
@@ -17809,6 +17961,109 @@
         "python_code": "def render_shoorveer_maharana_song(\n    audio_mp3: str,\n    lyrics_json: str,\n    external_photo_paths: List[str],\n    cutout_pratap_path: str,\n    cutout_talwar_path: str,\n    map_photo_path: str,\n    output_mp4: str,\n    fps: int = 24,\n    target_size: Tuple[int, int] = (1280, 720),\n    max_duration: Optional[float] = 211.0,\n) -> str:\n    w, h = target_size\n    with open(lyrics_json, \"r\", encoding=\"utf-8\") as f:\n        beats = json.load(f)\n\n    dur_probe = float(\n        subprocess.check_output(\n            [\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\", \"-of\", \"default=noprint_wrappers=1:nokey=1\", audio_mp3],\n            text=True,\n        ).strip()\n    )\n    total_dur = min(dur_probe, max_duration) if max_duration else dur_probe\n    total_frames = int(round(total_dur * fps))\n\n    outro_start = max(120.0, total_dur - 6.0)\n    clean_beats = [b for b in beats if float(b[\"start\"]) < outro_start - 0.5]\n\n    parchment = build_aged_parchment(w, h, (224, 206, 170))\n    parchment_dark = build_aged_parchment(w, h, (42, 22, 16))\n    ink_masks = build_ink_splatter_masks(w, h, variants=4)\n    embers_meta = build_fire_embers_meta(w, h)\n\n    # Load clean external HD artwork (overscaled slightly for silky Ken Burns motion)\n    art_pool: List[Image.Image] = []\n    for p in external_photo_paths:\n        im = Image.open(p).convert(\"RGB\")\n        # Slight warm sepia-saffron heritage polish so all photos feel part of one epic world\n        im = ImageEnhance.Color(im).enhance(1.06)\n        im = ImageEnhance.Contrast(im).enhance(1.10)\n        sc = max((w * 1.08) / im.width, (h * 1.08) / im.height)\n        rw, rh = int(im.width * sc), int(im.height * sc)\n        r_im = im.resize((rw, rh), Image.Resampling.LANCZOS)\n        art_pool.append(r_im.crop(((rw - w) // 2, (rh - h) // 2, (rw + w) // 2, (rh + h) // 2)))\n\n    # Historic map parchment wash (`scan_shoorveer` #3 style)\n    map_bg = parchment.copy()\n    if map_photo_path and os.path.exists(map_photo_path):\n        mp = Image.open(map_photo_path).convert(\"RGB\").resize((w, h), Image.Resampling.LANCZOS)\n        mp_sepia = ImageEnhance.Color(mp).enhance(0.45)\n        map_bg = Image.blend(parchment, mp_sepia, 0.42)\n\n    # Load unclipped Maharana Pratap portrait + Engraved Royal Talwar cutouts\n    pratap_im = Image.open(cutout_pratap_path).convert(\"RGBA\")\n    ps = min((w * 0.48) / pratap_im.width, (h * 0.86) / pratap_im.height)\n    pratap_cut = pratap_im.resize((int(pratap_im.width * ps), int(pratap_im.height * ps)), Image.Resampling.LANCZOS)\n\n    talwar_im = Image.open(cutout_talwar_path).convert(\"RGBA\")\n    ts = (h * 0.72) / max(1, talwar_im.height)\n    talwar_cut = talwar_im.resize((int(talwar_im.width * ts), int(talwar_im.height * ts)), Image.Resampling.LANCZOS)\n\n    # Precompute Crimson Sunset Battlefield Backdrop for `blazing_battle_embers`\n    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)\n    sd = np.sqrt(((xx - w * 0.5) / (w * 0.55)) ** 2 + ((yy - h * 0.35) / (h * 0.65)) ** 2)\n    glow = np.clip(1.0 - sd, 0.0, 1.0) ** 1.35\n    fire_bg = np.zeros((h, w, 3), dtype=np.float32)\n    fire_bg[:, :, 0] = 68 + 178 * glow\n    fire_bg[:, :, 1] = 16 + 98 * (glow ** 1.6)\n    fire_bg[:, :, 2] = 10 + 22 * (glow ** 2.0)\n    fire_bg_pil = Image.fromarray(np.clip(fire_bg, 0, 255).astype(np.uint8), \"RGB\")\n\n    # Precompute rounded subtle frame for tilted archival card (`scan_shoorveer` #2, #33)\n    cw, ch = int(w * 0.58), int(h * 0.54)\n    matte_mask = Image.new(\"L\", (cw + 24, ch + 24), 255)\n\n    SHOORVEER_SCENES = [\n        \"parchment_ink_reveal\",\n        \"blazing_battle_embers\",\n        \"tilted_archival_card\",\n        \"diagonal_sword_slash_split\",\n        \"crimson_ink_drop_parchment\",\n        \"parchment_ink_reveal\",\n    ]\n\n    # Build CALM, MAJESTIC SCENE TIMELINE (~7-10s per visual scene, NEVER 2s frantic cuts!)\n    timeline: List[Tuple[float, float, str, int, int, Optional[Dict[str, Any]]]] = []\n    num_art = len(art_pool)\n    first_lyric_t = float(clean_beats[0][\"start\"]) if clean_beats else 2.2\n    if first_lyric_t > 0.4:\n        timeline.append((0.0, first_lyric_t, \"parchment_ink_reveal\", 0, 0, None))\n\n    chap_idx = 0\n    k = 0\n    while k < len(clean_beats):\n        chap_start = float(clean_beats[k][\"start\"])\n        j = k\n        # Group consecutive couplet lines (~7.0s - 10.0s per visual scene unless a long instrumental gap occurs)\n        while j + 1 < len(clean_beats):\n            gap = float(clean_beats[j + 1][\"start\"]) - float(clean_beats[j][\"end\"])\n            span = float(clean_beats[j + 1][\"start\"]) - chap_start\n            if gap > 4.5 or span >= 7.5:\n                break\n            j += 1\n\n        next_t = float(clean_beats[j + 1][\"start\"]) if (j + 1 < len(clean_beats)) else outro_start\n        gap_after = next_t - float(clean_beats[j][\"end\"])\n        sc_name = SHOORVEER_SCENES[chap_idx % len(SHOORVEER_SCENES)]\n        a_id = (chap_idx * 5 + 1) % num_art\n        m_id = chap_idx % len(ink_masks)\n\n        if gap_after > 4.5:\n            mid = min(next_t - 0.5, float(clean_beats[j][\"end\"]) + 0.8)\n            timeline.append((chap_start, mid, sc_name, a_id, m_id, None))\n            br_sc = \"golden_sunbeam_crest\" if (16.0 <= mid <= 33.0 or 116.0 <= mid <= 138.0) else \"blazing_battle_embers\"\n            timeline.append((mid, next_t, br_sc, (a_id + 3) % num_art, (m_id + 1) % len(ink_masks), None))\n        else:\n            timeline.append((chap_start, next_t, sc_name, a_id, m_id, None))\n\n        chap_idx += 1\n        k = j + 1\n\n    timeline.append((outro_start, total_dur + 1.0, \"golden_sunbeam_crest\", 0, 0, None))\n\n    print(\n        f\"⚔️ [Shoorveer Maharana AE v2] Built {len(timeline)} calm, synced chapters across {total_dur:.1f}s \"\n        f\"(~7-9s/scene, 0.0s voice lock across {len(clean_beats)} lyrics)!\"\n    )\n\n    FADE_HALF = 0.21\n    f_crest_sub = load_hero_font(\"condensed\", 34)\n    f_crest_lg = load_hero_font(\"serif\", 82)\n    f_crest_xl = load_hero_font(\"condensed\", 104)\n\n    def render_scene(\n        w_info: Tuple[float, float, str, int, int, Optional[Dict[str, Any]]],\n        t: float,\n        cur_beat: Optional[Dict[str, Any]],\n    ) -> Image.Image:\n        w_s, w_e, sc, a_idx, mask_i, _ = w_info\n        dur = max(0.5, w_e - w_s)\n        local_t = max(0.0, t - w_s)\n        p_w = max(0.0, min(1.0, local_t / dur))\n\n        art_a = art_pool[a_idx % num_art]\n        art_b = art_pool[(a_idx + 5) % num_art]\n        m_txt = str(cur_beat[\"main\"]) if cur_beat else \"\"\n        s_txt = str(cur_beat.get(\"sub\", \"\")) if cur_beat else \"\"\n        beat_local_t = (t - float(cur_beat[\"start\"])) if cur_beat else local_t\n        beat_dur = max(0.5, float(cur_beat[\"end\"]) - float(cur_beat[\"start\"])) if cur_beat else dur\n\n        if sc == \"parchment_ink_reveal\":\n            # Smooth slow watercolor/ink reveal over Mewar parchment (`~1.05s` smooth spread)\n            frame = (map_bg if a_idx % 3 == 0 else parchment).copy().convert(\"RGBA\")\n            rev_sc = lerp(0.50, 1.08, ease_in_out_sine(min(1.0, local_t / 1.05)))\n            base_mask = ink_masks[mask_i % len(ink_masks)]\n            mw, mh = int(w * rev_sc), int(h * rev_sc)\n            m_scaled = base_mask.resize((mw, mh), Image.Resampling.BILINEAR)\n            m_crop = m_scaled.crop(((mw - w) // 2, (mh - h) // 2, (mw + w) // 2, (mh + h) // 2)) if rev_sc > 1.0 else Image.new(\"L\", (w, h), 0)\n            if rev_sc <= 1.0:\n                m_crop.paste(m_scaled, ((w - mw) // 2, (h - mh) // 2))\n\n            art_rgba = ImageEnhance.Color(art_a).enhance(0.88).convert(\"RGBA\")\n            art_rgba.putalpha(m_crop)\n            frame.alpha_composite(art_rgba)\n            draw_battle_fire_embers(frame, t, embers_meta[:18])\n            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.74), beat_local_t, beat_dur, int(w * 0.86), dark_ink=False, with_banner=True, style=\"condensed\")\n\n        elif sc == \"tilted_archival_card\":\n            frame = map_bg.copy().convert(\"RGBA\")\n            card_rgb = art_a.resize((cw, ch), Image.Resampling.LANCZOS)\n            bordered = Image.new(\"RGBA\", (cw + 24, ch + 24), (244, 234, 208, 255))\n            bordered.paste(card_rgb, (12, 12))\n            ang = (-4.5 if a_idx % 2 == 0 else 4.0) + math.sin(p_w * math.pi) * 0.8\n            shadow = Image.new(\"RGBA\", bordered.size, (16, 10, 6, 120)).rotate(ang, resample=Image.Resampling.BICUBIC, expand=True).filter(ImageFilter.GaussianBlur(8))\n            rot_card = bordered.rotate(ang, resample=Image.Resampling.BICUBIC, expand=True)\n\n            px = (w - rot_card.width) // 2\n            py = int(h * 0.37 - rot_card.height // 2)\n            frame.alpha_composite(shadow, (px + 10, py + 12))\n            frame.alpha_composite(rot_card, (px, py))\n            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.76), beat_local_t, beat_dur, int(w * 0.88), dark_ink=True, with_banner=True, style=\"serif\")\n\n        elif sc == \"blazing_battle_embers\":\n            bg_blend = Image.blend(fire_bg_pil, art_a, 0.52).convert(\"RGBA\")\n            frame = bg_blend\n            draw_blazing_sun_flare(frame, int(w * 0.25 if a_idx % 2 == 0 else w * 0.75), int(h * 0.26), intensity=0.82)\n            draw_battle_fire_embers(frame, t, embers_meta)\n\n            sc_p = 0.94 + 0.04 * ease_in_out_sine(p_w)\n            pw_c, ph_c = int(pratap_cut.width * sc_p), int(pratap_cut.height * sc_p)\n            p_res = pratap_cut.resize((pw_c, ph_c), Image.Resampling.BILINEAR)\n            if a_idx % 2 == 0:\n                frame.alpha_composite(p_res, (int(w * 0.05), h - ph_c))\n                tx = int(w * 0.65)\n            else:\n                frame.alpha_composite(p_res, (int(w * 0.95 - pw_c), h - ph_c))\n                tx = int(w * 0.35)\n            draw_shoorveer_caption(frame, m_txt, s_txt, tx, int(h * 0.48), beat_local_t, beat_dur, int(w * 0.52), dark_ink=False, with_banner=False, style=\"condensed\", scale=1.05)\n\n        elif sc == \"crimson_ink_drop_parchment\":\n            frame = parchment.copy().convert(\"RGBA\")\n            draw_crimson_ink_splatters(frame, local_t, seed=a_idx + 28)\n            tx_off = int(w * 0.80) if a_idx % 2 == 0 else int(w * 0.14)\n            frame.alpha_composite(talwar_cut, (tx_off - talwar_cut.width // 2, int(h * 0.14)))\n            cx_txt = int(w * 0.42) if a_idx % 2 == 0 else int(w * 0.58)\n            draw_shoorveer_caption(frame, m_txt, s_txt, cx_txt, int(h * 0.48), beat_local_t, beat_dur, int(w * 0.66), dark_ink=True, with_banner=False, style=\"serif\", scale=1.06)\n\n        elif sc == \"diagonal_sword_slash_split\":\n            split_mask = (xx / w * 1.15 + yy / h * 0.25) > 0.70\n            a_np = np.array(art_a, dtype=np.uint8)\n            b_np = np.array(art_b, dtype=np.uint8)\n            comp = np.where(split_mask[:, :, None], b_np, a_np)\n            frame = Image.fromarray(comp, \"RGB\").convert(\"RGBA\")\n            d = ImageDraw.Draw(frame, \"RGBA\")\n            x_top = int(w * 0.70 / 1.15)\n            x_bot = int((0.70 - 0.25) * w / 1.15)\n            d.line([(x_top, 0), (x_bot, h)], fill=(255, 224, 142, 235), width=6)\n            d.line([(x_top, 0), (x_bot, h)], fill=(196, 28, 22, 180), width=12)\n            draw_battle_fire_embers(frame, t, embers_meta[:20])\n            draw_shoorveer_caption(frame, m_txt, s_txt, w // 2, int(h * 0.74), beat_local_t, beat_dur, int(w * 0.86), dark_ink=False, with_banner=True, style=\"condensed\")\n\n        else:  # \"golden_sunbeam_crest\" (`18..31s` & `205..211s` Title Crest!)\n            frame = Image.blend(fire_bg_pil, art_a, 0.42).convert(\"RGBA\")\n            draw_blazing_sun_flare(frame, int(w * 0.52), int(h * 0.22), intensity=0.68)\n            draw_battle_fire_embers(frame, t, embers_meta)\n\n            sc_p = 0.92 + 0.04 * ease_in_out_sine(p_w)\n            pw_c, ph_c = int(pratap_cut.width * sc_p), int(pratap_cut.height * sc_p)\n            frame.alpha_composite(pratap_cut.resize((pw_c, ph_c), Image.Resampling.BILINEAR), (int(w * 0.02), h - ph_c))\n            tw_c, th_c = int(talwar_cut.width * 0.84), int(talwar_cut.height * 0.84)\n            frame.alpha_composite(talwar_cut.resize((tw_c, th_c), Image.Resampling.BILINEAR), (int(w * 0.89 - tw_c // 2), int(h * 0.16)))\n\n            d = ImageDraw.Draw(frame, \"RGBA\")\n            a_o = int(255 * min(1.0, local_t / 0.65))\n            tx_c = int(w * 0.54)\n            d.rounded_rectangle((int(w * 0.30), int(h * 0.26), int(w * 0.78), int(h * 0.77)), radius=18, fill=(18, 8, 6, int(a_o * 0.55)), outline=(235, 168, 72, int(a_o * 0.45)), width=2)\n            for txt, fnt, yy_p, col in (\n                (\"S H O O R V E E R\", f_crest_sub, 0.33, (255, 224, 152, a_o)),\n                (\"MAHARANA\", load_hero_font(\"condensed\", 86), 0.46, (255, 248, 224, a_o)),\n                (\"PRATAP\", load_hero_font(\"serif\", 74), 0.59, (255, 198, 92, a_o)),\n                (\"RAPPERIYA BAALAM • JAGIRDAR RV\", load_hero_font(\"italic\", 19), 0.70, (255, 232, 200, a_o)),\n            ):\n                d.text((tx_c + 3, int(h * yy_p) + 3), txt, font=fnt, fill=(12, 4, 2, int(a_o * 0.88)), anchor=\"mm\")\n                d.text((tx_c, int(h * yy_p)), txt, font=fnt, fill=col, anchor=\"mm\")\n\n        return frame\n\n    temp_v = output_mp4 + \".video_only.mp4\"\n    proc = subprocess.Popen([\n        \"ffmpeg\", \"-y\",\n        \"-f\", \"rawvideo\", \"-vcodec\", \"rawvideo\",\n        \"-s\", f\"{w}x{h}\", \"-pix_fmt\", \"rgb24\", \"-r\", str(fps),\n        \"-i\", \"pipe:0\",\n        \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\",\n        \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\",\n        temp_v,\n    ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n\n    tl_idx = 0\n    beat_cursor = 0\n    try:\n        for f_idx in range(total_frames):\n            t = f_idx / float(fps)\n            while tl_idx < len(timeline) - 1 and t >= timeline[tl_idx][1]:\n                tl_idx += 1\n            while beat_cursor < len(clean_beats) and t > float(clean_beats[beat_cursor][\"end\"]):\n                beat_cursor += 1\n            cur_beat = None\n            if beat_cursor < len(clean_beats) and float(clean_beats[beat_cursor][\"start\"]) <= t <= float(clean_beats[beat_cursor][\"end\"]):\n                cur_beat = clean_beats[beat_cursor]\n\n            w_info = timeline[tl_idx]\n            w_s, w_e = w_info[0], w_info[1]\n            frame = None\n            if tl_idx < len(timeline) - 1 and t >= (w_e - FADE_HALF):\n                p_f = ease_in_out_sine((t - (w_e - FADE_HALF)) / (2.0 * FADE_HALF))\n                fa = render_scene(w_info, t, cur_beat)\n                fb = render_scene(timeline[tl_idx + 1], t, cur_beat)\n                frame = Image.blend(fa, fb, p_f)\n                del fa, fb\n            elif tl_idx > 0 and t < (w_s + FADE_HALF):\n                p_f = ease_in_out_sine((t - (w_s - FADE_HALF)) / (2.0 * FADE_HALF))\n                fa = render_scene(timeline[tl_idx - 1], t, cur_beat)\n                fb = render_scene(w_info, t, cur_beat)\n                frame = Image.blend(fa, fb, p_f)\n                del fa, fb\n\n            if frame is None:\n                frame = render_scene(w_info, t, cur_beat)\n\n            out_u8 = np.array(frame.convert(\"RGB\"), dtype=np.uint8)\n            proc.stdin.write(out_u8.tobytes())\n            del frame, out_u8\n            if f_idx % 48 == 0:\n                gc.collect()\n    finally:\n        if proc.stdin:\n            try:\n                proc.stdin.close()\n            except Exception:\n                pass\n        proc.wait()\n\n    print(f\"⚔️ [Shoorveer Maharana AE] Muxing original audio -> {output_mp4}...\")\n    subprocess.run([\n        \"ffmpeg\", \"-y\",\n        \"-i\", temp_v, \"-i\", audio_mp3,\n        \"-map\", \"0:v:0\", \"-map\", \"1:a:0\",\n        \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\",\n        \"-shortest\", \"-movflags\", \"+faststart\",\n        output_mp4,\n    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n    if os.path.exists(temp_v):\n        try:\n            os.remove(temp_v)\n        except Exception:\n            pass\n    gc.collect()\n    return output_mp4",
         "usage_count": 1,
         "created_at": "2026-12-19T08:52:52.734834+00:00"
+      }
+    ],
+    "katchi_synth_pop_ae": [
+      {
+        "fx_id": "sfx_fx_katchi_solar_disc_silhouette_1abfc7bb",
+        "fn_name": "fx_katchi_solar_disc_silhouette",
+        "code_hash": "1abfc7bbafbd",
+        "sentiment": "katchi_synth_pop_ae",
+        "purpose": "Obsidian solar synth disc + horizontal outrun cuts + clean foreground cutout parallax",
+        "mood_tags": [
+          "katchi",
+          "synth",
+          "solar",
+          "outrun",
+          "romantic",
+          "vibrant"
+        ],
+        "scene_cues": [
+          "solar_disc_silhouette",
+          "ice_rose_glass_aquarium"
+        ],
+        "repo_primitives_used": [
+          "load_katchi_font",
+          "_paste_cutout_clean"
+        ],
+        "learned_from_song": "Katchi Sera - Sai Abhyankkar & Samyuktha",
+        "keywords": [
+          "katchi",
+          "sera",
+          "sai",
+          "abhyankkar",
+          "samyuktha",
+          "synth",
+          "pop",
+          "ae",
+          "fx",
+          "solar",
+          "disc",
+          "silhouette",
+          "outrun",
+          "romantic",
+          "vibrant",
+          "ice",
+          "rose",
+          "glass",
+          "aquarium",
+          "sun",
+          "parallax",
+          "equalizer"
+        ],
+        "python_code": "def fx_katchi_solar_disc_silhouette(\n    w: int, h: int, t: float, p: float,\n    cut_rgba: Optional[Image.Image], raw_rgb: Optional[Image.Image],\n    bg_text: str, headline: str, year: str, lyric: str,\n    seed: int, repo: Dict[str, Any],\n    sub_lyric: str = \"\", energy: float = 0.5, bass: float = 0.5, mv_rgb: Optional[Image.Image] = None,\n) -> Image.Image:\n    \"\"\"Obsidian stage with molten glowing outrun solar disc, horizontal synth cuts & cutout parallax.\"\"\"\n    pal = PALETTES[\"solar_aura\"]\n    canvas = _grad_bg(w, h, pal[\"bg0\"], pal[\"bg1\"], mode=\"radial\").convert(\"RGBA\")\n\n    # Background translucent MV/still panorama behind solar aura\n    src_bg = mv_rgb or raw_rgb\n    if src_bg is not None:\n        bg_still = _cover_crop(src_bg, w, h, pan_x=0.35 + 0.30 * p, pan_y=0.45, zoom=1.08)\n        bg_still = ImageEnhance.Color(bg_still).enhance(1.15)\n        bg_still = bg_still.filter(ImageFilter.GaussianBlur(4))\n        bg_rgba = bg_still.convert(\"RGBA\")\n        bg_rgba.putalpha(68)\n        canvas = Image.alpha_composite(canvas, bg_rgba)\n\n    d = ImageDraw.Draw(canvas, \"RGBA\")\n    # Glowing solar disc anchored right-center or left-center depending on seed\n    sun_on_right = (seed % 2 == 0)\n    scx = int(w * (0.64 if sun_on_right else 0.36))\n    scy = int(h * 0.43)\n    srad = int(h * (0.31 + 0.025 * bass))\n\n    # Outer solar corona glow\n    corona = Image.new(\"RGBA\", (w, h), (0, 0, 0, 0))\n    cd = ImageDraw.Draw(corona, \"RGBA\")\n    cd.ellipse((scx - int(srad * 1.35), scy - int(srad * 1.35), scx + int(srad * 1.35), scy + int(srad * 1.35)),\n               fill=(255, 118, 28, int(65 + 45 * energy)))\n    corona = corona.filter(ImageFilter.GaussianBlur(24))\n    canvas = Image.alpha_composite(canvas, corona)\n    d = ImageDraw.Draw(canvas, \"RGBA\")\n\n    # Solar disc body + synthwave horizontal horizon stripes in lower half\n    sun_box = (scx - srad, scy - srad, scx + srad, scy + srad)\n    d.ellipse(sun_box, fill=pal[\"sun_top\"] + (245,))\n    # Warm coral gradient overlay on lower sun arc\n    for k in range(8):\n        yk = scy + int(k * (srad * 0.115))\n        thick = max(2, int(h * (0.006 + k * 0.0022)))\n        if yk + thick < scy + srad:\n            d.rectangle((scx - srad - 4, yk, scx + srad + 4, yk + thick), fill=pal[\"bg0\"] + (215,))\n\n    # Subtle mirrored horizon stage floor line\n    hy = int(h * 0.74)\n    d.line((int(w * 0.06), hy, int(w * 0.94), hy), fill=pal[\"accent\"] + (115,), width=2)\n\n    # Big faint editorial backdrop word tucked strictly behind cutout side\n    ghost = (bg_text or \"KATCHI\").upper()\n    gf = load_katchi_font(int(h * 0.21), \"condensed\")\n    gb = d.textbbox((0, 0), ghost, font=gf)\n    gx = int(w * (0.72 if sun_on_right else 0.28) - (gb[2] - gb[0]) * 0.5)\n    gx = max(int(w * 0.04), min(w - (gb[2] - gb[0]) - int(w * 0.04), gx))\n    d.text((gx, int(h * 0.09)), ghost, font=gf, fill=(255, 205, 118, 28))\n\n    # Optional clean inset card opposite cutout\n    card_src = mv_rgb or raw_rgb\n    if card_src is not None:\n        cw_card, ch_card = int(w * 0.34), int(h * 0.38)\n        cx_card = int(w * (0.06 if not sun_on_right else 0.07))\n        if not sun_on_right:\n            cx_card = int(w * 0.59)\n        cy_card = int(h * 0.22 + math.sin(t * 1.4) * h * 0.014)\n        crop_card = _cover_crop(card_src, cw_card, ch_card, pan_x=0.5 + 0.18 * math.sin(p * math.pi), zoom=1.10)\n        _composite_glass_card(canvas, crop_card, (cx_card, cy_card, cx_card + cw_card, cy_card + ch_card), pal[\"accent\"], radius=16)\n\n    # Z-Depth Cutout foreground\n    cut_cx = 0.72 if sun_on_right else 0.28\n    _paste_cutout_clean(canvas, cut_rgba, cx_frac=cut_cx + (0.018 * (p - 0.5)), bottom_frac=0.98, height_frac=0.80, glow_rgb=pal[\"accent\"])\n\n    _draw_equalizer_ribbon(canvas, energy, bass, t, pal[\"accent\"], pal[\"secondary\"])\n    _draw_safe_lyrics_overlay(canvas, lyric, sub_lyric, p, pal[\"accent\"], pal[\"text_sub\"], energy)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-20T09:01:39.108261+00:00"
+      },
+      {
+        "fx_id": "sfx_fx_katchi_ice_rose_glass_aquarium_2bd5cc3e",
+        "fn_name": "fx_katchi_ice_rose_glass_aquarium",
+        "code_hash": "2bd5cc3e99c8",
+        "sentiment": "katchi_synth_pop_ae",
+        "purpose": "Ice-cyan & pastel rose frosted glassmorphism prism panels + caustics + depth cutout",
+        "mood_tags": [
+          "glassmorphism",
+          "cyan",
+          "rose",
+          "aquarium",
+          "modern",
+          "pop"
+        ],
+        "scene_cues": [
+          "ice_rose_glass_aquarium",
+          "kinetic_synth_waveform_card"
+        ],
+        "repo_primitives_used": [
+          "_composite_glass_card",
+          "_draw_safe_lyrics_overlay"
+        ],
+        "learned_from_song": "Katchi Sera - Sai Abhyankkar & Samyuktha",
+        "keywords": [
+          "katchi",
+          "sera",
+          "sai",
+          "abhyankkar",
+          "samyuktha",
+          "synth",
+          "pop",
+          "ae",
+          "fx",
+          "ice",
+          "rose",
+          "glass",
+          "aquarium",
+          "glassmorphism",
+          "cyan",
+          "modern",
+          "kinetic",
+          "waveform",
+          "card",
+          "frosted",
+          "prism"
+        ],
+        "python_code": "def fx_katchi_ice_rose_glass_aquarium(\n    w: int, h: int, t: float, p: float,\n    cut_rgba: Optional[Image.Image], raw_rgb: Optional[Image.Image],\n    bg_text: str, headline: str, year: str, lyric: str,\n    seed: int, repo: Dict[str, Any],\n    sub_lyric: str = \"\", energy: float = 0.5, bass: float = 0.5, mv_rgb: Optional[Image.Image] = None,\n) -> Image.Image:\n    \"\"\"Ice-cyan & pastel rose frosted glass aquarium with floating prism windows & parallax cutout.\"\"\"\n    pal = PALETTES[\"ice_rose_glass\"]\n    canvas = _grad_bg(w, h, pal[\"bg0\"], pal[\"bg1\"], mode=\"radial\").convert(\"RGBA\")\n\n    src_bg = raw_rgb or mv_rgb\n    if src_bg is not None:\n        calm_pan = (0.20 + 0.60 * _ease_in_out_sine(p)) if (seed % 2 == 0) else (0.80 - 0.60 * _ease_in_out_sine(p))\n        bg_still = _cover_crop(src_bg, w, h, pan_x=calm_pan, zoom=1.10)\n        bg_still = bg_still.filter(ImageFilter.GaussianBlur(7))\n        bg_a = bg_still.convert(\"RGBA\")\n        bg_a.putalpha(82)\n        canvas = Image.alpha_composite(canvas, bg_a)\n\n    d = ImageDraw.Draw(canvas, \"RGBA\")\n    # Floating luminous rose/cyan aquarium orbs\n    for i in range(7):\n        bx = int(w * ((0.12 + 0.14 * i + t * (0.015 if i % 2 == 0 else -0.012)) % 1.0))\n        by = int(h * ((0.78 - t * (0.04 + 0.012 * (i % 3)) + i * 0.19) % 1.0))\n        rad = int(h * (0.025 + 0.014 * (i % 3)))\n        col = pal[\"accent\"] if i % 2 == 0 else pal[\"secondary\"]\n        d.ellipse((bx - rad, by - rad, bx + rad, by + rad), outline=col + (110,), width=2)\n\n    # Glass Aquarium Prism Frame in center-left / center-right\n    right_cut = (seed % 2 == 0)\n    card_src = mv_rgb or raw_rgb\n    if card_src is not None:\n        cw_c, ch_c = int(w * 0.44), int(h * 0.48)\n        x0 = int(w * (0.07 if right_cut else 0.49))\n        y0 = int(h * 0.17 + math.cos(t * 1.2) * h * 0.015)\n        inner = _cover_crop(card_src, cw_c, ch_c, pan_x=0.5, zoom=1.06 + 0.05 * p)\n        _composite_glass_card(canvas, inner, (x0, y0, x0 + cw_c, y0 + ch_c), pal[\"accent\"], radius=22)\n\n        # Tiny secondary glass chip above/overlapping corner\n        sw_c, sh_c = int(w * 0.18), int(h * 0.18)\n        sx0 = x0 + cw_c - int(sw_c * 0.45) if right_cut else x0 - int(sw_c * 0.35)\n        sy0 = int(h * 0.10)\n        sx0 = max(int(w * 0.04), min(w - sw_c - int(w * 0.04), sx0))\n        _composite_glass_card(canvas, _cover_crop(card_src, sw_c, sh_c, pan_x=0.35, pan_y=0.35, zoom=1.22),\n                              (sx0, sy0, sx0 + sw_c, sy0 + sh_c), pal[\"secondary\"], radius=14)\n\n    # Ghost watermark text tucked neatly behind foreground cutout\n    gf = load_katchi_font(int(h * 0.17), \"condensed\")\n    d = ImageDraw.Draw(canvas, \"RGBA\")\n    ghost = (bg_text or \"KATCHI\").upper()\n    gb = d.textbbox((0, 0), ghost, font=gf)\n    tx = int(w * (0.74 if right_cut else 0.25) - (gb[2] - gb[0]) * 0.5)\n    tx = max(int(w * 0.04), min(w - (gb[2] - gb[0]) - int(w * 0.04), tx))\n    d.text((tx, int(h * 0.09)), ghost, font=gf, fill=pal[\"accent\"] + (34,))\n\n    # Foreground hero cutout\n    _paste_cutout_clean(canvas, cut_rgba, cx_frac=(0.74 if right_cut else 0.25), bottom_frac=0.98, height_frac=0.81, glow_rgb=pal[\"secondary\"])\n\n    _draw_equalizer_ribbon(canvas, energy, bass, t, pal[\"accent\"], pal[\"secondary\"])\n    _draw_safe_lyrics_overlay(canvas, lyric, sub_lyric, p, pal[\"accent\"], pal[\"text_sub\"], energy)\n    return canvas.convert(\"RGB\")",
+        "usage_count": 1,
+        "created_at": "2026-12-20T09:01:39.109153+00:00"
       }
     ]
   },
