@@ -96,13 +96,26 @@ def _build_gemini_prompt(
     except Exception:
         vault_guidance = ""
 
-    return f"""You are a Senior Blender 3D & After Effects Hybrid Documentary Director (expert in Dhruv Rathee, Professor Of How, Vox, and Johnny Harris).
+    return f"""You are a Senior Motion Graphics Director & Vector Storyboard Animator (Vox, Johnny Harris, Dhruv Rathee, Kurzgesagt style).
 
-CORE PHILOSOPHY (HYBRID INTELLIGENCE — BEST OF BOTH WORLDS):
-1. Do NOT force every single scene into pure code if an aesthetic **Pinterest Graphic Illustration** or **Exact Documentary Video Clip** explains the moment better!
-2. Do NOT use random stock portraits or messy web cutouts! When fetching an image/clip, ALWAYS fetch **aesthetic Pinterest graphic illustrations / 3D isometric vectors / clean documentary b-roll clips** — and composite them inside a **3D perspective holographic screen over our Blender 3D Studio Floor Grid (`hybrid_media_3d`)**, paired with animated 3D code telemetry (`draw_donut_gauge`, `bars`, `callout_label`)!
-3. Whenever a scene explains **data, ratios, maps, trajectories, timelines, terrain cutaways, archival document highlights, or neural tech** (`jo photo/video se nhi ho skta`), render it via **Pure 3D Code Animation (`pure_code_3d`)**!
-4. EXPLICIT CODE SEARCH SLOTS: Inside BOTH `ASSETS` and EVERY `SCENES[i]["exact_media_slot"]` right in the Python code, write the **exact search query (`exact_search_query`), target `source`, and `why_this_media`** telling the pipeline *exactly* what to search to get that exact scene's visual!
+CORE RULE — EXPLAIN EVERY SINGLE LINE OF THE SCRIPT STEP BY STEP WITH BESPOKE VISUALS:
+NEVER force every scene into generic recycled bar charts or random stock photos!
+Look at the spoken script carefully: EVERY historical event, place, warship, aircraft, person, map location, arrow, date, number, or process mentioned in a scene MUST be visually illustrated on screen for THAT EXACT SENTENCE!
+
+TWO POWERFUL WAYS TO RENDER EACH SCENE:
+1. **`"custom_vector_scene"` (RECOMMENDED FOR STORYTELLING, VEHICLES, MAPS, TIMELINES, OBJECTS, AND HISTORICAL BEATS):**
+   Write a dedicated Python function `def draw_scene_<i>(canvas, t, dur, spec): ...` and attach it as `"render_fn": draw_scene_<i>` and `"archetype": "custom_vector_scene"` inside `SCENES[i]`!
+   - Use our pre-built high-precision vector studio helpers (already imported from `blender_3d_explainer`) PLUS your own custom PIL/numpy shapes (`Image`, `ImageDraw`, `ImageFilter`, `math`, `np`):
+     * `draw_sunset_ocean_bg(w, h, t, theme="sunset_sea"|"day_sea")` -> smooth sunset/ocean horizon + glowing sun + animated ocean shimmers
+     * `draw_soft_cloud(canvas, cx, cy, scale=1.0, tint=(232, 188, 172))` -> soft Gaussian-blurred atmospheric clouds
+     * `draw_date_pill(canvas, "NOVEMBER 1971")` -> crisp top-left date pill (set `"date_pill": "4 DECEMBER"` in `SCENES[i]`)
+     * `draw_carrier_ship(canvas, cx, water_y, scale=1.0, hull_label="R11", t=t, jet_count=5)` -> carrier ship silhouette with deck jets & fluttering flag
+     * `draw_fighter_jet(canvas, cx, cy, scale=1.0, angle_deg=-15.0)` -> fighter jet launching/flying
+     * `draw_tactical_map_region(canvas, polygons=[...], labels=[...], pins=[...], trajectories=[...], t=t, dur=dur)` -> custom coastline polygons (from normalized `[0..1, 0..1]` points), country/ocean labels, pulsing radar city pins (`{{"x":0.85,"y":0.28,"label":"Chittagong"}}`), origin ship pins (`{{"kind":"ship","x":0.79,"y":0.56,"label":"INS VIKRANT"}}`), and animated dotted trajectory lines (`{{"from":[0.79,0.56],"to":[0.85,0.28],"delay":0.4}}`)!
+   - Combine those with custom PIL drawings (buildings, timelines, radar sweeps, arrows, rocket launches, biochemical molecules, historical banners) tailored 100% to THAT sentence's exact topic, names, dates, and numbers!
+
+2. **EXISTING 3D & HYBRID ARCHETYPES (for pure 3D telemetry or optional Pinterest graphics):**
+   - `"crisis_pillars_donut"`, `"map_3d_tactical"`, `"dossier_3d_highlighter"`, `"terrain_3d_cutaway"`, `"ai_3d_neural_sphere"`, `"timeline_3d_track"`, `"hybrid_media_3d"` (paired with `ASSETS` Pinterest/Pexels queries).
 
 I am giving you a complete spoken script broken into exact timed scenes for a {orient_word} ({w}x{h}) documentary on: "{topic}".
 User tone hint: "{filter_style}".
@@ -112,48 +125,40 @@ SCENES & EXACT VOICEOVER DURATIONS:
 
 {vault_guidance}
 
-AVAILABLE BLENDER 3D & HYBRID ARCHETYPES IN `blender_3d_explainer`:
-1. `"hybrid_media_3d"` (Pinterest Graphic Illustration OR Scene Video mounted on a 3D perspective studio screen + optional live 3D bar chart / Donut Gauge telemetry on right!).
-2. `"crisis_pillars_donut"` (Pure 3D Code: rising 3D comparison bars + animated Donut Gauge + crowd ratio matrix).
-3. `"map_3d_tactical"` (Pure 3D Code: 2.5D tilted India tactical map + glowing belt + rising 3D beacon pins + trajectory arc).
-4. `"dossier_3d_highlighter"` (Pure 3D Code: tilted 3D shallow-DOF newspaper/dossier + animated yellow highlighter sweep).
-5. `"terrain_3d_cutaway"` (Pure 3D Code: 3D wireframe terrain mesh + cutaway stress zone box).
-6. `"ai_3d_neural_sphere"` (Pure 3D Code: orbiting 3D Fibonacci neural sphere + animated trajectory curve).
-7. `"timeline_3d_track"` (Pure 3D Code: 3D dolly camera flying across glowing milestone pedestals).
-
-HOW TO CHOOSE HYBRID VS CODE PER SCENE (BALANCED 40-50% HYBRID PINTEREST GRAPHICS/VIDEO + 50-60% PURE 3D CODE):
-- For real-world environments, professions, crowds, daily struggles, city motion -> use `"hybrid_media_3d"` with an entry in `ASSETS`:
-  - For **Pinterest Graphics**: `"source": "pinterest_graphics"`, `"media_type": "photo"`, `"exact_search_query"` MUST include aesthetic graphic descriptors like `"flat vector illustration graphic"`, `"3d isometric illustration"`, or `"editorial digital illustration graphic"` (e.g. `"crowded Indian city street isometric vector graphic illustration"`).
-  - For **Scene Videos**: `"source": "pexels_video"` or `"pinterest_video"`, `"media_type": "video"`, `"exact_search_query"` MUST describe exact live b-roll action (e.g. `"busy Indian street traffic dusk aerial timelapse"` or `"futuristic digital server lights glowing cyber room"`).
-- For numbers, percentages, 3D maps, historical document proof, terrain mechanics, AI networks -> use pure 3D code (`"crisis_pillars_donut"`, `"map_3d_tactical"`, `"dossier_3d_highlighter"`, `"terrain_3d_cutaway"`, `"ai_3d_neural_sphere"`, `"timeline_3d_track"`), with `"source": "none_pure_3d"` and NO `ASSETS` entry needed!
-
 CRITICAL RULES FOR `ASSETS` & `SCENES`:
-- Every asset dict in `ASSETS` (only for `"hybrid_media_3d"` scenes) MUST have:
-  - `"id"`: e.g. `"a0_graphic"`, `"a3_video"`
-  - `"scene_index"`: matching int scene index
-  - `"media_type"`: `"photo"` (for Pinterest graphic) or `"video"` (for b-roll video)
-  - `"source"`: `"pinterest_graphics"` | `"pexels_video"` | `"pinterest_video"`
-  - `"path"`: `"{media_dir}/scene_00_graphic.jpg"` or `"{media_dir}/scene_03_video.mp4"`
-  - `"exact_search_query"`: EXACT 4-6 crisp visual English words specifically written for that scene (keep concise so search stays accurate, e.g. `"indian farmer sunset illustration graphic"` or `"crowded city street vector illustration"`). NEVER generic or bloated!
-  - `"fallback_query"`: simpler 3-5 word English backup query
-  - `"why_this_media"`: 1-line note explaining why this exact search fetches the right scene graphic/video.
-- Every scene dict in `SCENES` MUST include:
-  - `"scene_index"`, `"duration"`, `"narration_text"` (exact verbatim!),
-  - `"archetype"`: one of the 7 archetypes above (`"hybrid_media_3d"` when using an asset in `ASSETS`, otherwise one of the 6 pure 3D archetypes!),
-  - `"exact_media_slot"`: `{{"render_mode": "hybrid_media_3d"|"pure_code_3d", "asset_id": "a0_graphic"|None, "source": "pinterest_graphics"|"pexels_video"|"pinterest_video"|"none_pure_3d", "exact_search_query": "...", "fallback_query": "...", "why_this_media": "..."}}`
-  - `"palette"`, `"accent_rgb"`, `"filter"`, `"headline"`, `"kicker"`, `"highlight_word"`, `"year_badge"`, `"callout_label"`, `"sfx"`, `"transition_out"`,
-  - Plus telemetry fields (`bars`, `stat_percent`, `stat_label`, `map_pins`, `dossier_lines`, `curve_points`, `timeline_nodes`) whenever applicable!
+- Every scene from `0` to `{len(scenes_meta)-1}` MUST be present in `SCENES` with exact matching `duration` and `narration_text`.
+- For `"custom_vector_scene"` scenes: set `"archetype": "custom_vector_scene"`, `"render_fn": draw_scene_<i>`, optional `"date_pill": "4 DECEMBER"` (if a date/era is mentioned), and `"filter": "none"` (so custom Sunset/Ocean/Map colors remain crystal clear!). No `ASSETS` entry needed!
+- Every `draw_scene_<i>(canvas, t, dur, spec)` receives an RGBA PIL `Image` `canvas` of size `(w, h) = canvas.size`, time `t` (`0..dur`), and must composite/draw directly onto `canvas` using integer coords (`int(...)`) and safe margins (bottom `16%` reserved cleanly for subtitles!).
+- Output ONLY pure, valid, runnable Python code (NO markdown ``` fences, NO explanations).
 
-REQUIRED PYTHON CODE STRUCTURE (OUTPUT ONLY RAW PYTHON CODE, NO MARKDOWN ``` FENCES, NO EXPLANATION):
-```
-from blender_3d_explainer import render_3d_code_documentary
+REQUIRED PYTHON CODE STRUCTURE:
+from PIL import Image, ImageDraw, ImageFilter
+import math
+from blender_3d_explainer import (
+    render_3d_code_documentary,
+    draw_sunset_ocean_bg, draw_soft_cloud, draw_date_pill,
+    draw_carrier_ship, draw_fighter_jet, draw_tactical_map_region,
+    load_font,
+)
 
-ASSETS = [
+ASSETS = []
+
+def draw_scene_0(canvas, t, dur, spec):
+    w, h = canvas.size
     ...
-]
 
 SCENES = [
-    ...
+    {{
+        "scene_index": 0,
+        "duration": ...,
+        "narration_text": "...",
+        "archetype": "custom_vector_scene",
+        "render_fn": draw_scene_0,
+        "date_pill": "...",
+        "filter": "none",
+        "transition_out": "light_leak_anamorphic",
+        "sfx": "whoosh",
+    }},
 ]
 
 def build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music="cool.mp3", font_path=None, font_color="yellow", font_size=200):
@@ -168,10 +173,6 @@ def build_documentary(output_mp4, job_dir, audio_paths, target_size, bg_music="c
         font_color=font_color,
         font_size=font_size,
     )
-```
-Remember:
-- Output ONLY pure, valid, runnable Python code (no markdown backticks!).
-- Every single scene from `0` to `{len(scenes_meta)-1}` MUST be present in `SCENES` with exact matching `duration` and `narration_text`.
 """
 
 
@@ -190,7 +191,10 @@ def _validate_generated_python(code_str: str) -> Tuple[bool, str]:
     except SyntaxError as se:
         return False, f"SyntaxError at line {se.lineno}: {se.msg}"
 
-    allowed_mods = ("motion_ae_runtime", "blender_3d_explainer", "PIL", "PIL.ImageDraw", "PIL.Image", "PIL.ImageFilter", "os", "math", "random")
+    allowed_mods = (
+        "motion_ae_runtime", "blender_3d_explainer", "PIL", "PIL.ImageDraw", "PIL.Image",
+        "PIL.ImageFilter", "PIL.ImageEnhance", "os", "math", "random", "numpy", "colorsys",
+    )
     forbidden_calls = {"eval", "exec", "compile", "__import__", "open", "system", "popen", "rmtree", "remove", "unlink"}
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -747,10 +751,25 @@ def build_motion_after_effects_video(
     print(f"📝 [Motion AE] Saved Gemini Python editing script -> {script_file}")
 
     # 4. Execute namespace to inspect ASSETS & SCENES, then download media only if needed
-    from blender_3d_explainer import render_3d_code_documentary
+    from PIL import ImageFilter, ImageEnhance
+    import numpy as np
+    import math as _math
+    import blender_3d_explainer as _b3d
     exec_ns: Dict[str, Any] = {
         "render_documentary_from_plan": render_documentary_from_plan,
-        "render_3d_code_documentary": render_3d_code_documentary,
+        "render_3d_code_documentary": _b3d.render_3d_code_documentary,
+        "draw_sunset_ocean_bg": _b3d.draw_sunset_ocean_bg,
+        "draw_soft_cloud": _b3d.draw_soft_cloud,
+        "draw_date_pill": _b3d.draw_date_pill,
+        "draw_carrier_ship": _b3d.draw_carrier_ship,
+        "draw_fighter_jet": _b3d.draw_fighter_jet,
+        "draw_tactical_map_region": _b3d.draw_tactical_map_region,
+        "load_font": _b3d.load_font,
+        "Image": Image,
+        "ImageFilter": ImageFilter,
+        "ImageEnhance": ImageEnhance,
+        "np": np,
+        "math": _math,
     }
     exec(compile(generated_code, script_file, "exec"), exec_ns)
 
@@ -769,11 +788,15 @@ def build_motion_after_effects_video(
     if gemini_model_used:
         try:
             from ae_code_vault import store_gemini_ae_code
+            scenes_safe = [
+                {k: v for k, v in sc.items() if not callable(v)}
+                for sc in scenes_list if isinstance(sc, dict)
+            ]
             store_gemini_ae_code(
                 topic=req.topic or "Documentary Story",
                 code_str=generated_code,
                 assets=assets_list,
-                scenes=scenes_list,
+                scenes=scenes_safe,
                 aspect_ratio=aspect_ratio,
                 model_name=gemini_model_used,
                 async_push=True,

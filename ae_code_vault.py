@@ -400,7 +400,7 @@ def store_gemini_ae_code(
             sector_list = vault.setdefault("sectors", {}).setdefault(sector_name, [])
             if not any(b.get("block_id") == block_id for b in sector_list):
                 clean_scene_template = {
-                    k: v for k, v in sc.items() if k not in ("scene_index",)
+                    k: v for k, v in sc.items() if k not in ("scene_index",) and not callable(v)
                 }
                 snippet_py = (
                     f"# PURPOSE: {purpose}\n"

@@ -996,6 +996,296 @@ def render_scene_hybrid_media_3d(
     return canvas
 
 
+# ---------------------------------------------------------------------------
+# 5B. BESPOKE SCRIPT-TO-VECTOR STORYTELLING TOOLKIT (2D/2.5D Explainer Engine)
+# ---------------------------------------------------------------------------
+
+def draw_sunset_ocean_bg(w: int, h: int, t: float = 0.0, theme: str = "sunset_sea") -> Image.Image:
+    """Renders smooth sunset/dusk ocean horizon with glowing sun orb & animated wave shimmers."""
+    yy = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
+    water_top = 0.78
+    if theme == "day_sea":
+        c_top = np.array([62, 108, 138], dtype=np.float32)
+        c_mid = np.array([218, 224, 212], dtype=np.float32)
+        c_sea0 = np.array([38, 106, 138], dtype=np.float32)
+        c_sea1 = np.array([22, 68, 96], dtype=np.float32)
+    else:
+        c_top = np.array([76, 62, 106], dtype=np.float32)
+        c_mid = np.array([244, 186, 118], dtype=np.float32)
+        c_sea0 = np.array([58, 72, 92], dtype=np.float32)
+        c_sea1 = np.array([34, 44, 62], dtype=np.float32)
+
+    sky_t = np.clip(yy / water_top, 0.0, 1.0)
+    sky_rgb = c_top[None, None, :] * (1.0 - sky_t[:, :, None]) + c_mid[None, None, :] * sky_t[:, :, None]
+    sea_t = np.clip((yy - water_top) / max(0.05, 1.0 - water_top), 0.0, 1.0)
+    sea_rgb = c_sea0[None, None, :] * (1.0 - sea_t[:, :, None]) + c_sea1[None, None, :] * sea_t[:, :, None]
+    mask_sea = (yy >= water_top)[:, :, None]
+    arr = np.where(mask_sea, sea_rgb, sky_rgb).astype(np.uint8)
+    arr = np.broadcast_to(arr, (h, w, 3)).copy()
+    canvas = Image.fromarray(arr).convert("RGBA")
+
+    if theme != "day_sea":
+        sun_glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sun_glow, "RGBA")
+        sx, sy = int(w * 0.74), int(h * 0.56)
+        sr1, sr2 = int(h * 0.24), int(h * 0.10)
+        sd.ellipse((sx - sr1, sy - sr1, sx + sr1, sy + sr1), fill=(255, 200, 105, 85))
+        sd.ellipse((sx - sr2, sy - sr2, sx + sr2, sy + sr2), fill=(255, 240, 175, 195))
+        sun_glow = sun_glow.filter(ImageFilter.GaussianBlur(max(12, int(h * 0.032))))
+        canvas = Image.alpha_composite(canvas, sun_glow)
+
+    d = ImageDraw.Draw(canvas, "RGBA")
+    wy = int(h * water_top)
+    d.line((0, wy, w, wy), fill=(255, 225, 185, 95) if theme != "day_sea" else (210, 240, 250, 110), width=2)
+    for k in range(18):
+        px = int(((k * 137 + t * (28 if k % 2 == 0 else -18)) % (w + 80)) - 40)
+        py = wy + int((h - wy) * ((k % 6 + 0.5) / 6.2))
+        ww = int(w * (0.025 + 0.015 * (k % 3)))
+        d.line((px, py, px + ww, py), fill=(255, 240, 210, 75), width=2)
+    return canvas
+
+
+def draw_soft_cloud(canvas_rgba: Image.Image, cx: int, cy: int, scale: float = 1.0, tint: Tuple[int, int, int] = (232, 188, 172)):
+    """Composites soft blurred atmospheric vector cloud onto canvas_rgba."""
+    w, h = canvas_rgba.size
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer, "RGBA")
+    s = max(0.35, float(scale))
+    puffs = [(-95, 12, 54), (-32, -22, 68), (44, -10, 62), (108, 16, 48), (12, 24, 54)]
+    for dx, dy, rad in puffs:
+        px, py = int(cx + dx * s), int(cy + dy * s)
+        rr = int(rad * s)
+        d.ellipse((px - rr, py - rr, px + rr, py + rr), fill=(*tint, 175))
+    layer = layer.filter(ImageFilter.GaussianBlur(max(6, int(14 * s))))
+    canvas_rgba.alpha_composite(layer)
+
+
+def draw_date_pill(canvas_rgba: Image.Image, text: str, x: Optional[int] = None, y: Optional[int] = None, fill: Tuple[int, int, int] = (218, 86, 36)):
+    """Draws bold editorial date/time pill badge in top-left corner without visual clutter."""
+    clean = str(text or "").strip().upper()
+    if not clean:
+        return
+    w, h = canvas_rgba.size
+    d = ImageDraw.Draw(canvas_rgba, "RGBA")
+    mx = int(w * 0.025) if x is None else int(x)
+    my = int(h * 0.032) if y is None else int(y)
+    f = load_font(max(16, int(h * 0.030)), "bold")
+    bb = d.textbbox((0, 0), clean, font=f)
+    pw = (bb[2] - bb[0]) + int(h * 0.038)
+    ph = (bb[3] - bb[1]) + int(h * 0.024)
+    d.rounded_rectangle((mx, my, mx + pw, my + ph), radius=4, fill=(*fill, 242))
+    d.text((mx + pw // 2, my + ph // 2), clean, font=f, fill=(255, 255, 255, 255), anchor="mm")
+
+
+def draw_fighter_jet(canvas_rgba: Image.Image, cx: int, cy: int, scale: float = 1.0, angle_deg: float = -12.0, emblem_rgb: Tuple[int, int, int] = (255, 153, 51)):
+    """Draws crisp angled fighter aircraft vector sprite with cockpit canopy & tricolor/accent roundel."""
+    s = max(0.35, float(scale))
+    bw, bh = int(170 * s), int(80 * s)
+    spr = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(spr, "RGBA")
+    ox, oy = bw // 2, bh // 2
+    fuse = [
+        (ox - int(68 * s), oy + int(4 * s)),
+        (ox - int(58 * s), oy - int(22 * s)),
+        (ox - int(40 * s), oy - int(22 * s)),
+        (ox - int(26 * s), oy - int(4 * s)),
+        (ox + int(18 * s), oy - int(8 * s)),
+        (ox + int(68 * s), oy + int(2 * s)),
+        (ox + int(22 * s), oy + int(12 * s)),
+        (ox - int(55 * s), oy + int(12 * s)),
+    ]
+    sd.polygon(fuse, fill=(28, 36, 46, 255))
+    # Wing & cockpit canopy
+    sd.polygon([(ox - int(6 * s), oy + int(6 * s)), (ox - int(26 * s), oy + int(28 * s)), (ox - int(8 * s), oy + int(28 * s)), (ox + int(14 * s), oy + int(6 * s))], fill=(22, 28, 38, 255))
+    sd.polygon([(ox + int(12 * s), oy - int(6 * s)), (ox + int(28 * s), oy - int(14 * s)), (ox + int(42 * s), oy - int(4 * s))], fill=(116, 194, 218, 240))
+    rr = max(3, int(7 * s))
+    rx, ry = ox - int(4 * s), oy + int(4 * s)
+    sd.ellipse((rx - rr, ry - rr, rx + rr, ry + rr), fill=(*emblem_rgb, 255))
+    sd.ellipse((rx - rr // 2, ry - rr // 2, rx + rr // 2, ry + rr // 2), fill=(26, 128, 72, 255))
+    rot = spr.rotate(angle_deg, resample=Image.Resampling.BILINEAR, expand=True)
+    rw, rh = rot.size
+    canvas_rgba.alpha_composite(rot, (int(cx - rw // 2), int(cy - rh // 2)))
+
+
+def draw_carrier_ship(canvas_rgba: Image.Image, cx: int, water_y: int, scale: float = 1.0, hull_label: str = "R11", t: float = 0.0, jet_count: int = 5):
+    """Draws flat-shaded aircraft carrier silhouette on water_y with tower island, lights & parked jets."""
+    d = ImageDraw.Draw(canvas_rgba, "RGBA")
+    s = max(0.4, float(scale))
+    bob = int(math.sin(t * 1.6) * 3 * s)
+    wy = int(water_y) + bob
+
+    hull_w = int(680 * s)
+    hull_h = int(112 * s)
+    x0 = int(cx - hull_w // 2)
+    x1 = int(cx + hull_w // 2)
+    top_y = wy - int(84 * s)
+
+    # Waterline dark crimson stripe + main steel hull
+    hull_pts = [
+        (x0 + int(36 * s), wy + int(26 * s)),
+        (x0, top_y),
+        (x1 + int(22 * s), top_y - int(4 * s)),
+        (x1 - int(18 * s), wy + int(26 * s)),
+    ]
+    d.polygon(hull_pts, fill=(44, 58, 72, 255))
+    d.line([(x0, top_y + int(4 * s)), (x1 + int(20 * s), top_y)], fill=(158, 174, 188, 220), width=max(2, int(4 * s)))
+    # Lower waterline accent
+    wl_pts = [
+        (x0 + int(30 * s), wy + int(10 * s)),
+        (x1 - int(12 * s), wy + int(10 * s)),
+        (x1 - int(18 * s), wy + int(28 * s)),
+        (x0 + int(36 * s), wy + int(28 * s)),
+    ]
+    d.polygon(wl_pts, fill=(138, 42, 34, 245))
+
+    # Control Island & Radar Mast
+    ix0, ix1 = int(cx + int(10 * s)), int(cx + int(110 * s))
+    itop = top_y - int(74 * s)
+    d.polygon([(ix0 - int(12 * s), top_y), (ix0, itop), (ix1 - int(10 * s), itop), (ix1, top_y)], fill=(48, 62, 76, 255))
+    # Bridge glowing windows
+    for wi in range(6):
+        wx = ix0 + int((6 + wi * 13) * s)
+        wy_win = itop + int(14 * s)
+        d.rectangle((wx, wy_win, wx + int(8 * s), wy_win + int(10 * s)), fill=(252, 212, 118, 235))
+    # Radar mast + orange pennant flag
+    mx = ix0 + int(38 * s)
+    d.line((mx, itop, mx, itop - int(44 * s)), fill=(44, 58, 72, 255), width=max(2, int(3 * s)))
+    d.line((mx - int(22 * s), itop - int(28 * s), mx + int(22 * s), itop - int(28 * s)), fill=(44, 58, 72, 255), width=2)
+    d.line((mx - int(16 * s), itop - int(16 * s), mx + int(16 * s), itop - int(16 * s)), fill=(44, 58, 72, 255), width=2)
+    fw = int(28 * s)
+    fy_tip = int(math.sin(t * 7.0) * 3 * s)
+    d.polygon([(ix1 - int(8 * s), itop + int(12 * s)), (ix1 + fw, itop + int(16 * s) + fy_tip), (ix1 - int(8 * s), itop + int(24 * s))], fill=(245, 158, 36, 255))
+
+    # Hull glowing porthole row & R11 label
+    for pi in range(18):
+        px = x0 + int((62 + pi * 32) * s)
+        py = top_y + int(38 * s)
+        if px < x1 - int(40 * s):
+            pr = max(2, int(4 * s))
+            d.ellipse((px - pr, py - pr, px + pr, py + pr), fill=(250, 206, 112, 225))
+    if hull_label:
+        fl = load_font(max(16, int(24 * s)), "bold")
+        d.text((x0 + int(76 * s), wy - int(14 * s)), hull_label, font=fl, fill=(235, 240, 248, 245), anchor="mm")
+
+    # Deck parked jets
+    deck_slots = [0.16, 0.29, 0.42, 0.72, 0.85]
+    for ji in range(min(jet_count, len(deck_slots))):
+        jx = x0 + int(hull_w * deck_slots[ji])
+        draw_fighter_jet(canvas_rgba, jx, top_y - int(12 * s), scale=0.62 * s, angle_deg=0.0)
+
+
+def draw_tactical_map_region(
+    canvas_rgba: Image.Image,
+    polygons: List[Dict[str, Any]],
+    labels: List[Dict[str, Any]],
+    pins: List[Dict[str, Any]],
+    trajectories: List[Dict[str, Any]],
+    t: float = 0.0,
+    dur: float = 4.0,
+    sea_rgb: Tuple[int, int, int] = (10, 46, 86),
+    land_rgb: Tuple[int, int, int] = (128, 114, 82),
+):
+    """
+    Renders a bespoke tactical geopolitical/historical map with coordinate sea grid,
+    custom coastline polygons, pulsing radar target pins, ship/unit markers & animated dotted trajectories.
+    All normalized coords in [0..1] for (x, y).
+    """
+    w, h = canvas_rgba.size
+    base = Image.new("RGBA", (w, h), (*sea_rgb, 255))
+    d = ImageDraw.Draw(base, "RGBA")
+
+    # Ocean tactical grid lines
+    step = max(36, int(h * 0.095))
+    for gx in range(0, w, step):
+        d.line((gx, 0, gx, h), fill=(110, 175, 225, 32), width=1)
+    for gy in range(0, h, step):
+        d.line((0, gy, w, gy), fill=(110, 175, 225, 32), width=1)
+
+    # Custom landmass polygons
+    for poly in polygons:
+        pts_norm = poly.get("pts", [])
+        if len(pts_norm) >= 3:
+            pts = [(int(px * w), int(py * h)) for px, py in pts_norm]
+            fill_c = tuple(poly.get("fill", land_rgb))
+            out_c = tuple(poly.get("outline", (232, 220, 172)))
+            d.polygon(pts, fill=(*fill_c[:3], 255))
+            d.line(pts + [pts[0]], fill=(*out_c[:3], 245), width=max(2, int(h * 0.005)))
+
+    # Labels (country / ocean names)
+    for lbl in labels:
+        txt = str(lbl.get("text", "")).strip()
+        if not txt:
+            continue
+        lx = int(float(lbl.get("x", 0.5)) * w)
+        ly = int(float(lbl.get("y", 0.5)) * h)
+        sz = max(14, int(h * float(lbl.get("size_frac", 0.036))))
+        col = tuple(lbl.get("color", (245, 248, 252)))
+        f = load_font(sz, "bold")
+        d.text((lx, ly), txt, font=f, fill=(*col[:3], 235), anchor="mm")
+
+    # Animated dotted strike trajectories
+    for tr_idx, tr in enumerate(trajectories):
+        fx, fy = float(tr.get("from", [0.5, 0.7])[0]) * w, float(tr.get("from", [0.5, 0.7])[1]) * h
+        tx, ty = float(tr.get("to", [0.6, 0.3])[0]) * w, float(tr.get("to", [0.6, 0.3])[1]) * h
+        col = tuple(tr.get("color", (238, 108, 62)))
+        delay = float(tr.get("delay", 0.3 + tr_idx * 0.35))
+        prog = ease_out_cubic(max(0.0, min(1.0, (t - delay) / max(0.5, min(1.6, dur * 0.45)))))
+        if prog > 0.02:
+            dots = 20
+            max_dot = max(1, int(dots * prog))
+            for di in range(max_dot + 1):
+                u = di / float(dots)
+                dx = fx + (tx - fx) * u
+                dy = fy + (ty - fy) * u
+                dr = max(2, int(h * 0.0055))
+                d.ellipse((dx - dr, dy - dr, dx + dr, dy + dr), fill=(*col[:3], 245))
+
+    # Radar pins / ship markers / cities
+    f_city = load_font(max(14, int(h * 0.028)), "bold")
+    for p_idx, pin in enumerate(pins):
+        px, py = int(float(pin.get("x", 0.5)) * w), int(float(pin.get("y", 0.5)) * h)
+        kind = str(pin.get("kind", "target"))
+        col = tuple(pin.get("color", (245, 198, 72)))
+        name = str(pin.get("label", "")).strip()
+        if kind == "ship":
+            # Sleek top/side mini carrier icon
+            sw, sh = int(w * 0.048), int(h * 0.032)
+            d.polygon([(px - sw // 2, py - sh // 2), (px + sw // 2, py - sh // 2), (px + int(sw * 0.36), py + sh // 2), (px - int(sw * 0.36), py + sh // 2)], fill=(240, 244, 248, 255))
+            d.rectangle((px - int(sw * 0.14), py - int(sh * 0.9), px + int(sw * 0.08), py - sh // 2), fill=(220, 228, 236, 255))
+            if name:
+                d.text((px, py + int(h * 0.046)), name, font=f_city, fill=(252, 206, 86, 255), anchor="mm")
+        else:
+            pulse_r = int(h * (0.028 + 0.012 * abs(math.sin(t * 4.2 + p_idx))))
+            d.ellipse((px - pulse_r, py - pulse_r, px + pulse_r, py + pulse_r), outline=(238, 108, 62, 175), width=2)
+            r_in = max(4, int(h * 0.010))
+            d.ellipse((px - r_in, py - r_in, px + r_in, py + r_in), fill=(*col[:3], 255), outline=(20, 24, 34, 255), width=2)
+            if name:
+                # Outlined crisp readable label offset right or above
+                ox = int(pin.get("lx_off", 14))
+                oy = int(pin.get("ly_off", -18))
+                for sx_o in (-2, 0, 2):
+                    for sy_o in (-2, 0, 2):
+                        if sx_o or sy_o:
+                            d.text((px + ox + sx_o, py + oy + sy_o), name, font=f_city, fill=(14, 20, 28, 235), anchor="lm")
+                d.text((px + ox, py + oy), name, font=f_city, fill=(255, 255, 255, 255), anchor="lm")
+
+    canvas_rgba.alpha_composite(base)
+
+
+def render_scene_custom_vector(
+    w: int, h: int, t: float, dur: float, spec: Dict[str, Any]
+) -> Image.Image:
+    """Executes per-scene custom vector drawing function defined for that exact narration beat."""
+    canvas = Image.new("RGBA", (w, h), (12, 18, 30, 255))
+    fn = spec.get("render_fn") or spec.get("custom_render_fn")
+    if callable(fn):
+        res = fn(canvas, t, dur, spec)
+        if isinstance(res, Image.Image):
+            return res.convert("RGBA")
+        return canvas
+    return render_scene_map_3d_tactical(w, h, t, dur, spec)
+
+
 ARCHETYPE_RENDERERS: Dict[str, Callable[[int, int, float, float, Dict[str, Any]], Image.Image]] = {
     "crisis_pillars_donut": render_scene_crisis_pillars_donut,
     "map_3d_tactical": render_scene_map_3d_tactical,
@@ -1004,10 +1294,16 @@ ARCHETYPE_RENDERERS: Dict[str, Callable[[int, int, float, float, Dict[str, Any]]
     "ai_3d_neural_sphere": render_scene_ai_neural_sphere,
     "timeline_3d_track": render_scene_timeline_3d_track,
     "hybrid_media_3d": render_scene_hybrid_media_3d,
+    "custom_vector_scene": render_scene_custom_vector,
 }
 
 
 def _draw_top_editorial_banner(canvas: Image.Image, spec: Dict[str, Any], t: float):
+    if spec.get("archetype") == "custom_vector_scene":
+        dp = str(spec.get("date_pill") or spec.get("year_badge") or "").strip()
+        if dp:
+            draw_date_pill(canvas, dp)
+        return
     w, h = canvas.size
     accent = tuple(spec.get("accent_rgb", (72, 218, 255)))
     is_light = spec.get("archetype") == "dossier_3d_highlighter"
@@ -1097,7 +1393,10 @@ def render_3d_scene_clip(
     try:
         for f_idx in range(total_frames):
             t = f_idx / float(fps)
-            if archetype == "hybrid_media_3d" or (hybrid_photo_pil is not None) or (hybrid_video_dec is not None):
+            custom_scene_fn = scene_spec.get("render_fn") or scene_spec.get("custom_render_fn")
+            if callable(custom_scene_fn) or archetype == "custom_vector_scene":
+                frame = render_scene_custom_vector(w, h, t, duration, scene_spec)
+            elif archetype == "hybrid_media_3d" or (hybrid_photo_pil is not None) or (hybrid_video_dec is not None):
                 cur_media = hybrid_photo_pil
                 if hybrid_video_dec is not None:
                     v_arr = hybrid_video_dec.read_frame()
