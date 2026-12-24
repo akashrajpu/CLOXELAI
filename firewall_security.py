@@ -712,6 +712,15 @@ class FirewallMiddleware(BaseHTTPMiddleware):
         try:
             response: Response = await call_next(request)
         except Exception as exc:
+            err_msg = str(exc)
+            # Client disconnected early (tab closed / aborted poll) — not an application bug
+            if "No response returned" in err_msg or exc.__class__.__name__ in ("EndOfStream", "ClientDisconnect"):
+                return Response(status_code=204)
+            try:
+                if await request.is_disconnected():
+                    return Response(status_code=204)
+            except Exception:
+                pass
             logger.error(f"❌ Internal Exception: {exc}", exc_info=True)
             return add_security_headers(JSONResponse(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

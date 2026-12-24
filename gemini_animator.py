@@ -57,7 +57,7 @@ def _tint(col, factor: float):
     return tuple(max(0, min(255, int(c * factor))) for c in col[:3])
 
 
-def draw_sky_and_hills(img: Image.Image, frame_idx: int = 0, is_night: bool = False, ground_ratio: float = 0.72):
+def draw_sky_and_hills(img: Image.Image, frame_idx: int = 0, is_night: bool = False, ground_ratio: float = 0.72, **kwargs):
     """Paints smooth gradient sky, dual rolling outlined hills & subtle grass tufts onto img."""
     w, h = img.size
     key = (w, h, bool(is_night), round(ground_ratio, 2))
@@ -126,7 +126,7 @@ def draw_sky_and_hills(img: Image.Image, frame_idx: int = 0, is_night: bool = Fa
     img.paste(_SKY_BASE_CACHE[key], (0, 0))
 
 
-def draw_smiling_sun(draw, cx: int, cy: int, r: int = 34, frame_idx: int = 0, is_night: bool = False):
+def draw_smiling_sun(draw, cx: int, cy: int, r: int = 34, frame_idx: int = 0, is_night: bool = False, **kwargs):
     """Draws outlined smiling cartoon sun with pulsing rays (or outlined crescent moon at night)."""
     cx, cy, r = int(cx), int(cy), max(14, int(r))
     ow = max(2, int(r * 0.07))
@@ -156,7 +156,7 @@ def draw_smiling_sun(draw, cx: int, cy: int, r: int = 34, frame_idx: int = 0, is
     draw.arc((cx - sm_r, cy - int(r * 0.12), cx + sm_r, cy + int(r * 0.48)), start=15, end=165, fill=outline, width=max(2, ow))
 
 
-def draw_cloud(draw, cx: int, cy: int, scale: float = 1.0):
+def draw_cloud(draw, cx: int, cy: int, scale: float = 1.0, **kwargs):
     """Draws soft fluffy storybook white cloud."""
     cx, cy = int(cx), int(cy)
     s = max(0.35, float(scale))
@@ -173,7 +173,7 @@ def draw_cloud(draw, cx: int, cy: int, scale: float = 1.0):
         draw.ellipse((px - rr, py - rr, px + rr, py + rr), fill=c_fill)
 
 
-def draw_cartoon_tree(draw, cx: int, ground_y: int, scale: float = 1.0, fruits: str = None):
+def draw_cartoon_tree(draw, cx: int, ground_y: int, scale: float = 1.0, fruits: str = None, **kwargs):
     """Draws lush multi-puff outlined tree with optional apples/fruits."""
     cx, gy = int(cx), int(ground_y)
     s = max(0.4, float(scale))
@@ -211,7 +211,7 @@ def draw_cartoon_tree(draw, cx: int, ground_y: int, scale: float = 1.0, fruits: 
             draw.ellipse((ax - ar // 2, ay - ar // 2, ax - ar // 6, ay - ar // 6), fill=(255, 210, 210))
 
 
-def draw_cartoon_house(draw, cx: int, ground_y: int, scale: float = 1.0):
+def draw_cartoon_house(draw, cx: int, ground_y: int, scale: float = 1.0, **kwargs):
     """Draws cozy storybook cottage with outlined pitched roof, door & lit window."""
     cx, gy = int(cx), int(ground_y)
     s = max(0.4, float(scale))
@@ -232,7 +232,7 @@ def draw_cartoon_house(draw, cx: int, ground_y: int, scale: float = 1.0):
     draw.line((wx, wy + ws // 2, wx + ws, wy + ws // 2), fill=outline, width=max(1, ow - 1))
 
 
-def draw_pond(draw, cx: int, ground_y: int, rx: int = 90, ry: int = 24, frame_idx: int = 0):
+def draw_pond(draw, cx: int, ground_y: int, rx: int = 90, ry: int = 24, frame_idx: int = 0, **kwargs):
     """Draws outlined sparkling water pond with subtle animated ripples."""
     cx, gy = int(cx), int(ground_y)
     rx, ry = max(24, int(rx)), max(10, int(ry))
@@ -248,9 +248,11 @@ def draw_chibi_character(
     draw, cx: int, ground_y: int, scale: float = 1.0, frame_idx: int = 0,
     action: str = "idle", shirt_color=(255, 142, 43), hair_color=(62, 28, 16),
     pants_color=(36, 78, 152), skin_color=(248, 200, 158), facing_right: bool = True,
-    expression: str = "talk",
+    expression: str = "talk", facing_left: bool = None, **kwargs
 ):
     """Draws cute outlined Chibi cartoon boy/girl character matching storybook animation quality."""
+    if facing_left is not None:
+        facing_right = not bool(facing_left)
     cx, gy = int(cx), int(ground_y)
     s = max(0.45, float(scale))
     outline = (30, 41, 59)
@@ -362,8 +364,10 @@ def draw_chibi_character(
         draw.arc((cx - sm, my - int(5 * s), cx + sm, my + int(7 * s)), start=15, end=165, fill=outline, width=max(2, ow))
 
 
-def draw_cartoon_bird(draw, cx: int, gy: int, scale: float = 1.0, frame_idx: int = 0, color=(74, 158, 224), facing_left: bool = True, flying: bool = False):
+def draw_cartoon_bird(draw, cx: int, gy: int, scale: float = 1.0, frame_idx: int = 0, color=(74, 158, 224), facing_left: bool = True, flying: bool = False, facing_right: bool = None, **kwargs):
     """Draws expressive outlined cartoon bird matching storybook style."""
+    if facing_right is not None:
+        facing_left = not bool(facing_right)
     cx, gy = int(cx), int(gy)
     s = max(0.45, float(scale))
     outline = (30, 41, 59)
@@ -413,7 +417,7 @@ def draw_cartoon_bird(draw, cx: int, gy: int, scale: float = 1.0, frame_idx: int
     draw.ellipse((ex - er // 2, ey - er // 2, ex + er // 2, ey + er // 2), fill=outline)
 
 
-def draw_cartoon_animal(draw, cx: int, gy: int, kind: str = "fox", scale: float = 1.0, frame_idx: int = 0):
+def draw_cartoon_animal(draw, cx: int, gy: int, kind: str = "fox", scale: float = 1.0, frame_idx: int = 0, **kwargs):
     """Draws expressive outlined cartoon animal (fox, rabbit, dog/cat) matching storybook look."""
     cx, gy = int(cx), int(gy)
     s = max(0.45, float(scale))
@@ -442,7 +446,7 @@ def draw_cartoon_animal(draw, cx: int, gy: int, kind: str = "fox", scale: float 
     draw.ellipse((hx - int(20 * s), hy + int(1 * s), hx - int(13 * s), hy + int(7 * s)), fill=outline)
 
 
-def draw_story_banner(draw, w: int, h: int, text: str, font=None):
+def draw_story_banner(draw, w: int, h: int, text: str, font=None, **kwargs):
     """Draws cream rounded top story caption card matching target 2D storybook screenshot."""
     clean = re.sub(r"\s+", " ", (text or "").strip())
     if not clean:
@@ -480,7 +484,7 @@ def draw_story_banner(draw, w: int, h: int, text: str, font=None):
         draw.text((tx, ty), ln, font=font, fill=(24, 28, 38))
 
 
-def draw_comic_sfx(draw, x: int, y: int, text: str, font=None):
+def draw_comic_sfx(draw, x: int, y: int, text: str, font=None, **kwargs):
     """Draws bold dark comic sound effect with crisp white outline (e.g. 'chee... chee...')."""
     if not text:
         return
@@ -877,12 +881,8 @@ def generate_gemini_cartoon_animation(user_prompt: str, output_mp4: str, duratio
     generated_code = ""
     max_retries = 3
     models_to_try = [
-        'gemini-2.5-flash',
-        'gemini-flash-latest',
         'gemini-3-flash-preview',
-        'gemini-3.8-flash',
-        'gemini-3.6-flash',
-        'gemini-3.5-flash',
+        'gemini-flash-latest',
         'gemini-2.5-pro',
         'gemini-pro-latest',
         'gemini-3.1-pro-preview',

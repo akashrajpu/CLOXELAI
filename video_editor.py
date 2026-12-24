@@ -1933,10 +1933,21 @@ def merge_and_export(
             sc_start_t = sum(scene_durations[:i])
 
             a_path = audio_paths[i]
-            if not a_path or not os.path.exists(a_path) or os.path.getsize(a_path) < 1000:
+            # Verify audio stream genuinely exists before -map 1:a:0 to prevent FFmpeg 'option map: Invalid argument'
+            has_valid_audio = False
+            if a_path and os.path.exists(a_path) and os.path.getsize(a_path) >= 256:
+                try:
+                    ap = subprocess.check_output(
+                        ["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0", os.path.abspath(a_path)],
+                        stderr=subprocess.DEVNULL, timeout=10,
+                    ).decode(errors="ignore").strip()
+                    has_valid_audio = ("audio" in ap)
+                except Exception:
+                    has_valid_audio = False
+            if not has_valid_audio:
                 safe_audio_path = os.path.join(job_dir, f"safe_audio_{i}_{job_tag}.mp3")
                 try:
-                    subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", str(sc_dur), "-q:a", "9", "-acodec", "libmp3lame", safe_audio_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", f"{max(1.0, sc_dur):.3f}", "-q:a", "9", "-acodec", "libmp3lame", safe_audio_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     a_path = safe_audio_path
                 except Exception:
                     pass
@@ -1948,13 +1959,21 @@ def merge_and_export(
             scene_output = os.path.join(job_dir, f"temp_rendered_scene_{i}_{job_tag}.mp4")
             print(f"🎬 [FFMPEG RENDER] Stitching Ultra Cartoon Scene {i+1}/{len(scene_list)} (1-to-1 Sync Duration: {actual_a_dur:.1f}s)...")
 
-            def _run_cartoon_ffmpeg_slice(src_vid, start_sec, loop_flag):
-                in_vid_args = (["-stream_loop", "-1", "-i", os.path.abspath(src_vid)] if loop_flag
-                               else ["-ss", f"{start_sec:.3f}", "-i", os.path.abspath(src_vid)])
+            def _run_cartoon_ffmpeg_slice(src_vid, start_sec, loop_flag, post_seek=False):
+                if loop_flag:
+                    in_vid_args = ["-stream_loop", "-1", "-i", os.path.abspath(src_vid)]
+                    seek_after = []
+                elif post_seek:
+                    in_vid_args = ["-i", os.path.abspath(src_vid)]
+                    seek_after = ["-ss", f"{start_sec:.3f}"]
+                else:
+                    in_vid_args = ["-ss", f"{start_sec:.3f}", "-i", os.path.abspath(src_vid)]
+                    seek_after = []
                 cmd = [
-                    "ffmpeg", "-y", "-threads", "1",
+                    "ffmpeg", "-y", "-threads", "1", "-fflags", "+genpts",
                     *in_vid_args,
                     "-i", os.path.abspath(a_path),
+                    *seek_after,
                     "-t", f"{actual_a_dur:.3f}",
                     "-map", "0:v:0", "-map", "1:a:0",
                     "-vf", f"scale={tw}:{th}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop={tw}:{th},setsar=1,fps=15",
@@ -1968,19 +1987,38 @@ def merge_and_export(
 
             res_slice = _run_cartoon_ffmpeg_slice(anim_result, safe_start, needs_loop)
             if res_slice.returncode != 0 or not os.path.exists(scene_output) or os.path.getsize(scene_output) < 500:
-                print(f"⚠️ Warning during Ultra scene {i+1} stitch: {(res_slice.stderr or b'').decode(errors='ignore')[-200:]}. Retrying with loop-safe canvas fallback...")
+                res_slice = _run_cartoon_ffmpeg_slice(anim_result, safe_start, False, post_seek=True)
+            if res_slice.returncode != 0 or not os.path.exists(scene_output) or os.path.getsize(scene_output) < 500:
+                print(f"⚠️ Warning during Ultra scene {i+1} stitch: {(res_slice.stderr or b'').decode(errors='ignore')[-180:]}. Retrying with loop-safe fallback...")
                 res_slice = _run_cartoon_ffmpeg_slice(anim_result, 0.0, True)
                 if res_slice.returncode != 0 or not os.path.exists(scene_output) or os.path.getsize(scene_output) < 500:
-                    subprocess.run([
-                        "ffmpeg", "-y", "-threads", "1",
-                        "-f", "lavfi", "-i", f"color=c=0x19192d:s={tw}x{th}:r=15",
-                        "-i", os.path.abspath(a_path),
-                        "-t", f"{actual_a_dur:.3f}",
-                        "-map", "0:v:0", "-map", "1:a:0",
-                        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "26", "-pix_fmt", "yuv420p",
-                        "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-shortest",
-                        scene_output,
-                    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    # Per-scene storybook cartoon render instead of blank dark frame
+                    sc_cartoon_tmp = os.path.join(job_dir, f"scene_cartoon_fb_{i}_{job_tag}.mp4")
+                    try:
+                        from gemini_animator import create_pro_cartoon_canvas_mp4
+                        create_pro_cartoon_canvas_mp4(scene.get('text', ''), sc_cartoon_tmp, duration=actual_a_dur, target_size=target_size, fps=15)
+                        res_fb = _run_cartoon_ffmpeg_slice(sc_cartoon_tmp, 0.0, True)
+                        if res_fb.returncode == 0 and os.path.exists(scene_output) and os.path.getsize(scene_output) >= 500:
+                            pass
+                        else:
+                            raise RuntimeError("scene cartoon mux failed")
+                    except Exception:
+                        subprocess.run([
+                            "ffmpeg", "-y", "-threads", "1",
+                            "-f", "lavfi", "-i", f"color=c=0x19192d:s={tw}x{th}:r=15",
+                            "-i", os.path.abspath(a_path),
+                            "-t", f"{actual_a_dur:.3f}",
+                            "-map", "0:v:0", "-map", "1:a:0",
+                            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "26", "-pix_fmt", "yuv420p",
+                            "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-shortest",
+                            scene_output,
+                        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    finally:
+                        if os.path.exists(sc_cartoon_tmp):
+                            try:
+                                os.remove(sc_cartoon_tmp)
+                            except Exception:
+                                pass
 
             gc.collect()
             temp_scene_files.append(scene_output)
