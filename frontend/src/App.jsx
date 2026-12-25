@@ -536,6 +536,11 @@ function App() {
     category === '🎵 Song Video' ||
     (category || '').toLowerCase().includes('song video')
   );
+  const isCartoonBlender3DMaintenance = (videoType === 'ultra') && (
+    category === '🎬 3D Cartoon Blender New' ||
+    (category || '').toLowerCase().includes('3d cartoon blender') ||
+    (category || '').toLowerCase().includes('cartoon blender new')
+  );
 
   const [scenes, setScenes] = useState([
     { text: '', keyword: '' },
@@ -1573,6 +1578,11 @@ function App() {
 
   const handleGenerateVideo = async () => {
     if (isGeneratingVideo || jobStatus === 'processing' || jobStatus === 'initializing') return;
+
+    if (isCartoonBlender3DMaintenance) {
+      triggerAlert("🛠️ Under Maintenance", "3D Cartoon Blender New engine is currently under maintenance while we enhance it. Please choose another Ultra mode for now!", "🛠️", "warning");
+      return;
+    }
 
     if (isAfterEffectEditorMode && !uploadedEditVideoPath) {
       triggerAlert("🎬 Upload Your Video First", "Please upload an MP4/MOV/MKV video file for AI After Effects editing!", "🎬", "warning");
@@ -3229,6 +3239,51 @@ function App() {
                 {renderErrorNotice}
               </div>
             </div>
+          ) : isCartoonBlender3DMaintenance ? (
+            /* Under Maintenance Notice for 3D Cartoon Blender New (keeps engine connected while blocking dashboard) */
+            <div style={{
+              background: 'linear-gradient(135deg, rgba(30, 27, 75, 0.72) 0%, rgba(15, 23, 42, 0.9) 100%)',
+              border: '2px solid rgba(245, 158, 11, 0.45)',
+              borderRadius: '20px',
+              padding: '2rem 1.5rem',
+              marginBottom: '1.5rem',
+              textAlign: 'center',
+              boxShadow: '0 8px 32px rgba(245, 158, 11, 0.16)'
+            }}>
+              <div style={{ maxWidth: '340px', margin: '0 auto 1.4rem auto', textAlign: 'left' }}>
+                <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '4px' }}>
+                  Category / Niche (Switch anytime)
+                </label>
+                <CustomSelect
+                  theme={theme}
+                  value={category}
+                  onChange={(val) => setCategory(val)}
+                  options={ULTRA_CATEGORIES.map(cat => ({
+                    value: cat,
+                    label: <span style={{display: 'flex', alignItems: 'center', gap: '6px'}}><Hash size={16} /> {cat.substring(cat.indexOf(' ') + 1)}</span>
+                  }))}
+                />
+              </div>
+              <div style={{ fontSize: '2.8rem', marginBottom: '0.6rem' }}>🛠️</div>
+              <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.35rem', color: '#fbbf24', fontWeight: '800' }}>
+                3D Cartoon Blender New — Under Maintenance
+              </h3>
+              <p style={{ margin: '0 auto 1rem auto', maxWidth: '520px', fontSize: '0.92rem', color: '#cbd5e1', lineHeight: '1.55' }}>
+                This 3D Studio Engine is currently under active enhancement & maintenance. Video generation for this mode is temporarily paused — please switch to <b>After Effect Video</b>, <b>Color Anime</b>, <b>Documentary</b>, or <b>Song Video</b> above!
+              </p>
+              <span style={{
+                display: 'inline-block',
+                padding: '6px 16px',
+                borderRadius: '999px',
+                background: 'rgba(245, 158, 11, 0.16)',
+                border: '1px solid rgba(245, 158, 11, 0.45)',
+                color: '#fde68a',
+                fontSize: '0.8rem',
+                fontWeight: '700'
+              }}>
+                ⏳ Coming Back Soon With Upgrades
+              </span>
+            </div>
           ) : (
             /* Regular Dashboard (Shown for all other 30+ categories) */
             <>
@@ -4623,6 +4678,16 @@ function App() {
                   ) : autoSchedule.ultra_enabled && (
                     <>
                       {(() => {
+                        const isUltraCartoonMaint = ((autoSchedule.ultra_category || '').toLowerCase().includes('3d cartoon blender') || (autoSchedule.ultra_category || '').toLowerCase().includes('cartoon blender new'));
+                        if (isUltraCartoonMaint) {
+                          return (
+                            <div style={{ background: 'rgba(245, 158, 11, 0.08)', border: '1.5px solid rgba(245, 158, 11, 0.4)', borderRadius: '14px', padding: '18px', textAlign: 'center', marginTop: '8px' }}>
+                              <div style={{ fontSize: '1.6rem', marginBottom: '6px' }}>🛠️</div>
+                              <div style={{ fontWeight: 'bold', color: '#fbbf24', marginBottom: '4px' }}>3D Cartoon Blender New — Under Maintenance</div>
+                              <div style={{ fontSize: '0.8rem', color: '#cbd5e1' }}>Auto-scheduling for this mode is paused during maintenance upgrades. Please select another Ultra category above.</div>
+                            </div>
+                          );
+                        }
                         const isUltraSongVideo = (autoSchedule.ultra_category === '🎵 Song Video' || (autoSchedule.ultra_category || '').toLowerCase().includes('song'));
                         if (isUltraSongVideo) {
                           const curMood = autoSchedule.ultra_song_mood || 'romantic';
