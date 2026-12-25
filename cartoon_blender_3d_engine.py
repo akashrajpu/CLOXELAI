@@ -1,0 +1,602 @@
+"""Dedicated 3D Story Engine for Cloxel Ultra -> '🎬 3D Cartoon Blender New'.
+Uses Three.js + rigged MakeHuman CC0 characters + GTAO/DOF/ACES + Gemini/IndicF5/Edge-TTS
++ Chrome Devanagari/English overlays. Completely isolated from all other Cloxel modes.
+"""
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+import requests
+
+REPO_ROOT = Path(__file__).resolve().parent
+SKILL_DIR = REPO_ROOT / ".agents/skills/cartoon-blender-new"
+SCRIPTS_DIR = SKILL_DIR / "scripts"
+CB3D_ASSETS = REPO_ROOT / "cb3d_assets"
+CACHE_STUDIO = REPO_ROOT / "horror_3d_studio"
+
+
+def _detect_mood_and_lang(topic: str, script_text: str, voice_id: str) -> tuple[str, str, str, str]:
+    blob = f"{topic} {script_text}".lower()
+    is_hindi = bool(re.search(r"[\u0900-\u097F]", blob)) or ("hi-in" in str(voice_id or "").lower())
+    lang = "Hindi" if is_hindi else "English"
+
+    if any(k in blob for k in ("horror", "bhoot", "ghost", "shaitan", "pishach", "amavas", "darr", "खौफ", "भूत", "डरावनी", "अमावस", "चुड़ैल", "मंदिर", "साया")):
+        mood, tts_voice = "horror", "Charon"
+    elif any(k in blob for k in ("crime", "mystery", "murder", "secret", "raaz", "राज़", "अपराध", "जासूस")):
+        mood, tts_voice = "thriller", "Fenrir"
+    elif any(k in blob for k in ("sad", "emotional", "cry", "pain", "dukh", "दर्द", "आँसू", "माँ")):
+        mood, tts_voice = "sad", "Kore"
+    elif any(k in blob for k in ("kids", "moral", "jungle", "animal", "cartoon", "funny", "बच्चों", "कहानी", "जादू", "दोस्त")):
+        mood, tts_voice = "kids", "Puck"
+    else:
+        mood, tts_voice = "documentary", "Charon"
+
+    badge = "पूरी कहानी" if is_hindi else "FULL STORY"
+    return mood, lang, tts_voice, badge
+
+
+def _plan_story_scenes(req, mood: str, lang: str, tts_voice: str) -> dict:
+    topic = (getattr(req, "topic", None) or "A Mysterious Night").strip()
+    full_script = (getattr(req, "full_script", None) or "").strip()
+    raw_scenes = getattr(req, "scenes", None) or []
+    dur = int(getattr(req, "duration", 60) or 60)
+    target_n = max(4, min(8, round(dur / 8.5)))
+
+    api_key = os.getenv("GEMINI_API_KEY") or getattr(req, "api_key", None)
+    if api_key and not raw_scenes:
+        src_hint = f"Use and adapt this user script verbatim where possible:\n{full_script}" if full_script else f"Write an original gripping story on topic: {topic}"
+        prompt = (
+            f"You are a 3D Story Director. Language={lang}, Genre/Mood={mood}, TargetScenes={target_n}.\n"
+            f"{src_hint}\n\n"
+            "Return ONLY valid JSON with keys:\n"
+            '{"title": "short catchy title (max 5 words)", "subtitle": "short 3-word tagline", "scenes": ['
+            '{"id": 0, "key": "short_snake_key", "style": "acting emotion instruction in English", '
+            '"caption": "short readable subtitle line", "vo": "expressive spoken line with ... pauses", '
+            '"env": "one of temple|fire|hut|street|room|dawn", '
+            '"action": "one of threshold|campfire|whisper|table_point|march|handoff|walk_scene|confront"}]}\n'
+            f"Use {lang} script for title, subtitle, caption, and vo. Make exactly {target_n} scenes."
+        )
+        for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
+                    json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}},
+                    timeout=35,
+                )
+                if r.status_code == 200:
+                    txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = json.loads(txt)
+                    if parsed.get("scenes"):
+                        return parsed
+            except Exception as e_g:
+                print(f"⚠️ [CB3D Planner] {model} fallback: {e_g}")
+
+    # Deterministic offline fallback splitter
+    lines = []
+    if raw_scenes:
+        lines = [str(getattr(s, "text", "") or "").strip() for s in raw_scenes if str(getattr(s, "text", "") or "").strip()]
+    elif full_script:
+        lines = [p.strip() for p in re.split(r"[।\.\n!?]+", full_script) if len(p.strip()) > 4][:8]
+    if not lines:
+        lines = (
+            [
+                f"{topic} की इस कहानी की शुरुआत एक अजीब रात से हुई।",
+                "सब कुछ शांत दिख रहा था, लेकिन अंदर कुछ बड़ा छिपा था।",
+                "हर कदम पर एक नया राज़ सामने आ रहा था।",
+                "अंत में सच ऐसा निकला जिसने सबको हैरान कर दिया।",
+            ]
+            if lang == "Hindi"
+            else [
+                f"It started on a quiet night around {topic}.",
+                "Everything looked calm, yet a secret waited beneath.",
+                "With every step, the mystery grew deeper.",
+                "And the final truth changed everything forever.",
+            ]
+        )
+
+    envs = ["temple", "hut", "fire", "street", "room", "dawn"] if mood in ("horror", "thriller") else ["room", "street", "hut", "fire", "temple", "dawn"]
+    actions = ["walk_scene", "table_point", "whisper", "march", "handoff", "confront"]
+    scenes = []
+    for i, ln in enumerate(lines[:8]):
+        scenes.append({
+            "id": i,
+            "key": f"scene_{i}",
+            "style": "Deep dramatic storytelling tone with natural pauses" if mood in ("horror", "thriller") else "Clear expressive warm storytelling tone",
+            "caption": ln,
+            "vo": ln,
+            "env": envs[i % len(envs)],
+            "action": actions[i % len(actions)],
+        })
+    return {"title": topic[:32], "subtitle": "", "scenes": scenes}
+
+
+def _write_universal_scene_js(scene_js_path: Path, scenes_cfg: list[dict], cut_arr: list[float], mood: str):
+    """Writes a complete Three.js + MakeHuman multi-environment 3D scene.js driven by scenes_cfg + cut_arr."""
+    cfg_json = json.dumps(scenes_cfg, ensure_ascii=False)
+    cut_json = json.dumps(cut_arr)
+    is_dark = "true" if mood in ("horror", "thriller", "sad") else "false"
+
+    code = f"""// Auto-generated Cloxel 3D Cartoon Blender New Scene (MakeHuman + Three.js + GTAO + DOF + ACES)
+import * as THREE from 'three';
+import {{RoomEnvironment}} from 'three/addons/environments/RoomEnvironment.js';
+import {{EffectComposer}} from 'three/addons/postprocessing/EffectComposer.js';
+import {{RenderPass}} from 'three/addons/postprocessing/RenderPass.js';
+import {{GTAOPass}} from 'three/addons/postprocessing/GTAOPass.js';
+import {{ShaderPass}} from 'three/addons/postprocessing/ShaderPass.js';
+import {{RoundedBoxGeometry}} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {{loadChar}} from './char.js';
+import * as T from './tex.js';
+
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1280);
+const H = +(Q.get('h') || Math.round(W * 9 / 16));
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const M = THREE.MathUtils;
+const PI = Math.PI;
+const IS_DARK = {is_dark};
+
+const r = new THREE.WebGLRenderer({{antialias: false, preserveDrawingBuffer: true}});
+r.setSize(W, H);
+document.body.append(r.domElement);
+r.shadowMap.enabled = true;
+r.shadowMap.type = THREE.PCFShadowMap;
+r.toneMapping = THREE.NoToneMapping;
+
+const S = new THREE.Scene();
+S.background = new THREE.Color(IS_DARK ? 0x03050a : 0x162436);
+S.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(38, W / H, 0.05, 90);
+
+const std = (o) => new THREE.MeshStandardMaterial({{roughness: 0.85, ...o}});
+const add = (p, g, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {{
+  const a = new THREE.Mesh(g, m);
+  a.position.set(x, y, z); a.rotation.set(rx, ry, rz);
+  a.castShadow = a.receiveShadow = true; p.add(a); return a;
+}};
+const box = (p, m, w, h, d, x, y, z, ry = 0, b = 0.015) =>
+  add(p, new RoundedBoxGeometry(w, h, d, 2, Math.min(b, w / 3, h / 3, d / 3)), m, x, y, z, 0, ry);
+const cyl = (p, m, a, b, h, x, y, z, n = 20) => add(p, new THREE.CylinderGeometry(a, b, h, n), m, x, y, z);
+const plane = (p, m, w, h, x, y, z, rx = 0, ry = 0) => {{
+  const a = add(p, new THREE.PlaneGeometry(w, h), m, x, y, z, rx, ry); a.castShadow = false; return a;
+}};
+const lathe = (p, m, pts, x, y, z, n = 28) =>
+  add(p, new THREE.LatheGeometry(pts.map((q) => new THREE.Vector2(...q)), n), m, x, y, z);
+const torus = (p, m, rad, tube, x, y, z, rx = 0, ry = 0, rz = 0) =>
+  add(p, new THREE.TorusGeometry(rad, tube, 10, 20), m, x, y, z, rx, ry, rz);
+const spot = (p, c, i, x, y, z, tx, ty, tz, ang = 0.6, pen = 0.75, sh = 1, sz = 1024) => {{
+  const l = new THREE.SpotLight(c, i, 0, ang, pen, 2);
+  l.position.set(x, y, z); l.target.position.set(tx, ty, tz); p.add(l, l.target);
+  if (sh) {{ l.castShadow = true; l.shadow.mapSize.set(sz, sz); l.shadow.bias = -0.0004; l.shadow.normalBias = 0.015; l.shadow.camera.near = 0.1; l.shadow.camera.far = 22; }}
+  return l;
+}};
+const pt = (p, c, i, x, y, z) => {{ const l = new THREE.PointLight(c, i, 0, 2); l.position.set(x, y, z); p.add(l); return l; }};
+
+T.reseed(101);
+const weave = T.weave();
+const stoneTex = T.stone([4, 4]);
+const woodDark = T.wood([46, 28, 18], 6, [2, 2]);
+const woodWarm = T.wood([78, 46, 26], 5, [1.5, 1.5]);
+const mudTex = T.plaster([76, 60, 46], [2, 2], 0.55);
+const thatchTex = T.wood([78, 62, 34], 12, [4, 2]);
+const mStone = std({{map: stoneTex, color: 0x62666e, roughness: 0.92, bumpMap: stoneTex, bumpScale: 0.03}});
+const mStoneDark = std({{map: stoneTex, color: 0x353942, roughness: 0.95, bumpMap: stoneTex, bumpScale: 0.04}});
+const mEarth = std({{map: mudTex, color: IS_DARK ? 0x32261e : 0x524436, roughness: 0.98}});
+const mMud = std({{map: mudTex, color: 0x7c644e, roughness: 0.95}});
+const mThatch = std({{map: thatchTex, color: 0x68502e, roughness: 0.96}});
+const mWood = std({{map: woodDark, roughness: 0.84}});
+const mWood2 = std({{map: woodWarm, roughness: 0.78}});
+const mIron = std({{color: 0x262220, metalness: 0.78, roughness: 0.56}});
+const mBrass = std({{color: 0xc2933e, metalness: 0.86, roughness: 0.34}});
+
+const moonTex = T.cv(256, 256, (c, w, h) => {{
+  const g = c.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, 115);
+  g.addColorStop(0, '#fff7dc'); g.addColorStop(0.7, '#dfd9c6'); g.addColorStop(1, '#9ca6b8');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+}});
+const scrollTex = T.cv(512, 512, (c, w, h) => {{
+  c.fillStyle = '#c9b084'; c.fillRect(0, 0, w, h);
+  c.strokeStyle = IS_DARK ? '#72120c' : '#1d4ed8'; c.lineWidth = 6;
+  c.beginPath(); c.arc(w / 2, h * 0.44, 105, 0, 7); c.stroke();
+  c.beginPath(); c.arc(w / 2, h * 0.44, 65, 0, 7); c.stroke();
+  c.fillStyle = '#2d1c12';
+  for (let y = 330; y <= 450; y += 28) c.fillRect(72, y, 330 - ((y * 17) % 85), 6);
+}});
+
+function deadTree(p, x, z, sc = 1, ry = 0) {{
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; g.scale.setScalar(sc); p.add(g);
+  cyl(g, mWood, 0.13, 0.25, 3.4, 0, 1.7, 0, 10);
+  for (const [bx, by, bz, r1, r2, bh, rx, ry2, rz] of [[0.02, 2.2, 0, 0.08, 0.025, 1.7, 0.2, 0.1, 0.72], [-0.02, 2.5, 0, 0.075, 0.022, 1.6, -0.25, -0.1, -0.78]]) {{
+    const piv = new THREE.Group(); piv.position.set(bx, by, bz); piv.rotation.set(rx, ry2, rz); g.add(piv);
+    cyl(piv, mWood, r2, r1, bh, 0, bh * 0.48, 0, 8);
+  }}
+}}
+function hut(p, x, z, ry = 0, lit = false) {{
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
+  box(g, mMud, 3.2, 2.1, 2.8, 0, 1.05, 0);
+  add(g, new THREE.ConeGeometry(2.55, 1.45, 4), mThatch, 0, 2.72, 0, 0, PI / 4, 0);
+  box(g, mWood, 0.96, 1.65, 0.14, 0, 0.825, 1.38);
+  plane(g, lit ? new THREE.MeshBasicMaterial({{color: new THREE.Color(1.2, 0.65, 0.22)}}) : std({{color: 0x090a0e}}), 0.42, 0.42, 0.92, 1.22, 1.445);
+}}
+function diya(p, x, y, z, sc = 1) {{
+  const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(sc); p.add(g);
+  lathe(g, mBrass, [[0, 0], [0.05, 0], [0.075, 0.028], [0.02, 0.008], [0, 0.008]], 0, 0, 0, 16);
+  const fl = add(g, new THREE.ConeGeometry(0.015, 0.052, 10), new THREE.MeshBasicMaterial({{color: new THREE.Color(6.2, 2.8, 0.7)}}), 0, 0.048, 0);
+  fl.castShadow = fl.receiveShadow = false; g.flame = fl; return g;
+}}
+function makeTorch() {{
+  const g = new THREE.Group();
+  cyl(g, mWood, 0.022, 0.018, 0.65, 0, 0.25, 0, 10);
+  const f1 = add(g, new THREE.ConeGeometry(0.065, 0.24, 10), new THREE.MeshBasicMaterial({{color: new THREE.Color(6.5, 2.2, 0.35), transparent: true, opacity: 0.9}}), 0, 0.72, 0);
+  f1.castShadow = f1.receiveShadow = false; g.f1 = f1; return g;
+}}
+
+const SETS = {{}};
+const mk = (n) => {{ const g = new THREE.Group(); g.visible = false; S.add(g); SETS[n] = g; g.L = {{}}; return g; }};
+
+// 1. TEMPLE / OUTDOOR THRESHOLD
+{{
+  const g = mk('temple');
+  plane(g, mEarth, 42, 42, 0, 0, 0, -PI / 2);
+  plane(g, mStoneDark, 2.6, 16, 0, 0.008, 4.5, -PI / 2);
+  plane(g, new THREE.MeshBasicMaterial({{color: IS_DARK ? 0x0a1428 : 0x2a4a78}}), 65, 36, 0, 12, -19.5).receiveShadow = false;
+  add(g, new THREE.CircleGeometry(2.0, 28), new THREE.MeshBasicMaterial({{map: moonTex, color: new THREE.Color(1.3, 1.4, 1.65)}}), -4.2, 5.8, -15.5).castShadow = false;
+  box(g, mStoneDark, 6.4, 0.36, 3.6, 0, 0.18, -3.2);
+  box(g, mStone, 5.4, 3.8, 0.9, -2.95, 2.26, -3.45);
+  box(g, mStone, 5.4, 3.8, 0.9, 2.95, 2.26, -3.45);
+  box(g, mStone, 2.6, 1.4, 0.95, 0, 3.55, -3.45);
+  for (const s of [-1, 1]) {{ box(g, mStoneDark, 0.34, 2.75, 0.56, s * 0.92, 1.72, -3.05); cyl(g, mStone, 0.18, 0.22, 3.6, s * 2.25, 2.16, -2.05, 14); }}
+  const caveBg = plane(g, new THREE.MeshBasicMaterial({{color: IS_DARK ? 0x420a05 : 0xffd296}}), 2.6, 2.9, 0, 1.75, -5.05);
+  hut(g, -4.6, 2.2, 0.72, true); hut(g, 4.6, 2.0, -0.78, false);
+  deadTree(g, -3.2, -1.6, 1.15, 0.4); deadTree(g, 3.6, -2.0, 1.05, -0.6);
+  g.L.diya = diya(g, -0.46, 0.37, -1.7, 1.4);
+  g.L.moon = spot(g, 0xa8c6ff, 440, -4.8, 9.5, 9.0, 0, 1.8, -2.8, 0.85, 0.9, 1, 1024);
+  g.L.rim = spot(g, 0x82a6f8, 190, 5.2, 7.0, 5.0, 0, 1.5, -2.8, 0.85, 0.9, 0);
+  g.L.fill = pt(g, 0x4566ad, 7.0, 0, 3.2, 4.8);
+  g.L.hell = spot(g, IS_DARK ? 0xff3b14 : 0xffc878, 55, 0, 2.0, -5.0, 0, 1.2, 1.2, 0.7, 0.7, 1, 1024);
+  g.env = IS_DARK ? 0.24 : 0.42;
+}}
+
+// 2. CAMPFIRE CIRCLE
+{{
+  const g = mk('fire');
+  plane(g, mEarth, 40, 40, 0, 0, 0, -PI / 2);
+  plane(g, new THREE.MeshBasicMaterial({{color: 0x050814}}), 60, 34, 0, 12, -18).receiveShadow = false;
+  add(g, new THREE.CircleGeometry(1.9, 28), new THREE.MeshBasicMaterial({{map: moonTex}}), 4.6, 7.2, -15.5).castShadow = false;
+  for (let i = 0; i < 12; i++) {{ const a = (i / 12) * PI * 2; add(g, new THREE.DodecahedronGeometry(0.11, 1), mStoneDark, Math.cos(a) * 0.62, 0.06, Math.sin(a) * 0.62); }}
+  const fl = add(g, new THREE.ConeGeometry(0.2, 0.75, 10), new THREE.MeshBasicMaterial({{color: new THREE.Color(7.5, 2.5, 0.4)}}), 0, 0.42, 0);
+  fl.castShadow = fl.receiveShadow = false; g.L.fl = fl;
+  g.L.seats = [];
+  for (let i = 0; i < 7; i++) {{
+    const a = (i / 7) * PI * 2 - PI / 2, sx = Math.cos(a) * 1.92, sz = Math.sin(a) * 1.92, rot = Math.atan2(-sx, -sz);
+    box(g, mWood2, 0.62, 0.07, 0.42, sx, 0.41, sz, rot); g.L.seats.push({{x: sx, z: sz, ry: rot}});
+  }}
+  hut(g, -6.0, -5.0, 0.7, false); hut(g, 5.8, -5.4, -0.65, false);
+  g.L.fireP = pt(g, 0xff7b29, 12.0, 0, 0.65, 0);
+  g.L.moon = spot(g, 0x8cb0ff, 180, 4.5, 9.5, -9.0, 0, 0.9, 0, 1.0, 0.9, 0);
+  g.env = 0.18;
+}}
+
+// 3. HUT / STUDY ROOM & RITUAL TABLE
+{{
+  const g = mk('hut');
+  plane(g, mEarth, 4.8, 4.4, 0, 0, 0, -PI / 2);
+  plane(g, mMud, 4.8, 2.8, 0, 1.4, -2.2); plane(g, mMud, 4.4, 2.8, -2.4, 1.4, 0, 0, PI / 2); plane(g, mMud, 4.4, 2.8, 2.4, 1.4, 0, 0, -PI / 2);
+  const tb = new THREE.Group(); tb.position.set(0.42, 0, -0.78); g.add(tb);
+  box(tb, mWood2, 1.15, 0.05, 0.74, 0, 0.72, 0);
+  for (const [a, b] of [[-0.5, -0.3], [0.5, -0.3], [-0.5, 0.3], [0.5, 0.3]]) box(tb, mWood, 0.055, 0.7, 0.055, a, 0.35, b);
+  plane(tb, std({{map: scrollTex, roughness: 0.92}}), 0.44, 0.36, -0.05, 0.748, 0.03, -PI / 2);
+  torus(tb, mBrass, 0.055, 0.008, 0.22, 0.752, 0.08, PI / 2, 0, 0);
+  g.L.diya = diya(tb, -0.36, 0.745, -0.18, 1.3);
+  g.L.lampP = pt(g, 0xff923e, 7.5, 0.1, 1.85, -0.35);
+  g.L.tableP = pt(g, 0xff8a30, 4.2, 0.08, 0.98, -0.95);
+  g.L.winSpot = spot(g, 0x8db2ff, 40, 1.2, 2.2, -3.2, 0.2, 0.9, 0.2, 0.85, 0.9, 0);
+  g.env = 0.20;
+}}
+SETS.room = SETS.hut; // shared interior architecture
+
+// 4. STREET MARCH
+{{
+  const g = mk('street');
+  plane(g, mEarth, 42, 48, 0, 0, 0, -PI / 2);
+  plane(g, mStoneDark, 2.8, 28, 0, 0.008, -2, -PI / 2);
+  plane(g, new THREE.MeshBasicMaterial({{color: IS_DARK ? 0x060a16 : 0x2a4870}}), 70, 36, 0, 12, -22).receiveShadow = false;
+  add(g, new THREE.CircleGeometry(2.0, 28), new THREE.MeshBasicMaterial({{map: moonTex}}), 4.2, 6.4, -18).castShadow = false;
+  hut(g, -4.4, -1.5, 1.35, false); hut(g, 4.5, -2.0, -1.35, false);
+  deadTree(g, -3.4, -4.5, 1.15, 0.5); deadTree(g, 3.5, -5.0, 1.2, -0.7);
+  g.L.moon = spot(g, 0x7ea2f0, 260, 4.5, 9.0, 8.0, 0, 1.2, -3.0, 0.95, 0.9, 1, 1024);
+  g.L.torchLight = pt(g, 0xff6e20, 11.0, 0, 1.9, -1.2);
+  g.L.fill = pt(g, 0x3b5894, 4.5, 0, 3.2, 4.0);
+  g.env = IS_DARK ? 0.16 : 0.36;
+}}
+
+// 5. DAWN COURTYARD
+{{
+  const g = mk('dawn');
+  plane(g, mEarth, 42, 42, 0, 0, 0, -PI / 2);
+  plane(g, mStoneDark, 2.6, 16, 0, 0.008, 4.5, -PI / 2);
+  plane(g, new THREE.MeshBasicMaterial({{color: 0x3b5272}}), 65, 36, 0, 12, -19.5).receiveShadow = false;
+  box(g, mStoneDark, 6.4, 0.36, 3.6, 0, 0.18, -3.2);
+  hut(g, -4.6, 2.2, 0.72, false); hut(g, 4.6, 2.0, -0.78, false);
+  g.L.sun = spot(g, 0xffe2b0, 490, -4.8, 9.5, 9.0, 0, 1.8, -2.8, 0.85, 0.9, 1, 1024);
+  g.L.fill = pt(g, 0x88a4cc, 12.0, 0, 3.2, 4.8);
+  g.env = 0.42;
+}}
+
+// ---------- CHARACTERS
+const gy = (top, bot) => ({{male_casualsuit01: {{top, bot, y: 0.95}}}});
+const cc = {{male_casualsuit01: 0xffffff}};
+const smBoy = T.gown('#a68b67', '#5a432d', '70,56,42');
+const smDoppel = T.gown('#16131a', '#0a080c', '14,12,16');
+const smE1 = T.gown('#2a201b', '#17110e', '22,18,16');
+const smE2 = T.gown('#362b26', '#1e1612', '32,26,22');
+
+const C = {{}};
+const boyBase = {{hair: 0x120c08, eye: 'brown_eye.png', cloth: weave, smock: 1, cloth_col: cc}};
+C.boy = await loadChar('boy', {{...boyBase, smockTex: smBoy, gray: gy(0xa68b67, 0x3b2c20)}}); C.boy.root.scale.setScalar(0.87);
+C.doppel = await loadChar('boy', {{...boyBase, smockTex: smDoppel, gray: gy(0x16131a, 0x0a080c)}}); C.doppel.root.scale.setScalar(0.88);
+C.amma = await loadChar('amma', {{hair: 0x262322, eye: 'brown_eye.png', cloth: weave, cloth_col: {{Sari1: 0x7c2026}}}}); C.amma.root.scale.setScalar(0.95);
+C.e1 = await loadChar('elder1', {{hair: 0x6e6a65, eye: 'brownlight_eye.png', cloth: weave, smock: 1, smockTex: smE1, cloth_col: cc, gray: gy(0x2a201b, 0x17110e)}});
+C.e2 = await loadChar('elder2', {{hair: 0x28221e, eye: 'brownlight_eye.png', cloth: weave, smock: 1, smockTex: smE2, cloth_col: cc, gray: gy(0x362b26, 0x1e1612)}});
+
+for (const k in C) {{
+  C[k].root.traverse((o) => {{ if (o.isMesh && o.name === 'body' && o.material) o.material.color.lerp(new THREE.Color(k === 'doppel' ? 0x62504c : 0xb88664), 0.28); }});
+  S.add(C[k].root); C[k].root.visible = false;
+  const glowG = new THREE.Group(), emM = new THREE.MeshBasicMaterial({{color: new THREE.Color(6.0, 1.1, 0.25), transparent: true, opacity: 0.9}});
+  const eL = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 8), emM), eR = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 8), emM);
+  const hy = C[k].H.head.y, ey = C[k].H['eye.L'] ? C[k].H['eye.L'].y - hy : 0.045, ex = C[k].H['eye.L'] ? C[k].H['eye.L'].x : 0.032, ez = C[k].H['eye.L'] ? C[k].H['eye.L'].z - C[k].H.head.z : 0.088;
+  eL.position.set(ex, ey, ez + 0.011); eR.position.set(-ex, ey, ez + 0.011);
+  glowG.add(eL, eR); glowG.visible = false; C[k].attach('head', glowG, 0, 0, 0); C[k].eyeGlow = glowG;
+}}
+for (const k of ['e1', 'e2']) {{
+  const th = makeTorch(); th.visible = false; C[k].attach('wrist.R', th, 0.01, 0.05, 0.02); th.rotation.set(-0.35, 0, 0); C[k].torch = th;
+}}
+
+const rt = new THREE.WebGLRenderTarget(W, H, {{type: THREE.HalfFloatType, samples: 4}});
+const comp = new EffectComposer(r, rt); comp.setPixelRatio(1); comp.setSize(W, H); comp.addPass(new RenderPass(S, cam));
+const ao = new GTAOPass(S, cam, W, H); ao.updateGtaoMaterial({{radius: 0.24, distanceExponent: 1.2, thickness: 0.65, scale: 1.15, samples: 10}});
+ao.updatePdMaterial({{lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, radiusExponent: 1.5, rings: 2, samples: 10}}); ao.blendIntensity = 0.9;
+if (Q.get('ao') !== '0') comp.addPass(ao);
+const depth = new THREE.WebGLRenderTarget(W / 2, H / 2, {{type: THREE.HalfFloatType}}); depth.depthTexture = new THREE.DepthTexture(W / 2, H / 2, THREE.FloatType);
+const fin = new ShaderPass({{
+  uniforms: {{tDiffuse: {{value: null}}, tD: {{value: null}}, near: {{value: 0.05}}, far: {{value: 90}}, foc: {{value: 2}}, ap: {{value: 1}}, res: {{value: new THREE.Vector2(W, H)}}, t: {{value: 0}}, exp: {{value: 1}}, fade: {{value: 1}}, warm: {{value: 0}}}},
+  vertexShader: 'varying vec2 u;void main(){{u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}}',
+  fragmentShader: `varying vec2 u;uniform sampler2D tDiffuse,tD;uniform float near,far,foc,ap,t,exp,fade,warm;uniform vec2 res;
+float z(vec2 p){{float d=texture2D(tD,p).x;return near*far/(far-d*(far-near));}}
+float coc(float d){{return clamp(abs(d-foc)/d*ap*13.,0.,10.);}}
+vec3 aces(vec3 x){{mat3 a=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777),b=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);vec3 v=a*x;v=(v*(v+.0245786)-.000090537)/(v*(.983729*v+.4329510)+.238081);return clamp(b*v,0.,1.);}}
+void main(){{float d0=z(u),c0=coc(d0);vec3 s=texture2D(tDiffuse,u).rgb;float w=1.;float k=res.x/1280.;
+ for(int i=1;i<24;i++){{float f=float(i),a=f*2.39996,R=sqrt(f/24.);vec2 p=u+vec2(cos(a),sin(a))*R*9.*k/res;float d=z(p),c=coc(d);if(d>d0)c=min(c,c0*1.5);float m=smoothstep(R*9.-1.5,R*9.+1.5,max(c,d<d0-.05?c:c0)*step(R*9.-1.5,max(c,c0)));s+=min(texture2D(tDiffuse,p).rgb,vec3(6.))*m;w+=m;}}
+ s/=w;s*=exp*1.25;vec3 wm=warm>=0.?mix(vec3(1.),vec3(1.12,.94,.78),warm):mix(vec3(1.),vec3(.80,.92,1.15),-warm);
+ s*=wm;s=aces(s);s=pow(s,vec3(1./2.2));float l=dot(s,vec3(.3,.59,.11));s=mix(vec3(l),s,1.10);vec2 q=u-.5;s*=1.-dot(q,q)*.75;gl_FragColor=vec4(s*fade,1.);}}`
+}});
+comp.addPass(fin); fin.uniforms.tD.value = depth.depthTexture;
+
+const sm = (a, b, t) => {{ t = M.clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }};
+const mix = M.lerp; const L3 = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
+const n1 = (t, s = 0) => Math.sin(t * 1.3 + s) * 0.5 + Math.sin(t * 2.17 + s * 2.1) * 0.3;
+const blink = (t, s = 0) => Math.max(0, 1 - Math.abs(((t + s) % 3.4) - 0.1) / 0.085);
+function on(k, x, z, ry) {{ const c = C[k]; c.root.visible = true; c.root.position.set(x, 0, z); c.root.rotation.y = ry; c.reset(); c.root.updateMatrixWorld(true); return c; }}
+function stand(c, t, o = {{}}) {{
+  const b = Math.sin(t * 1.9 + (o.s || 0)) * 0.006; c.hip(-0.012, 0, 0);
+  c.rot('spine03', b * 1.5 + (o.lean || 0), o.tw || 0, 0); c.leg('L', [0.1, 0.075, 0.02]); c.leg('R', [-0.11, 0.075, -0.03]);
+  const a = o.arms || {{}};
+  if (a.L !== 0) c.arm('L', a.L || [0.245, 0.865, 0.035], a.Lp, a.Lh);
+  if (a.R !== 0) c.arm('R', a.R || [-0.245, 0.865, 0.03], a.Rp, a.Rh);
+  c.fist('L', o.fL ?? 0.42); c.fist('R', o.fR ?? 0.46);
+}}
+function sit(c, t, o = {{}}) {{
+  c.hip(-0.49, 0); c.rot('spine03', o.lean || 0.08, o.tw || 0, 0);
+  c.leg('L', [0.13, 0.075, 0.42], [0.15, 0.2, 1]); c.leg('R', [-0.14, 0.075, 0.36], [-0.15, 0.2, 1]);
+  c.arm('L', [0.15, 0.615, 0.30]); c.arm('R', [-0.15, 0.615, 0.28]); c.fist('L', 0.35); c.fist('R', 0.35);
+}}
+function walk(c, ph, o = {{}}) {{
+  const st = o.st || 0.30; c.hip(-0.03 + 0.016 * Math.cos(ph * 2), 0, 0.014 * Math.sin(ph));
+  c.rot('spine03', 0.04 + (o.lean || 0), 0.09 * Math.cos(ph), 0);
+  for (const [s, x, p] of [['L', 0.085, ph], ['R', -0.085, ph + PI]]) {{
+    const u = ((p / (2 * PI)) % 1 + 1) % 1;
+    let z = u < 0.6 ? mix(st, -st, u / 0.6) : mix(-st, st, ((u - 0.6) / 0.4));
+    let y = 0.075 + (u >= 0.6 ? 0.09 * Math.sin(((u - 0.6) / 0.4) * PI) : 0);
+    c.leg(s, [x, y, z], [x * 0.5, 0, 1], 0);
+    if (!(o.keep || '').includes(s)) {{
+      const a = s === 'L' ? 1 : -1, th = -0.28 * Math.cos(p);
+      c.arm(s, [a * 0.22, 0.92 + 0.05 * Math.sin(th), 0.24 * Math.sin(th)]); c.fist(s, 0.5);
+    }}
+  }}
+}}
+const head = (c, t, x = 0, y = 0, z = 0) => {{ c.rot('neck02', x * 0.4, y * 0.4, z * 0.5); c.rot('head', x * 0.6 + n1(t * 0.8) * 0.012, y * 0.6 + n1(t * 0.7, 2) * 0.014, z * 0.5); }};
+const face = (c, e, k, b) => {{ const o = {{}}; for (const i in e) o[i] = e[i] * k; o['eye-left-closure'] = o['eye-right-closure'] = b; c.face(o); }};
+const view = (p, tg, fov, foc, ap = 0.3, ex = 1.25, wm = 0) => {{
+  cam.position.set(...p); cam.fov = fov; cam.up.set(0, 1, 0); cam.lookAt(...tg); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  const f = foc ? V(...foc).sub(cam.position).dot(cam.getWorldDirection(V(0, 0, 0))) : V(...tg).distanceTo(cam.position);
+  fin.uniforms.foc.value = Math.max(0.2, f); fin.uniforms.ap.value = ap; fin.uniforms.exp.value = ex; fin.uniforms.warm.value = wm;
+}};
+const drift = (p, t, k = 0.008) => [p[0] + n1(t * 0.5, 1) * k, p[1] + n1(t * 0.6, 4) * k, p[2]];
+const set = (n) => {{ for (const k in SETS) SETS[k].visible = k === n; S.environmentIntensity = SETS[n].env; return SETS[n].L; }};
+
+const worry = {{'eyebrows-left-inner-up': 1, 'eyebrows-right-inner-up': 1, 'mouth-compression': 0.45, 'eye-left-opened-up': 0.45, 'eye-right-opened-up': 0.45}};
+const shock = {{'eyebrows-left-up': 1, 'eyebrows-right-up': 1, 'mouth-open': 0.42, 'eye-left-opened-up': 1, 'eye-right-opened-up': 1}};
+const smile = {{'eyebrows-left-inner-up': 0.35, 'eyebrows-right-inner-up': 0.35, 'mouth-corner-puller': 0.55}};
+
+const SCENES = {cfg_json};
+const CUT = {cut_json};
+
+function renderBeat(idx, t) {{
+  const sc = SCENES[idx] || SCENES[0];
+  const u = t - CUT[idx];
+  const dur = Math.max(1.0, CUT[idx + 1] - CUT[idx]);
+  const k = sm(0, dur * 0.9, u);
+  const env = SETS[sc.env] ? sc.env : 'temple';
+  const L = set(env);
+  if (L.fl) L.fl.scale.set(0.95, 0.9 + 0.2 * Math.sin(t * 14), 0.95);
+  if (L.diya) L.diya.flame.scale.set(0.95, 0.9 + 0.2 * Math.sin(t * 15), 0.95);
+
+  const act = sc.action || 'walk_scene';
+  if (act === 'threshold' || act === 'confront') {{
+    set('temple');
+    const b = on('boy', -0.58, -1.05, 2.72); stand(b, t, {{lean: -0.05}}); head(b, t, -0.06, -0.15, 0); face(b, IS_DARK ? shock : worry, 0.9, blink(t));
+    const d = on(IS_DARK ? 'doppel' : 'e1', 0.04, -4.15, 0); stand(d, t, {{lean: 0.05}}); d.hip(0.36, 0);
+    head(d, t, 0.04, 0, 0.14 * k); face(d, smile, 0.8, 0); if (IS_DARK) d.eyeGlow.visible = true;
+    view(drift(L3([-0.38, 1.48, 0.85], [-0.14, 1.54, -1.15], k), t), L3([-0.08, 1.45, -3.5], [0.02, 1.56, -4.1], k), mix(42, 34, k), [0.02, 1.55, -4.1], 0.25, 1.3, 0.1);
+  }} else if (act === 'campfire') {{
+    const Lf = set('fire');
+    const cast = ['boy', 'amma', 'e1', 'e2', 'e1', 'e2', 'e1'];
+    for (let i = 0; i < 4; i++) {{
+      const st = Lf.seats[i], c = on(cast[i], st.x, st.z, st.ry); sit(c, t); face(c, i === 0 ? worry : smile, 0.7, blink(t, i));
+    }}
+    const ang = mix(-0.4, 0.35, k), rad = mix(4.6, 3.6, k);
+    view(drift([Math.sin(ang) * rad, mix(2.0, 1.45, k), Math.cos(ang) * rad], t), [0, 0.8, -0.4], mix(42, 36, k), [0, 0.9, -1.7], 0.35, 1.3, 0.22);
+  }} else if (act === 'table_point') {{
+    set('hut');
+    const am = on('amma', 0.22, -1.16, 0.18); stand(am, t, {{lean: 0.34}});
+    am.root.updateMatrixWorld(true);
+    const loc = am.root.worldToLocal(V(0.38, 0.79, -0.74));
+    am.arm('R', L3([0.08, 0.94, 0.30], loc.toArray(), sm(0.5, 2.5, u)), [-0.5, 0.4, -0.2], {{F: [0.05, -0.55, 0.82], P: [0, -1, 0]}});
+    am.fist('R', 0.65, {{point: 1}});
+    view(drift(L3([0.06, 1.24, -0.05], [0.16, 1.15, -0.22], k), t, 0.004), [0.35, 0.78, -0.73], mix(40, 34, k), [0.36, 0.78, -0.74], 0.30, 1.35, 0.25);
+  }} else if (act === 'march') {{
+    set('street');
+    for (const [nm, x0, z0, ph0] of [['e1', 0, -2.8, 0], ['e2', -0.95, -3.5, 1.2]]) {{
+      const c = on(nm, x0, z0 + u * 0.45, 0); walk(c, ph0 + u * 2.5, {{st: 0.26, keep: 'R'}});
+      if (c.torch) {{ c.torch.visible = true; c.arm('R', [-0.28, 1.18, 0.38]); c.fist('R', 0.85); }}
+      face(c, worry, 0.8, 0); if (IS_DARK) c.eyeGlow.visible = true;
+    }}
+    view(drift(L3([0.1, 1.22, 2.1], [-0.15, 1.3, 1.3], k), t), [0, 1.32, -2.0 + u * 0.3], mix(44, 36, k), [0, 1.45, -2.4 + u * 0.45], 0.25, 1.25, 0.2);
+  }} else if (act === 'whisper' || act === 'handoff') {{
+    set('hut');
+    const b = on('boy', 0.28, 0.4, -2.2); stand(b, t, {{lean: 0.05}}); head(b, t, 0.02, -0.35, 0); face(b, worry, 0.9, blink(t));
+    const am = on('amma', -0.32, 0.1, 0.75); stand(am, t, {{lean: 0.12}}); head(am, t, -0.05, 0.15, 0); face(am, worry, 0.9, blink(t, 0.8));
+    view(drift(L3([0.85, 1.48, 1.85], [0.22, 1.46, 1.35], k), t), [-0.05, 1.38, 0.2], mix(38, 34, k), [-0.2, 1.44, 0.15], 0.35, 1.3, 0.2);
+  }} else {{
+    const curEnv = (env === 'fire' || env === 'hut') ? 'temple' : env;
+    set(curEnv);
+    const b = on('boy', mix(-1.2, 0.2, k), mix(2.8, 0.6, k), 0.15);
+    walk(b, u * 4.5, {{st: 0.28}}); head(b, t, -0.04, 0.25 * Math.sin(u), 0); face(b, IS_DARK ? worry : smile, 0.85, blink(t));
+    view(drift(L3([1.2, 1.45, 4.4], [0.45, 1.52, 2.2], k), t), [mix(-0.8, 0.1, k), 1.35, mix(1.8, 0.2, k)], mix(44, 36, k), [mix(-1.0, 0.2, k), 1.42, mix(2.5, 0.6, k)], 0.28, 1.32, IS_DARK ? -0.15 : 0.15);
+  }}
+}}
+
+window.CUT = CUT;
+window.DUR = CUT[CUT.length - 1];
+window.frame = (t) => {{
+  for (const k in C) {{ C[k].root.visible = false; C[k].eyeGlow.visible = false; if (C[k].torch) C[k].torch.visible = false; }}
+  let i = 0; while (i < CUT.length - 2 && t >= CUT[i + 1] - 1e-6) i++;
+  renderBeat(i, t);
+  fin.uniforms.t.value = t; fin.uniforms.fade.value = 1 - sm(window.DUR - 0.85, window.DUR - 0.05, t);
+  r.setRenderTarget(depth); r.shadowMap.autoUpdate = true; r.render(S, cam);
+  r.shadowMap.autoUpdate = false; r.setRenderTarget(null); comp.render(); r.shadowMap.autoUpdate = true;
+  return i;
+}};
+frame(0); window.ready = 1;
+"""
+    scene_js_path.write_text(code, encoding="utf-8")
+
+
+def build_cartoon_blender_3d_video(req, job_id: str, job_dir: str, output_file: str, cancel_check_fn=None):
+    print(f"🎬 [CARTOON BLENDER NEW 3D] Starting Three.js + MakeHuman Pipeline for Job {job_id}...")
+    studio_dir = Path(job_dir).resolve() / "cb3d"
+
+    # 1. Initialize project cleanly (instant cache symlink)
+    subprocess.run([sys.executable, str(SCRIPTS_DIR / "init_project.py"), str(studio_dir)], check=True)
+    # Reuse baked MakeHuman binaries cleanly from cb3d_assets (cloud+local) or local horror_3d_studio
+    cache_assets = (CB3D_ASSETS / "models") if (CB3D_ASSETS / "models").exists() else (CACHE_STUDIO / "web/assets")
+    target_assets = studio_dir / "web/assets"
+    if cache_assets.exists():
+        for f in cache_assets.iterdir():
+            dst = target_assets / f.name
+            if not dst.exists():
+                os.symlink(f, dst)
+
+    # 2. Plan story scenes & synthesize expressive voiceover
+    topic = (getattr(req, "topic", None) or "").strip()
+    full_script = (getattr(req, "full_script", None) or "").strip()
+    mood, lang, tts_voice, badge = _detect_mood_and_lang(topic, full_script, getattr(req, "voice_id", ""))
+    plan = _plan_story_scenes(req, mood, lang, tts_voice)
+    scenes_cfg = plan["scenes"]
+
+    plan_path = studio_dir / "voice/story_plan.json"
+    plan_path.write_text(json.dumps({"voice": tts_voice, "lang": lang, "scenes": scenes_cfg}, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    subprocess.run(
+        [sys.executable, str(studio_dir / "tts_director.py"), "--plan", str(plan_path), "--voice", tts_voice, "--lang", lang],
+        cwd=str(studio_dir),
+        check=True,
+    )
+    tl = json.loads((studio_dir / "voice/story_timeline.json").read_text(encoding="utf-8"))
+    cut_arr = [s["start"] for s in tl] + [tl[-1]["end"]]
+
+    if cancel_check_fn and cancel_check_fn():
+        return
+
+    # 3. Write scene.js dynamically synced to CUT timestamps
+    _write_universal_scene_js(studio_dir / "web/scene.js", scenes_cfg, cut_arr, mood)
+
+    # 4. Mix audio & render Chrome transparent subtitle/title overlays
+    aspect = "9:16" if (getattr(req, "video_type", "") == "short" or str(getattr(req, "aspect_ratio", "16:9")) == "9:16") else "16:9"
+    width = 1080 if aspect == "9:16" else 1280
+    fps = 24
+    theme = "horror" if mood in ("horror", "thriller") else "story"
+
+    subprocess.run(
+        [sys.executable, str(studio_dir / "mix_audio.py"), "--mood", mood, "--timeline", "voice/story_timeline.json", "--out", "voice/mix.wav"],
+        cwd=str(studio_dir),
+        check=True,
+    )
+    subprocess.run(
+        [
+            "node", str(studio_dir / "render_overlays.mjs"),
+            "--title", plan.get("title", topic or "3D Story"),
+            "--sub", plan.get("subtitle", ""),
+            "--badge", badge,
+            "--title-shot", "1" if len(scenes_cfg) > 1 else "0",
+            "--aspect", aspect,
+            "--theme", theme,
+        ],
+        cwd=str(studio_dir),
+        check=True,
+    )
+
+    if cancel_check_fn and cancel_check_fn():
+        return
+
+    # 5. Render 3D shots: dual GPU workers at 1280x720@24 on macOS; memory-safe single SwiftShader worker at 640px@16 (upscaled to 720p) on Cloud CPU
+    env = os.environ.copy()
+    is_mac = platform.system() == "Darwin"
+    if is_mac:
+        env["GPU"] = "1"
+        r_width, r_fps, ao_flag = width, fps, "1"
+    else:
+        r_width = 540 if aspect == "9:16" else 640
+        r_fps = 16
+        ao_flag = "0"
+
+    shot_ids = list(range(len(scenes_cfg)))
+    if is_mac and len(shot_ids) > 1:
+        even_list = ",".join(str(i) for i in shot_ids if i % 2 == 0)
+        odd_list = ",".join(str(i) for i in shot_ids if i % 2 == 1)
+        procs = []
+        if even_list:
+            procs.append(subprocess.Popen(["node", "render.mjs", "8221", even_list, str(r_width), str(r_fps), aspect, ao_flag], cwd=str(studio_dir), env=env))
+        if odd_list:
+            procs.append(subprocess.Popen(["node", "render.mjs", "8222", odd_list, str(r_width), str(r_fps), aspect, ao_flag], cwd=str(studio_dir), env=env))
+        for p in procs:
+            if p.wait() != 0:
+                raise RuntimeError(f"3D render worker failed with code {p.returncode}")
+    else:
+        all_list = ",".join(str(i) for i in shot_ids)
+        subprocess.run(["node", "render.mjs", "8221", all_list, str(r_width), str(r_fps), aspect, ao_flag], cwd=str(studio_dir), env=env, check=True)
+
+    if cancel_check_fn and cancel_check_fn():
+        return
+
+    # 6. Composite final MP4 cleanly to output_file (upscaled cleanly to 1280x720 or 1080x1920)
+    out_abs = os.path.abspath(output_file)
+    subprocess.run(
+        [sys.executable, str(studio_dir / "compose_video.py"), out_abs, "--audio", "voice/mix.wav", "--aspect", aspect],
+        cwd=str(studio_dir),
+        check=True,
+    )
+    print(f"🎉 [CARTOON BLENDER NEW 3D] Video ready -> {out_abs}")

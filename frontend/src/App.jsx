@@ -42,11 +42,13 @@ const STANDARD_CATEGORIES = [
 ];
 
 const ULTRA_CATEGORIES = [
+  '🎬 3D Cartoon Blender New',
   '🎵 Song Video',
   '✨ After Effect Video',
   '🎨 Color Anime (After Effects)',
   '📜 Documentary (After Effects)',
   '🎞️ Motion After Effects',
+  '🎬 After Effect Video Editor',
   ...STANDARD_CATEGORIES
 ];
 
@@ -506,6 +508,10 @@ function App() {
   const [uploadedAudioFile, setUploadedAudioFile] = useState(null);
   const [uploadedAudioPath, setUploadedAudioPath] = useState('');
   const [isAudioUploading, setIsAudioUploading] = useState(false);
+  const [uploadedEditVideoPath, setUploadedEditVideoPath] = useState('');
+  const [uploadedEditVideoName, setUploadedEditVideoName] = useState('');
+  const [uploadedEditVideoDur, setUploadedEditVideoDur] = useState(0);
+  const [isEditVideoUploading, setIsEditVideoUploading] = useState(false);
   const [songVisualMode, setSongVisualMode] = useState('motion'); // 'motion' | 'video' | 'beat'
   const [beatBgType, setBeatBgType] = useState('photo'); // 'photo' (2 Photos) | 'video' (Looped Video + Logo)
   const [phonkLogoPath, setPhonkLogoPath] = useState('');
@@ -521,8 +527,13 @@ function App() {
   const [phonkVisualizerStyle, setPhonkVisualizerStyle] = useState('primary');
   const [phonkVisCategory, setPhonkVisCategory] = useState('all');
   const [phonkVisSearch, setPhonkVisSearch] = useState('');
+  const isAfterEffectEditorMode = (videoType === 'ultra') && (
+    category === '🎬 After Effect Video Editor' ||
+    (category || '').toLowerCase().includes('after effect video editor') ||
+    (category || '').toLowerCase().includes('after effect song')
+  );
   const isSongVideoMode = (videoType === 'ultra') && (
-    category === '🎵 Song Video' || 
+    category === '🎵 Song Video' ||
     (category || '').toLowerCase().includes('song video')
   );
 
@@ -1534,8 +1545,39 @@ function App() {
     }
   };
 
+  const handleEditVideoUpload = async (file) => {
+    if (!file) return;
+    setIsEditVideoUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch(`${API_BASE}/upload-edit-video`, {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (data.status === 'success' && data.file_path) {
+        setUploadedEditVideoPath(data.file_path);
+        setUploadedEditVideoName(data.filename || file.name);
+        setUploadedEditVideoDur(data.duration || 0);
+        triggerAlert("✅ Video Uploaded", `"${file.name}" ready for AI After Effects editing!`, "🎬", "success");
+      } else {
+        triggerAlert("Upload Failed", data.detail || "Could not upload video file.", "❌", "danger");
+      }
+    } catch (err) {
+      triggerAlert("Upload Error", `Failed to upload video: ${err.message}`, "❌", "danger");
+    } finally {
+      setIsEditVideoUploading(false);
+    }
+  };
+
   const handleGenerateVideo = async () => {
     if (isGeneratingVideo || jobStatus === 'processing' || jobStatus === 'initializing') return;
+
+    if (isAfterEffectEditorMode && !uploadedEditVideoPath) {
+      triggerAlert("🎬 Upload Your Video First", "Please upload an MP4/MOV/MKV video file for AI After Effects editing!", "🎬", "warning");
+      return;
+    }
 
     if (isSongVideoMode) {
       if (!singerName.trim()) {
@@ -1603,7 +1645,8 @@ function App() {
           phonk_logo_image_path: phonkLogoPath || null,
           phonk_bg_image_path: phonkBgPath || null,
           beat_bg_type: (songVisualMode === 'video_beat') ? 'video' : beatBgType,
-          uploaded_audio_path: uploadedAudioPath
+          uploaded_audio_path: uploadedAudioPath,
+          uploaded_video_path: uploadedEditVideoPath || null
         })
       });
       const data = await response.json();
@@ -2286,7 +2329,167 @@ function App() {
             </div>
           </div>
 
-          {isSongVideoMode ? (
+          {isAfterEffectEditorMode ? (
+            /* Dedicated Ultra AI After Effects User-Video Editor */
+            <div style={{
+              background: 'linear-gradient(135deg, rgba(17, 24, 39, 0.78) 0%, rgba(30, 27, 75, 0.72) 100%)',
+              border: '2px solid rgba(56, 189, 248, 0.4)',
+              borderRadius: '20px',
+              padding: '1.4rem',
+              marginBottom: '1.5rem',
+              boxShadow: '0 8px 32px rgba(56, 189, 248, 0.18)'
+            }}>
+              <div className="responsive-grid-2" style={{ marginBottom: '1.1rem', alignItems: 'flex-end' }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                    <Clapperboard size={24} color="#38bdf8" />
+                    <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#fff', fontWeight: '800' }}>
+                      Ultra AI After Effects Video Editor
+                    </h3>
+                  </div>
+                  <p style={{ margin: 0, fontSize: '0.78rem', color: '#cbd5e1' }}>
+                    Upload any raw video — AI generates unique After Effects cutouts, HUD overlays, GLSL transitions &amp; saves learned FX to your Vault
+                  </p>
+                </div>
+                <div className="form-group" style={{ margin: 0 }}>
+                  <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '4px' }}>
+                    Category / Niche (Switch anytime)
+                  </label>
+                  <CustomSelect
+                    theme={theme}
+                    value={category}
+                    onChange={(val) => setCategory(val)}
+                    options={ULTRA_CATEGORIES.map(cat => ({
+                      value: cat,
+                      label: <span style={{display: 'flex', alignItems: 'center', gap: '6px'}}><Hash size={16} /> {cat.substring(cat.indexOf(' ') + 1)}</span>
+                    }))}
+                  />
+                </div>
+              </div>
+
+              <div style={{ marginBottom: '1rem', background: 'rgba(15, 23, 42, 0.6)', padding: '14px', borderRadius: '14px', border: '1px solid rgba(56,189,248,0.25)' }}>
+                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: '800', color: '#e2e8f0', marginBottom: '8px' }}>
+                  1. Upload Your Video (.mp4, .mov, .mkv, .webm) *
+                </label>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                  <label style={{
+                    display: 'inline-flex', alignItems: 'center', gap: '8px',
+                    padding: '10px 18px', borderRadius: '12px', cursor: isEditVideoUploading ? 'wait' : 'pointer',
+                    background: 'linear-gradient(135deg, #0284c7, #6366f1)', color: '#fff', fontWeight: '800', fontSize: '0.86rem'
+                  }}>
+                    <Upload size={17} />
+                    {isEditVideoUploading ? 'Uploading Video...' : (uploadedEditVideoPath ? 'Change Uploaded Video' : 'Choose Video File')}
+                    <input
+                      type="file"
+                      accept="video/*,.mp4,.mov,.mkv,.webm,.avi"
+                      style={{ display: 'none' }}
+                      disabled={isEditVideoUploading}
+                      onChange={(e) => e.target.files?.[0] && handleEditVideoUpload(e.target.files[0])}
+                    />
+                  </label>
+                  {uploadedEditVideoPath && (
+                    <span style={{ fontSize: '0.84rem', color: '#4ade80', fontWeight: '700' }}>
+                      ✅ {uploadedEditVideoName} {uploadedEditVideoDur > 0 ? `(${uploadedEditVideoDur}s)` : ''}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="responsive-grid-2" style={{ gap: '12px', marginBottom: '1rem' }}>
+                <div>
+                  <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '4px' }}>2. Edit Title / Vibe (Helps AI choose FX)</label>
+                  <input
+                    type="text"
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    placeholder="e.g. Supercar Night Run, Gym Hustle, Travel Vlog"
+                    style={{ width: '100%', padding: '11px 13px', borderRadius: '12px', background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56,189,248,0.35)', color: '#fff', fontSize: '0.88rem' }}
+                  />
+                </div>
+                <div>
+                  <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '4px' }}>3. Sentiment / Mood Style</label>
+                  <select
+                    value={songMood}
+                    onChange={(e) => setSongMood(e.target.value)}
+                    style={{ width: '100%', padding: '11px 13px', borderRadius: '12px', background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168,85,247,0.35)', color: '#fff', fontSize: '0.88rem' }}
+                  >
+                    <option value="hustle">🔥 Hustle / Motivational</option>
+                    <option value="phonk">⚡ Aggressive / Phonk / Car</option>
+                    <option value="royal">👑 Royal / Epic / Hero</option>
+                    <option value="romantic">💖 Romantic / Warm</option>
+                    <option value="sad">🌧️ Sad / Moody / Emotional</option>
+                    <option value="party">🪩 Party / Neon Club</option>
+                    <option value="devotional">🙏 Devotional / Spiritual</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="responsive-grid-2" style={{ gap: '12px', marginBottom: '1rem' }}>
+                <div>
+                  <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '4px' }}>Aspect Ratio</label>
+                  <select
+                    value={aspectRatio}
+                    onChange={(e) => setAspectRatio(e.target.value)}
+                    style={{ width: '100%', padding: '11px 13px', borderRadius: '12px', background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(255,255,255,0.18)', color: '#fff', fontSize: '0.88rem' }}
+                  >
+                    <option value="16:9">16:9 Landscape (YouTube)</option>
+                    <option value="9:16">9:16 Vertical (Shorts / Reels)</option>
+                    <option value="1:1">1:1 Square</option>
+                  </select>
+                </div>
+                <div>
+                  <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '4px' }}>Optional On-Screen Cues / Headlines (One per line)</label>
+                  <input
+                    type="text"
+                    value={fullScript}
+                    onChange={(e) => setFullScript(e.target.value)}
+                    placeholder="Optional punchlines or captions for scenes"
+                    style={{ width: '100%', padding: '11px 13px', borderRadius: '12px', background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(255,255,255,0.18)', color: '#fff', fontSize: '0.88rem' }}
+                  />
+                </div>
+              </div>
+
+              <button
+                type="button"
+                disabled={isGeneratingVideo}
+                onClick={handleGenerateVideo}
+                style={{
+                  width: '100%',
+                  background: 'linear-gradient(135deg, #0284c7 0%, #7c3aed 100%)',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '16px',
+                  padding: '15px 24px',
+                  fontWeight: '900',
+                  fontSize: '1.05rem',
+                  cursor: isGeneratingVideo ? 'not-allowed' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '10px'
+                }}
+              >
+                <Layers size={20} />
+                {isGeneratingVideo ? 'Editing Video With AI After Effects...' : '🎬 Edit Video With AI After Effects'}
+              </button>
+              {isGeneratingVideo && (
+                <div style={{ marginTop: '12px', textAlign: 'center' }}>
+                  <button
+                    type="button"
+                    onClick={handleCancelGeneration}
+                    style={{
+                      background: 'rgba(239, 68, 68, 0.14)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.4)',
+                      padding: '9px 22px', borderRadius: '12px', fontSize: '0.9rem', fontWeight: '700', cursor: 'pointer',
+                      display: 'inline-flex', alignItems: 'center', gap: '8px'
+                    }}
+                  >
+                    <Ban size={16} /> 🛑 Cancel Video Edit
+                  </button>
+                </div>
+              )}
+              {renderErrorNotice}
+            </div>
+          ) : isSongVideoMode ? (
             /* Dedicated Ultra Song Video Studio Dashboard */
             <div id="tour-song-video-studio" style={{
               background: 'linear-gradient(135deg, rgba(30, 27, 75, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%)',
@@ -2997,7 +3200,7 @@ function App() {
                   }}
                 >
                   <Music size={22} />
-                  {isGeneratingVideo ? 'Crafting Your Masterpiece Song Video...' : '🚀 Create Ultra Song Video'}
+                  🚀 Create Ultra Song Video
                 </button>
                 {isGeneratingVideo && (
                   <div style={{ marginTop: '12px', textAlign: 'center' }}>

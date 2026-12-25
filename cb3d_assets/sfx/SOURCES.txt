@@ -1,0 +1,8 @@
+All from Wikimedia Commons, Public domain:
+bell.oga    Church_bells_-_Leverkusen,_2007.oga
+rooster.ogg Medium_rooster_crowing.ogg
+clock.ogg   Clock_ticking.ogg
+fire.ogg    Dry_grass_burning_in_open_fireplace.ogg
+crowd.ogg   Group_discussion_3.ogg
+
+Kit accents (template/sfx/kit/*.ogg): from SFX Kit by Wyzowl, CC0 - huggingface.co/datasets/wyzowl/sfx-kit

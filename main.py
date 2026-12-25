@@ -328,10 +328,10 @@ def ping_server():
     try:
         ensure_db_alive()
         url = os.getenv("RENDER_EXTERNAL_URL", "https://cloxel.onrender.com")
-        resp = requests.get(url, timeout=10)
+        resp = requests.get(url, timeout=(8, 25))
         print(f"⏰ Self-ping & DB Heartbeat active: Status {resp.status_code}")
     except Exception as e:
-        print(f"Self-ping failed: {e}")
+        print(f"ℹ️ Self-ping heartbeat notice: {type(e).__name__}")
 
 scheduler = BackgroundScheduler()
 scheduler.add_job(ping_server, 'interval', minutes=3)
@@ -1895,6 +1895,7 @@ class VideoRequest(BaseModel):
     song_visual_mode: Optional[str] = "motion"
     song_lyrics: Optional[str] = None
     uploaded_audio_path: Optional[str] = None
+    uploaded_video_path: Optional[str] = None
     song_mood: Optional[str] = "romantic"
     phonk_visualizer_style: Optional[str] = "primary"
     phonk_logo_image_path: Optional[str] = None
@@ -2002,18 +2003,38 @@ def full_process(req: VideoRequest, job_id: str):
         user_id = req.user_id if req.user_id else "anonymous"
         print(f"🎬 Processing video for User: {user_id} (Category: {req.category}, Video Type: {req.video_type})")
         
+        cat_low = str(req.category or "").lower()
+        is_after_effect_editor = bool(
+            (str(req.video_type or '').lower() == "ultra") and
+            ("after effect video editor" in cat_low or "after effect song" in cat_low or "after effects song" in cat_low)
+        )
         is_song_video = bool(
-            (str(req.video_type or '').lower() == "ultra") and 
-            req.category and 
-            ("song video" in str(req.category).lower())
+            (str(req.video_type or '').lower() == "ultra") and
+            (is_after_effect_editor or ("song video" in cat_low))
         )
         if is_song_video:
-            print(f"🎵 [ROUTING] Entering Dedicated Ultra Song Video Engine for Job {job_id}...")
             output_file = f"acoumation_video_{job_id}.mp4"
             with render_queue_lock:
                 release_system_memory()
-                from song_video_engine import build_full_song_video
-                build_full_song_video(req, job_id, job_dir, output_file)
+                if is_after_effect_editor:
+                    if req.uploaded_video_path and os.path.exists(req.uploaded_video_path):
+                        print(f"🎬 [ROUTING] Entering User-Video AI After Effects Editor for Job {job_id}...")
+                        from after_effects_song_engine import build_after_effects_video_edit
+                        build_after_effects_video_edit(
+                            req, job_id, job_dir, output_file,
+                            cancel_check_fn=lambda: jobs.get(job_id, {}).get("status") == "cancelled",
+                        )
+                    else:
+                        print(f"🎶 [ROUTING] Entering Hybrid AI + Vault After Effects Song Engine for Job {job_id}...")
+                        from after_effects_song_engine import build_after_effects_song_video
+                        build_after_effects_song_video(
+                            req, job_id, job_dir, output_file,
+                            cancel_check_fn=lambda: jobs.get(job_id, {}).get("status") == "cancelled",
+                        )
+                else:
+                    print(f"🎵 [ROUTING] Entering Dedicated Ultra Song Video Engine for Job {job_id}...")
+                    from song_video_engine import build_full_song_video
+                    build_full_song_video(req, job_id, job_dir, output_file)
                 release_system_memory()
 
             if jobs.get(job_id, {}).get("status") == "cancelled":
@@ -2076,6 +2097,99 @@ def full_process(req: VideoRequest, job_id: str):
                         "job_id": job_id,
                         "title": gen_title,
                         "topic": display_title,
+                        "video_type": req.video_type,
+                        "cloudinary_url": cloudinary_url,
+                        "created_at": datetime.utcnow()
+                    }
+                    users_collection.update_one(
+                        {"internal_id": clean_user_id},
+                        {"$push": {"video_history": {"$each": [history_entry], "$slice": -50}}}
+                    )
+                except Exception as e_hist:
+                    print(f"⚠️ History save error: {e_hist}")
+
+            return
+
+        is_cartoon_blender_3d = bool(
+            (str(req.video_type or "").lower() == "ultra") and
+            req.category and
+            ("cartoon blender new" in str(req.category).lower() or "3d cartoon blender" in str(req.category).lower())
+        )
+        if is_cartoon_blender_3d:
+            print(f"🎬 [ROUTING] Entering 3D Cartoon Blender New (Three.js + MakeHuman) Engine for Job {job_id}...")
+            output_file = f"acoumation_video_{job_id}.mp4"
+            with render_queue_lock:
+                release_system_memory()
+                from cartoon_blender_3d_engine import build_cartoon_blender_3d_video
+                build_cartoon_blender_3d_video(
+                    req=req,
+                    job_id=job_id,
+                    job_dir=job_dir,
+                    output_file=output_file,
+                    cancel_check_fn=lambda: jobs.get(job_id, {}).get("status") == "cancelled",
+                )
+                release_system_memory()
+
+            if jobs.get(job_id, {}).get("status") == "cancelled":
+                print(f"🛑 [WORKFLOW CANCELLED] Job ID {job_id} was cancelled during 3D Cartoon Blender build.")
+                return
+
+            print(f"\n☁️ [PROGRESS 90%] STEP 6/6: Uploading Completed 3D Cartoon Blender Video to Cloudinary CDN...")
+            cloudinary_url = None
+            try:
+                upload_result = cloudinary.uploader.upload(output_file, resource_type="video")
+                cloudinary_url = upload_result.get("secure_url")
+                print(f"✅ Cloudinary HD CDN URL: {cloudinary_url}")
+                if cloudinary_url and os.path.exists(output_file):
+                    try:
+                        os.remove(output_file)
+                    except Exception:
+                        pass
+            except Exception as e:
+                print(f"⚠️ Cloudinary upload warning: {e}")
+
+            full_script_content = req.full_script or " ".join([s.text for s in (req.scenes or []) if s.text]) or (req.topic or "3D Story Video")
+            gen_title, gen_desc = build_youtube_metadata(
+                topic=req.topic or "3D Story Video",
+                full_script=full_script_content,
+                video_type=req.video_type
+            )
+
+            update_job_status(job_id, {
+                "status": "completed",
+                "file": output_file,
+                "dir": job_dir,
+                "cloudinary_url": cloudinary_url,
+                "title": gen_title,
+                "description": gen_desc,
+                "video_type": req.video_type,
+                "topic": req.topic,
+                "created_at": datetime.utcnow()
+            })
+
+            clean_user_id = sanitize_alphanumeric_id(user_id) if user_id else None
+            if videos_collection is not None and user_id != "anonymous":
+                try:
+                    videos_collection.insert_one({
+                        "internal_id": clean_user_id or req.user_id,
+                        "job_id": job_id,
+                        "topic": req.topic or gen_title,
+                        "title": gen_title,
+                        "description": gen_desc,
+                        "video_type": req.video_type,
+                        "cloudinary_url": cloudinary_url,
+                        "created_at": datetime.utcnow()
+                    })
+                    print(f"✅ 3D Cartoon Blender history saved to MongoDB for user {req.user_id}: {gen_title}")
+                except Exception as e_vid_hist:
+                    print(f"❌ Failed to save 3D Cartoon Blender history to DB: {e_vid_hist}")
+
+            if users_collection is not None and clean_user_id:
+                try:
+                    history_entry = {
+                        "job_id": job_id,
+                        "title": gen_title,
+                        "topic": req.topic or gen_title,
                         "video_type": req.video_type,
                         "cloudinary_url": cloudinary_url,
                         "created_at": datetime.utcnow()
@@ -2387,28 +2501,21 @@ def full_process(req: VideoRequest, job_id: str):
                         except Exception:
                             sc_a_dur = 4.5
 
-                        from collage_cutout_engine import fetch_and_prepare_cutouts, detect_multi_script_entities
-                        from color_anime_engine import render_color_anime_motion_clip
+                        from color_anime_engine import (
+                            build_color_anime_topic_entities,
+                            fetch_clean_color_anime_cutouts,
+                            render_color_anime_motion_clip,
+                        )
 
-                        # Dynamic Multi-Entity Extraction from Script Sentence (N = 1, 2, 3, 4+)
-                        # Fulfills user mandate: arbitrary characters/objects stacking in 1 frame (e.g. Rohan, Mother, Brother)
-                        ent_obj = detect_multi_script_entities(scene_text, main_topic)
+                        ent_obj = build_color_anime_topic_entities(
+                            scene_text=scene_text,
+                            main_topic=main_topic,
+                            scene_index=i,
+                        )
 
-                        if not ent_obj:
-                            en_entity = translate_to_visual_english(scene_kw or scene_text, main_topic) if translate_to_visual_english else (scene_kw or main_topic)
-                            clean_entity_words = [w for w in en_entity.split() if w.lower() not in ["cinematic", "animation", "photo", "video", "4k", "hd", "isolated", "transparent"]][:3]
-                            entity_term = " ".join(clean_entity_words) or main_topic
-                            ent_obj = [{
-                                "raw": scene_kw or scene_text,
-                                "clean_en": entity_term,
-                                "label": entity_term.upper()[:15],
-                                "search": f"{entity_term} transparent png cutout isolated"
-                            }]
-
-                        ent_terms_summary = " & ".join([e.get("clean_en", "") for e in ent_obj])
                         ent_labels_list = [e.get("label", "") for e in ent_obj]
-                        print(f"🎨 [Color Anime Scene {i+1}] Multi-Entity Detection ({len(ent_obj)} entities): {ent_labels_list} -> Fetching cutouts...")
-                        cutout_pngs = fetch_and_prepare_cutouts(ent_obj, output_dir=job_dir, used_media_ids=used_media_ids)
+                        print(f"🎨 [Color Anime Scene {i+1}] Topic Entities ({len(ent_obj)}): {[e.get('clean_en') for e in ent_obj]} -> Fetching clean cutouts...")
+                        cutout_pngs = fetch_clean_color_anime_cutouts(ent_obj, output_dir=job_dir, used_media_ids=used_media_ids)
                         color_anime_clip = os.path.join(job_dir, f"color_anime_clip_{i}.mp4")
                         if not (os.path.exists(color_anime_clip) and os.path.getsize(color_anime_clip) > 1000):
                             render_color_anime_motion_clip(
@@ -3369,6 +3476,53 @@ async def upload_song_audio(file: UploadFile = File(...)):
     except Exception as e:
         print(f"⚠️ [Song Upload] Error uploading audio: {e}")
         raise HTTPException(status_code=500, detail=f"Failed to upload audio: {str(e)}")
+
+
+@app.post("/upload-edit-video")
+async def upload_edit_video(file: UploadFile = File(...)):
+    """
+    Uploads user's raw video file (.mp4, .mov, .mkv, .webm) for the
+    Ultra AI After Effects Video Editor.
+    """
+    try:
+        allowed_exts = [".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"]
+        orig_name = file.filename or "video.mp4"
+        ext = os.path.splitext(orig_name)[1].lower()
+        if ext not in allowed_exts:
+            raise HTTPException(status_code=400, detail="Only video files (.mp4, .mov, .mkv, .webm, .avi) are supported.")
+
+        upload_dir = "temp_uploads"
+        os.makedirs(upload_dir, exist_ok=True)
+        unique_name = f"edit_vid_{uuid.uuid4().hex[:12]}{ext}"
+        saved_path = os.path.join(upload_dir, unique_name)
+
+        with open(saved_path, "wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+
+        file_size = os.path.getsize(saved_path)
+        dur = 0.0
+        try:
+            dur_str = subprocess.check_output([
+                "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                "-of", "default=noprint_wrappers=1:nokey=1", saved_path,
+            ], stderr=subprocess.DEVNULL).decode().strip()
+            dur = float(dur_str or 0.0)
+        except Exception:
+            pass
+
+        print(f"🎬 [Video Edit Upload] Saved '{orig_name}' -> '{saved_path}' ({file_size} bytes, {dur:.1f}s)")
+        return {
+            "status": "success",
+            "file_path": saved_path,
+            "filename": orig_name,
+            "size": file_size,
+            "duration": round(dur, 2),
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"⚠️ [Video Edit Upload] Error: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to upload video: {str(e)}")
 
 @app.post("/upload-phonk-asset")
 async def upload_phonk_asset(
