@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 const MORPHS = [
   'eye-left-closure', 'eye-right-closure', 'eye-left-opened-up', 'eye-right-opened-up',
@@ -85,19 +89,12 @@ async function loadMakeHumanChar(baseUrl, name, tintHex = 0xfff0e6, clothHex = 0
       m = new THREE.MeshPhysicalMaterial({ map: mp, roughness: 0.08, clearcoat: 1.0, alphaTest: 0.4 });
     } else if (['hair', 'eyebrows', 'eyelashes'].includes(p.kind)) {
       m = new THREE.MeshStandardMaterial({
-        map: mp,
-        color: 0x1e140e,
-        roughness: 0.72,
-        side: THREE.DoubleSide,
+        map: mp, color: 0x1a120c, roughness: 0.72, side: THREE.DoubleSide,
         alphaTest: p.kind === 'hair' ? 0.5 : 0.35,
       });
     } else {
       m = new THREE.MeshStandardMaterial({
-        map: mp,
-        normalMap: nm,
-        color: clothHex,
-        roughness: 0.78,
-        side: THREE.DoubleSide,
+        map: mp, normalMap: nm, color: clothHex, roughness: 0.76, side: THREE.DoubleSide,
       });
     }
 
@@ -112,9 +109,7 @@ async function loadMakeHumanChar(baseUrl, name, tintHex = 0xfff0e6, clothHex = 0
   }
 
   return {
-    root,
-    B,
-    meshes,
+    root, B, meshes,
     rot(n, x = 0, y = 0, z = 0) {
       if (this.B[n]) this.B[n].quaternion.setFromEuler(new THREE.Euler(x, y, z, 'YXZ'));
     },
@@ -132,11 +127,9 @@ function buildFallbackCharacter(clothHex = 0x993322) {
   const matSkin = new THREE.MeshStandardMaterial({ color: 0xd9a07c, roughness: 0.55 });
   const matCloth = new THREE.MeshStandardMaterial({ color: clothHex, roughness: 0.75 });
   const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.21, 0.65, 16), matCloth);
-  torso.position.y = 1.05;
-  torso.castShadow = true;
+  torso.position.y = 1.05; torso.castShadow = true;
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), matSkin);
-  head.position.y = 1.54;
-  head.castShadow = true;
+  head.position.y = 1.54; head.castShadow = true;
   const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.72, 12), matCloth);
   legL.position.set(-0.1, 0.36, 0);
   const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.72, 12), matCloth);
@@ -145,43 +138,151 @@ function buildFallbackCharacter(clothHex = 0x993322) {
   return { root, B: {}, meshes: {}, rot() {}, reset() {} };
 }
 
+/**
+ * Natural MakeHuman Arm-Down Base + Expressive Cinematic Poses (eliminates T-Pose completely!)
+ */
+function applyCharacterPose(ch, action, t, k, bass, isCompanion = false) {
+  ch.reset();
+  // Bring arms cleanly down to human sides (MakeHuman rest arms stick out at ~45 deg)
+  ch.rot('upperarm01.L', 0.06, 0, -1.08);
+  ch.rot('upperarm01.R', 0.06, 0, 1.08);
+  ch.rot('lowerarm01.L', -0.22, 0, -0.08);
+  ch.rot('lowerarm01.R', -0.22, 0, 0.08);
+
+  const breath = Math.sin(t * 2.0 + (isCompanion ? 1.0 : 0.0)) * 0.025;
+  ch.rot('spine03', breath, 0, 0);
+
+  if (action === 'walk_together' || action === 'walk_scene') {
+    const cyc = t * 3.4 + (isCompanion ? 0.5 : 0.0);
+    ch.rot('upperleg01.L', Math.sin(cyc) * 0.34, 0, 0);
+    ch.rot('upperleg01.R', -Math.sin(cyc) * 0.34, 0, 0);
+    ch.rot('lowerleg01.L', Math.max(0, -Math.sin(cyc)) * 0.42, 0, 0);
+    ch.rot('lowerleg01.R', Math.max(0, Math.sin(cyc)) * 0.42, 0, 0);
+    ch.rot('upperarm01.L', -Math.sin(cyc) * 0.28, 0, -1.08);
+    ch.rot('upperarm01.R', Math.sin(cyc) * 0.28, 0, 1.08);
+    ch.rot('head', 0.04, Math.sin(t * 0.7) * 0.14, 0);
+  } else if (action === 'slow_dance') {
+    const sway = Math.sin(t * 1.6) * 0.14;
+    ch.rot('spine03', 0.05, sway, sway * 0.4);
+    ch.rot('upperarm01.L', -0.75, 0.25, -0.55);
+    ch.rot('lowerarm01.L', -0.65, 0, -0.25);
+    ch.rot('upperarm01.R', -0.68, -0.25, 0.55);
+    ch.rot('lowerarm01.R', -0.55, 0, 0.25);
+    ch.rot('head', -0.04, isCompanion ? -0.18 : 0.18, sway * 0.3);
+  } else if (action === 'romantic_embrace') {
+    ch.rot('spine03', 0.08, 0, 0);
+    ch.rot('upperarm01.L', -0.82, 0.35, -0.65);
+    ch.rot('lowerarm01.L', -0.85, 0, -0.35);
+    ch.rot('upperarm01.R', -0.82, -0.35, 0.65);
+    ch.rot('lowerarm01.R', -0.85, 0, 0.35);
+    ch.rot('head', isCompanion ? -0.12 : 0.10, isCompanion ? -0.12 : 0.12, 0.08);
+  } else if (action === 'sit_bench') {
+    ch.rot('upperleg01.L', -1.42, 0, 0.05);
+    ch.rot('upperleg01.R', -1.42, 0, -0.05);
+    ch.rot('lowerleg01.L', 1.45, 0, 0);
+    ch.rot('lowerleg01.R', 1.45, 0, 0);
+    ch.rot('upperarm01.L', -0.25, 0, -1.02);
+    ch.rot('upperarm01.R', -0.25, 0, 1.02);
+    ch.rot('lowerarm01.L', -0.55, 0, 0);
+    ch.rot('lowerarm01.R', -0.55, 0, 0);
+    ch.rot('head', -0.05, Math.sin(t * 0.6) * 0.18, 0);
+  } else if (action === 'kneel_pray') {
+    ch.rot('upperleg01.L', -1.15, 0, 0.1);
+    ch.rot('upperleg01.R', -1.15, 0, -0.1);
+    ch.rot('lowerleg01.L', 1.85, 0, 0);
+    ch.rot('lowerleg01.R', 1.85, 0, 0);
+    ch.rot('upperarm01.L', -0.75, 0.35, -0.82);
+    ch.rot('upperarm01.R', -0.75, -0.35, 0.82);
+    ch.rot('lowerarm01.L', -1.15, 0, 0);
+    ch.rot('lowerarm01.R', -1.15, 0, 0);
+    ch.rot('head', 0.28, 0, 0);
+  } else if (action === 'sword_salute' || action === 'dramatic_confront') {
+    ch.rot('upperleg01.L', 0.22, 0, 0.08);
+    ch.rot('upperleg01.R', -0.26, 0, -0.08);
+    ch.rot('upperarm01.R', -1.35 - bass * 0.35, -0.15, 0.65);
+    ch.rot('lowerarm01.R', -0.45, 0, 0);
+    ch.rot('upperarm01.L', -0.35, 0.2, -0.95);
+    ch.rot('head', -0.08, -0.12, 0);
+  } else if (action === 'solo_look_moon') {
+    ch.rot('upperarm01.L', 0.08, 0, -1.12);
+    ch.rot('upperarm01.R', -0.28, 0, 1.05);
+    ch.rot('lowerarm01.R', -0.65, 0, 0);
+    ch.rot('head', -0.28, Math.sin(t * 0.5) * 0.12, 0);
+  } else {
+    // hero_stand / explain_present
+    ch.rot('upperarm01.L', -0.15 + Math.sin(t * 1.8) * 0.08, 0, -1.06);
+    ch.rot('upperarm01.R', -0.42 - bass * 0.3 + Math.cos(t * 1.5) * 0.1, 0, 0.96);
+    ch.rot('lowerarm01.R', -0.58, 0, 0);
+    ch.rot('head', 0.02, Math.sin(t * 0.8) * 0.16, 0);
+  }
+}
+
+function buildGradientSkyTex(topHex = '#0d0628', horHex = '#9d174d') {
+  const cv = document.createElement('canvas');
+  cv.width = 16; cv.height = 256;
+  const cx = cv.getContext('2d');
+  const g = cx.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0.0, topHex);
+  g.addColorStop(0.55, topHex);
+  g.addColorStop(0.88, horHex);
+  g.addColorStop(1.0, '#090b12');
+  cx.fillStyle = g;
+  cx.fillRect(0, 0, 16, 256);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function createTreeGroup(leafColor = 0x1a3a22, trunkColor = 0x3b2618, scale = 1) {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.11 * scale, 0.19 * scale, 2.2 * scale, 10),
+    new THREE.MeshStandardMaterial({ color: trunkColor, roughness: 0.9 })
+  );
+  trunk.position.y = 1.1 * scale; trunk.castShadow = true;
+  g.add(trunk);
+  const leafMat = new THREE.MeshStandardMaterial({ color: leafColor, roughness: 0.82 });
+  for (const [ox, oy, oz, r] of [[0, 2.4, 0, 0.95], [-0.55, 2.0, 0.25, 0.7], [0.55, 2.05, -0.2, 0.72]]) {
+    const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(r * scale, 1), leafMat);
+    cr.position.set(ox * scale, oy * scale, oz * scale);
+    cr.castShadow = true;
+    g.add(cr);
+  }
+  return g;
+}
+
 function drawOverlayText(ctx, w, h, t, payload, currentBeat) {
-  // Top badge + title during first 3.5s
-  if (t < 3.6 && payload.title) {
-    const alpha = t < 0.4 ? t / 0.4 : t > 3.0 ? Math.max(0, (3.6 - t) / 0.6) : 1;
+  // Subtle widescreen cinema letterbox bars
+  const barH = Math.round(h * 0.055);
+  ctx.fillStyle = '#03050a';
+  ctx.fillRect(0, 0, w, barH);
+  ctx.fillRect(0, h - barH, w, barH);
+
+  // Intro Title Card (first 4.2s)
+  if (t < 4.2 && payload.title) {
+    const alpha = t < 0.5 ? t / 0.5 : t > 3.5 ? Math.max(0, (4.2 - t) / 0.7) : 1;
     ctx.save();
     ctx.globalAlpha = alpha;
-    const grad = ctx.createLinearGradient(0, 0, 0, h * 0.36);
-    grad.addColorStop(0, 'rgba(0,0,0,0.78)');
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h * 0.36);
-
-    ctx.fillStyle = '#f59e0b';
-    ctx.font = `bold ${Math.round(w * 0.018)}px sans-serif`;
+    ctx.fillStyle = '#f472b6';
+    ctx.font = `700 ${Math.round(w * 0.016)}px sans-serif`;
     ctx.textAlign = 'center';
-    ctx.fillText((payload.badge || '3D GPU RENDER').toUpperCase(), w / 2, h * 0.09);
+    ctx.fillText((payload.badge || '3D BLENDER STUDIO').toUpperCase(), w / 2, barH + h * 0.06);
 
     ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = 'rgba(0,0,0,0.9)';
-    ctx.shadowBlur = 14;
-    ctx.font = `bold ${Math.round(w * 0.042)}px sans-serif`;
-    ctx.fillText(payload.title, w / 2, h * 0.16);
-
-    if (payload.subtitle) {
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = `${Math.round(w * 0.02)}px sans-serif`;
-      ctx.fillText(payload.subtitle, w / 2, h * 0.21);
-    }
+    ctx.shadowColor = 'rgba(0,0,0,0.95)';
+    ctx.shadowBlur = 18;
+    ctx.font = `800 ${Math.round(w * 0.036)}px sans-serif`;
+    const cleanTitle = payload.title.length > 48 ? payload.title.slice(0, 48) + '...' : payload.title;
+    ctx.fillText(cleanTitle, w / 2, barH + h * 0.125);
     ctx.restore();
   }
 
-  // Bottom cinematic subtitle bar
+  // Bottom poetic lyric / story subtitle
   const caption = currentBeat?.caption || '';
   if (caption) {
     ctx.save();
-    const boxW = Math.min(w * 0.86, 980);
-    const fontSize = Math.round(w * (w > h ? 0.026 : 0.036));
+    const boxW = Math.min(w * 0.82, 920);
+    const fontSize = Math.round(w * (w > h ? 0.023 : 0.034));
     ctx.font = `600 ${fontSize}px "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif`;
     ctx.textAlign = 'center';
 
@@ -190,7 +291,7 @@ function drawOverlayText(ctx, w, h, t, payload, currentBeat) {
     let line = '';
     for (const wd of words) {
       const test = line ? `${line} ${wd}` : wd;
-      if (ctx.measureText(test).width > boxW - 48) {
+      if (ctx.measureText(test).width > boxW - 44) {
         if (line) lines.push(line);
         line = wd;
       } else {
@@ -199,17 +300,17 @@ function drawOverlayText(ctx, w, h, t, payload, currentBeat) {
     }
     if (line) lines.push(line);
 
-    const lineH = fontSize * 1.35;
-    const padY = 16;
+    const lineH = fontSize * 1.32;
+    const padY = 12;
     const totalH = lines.length * lineH + padY * 2;
-    const boxY = h - totalH - h * 0.055;
+    const boxY = h - barH - totalH - h * 0.025;
     const boxX = (w - boxW) / 2;
 
-    ctx.fillStyle = 'rgba(8, 12, 22, 0.76)';
-    ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
-    ctx.lineWidth = 2;
+    ctx.fillStyle = 'rgba(6, 9, 18, 0.72)';
+    ctx.strokeStyle = 'rgba(244, 114, 182, 0.42)';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(boxX, boxY, boxW, totalH, 14);
+    ctx.roundRect(boxX, boxY, boxW, totalH, 12);
     ctx.fill();
     ctx.stroke();
 
@@ -226,7 +327,7 @@ function drawOverlayText(ctx, w, h, t, payload, currentBeat) {
 export default function ClientWebGLRenderer({ payload, apiBase, userId, onComplete, onError }) {
   const displayCanvasRef = useRef(null);
   const [progress, setProgress] = useState(0);
-  const [phaseLabel, setPhaseLabel] = useState('Initializing Local GPU WebGL Engine...');
+  const [phaseLabel, setPhaseLabel] = useState('Initializing Local GPU 3D Studio...');
   const [localBlobUrl, setLocalBlobUrl] = useState(null);
   const [uploading, setUploading] = useState(false);
 
@@ -235,6 +336,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
     let cancelled = false;
     let audioCtx = null;
     let renderer = null;
+    let composer = null;
     let rafId = null;
 
     const runRender = async () => {
@@ -244,8 +346,8 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         const FPS = payload.fps || 24;
         const cutArr = payload.cut_arr || [0, 10];
         const totalDur = cutArr[cutArr.length - 1] || 15;
-        const isDark = ['horror', 'thriller', 'sad'].includes(payload.mood);
-        const isRomantic = payload.mood === 'romantic';
+        const scenesList = payload.scenes || [];
+        const isRomantic = ['romantic', 'sad'].includes(payload.mood);
 
         const masterCanvas = displayCanvasRef.current;
         if (!masterCanvas) return;
@@ -253,7 +355,6 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         masterCanvas.height = H;
         const ctx2d = masterCanvas.getContext('2d');
 
-        // Offscreen WebGL canvas running on User's Hardware GPU
         const glCanvas = document.createElement('canvas');
         glCanvas.width = W;
         glCanvas.height = H;
@@ -262,89 +363,196 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFShadowMap;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = isDark ? 1.05 : 1.18;
+        renderer.toneMappingExposure = 1.12;
 
         const scene = new THREE.Scene();
-        const bgHex = isRomantic ? 0x240b24 : (isDark ? 0x050811 : 0x17253a);
-        scene.background = new THREE.Color(bgHex);
-        scene.fog = new THREE.FogExp2(bgHex, isDark ? 0.045 : 0.024);
+        scene.fog = new THREE.FogExp2(isRomantic ? 0x1a0826 : 0x0b101d, 0.022);
         scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 
-        const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 80);
+        const cam = new THREE.PerspectiveCamera(42, W / H, 0.08, 120);
 
-        // Ground + Stage Architecture
-        const ground = new THREE.Mesh(
-          new THREE.PlaneGeometry(40, 40),
-          new THREE.MeshStandardMaterial({ color: isDark ? 0x1b1714 : 0x363b42, roughness: 0.92 })
-        );
+        // Cinema Post-Processing (Bloom for glowing Moon, Lanterns, Fire & Streetlamps)
+        composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, cam));
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.52, 0.55, 0.72);
+        composer.addPass(bloomPass);
+        composer.addPass(new OutputPass());
+
+        // Sky Dome + Glowing Moon / Sun + Starfield
+        const skyMat = new THREE.MeshBasicMaterial({
+          map: buildGradientSkyTex(scenesList[0]?.sky_top || '#13072e', scenesList[0]?.sky_horizon || '#9d174d'),
+          side: THREE.BackSide, fog: false,
+        });
+        const skyDome = new THREE.Mesh(new THREE.SphereGeometry(65, 24, 16), skyMat);
+        scene.add(skyDome);
+
+        const moonMat = new THREE.MeshBasicMaterial({ color: isRomantic ? 0xffe4f2 : 0xffd199, fog: false });
+        const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(2.6, 24, 24), moonMat);
+        moonMesh.position.set(0, 11, -34);
+        scene.add(moonMesh);
+
+        // Ground (Wet/Reflective Surface for Lake/Rain/Courtyard)
+        const groundMat = new THREE.MeshStandardMaterial({ color: 0x1a1d26, roughness: 0.35, metalness: 0.25 });
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), groundMat);
         ground.rotation.x = -Math.PI / 2;
         ground.receiveShadow = true;
         scene.add(ground);
 
-        // Temple / Monument Pillars + Torch Braziers + Floating Embers
-        const pillarMat = new THREE.MeshStandardMaterial({ color: isDark ? 0x3b3532 : 0x8c6f52, roughness: 0.88 });
-        const pillars = [];
-        for (const [px, pz] of [[-2.6, -2.2], [2.6, -2.2], [-3.8, -5.2], [3.8, -5.2]]) {
-          const pl = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.8, 0.55), pillarMat);
-          pl.position.set(px, 1.9, pz);
-          pl.castShadow = pl.receiveShadow = true;
-          scene.add(pl);
-          pillars.push(pl);
+        // === Modular 3D Environment Groups (switched cleanly per Gemini scene!) ===
+        // 1. Water Lake + Wooden Pier + Lanterns
+        const envLake = new THREE.Group();
+        const water = new THREE.Mesh(
+          new THREE.PlaneGeometry(50, 50),
+          new THREE.MeshPhysicalMaterial({ color: 0x07192e, roughness: 0.08, metalness: 0.65, clearcoat: 1.0 })
+        );
+        water.rotation.x = -Math.PI / 2; water.position.y = 0.02;
+        envLake.add(water);
+        const pier = new THREE.Mesh(
+          new THREE.BoxGeometry(2.8, 0.22, 8.5),
+          new THREE.MeshStandardMaterial({ color: 0x4b2e1b, roughness: 0.85 })
+        );
+        pier.position.set(0, 0.11, 1.5); pier.receiveShadow = true;
+        envLake.add(pier);
+        for (const [lx, lz] of [[-1.25, -2.0], [1.25, -2.0], [-1.25, 1.2], [1.25, 1.2]]) {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.1, 8), new THREE.MeshStandardMaterial({ color: 0x3b2314 }));
+          post.position.set(lx, 0.55, lz);
+          const lnt = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffb347 }));
+          lnt.position.set(lx, 1.18, lz);
+          envLake.add(post, lnt);
         }
+        const sakura1 = createTreeGroup(0xf472b6, 0x3d2419, 1.25); sakura1.position.set(-3.4, 0, -2.5);
+        const sakura2 = createTreeGroup(0xf9a8d4, 0x3d2419, 1.1); sakura2.position.set(3.6, 0, -3.2);
+        envLake.add(sakura1, sakura2);
+        scene.add(envLake);
 
-        // Embers / Fireflies particle system
-        const pCount = 160;
+        // 2. Rainy Streetlamp + Park Bench (`oUOZ3OZac1I` Aaj Bhi style)
+        const envStreet = new THREE.Group();
+        const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 4.2, 10), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7 }));
+        lampPole.position.set(-1.6, 2.1, -0.8);
+        const lampHead = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), new THREE.MeshBasicMaterial({ color: 0xffd27d }));
+        lampHead.position.set(-1.2, 4.05, -0.8);
+        const benchSeat = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.1, 0.58), new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.8 }));
+        benchSeat.position.set(0, 0.48, 0); benchSeat.castShadow = true;
+        const benchBack = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.5, 0.08), new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.8 }));
+        benchBack.position.set(0, 0.76, -0.26);
+        for (const bx of [-0.82, 0.82]) {
+          const bleg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.48, 0.5), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+          bleg.position.set(bx, 0.24, 0);
+          envStreet.add(bleg);
+        }
+        envStreet.add(lampPole, lampHead, benchSeat, benchBack);
+        scene.add(envStreet);
+
+        // 3. Rooftop City Skyline
+        const envCity = new THREE.Group();
+        const bMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6, metalness: 0.4 });
+        const winMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+        for (let bi = -5; bi <= 5; bi++) {
+          const bh = 5 + ((Math.abs(bi * 7) % 5) * 1.8);
+          const bldg = new THREE.Mesh(new THREE.BoxGeometry(2.4, bh, 2.4), bMat);
+          bldg.position.set(bi * 3.1, bh / 2 - 1.5, -14 - (Math.abs(bi) % 2) * 3);
+          envCity.add(bldg);
+          const strip = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.15, 0.08), winMat);
+          strip.position.set(bi * 3.1, bh * 0.65 - 1.5, bldg.position.z + 1.22);
+          envCity.add(strip);
+        }
+        const parapet = new THREE.Mesh(new THREE.BoxGeometry(12, 0.85, 0.35), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+        parapet.position.set(0, 0.42, -2.5);
+        envCity.add(parapet);
+        scene.add(envCity);
+
+        // 4. Campfire Forest (`Amavas` / Romantic bonfire)
+        const envForest = new THREE.Group();
+        for (const [tx, tz, sc] of [[-3.5, -2.5, 1.2], [3.5, -2.2, 1.3], [-4.5, 1.5, 1.1], [4.2, 1.8, 1.15]]) {
+          const tr = createTreeGroup(0x14532d, 0x3b2314, sc);
+          tr.position.set(tx, 0, tz);
+          envForest.add(tr);
+        }
+        const flameMesh = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.78, 10), new THREE.MeshBasicMaterial({ color: 0xff6b1a }));
+        flameMesh.position.set(0, 0.42, 0.8);
+        for (let li = 0; li < 5; li++) {
+          const log = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.9, 8), new THREE.MeshStandardMaterial({ color: 0x2b180e }));
+          log.position.set(0, 0.08, 0.8);
+          log.rotation.set(Math.PI / 2, 0, (li / 5) * Math.PI);
+          envForest.add(log);
+        }
+        envForest.add(flameMesh);
+        scene.add(envForest);
+
+        // 5. Ancient Temple / Fort Battlements (`QHXfx7C4WUE` Shoorveer style)
+        const envFort = new THREE.Group();
+        const stoneM = new THREE.MeshStandardMaterial({ color: 0x7c4a36, roughness: 0.88 });
+        const goldM = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.85, roughness: 0.25 });
+        for (const px of [-2.4, 2.4]) {
+          const pil = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.8, 0.55), stoneM);
+          pil.position.set(px, 1.9, -2.2); pil.castShadow = true;
+          envFort.add(pil);
+        }
+        const lintel = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.5, 0.65), stoneM);
+        lintel.position.set(0, 4.0, -2.2);
+        const flagPole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 4.2, 8), goldM);
+        flagPole.position.set(-2.4, 2.1, -0.5);
+        const bhagwaFlag = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.5, 0.85),
+          new THREE.MeshStandardMaterial({ color: 0xea580c, side: THREE.DoubleSide, emissive: 0x7c2d12, emissiveIntensity: 0.35 })
+        );
+        bhagwaFlag.position.set(-1.65, 3.7, -0.5);
+        envFort.add(lintel, flagPole, bhagwaFlag);
+        scene.add(envFort);
+
+        // Weather Particle System (Petals / Rain / Embers)
+        const pCount = 260;
         const pPos = new Float32Array(pCount * 3);
         for (let i = 0; i < pCount; i++) {
-          pPos[i * 3] = (Math.random() - 0.5) * 10;
-          pPos[i * 3 + 1] = Math.random() * 4.2 + 0.1;
-          pPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+          pPos[i * 3] = (Math.random() - 0.5) * 12;
+          pPos[i * 3 + 1] = Math.random() * 5.5 + 0.1;
+          pPos[i * 3 + 2] = (Math.random() - 0.5) * 12;
         }
         const pGeo = new THREE.BufferGeometry();
         pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        const pMat = new THREE.PointsMaterial({
-          color: isRomantic ? 0xf472b6 : (payload.engine === 'blender_song_video' ? 0xf59e0b : (isDark ? 0xff7733 : 0xa5f3fc)),
-          size: 0.06,
-          transparent: true,
-          opacity: 0.88,
-        });
+        const pMat = new THREE.PointsMaterial({ color: 0xf472b6, size: 0.075, transparent: true, opacity: 0.9 });
         const particles = new THREE.Points(pGeo, pMat);
         scene.add(particles);
 
-        // Key, Rim & Warm Fire Lights
-        const keyLight = new THREE.SpotLight(isRomantic ? 0xffb3d9 : (isDark ? 0x9ec5ff : 0xfff1d6), isDark ? 32 : 45, 28, 0.65, 0.7, 1.6);
-        keyLight.position.set(3.5, 5.2, 4.5);
+        // Lighting Rig (Key Spot + Warm Accent + Cool Rim)
+        const keyLight = new THREE.SpotLight(0xffd6e7, 52, 32, 0.65, 0.7, 1.4);
+        keyLight.position.set(3.8, 5.5, 4.8);
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(1024, 1024);
         scene.add(keyLight);
 
-        const fireLight = new THREE.PointLight(isRomantic ? 0xf43f5e : 0xff6b1a, isDark ? 16 : 10, 12, 1.8);
-        fireLight.position.set(-1.1, 1.2, 1.2);
-        scene.add(fireLight);
+        const accentLight = new THREE.PointLight(0xf43f5e, 18, 16, 1.6);
+        accentLight.position.set(-1.4, 2.2, 1.2);
+        scene.add(accentLight);
 
-        const rimLight = new THREE.DirectionalLight(0x60a5fa, isDark ? 1.1 : 1.5);
-        rimLight.position.set(-3, 4, -4);
+        const rimLight = new THREE.DirectionalLight(0x93c5fd, 1.8);
+        rimLight.position.set(-3.5, 4.5, -5);
         scene.add(rimLight);
 
-        // Load Real MakeHuman Rigged Characters from Server /cb3d-assets/models/
-        setPhaseLabel('Loading 3D Rigged MakeHuman Characters into GPU Memory...');
+        // Load MakeHuman Characters
+        setPhaseLabel('Loading 3D Characters & Environments into Your GPU...');
         const baseAssets = `${apiBase || ''}${payload.assets_base_url || '/cb3d-assets'}`;
         let hero, companion;
         try {
-          hero = await loadMakeHumanChar(baseAssets, 'boy', 0xffe4d1, 0x9a2b1e);
+          hero = await loadMakeHumanChar(baseAssets, 'boy', 0xffe4d1, isRomantic ? 0x1e293b : 0x8b261d);
         } catch {
-          hero = buildFallbackCharacter(0x9a2b1e);
+          hero = buildFallbackCharacter(0x1e293b);
         }
         try {
-          companion = await loadMakeHumanChar(baseAssets, isDark ? 'elder1' : 'amma', 0xf3d4be, 0x1e3a5f);
+          companion = await loadMakeHumanChar(
+            baseAssets,
+            isRomantic ? 'amma' : 'elder1',
+            0xf6d5be,
+            isRomantic ? 0xbe185d : 0x1e3a5f
+          );
         } catch {
-          companion = buildFallbackCharacter(0x1e3a5f);
+          companion = buildFallbackCharacter(0xbe185d);
         }
         if (cancelled) return;
         scene.add(hero.root, companion.root);
 
-        // Fetch Audio & Connect AudioContext -> MediaStreamDestination + Analyser
-        setPhaseLabel('Syncing Audio & Starting Real-Time GPU Video Capture...');
+        // Audio Setup + Safe MediaRecorder
+        setPhaseLabel('Syncing Song/Voice Audio & Starting Live 3D GPU Render...');
         const audioFullUrl = `${apiBase || ''}${payload.audio_url}`;
         const audioResp = await fetch(audioFullUrl);
         if (!audioResp.ok) throw new Error('Failed to load audio track from server');
@@ -391,12 +599,12 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           });
           recorder.start(250);
         } else {
-          // If MediaRecorder/captureStream is unavailable, still play audio through speakers while previewing 3D
           analyser.connect(audioCtx.destination);
         }
 
         source.start(0);
         const startTime = performance.now();
+        let lastBeatIdx = -1;
 
         const animateFrame = () => {
           if (cancelled) return;
@@ -412,57 +620,125 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           analyser.getByteFrequencyData(freqData);
           const bass = freqData.slice(0, 8).reduce((a, b) => a + b, 0) / (8 * 255);
 
-          // Determine active scene beat
           let beatIdx = 0;
           while (beatIdx < cutArr.length - 2 && elapsed >= cutArr[beatIdx + 1]) beatIdx++;
-          const beat = (payload.scenes || [])[beatIdx] || {};
+          const beat = scenesList[beatIdx] || {};
           const segStart = cutArr[beatIdx] || 0;
           const segEnd = cutArr[beatIdx + 1] || totalDur;
           const k = Math.min(1, Math.max(0, (elapsed - segStart) / Math.max(0.1, segEnd - segStart)));
 
-          // Animate characters (walking, breathing, gesturing, beat bounce)
-          hero.reset();
-          companion.reset();
-          const walkCycle = elapsed * (payload.engine === 'blender_song_video' ? 4.8 : 3.2);
-          hero.root.position.set(
-            THREE.MathUtils.lerp(-0.4, 0.3, k),
-            bass * 0.08,
-            THREE.MathUtils.lerp(1.5, 0.2, k)
-          );
-          hero.root.rotation.y = Math.sin(elapsed * 0.5) * 0.28;
-          hero.rot('upperleg01.L', Math.sin(walkCycle) * 0.32, 0, 0);
-          hero.rot('upperleg01.R', -Math.sin(walkCycle) * 0.32, 0, 0);
-          hero.rot('upperarm01.L', -Math.sin(walkCycle) * 0.25, 0, -0.15);
-          hero.rot('upperarm01.R', Math.sin(walkCycle) * 0.25 - bass * 0.45, 0, 0.15);
-          hero.rot('head', Math.sin(elapsed * 1.4) * 0.08, Math.sin(elapsed * 0.7) * 0.18, 0);
+          const env = beat.env || 'moonlit_lake';
+          const action = beat.action || 'slow_dance';
+          const camMode = beat.camera || 'orbit_slow';
+          const weather = beat.weather || 'petals';
 
-          companion.root.position.set(-1.15, 0, -0.5 + Math.cos(elapsed * 0.4) * 0.25);
-          companion.root.rotation.y = 0.45;
-          companion.rot('upperarm01.R', -0.35 + Math.sin(elapsed * 2.1) * 0.12, 0, 0.15);
-          companion.rot('head', 0.05, -0.25 + Math.sin(elapsed * 0.9) * 0.1, 0);
+          // Update sky, environment visibility & particle style cleanly on beat transitions
+          if (beatIdx !== lastBeatIdx) {
+            lastBeatIdx = beatIdx;
+            if (skyMat.map) skyMat.map.dispose();
+            skyMat.map = buildGradientSkyTex(beat.sky_top || '#13072e', beat.sky_horizon || '#9d174d');
+            skyMat.needsUpdate = true;
 
-          // Flicker firelight & drift particles
-          fireLight.intensity = (isDark ? 14 : 7) + Math.sin(elapsed * 11) * 2.5 + bass * 18;
-          particles.rotation.y = elapsed * 0.06;
+            envLake.visible = (env === 'moonlit_lake' || env === 'sunrise_meadow');
+            envStreet.visible = (env === 'rainy_street');
+            envCity.visible = (env === 'rooftop_city' || env === 'hitech_lab');
+            envForest.visible = (env === 'campfire_forest' || env === 'mountain_cliff');
+            envFort.visible = (env === 'ancient_temple' || env === 'battlefield_fort' || env === 'palace_courtyard');
+            ground.visible = !envLake.visible;
 
-          // Cinematic moving camera per beat
-          const camAngle = beatIdx * 0.75 + k * 0.38;
-          const dist = (beatIdx % 2 === 0 ? 3.8 : 2.9) - bass * 0.28;
-          cam.position.set(
-            Math.sin(camAngle) * dist,
-            1.55 + Math.sin(elapsed * 0.8) * 0.08,
-            Math.cos(camAngle) * dist + 0.5
-          );
-          cam.lookAt(hero.root.position.x * 0.6, 1.25, hero.root.position.z * 0.6);
+            pMat.color.setHex(weather === 'rain' ? 0x93c5fd : (weather === 'embers' ? 0xff7b29 : 0xf472b6));
+            pMat.size = weather === 'rain' ? 0.045 : 0.085;
+          }
 
-          renderer.render(scene, cam);
+          // Animate Weather Particles
+          const posAttr = pGeo.attributes.position;
+          for (let i = 0; i < pCount; i++) {
+            let py = posAttr.getY(i);
+            let px = posAttr.getX(i);
+            if (weather === 'rain') {
+              py -= 0.16;
+              if (py < 0) py = 5.5;
+            } else if (weather === 'embers') {
+              py += 0.025 + bass * 0.03;
+              px += Math.sin(elapsed * 2 + i) * 0.008;
+              if (py > 5.5) py = 0.1;
+            } else {
+              py -= 0.014;
+              px += Math.sin(elapsed * 1.5 + i) * 0.012;
+              if (py < 0) py = 5.5;
+            }
+            posAttr.setXY(i, px, py);
+          }
+          posAttr.needsUpdate = true;
 
-          // Composite WebGL GPU frame + Devanagari/English HUD onto master 2D canvas
+          // Position & Pose Characters per Action (Zero T-Pose!)
+          if (action === 'sit_bench' && envStreet.visible) {
+            hero.root.position.set(-0.36, 0.12, 0.08);
+            hero.root.rotation.y = 0.12;
+            companion.root.position.set(0.36, 0.12, 0.08);
+            companion.root.rotation.y = -0.18;
+          } else if (action === 'romantic_embrace' || action === 'slow_dance') {
+            const rotBase = elapsed * 0.18;
+            hero.root.position.set(-0.28, 0.12 * (envLake.visible ? 1 : 0), 0.25);
+            hero.root.rotation.y = Math.PI * 0.42 + Math.sin(rotBase) * 0.15;
+            companion.root.position.set(0.28, 0.12 * (envLake.visible ? 1 : 0), 0.25);
+            companion.root.rotation.y = -Math.PI * 0.42 + Math.sin(rotBase) * 0.15;
+          } else if (action === 'walk_together') {
+            const zPos = THREE.MathUtils.lerp(2.4, -0.6, k);
+            hero.root.position.set(-0.34, 0.12 * (envLake.visible ? 1 : 0), zPos);
+            hero.root.rotation.y = Math.PI;
+            companion.root.position.set(0.34, 0.12 * (envLake.visible ? 1 : 0), zPos + 0.1);
+            companion.root.rotation.y = Math.PI;
+          } else {
+            hero.root.position.set(-0.35, 0.12 * (envLake.visible ? 1 : 0), 0.4);
+            hero.root.rotation.y = 0.2;
+            companion.root.position.set(0.85, 0.12 * (envLake.visible ? 1 : 0), -0.3);
+            companion.root.rotation.y = -0.45;
+          }
+
+          applyCharacterPose(hero, action, elapsed, k, bass, false);
+          applyCharacterPose(companion, action, elapsed, k, bass, true);
+
+          // Flicker flame & lights dynamically with beat
+          flameMesh.scale.set(1 + bass * 0.35, 1 + Math.sin(elapsed * 16) * 0.2 + bass * 0.5, 1 + bass * 0.35);
+          accentLight.intensity = 15 + Math.sin(elapsed * 8) * 3 + bass * 20;
+
+          // Cinematic Camera Cuts
+          let cx = 0, cy = 1.55, cz = 3.8, lx = 0, ly = 1.25, lz = 0.1;
+          if (camMode === 'dolly_in_hero') {
+            cz = THREE.MathUtils.lerp(4.4, 2.2, k);
+            cx = Math.sin(k * 0.6) * 0.8;
+            cy = 1.48;
+          } else if (camMode === 'low_angle_epic') {
+            cx = -1.6 + k * 0.9;
+            cy = 0.78;
+            cz = 3.1;
+            ly = 1.45;
+          } else if (camMode === 'silhouette_wide') {
+            cx = 0.4;
+            cy = 1.35;
+            cz = 5.6 - k * 0.6;
+          } else if (camMode === 'crane_reveal') {
+            cx = Math.sin(k * 1.2) * 2.2;
+            cy = THREE.MathUtils.lerp(3.2, 1.45, k);
+            cz = 4.2;
+          } else {
+            const ang = beatIdx * 0.7 + k * 0.55;
+            const dist = 3.5 - bass * 0.25;
+            cx = Math.sin(ang) * dist;
+            cz = Math.cos(ang) * dist + 0.3;
+          }
+          cam.position.set(cx, cy, cz);
+          cam.lookAt(lx, ly, lz);
+
+          composer.render();
+
+          // Composite Bloomed 3D WebGL frame + Cinema Letterbox + Lyrics onto master canvas
           ctx2d.drawImage(glCanvas, 0, 0, W, H);
           drawOverlayText(ctx2d, W, H, elapsed, payload, beat);
 
           setProgress(Math.min(99, Math.round((elapsed / totalDur) * 100)));
-          setPhaseLabel(`Rendering on Your GPU (${Math.round(elapsed)}s / ${Math.round(totalDur)}s)`);
+          setPhaseLabel(`Rendering 3D Scene ${beatIdx + 1}/${scenesList.length} on Your GPU (${Math.round(elapsed)}s / ${Math.round(totalDur)}s)`);
           rafId = requestAnimationFrame(animateFrame);
         };
 
@@ -513,6 +789,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
       cancelled = true;
       if (rafId) cancelAnimationFrame(rafId);
       try { if (audioCtx) audioCtx.close(); } catch {}
+      try { if (composer) composer.dispose(); } catch {}
       try { if (renderer) renderer.dispose(); } catch {}
     };
   }, [payload, apiBase]);
@@ -520,24 +797,24 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
   return (
     <div style={{
       background: 'rgba(15, 23, 42, 0.92)',
-      border: '1px solid rgba(245, 158, 11, 0.45)',
+      border: '1px solid rgba(244, 114, 182, 0.45)',
       borderRadius: '16px',
       padding: '18px',
       marginTop: '16px',
       color: '#f8fafc',
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-        <span style={{ fontWeight: 700, color: '#fbbf24', fontSize: '0.95rem' }}>
-          ⚡ Client-Side GPU WebGL Renderer (Zero Server Load)
+        <span style={{ fontWeight: 700, color: '#f472b6', fontSize: '0.95rem' }}>
+          ⚡ Client-Side 3D GPU Studio (Bloom + Dynamic Scenes)
         </span>
-        <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>{progress}%</span>
+        <span style={{ fontSize: '0.88rem', color: '#fde68a', fontWeight: 700 }}>{progress}%</span>
       </div>
 
       <div style={{ width: '100%', height: '8px', background: '#1e293b', borderRadius: '999px', overflow: 'hidden', marginBottom: '12px' }}>
         <div style={{
           width: `${progress}%`,
           height: '100%',
-          background: 'linear-gradient(90deg, #f59e0b, #ef4444)',
+          background: 'linear-gradient(90deg, #f472b6, #f59e0b)',
           transition: 'width 0.15s linear',
         }} />
       </div>
@@ -550,7 +827,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         ref={displayCanvasRef}
         style={{
           width: '100%',
-          maxHeight: '360px',
+          maxHeight: '380px',
           objectFit: 'contain',
           borderRadius: '10px',
           background: '#020617',
@@ -559,21 +836,21 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
       />
 
       {localBlobUrl && (
-        <div style={{ marginTop: '12px', display: 'flex', gap: '10px' }}>
+        <div style={{ marginTop: '12px', display: 'flex', gap: '10px', justifyContent: 'center' }}>
           <a
             href={localBlobUrl}
             download={`cloxel_3d_gpu_${payload?.job_id || 'video'}.webm`}
             style={{
               padding: '10px 18px',
               borderRadius: '10px',
-              background: 'linear-gradient(135deg, #f59e0b, #ea580c)',
+              background: 'linear-gradient(135deg, #f472b6, #f59e0b)',
               color: '#fff',
               fontWeight: 700,
               textDecoration: 'none',
               fontSize: '0.9rem',
             }}
           >
-            ⬇️ Download GPU Video (.webm)
+            ⬇️ Download 3D GPU Video (.webm)
           </a>
         </div>
       )}

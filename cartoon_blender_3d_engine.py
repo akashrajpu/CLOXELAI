@@ -619,28 +619,37 @@ def _enrich_scenes_with_director_kb(scenes_cfg: list[dict], topic: str, aspect: 
     return scenes_cfg
 
 
-def _gemini_plan_song_scenes(song_title: str, singer: str, raw_lyrics: list[str], dur: int, n_beats: int) -> dict:
-    """Call Gemini API + studied Blender Director KB to choreograph 3D scenes for a song."""
+def _gemini_plan_song_scenes(song_title: str, singer: str, raw_lyrics: list[str], dur: int, n_beats: int, mood_hint: str = "romantic") -> dict:
+    """Call Gemini API + studied Blender Director KB to choreograph rich, unique 3D scenes & animations per beat."""
     api_key = os.getenv("GEMINI_API_KEY")
     if api_key:
-        lyrics_hint = "\n".join(raw_lyrics[:12]) if raw_lyrics else f"Song: {song_title} by {singer}"
+        lyrics_hint = "\n".join(raw_lyrics[:18]) if raw_lyrics else f"Song: {song_title} by {singer}"
         prompt = (
-            f"You are an expert 3D Blender Music Video Director.\n"
-            f"Song='{song_title}', Singer='{singer}', Duration={dur}s, Beats={n_beats}.\n"
+            f"You are an award-winning 3D Blender Music Video Director (like 'Aaj Bhi' 3D love story & 'Shoorveer' epic 3D).\n"
+            f"Song='{song_title}', Singer='{singer}', MoodHint='{mood_hint}', Duration={dur}s, TotalBeats={n_beats}.\n"
             f"Lyrics/Theme:\n{lyrics_hint}\n\n"
+            "Create a UNIQUE, emotionally moving 3D visual story across all beats (NEVER repeat the same environment/action twice in a row!).\n"
+            "For romantic/love songs, build a cinematic love story (meeting under moonlit trees, walking in rain under streetlamps, sitting on pier by glowing lake, slow dance under lanterns, emotional separation/reunion).\n"
             "Return ONLY valid JSON:\n"
-            '{"mood": "one of epic|romantic|sad|horror|energetic", '
-            '"scenes": [{"id": 0, "caption": "short lyric or visual beat line", '
-            '"env": "one of temple|fire|hut|street|room|dawn", '
-            '"action": "one of march|confront|walk_scene|table_point|whisper|threshold|campfire", '
-            '"camera_style": "one of orbit|dolly_in|low_hero|dramatic_pan"}]}'
+            '{"mood": "one of romantic|epic|sad|horror|energetic", '
+            '"character_pair": "one of couple|warriors|solo_hero|mentor_youth", '
+            '"scenes": [{"id": 0, '
+            '"caption": "short poetic Hindi/English lyric or story line matching this beat", '
+            '"env": "one of moonlit_lake|rainy_street|rooftop_city|campfire_forest|ancient_temple|battlefield_fort|palace_courtyard|mountain_cliff|sunrise_meadow|hitech_lab", '
+            '"action": "one of slow_dance|romantic_embrace|walk_together|sit_bench|solo_look_moon|kneel_pray|sword_salute|dramatic_confront|hero_stand|explain_present", '
+            '"camera": "one of orbit_slow|dolly_in_hero|low_angle_epic|over_shoulder|crane_reveal|silhouette_wide", '
+            '"weather": "one of petals|rain|embers|fireflies|stars|none", '
+            '"sky_top": "#hex dark top sky color", '
+            '"sky_horizon": "#hex warm/moody horizon color", '
+            '"props": ["2-4 items from: moon,water,trees,lanterns,streetlamp,bench,campfire,pillars,fort_wall,flags,skyline,diyas"]}]}\n'
+            f"Generate exactly {n_beats} rich, distinct scenes."
         )
         for model in ("gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"):
             try:
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
                     json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}},
-                    timeout=30,
+                    timeout=35,
                 )
                 if r.status_code == 200:
                     parsed = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
@@ -854,13 +863,24 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
         raw_lyrics = [str(ln).strip() for ln in extra_lyrics if str(ln).strip()]
     display_title = song_title or singer or "3D Blender Song"
     n_beats = max(6, min(28, len(raw_lyrics) if raw_lyrics else round(dur / 7)))
-    gem = _gemini_plan_song_scenes(display_title, singer, raw_lyrics, int(dur), n_beats)
+    mood_hint = getattr(req, "song_mood", None) or "romantic"
+    gem = _gemini_plan_song_scenes(display_title, singer, raw_lyrics, int(dur), n_beats, mood_hint=mood_hint)
     gem_scenes = gem.get("scenes") or []
-    song_mood = gem.get("mood") or (getattr(req, "song_mood", None) or "epic")
+    song_mood = gem.get("mood") or mood_hint
+    char_pair = gem.get("character_pair") or ("couple" if song_mood == "romantic" else "warriors")
 
     step = round(dur / n_beats, 2)
-    envs = ["fire", "temple", "dawn", "street", "hut", "room"]
-    actions = ["march", "confront", "walk_scene", "table_point", "whisper"]
+    envs_default = (
+        ["moonlit_lake", "rainy_street", "rooftop_city", "sunrise_meadow", "palace_courtyard", "campfire_forest"]
+        if song_mood in ("romantic", "sad")
+        else ["battlefield_fort", "mountain_cliff", "ancient_temple", "campfire_forest", "rooftop_city", "sunrise_meadow"]
+    )
+    actions_default = (
+        ["slow_dance", "walk_together", "sit_bench", "romantic_embrace", "solo_look_moon"]
+        if song_mood in ("romantic", "sad")
+        else ["hero_stand", "sword_salute", "dramatic_confront", "kneel_pray", "walk_together"]
+    )
+    cams_default = ["orbit_slow", "dolly_in_hero", "silhouette_wide", "over_shoulder", "crane_reveal", "low_angle_epic"]
     scenes_cfg, tl, cut_arr = [], [], [0.0]
     for i in range(n_beats):
         st_t = round(i * step, 2)
@@ -872,9 +892,14 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
             "key": f"beat_{i}",
             "caption": line,
             "vo": line,
-            "env": gs.get("env") or envs[i % len(envs)],
-            "action": gs.get("action") or actions[i % len(actions)],
-            "camera_style": gs.get("camera_style") or "orbit",
+            "env": gs.get("env") or envs_default[i % len(envs_default)],
+            "action": gs.get("action") or actions_default[i % len(actions_default)],
+            "camera": gs.get("camera") or gs.get("camera_style") or cams_default[i % len(cams_default)],
+            "weather": gs.get("weather") or ("petals" if song_mood == "romantic" else ("rain" if song_mood == "sad" else "embers")),
+            "sky_top": gs.get("sky_top") or ("#13072e" if song_mood == "romantic" else "#090d16"),
+            "sky_horizon": gs.get("sky_horizon") or ("#9d174d" if song_mood == "romantic" else "#b45309"),
+            "props": gs.get("props") or ["moon", "trees", "lanterns"],
+            "character_pair": char_pair,
         })
         tl.append({"id": i, "start": st_t, "end": en_t, "caption": line})
         cut_arr.append(en_t)
