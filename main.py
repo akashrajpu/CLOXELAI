@@ -6232,7 +6232,11 @@ async def get_client_render_media(job_id: str, filename: str):
 
 
 @app.post("/complete-client-render/{job_id}")
-async def complete_client_render(job_id: str, file: UploadFile = File(...)):
+async def complete_client_render(
+    job_id: str,
+    user_id: str = Form("anonymous"),
+    file: UploadFile = File(...),
+):
     clean_job_id = sanitize_alphanumeric_id(job_id)
     job = jobs.get(clean_job_id)
     if not job and rendering_jobs is not None:
@@ -6243,10 +6247,49 @@ async def complete_client_render(job_id: str, file: UploadFile = File(...)):
     if not job:
         raise HTTPException(status_code=404, detail="Job not found")
 
+    # Strict single-use state & ownership verification (prevents replay / unauthorized overwrite)
+    if job.get("status") != "client_render_ready":
+        raise HTTPException(status_code=409, detail="Job is not awaiting client GPU render")
+
+    expected_uid = str(job.get("user_id") or "anonymous")
+    if expected_uid != "anonymous" and sanitize_alphanumeric_id(user_id) != sanitize_alphanumeric_id(expected_uid):
+        raise HTTPException(status_code=403, detail="Unauthorized job owner")
+
+    # Atomically lock status so concurrent uploads cannot race
+    update_job_status(clean_job_id, {"status": "finalizing"})
+
     ext = ".mp4" if (file.filename or "").lower().endswith(".mp4") else ".webm"
     out_file = f"acoumation_video_{clean_job_id}{ext}"
-    with open(out_file, "wb") as f:
-        shutil.copyfileobj(file.file, f)
+    max_bytes = 24 * 1024 * 1024  # Matches CloxelFortressWAF 25MB cap
+    total_bytes = 0
+    header_buf = bytearray()
+
+    try:
+        with open(out_file, "wb") as f:
+            while True:
+                chunk = await file.read(1024 * 256)
+                if not chunk:
+                    break
+                total_bytes += len(chunk)
+                if total_bytes > max_bytes:
+                    raise HTTPException(status_code=413, detail="Uploaded video exceeds 24MB limit")
+                if len(header_buf) < 12:
+                    header_buf.extend(chunk[: 12 - len(header_buf)])
+                f.write(chunk)
+
+        # Verify WebM (EBML 0x1A45DFA3) or MP4 (ftyp at offset 4) magic bytes
+        is_webm = bytes(header_buf[:4]) == b"\x1a\x45\xdf\xa3"
+        is_mp4 = len(header_buf) >= 8 and bytes(header_buf[4:8]) == b"ftyp"
+        if not (is_webm or is_mp4):
+            raise HTTPException(status_code=400, detail="Invalid video binary signature")
+    except Exception:
+        if os.path.exists(out_file):
+            try:
+                os.remove(out_file)
+            except Exception:
+                pass
+        update_job_status(clean_job_id, {"status": "client_render_ready"})
+        raise
 
     cloudinary_url = None
     try:
@@ -6256,6 +6299,14 @@ async def complete_client_render(job_id: str, file: UploadFile = File(...)):
             os.remove(out_file)
     except Exception as e_up:
         print(f"⚠️ Client-render Cloudinary upload skipped: {e_up}")
+
+    # Clean temporary server audio directory once uploaded
+    job_dir = job.get("dir")
+    if job_dir and os.path.isdir(job_dir):
+        try:
+            shutil.rmtree(job_dir, ignore_errors=True)
+        except Exception:
+            pass
 
     gen_title = job.get("title") or "Cloxel 3D Client GPU Video"
     gen_desc = job.get("description") or ""
@@ -6311,8 +6362,8 @@ async def complete_client_render(job_id: str, file: UploadFile = File(...)):
     return {"status": "completed", "cloudinary_url": cloudinary_url, "job_id": clean_job_id}
 
 
-if os.path.isdir("cb3d_assets"):
-    app.mount("/cb3d-assets", StaticFiles(directory="cb3d_assets"), name="cb3d_assets")
+if os.path.isdir("cb3d_assets/models"):
+    app.mount("/cb3d-assets/models", StaticFiles(directory="cb3d_assets/models"), name="cb3d_models")
 
 if os.path.isdir("frontend/dist"):
     app.mount("/", StaticFiles(directory="frontend/dist", html=True), name="frontend")

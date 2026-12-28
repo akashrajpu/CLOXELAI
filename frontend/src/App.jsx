@@ -3827,6 +3827,7 @@ function App() {
                 <ClientWebGLRenderer
                   payload={clientRenderPayload}
                   apiBase={API_BASE}
+                  userId={userId}
                   onComplete={({ blobUrl, cloudinaryUrl: cldUrl }) => {
                     if (cldUrl) setCloudinaryUrl(cldUrl);
                     setDownloadUrl(blobUrl || `${API_BASE}/download/${clientRenderPayload.job_id}`);

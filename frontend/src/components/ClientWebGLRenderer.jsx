@@ -223,7 +223,7 @@ function drawOverlayText(ctx, w, h, t, payload, currentBeat) {
   }
 }
 
-export default function ClientWebGLRenderer({ payload, apiBase, onComplete, onError }) {
+export default function ClientWebGLRenderer({ payload, apiBase, userId, onComplete, onError }) {
   const displayCanvasRef = useRef(null);
   const [progress, setProgress] = useState(0);
   const [phaseLabel, setPhaseLabel] = useState('Initializing Local GPU WebGL Engine...');
@@ -370,9 +370,11 @@ export default function ClientWebGLRenderer({ payload, apiBase, onComplete, onEr
         const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
           ? 'video/webm;codecs=vp9,opus'
           : 'video/webm';
+        // Keep uploaded file comfortably below WAF 25MB cap regardless of duration
+        const safeBitrate = Math.min(4000000, Math.max(900000, Math.floor((20 * 1024 * 1024 * 8) / Math.max(10, totalDur))));
         const recorder = new MediaRecorder(combinedStream, {
           mimeType,
-          videoBitsPerSecond: 4500000,
+          videoBitsPerSecond: safeBitrate,
         });
         const chunks = [];
         recorder.ondataavailable = (ev) => {
@@ -464,15 +466,24 @@ export default function ClientWebGLRenderer({ payload, apiBase, onComplete, onEr
         setUploading(true);
 
         const fd = new FormData();
+        fd.append('user_id', userId || 'anonymous');
         fd.append('file', videoBlob, `cloxel_gpu_${payload.job_id}.webm`);
-        const upRes = await fetch(`${apiBase || ''}/complete-client-render/${payload.job_id}`, {
-          method: 'POST',
-          body: fd,
-        });
-        const upData = await upRes.json();
+        let cldUrl = null;
+        try {
+          const upRes = await fetch(`${apiBase || ''}/complete-client-render/${payload.job_id}`, {
+            method: 'POST',
+            body: fd,
+          });
+          if (upRes.ok) {
+            const upData = await upRes.json();
+            cldUrl = upData.cloudinary_url || null;
+          }
+        } catch (upErr) {
+          console.warn('Cloud upload skipped (local download still ready):', upErr);
+        }
         setUploading(false);
         setPhaseLabel('Completed on Your GPU!');
-        if (onComplete) onComplete({ blobUrl, cloudinaryUrl: upData.cloudinary_url || null });
+        if (onComplete) onComplete({ blobUrl, cloudinaryUrl: cldUrl });
       } catch (err) {
         if (!cancelled) {
           console.error('ClientWebGLRenderer Error:', err);
