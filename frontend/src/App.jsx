@@ -1598,6 +1598,42 @@ function App() {
       }
     }
 
+    if (isCartoonBlender3DMaintenance) {
+      const hasStorySource = Boolean(
+        (songUrl && songUrl.trim()) ||
+        (fullScript && fullScript.trim()) ||
+        (topic && topic.trim()) ||
+        (uploadedAudioPath && uploadedAudioPath.trim())
+      );
+      if (!hasStorySource) {
+        triggerAlert(
+          "🎬 Story / Voice Source Required",
+          "3D Blender Explainer video banane ke liye kam se kam ek option zaroor dein: YouTube Video Link, Written Script/Topic, ya Voiceover Audio Upload!",
+          "🎬",
+          "warning"
+        );
+        return;
+      }
+    }
+
+    if (isBlenderSongVideoMode) {
+      const hasSongSource = Boolean(
+        (songUrl && songUrl.trim()) ||
+        (singerName && singerName.trim()) ||
+        (songTitle && songTitle.trim()) ||
+        (uploadedAudioPath && uploadedAudioPath.trim())
+      );
+      if (!hasSongSource) {
+        triggerAlert(
+          "🎶 Song Source Required",
+          "Blender Song Video ke liye kam se kam ek option zaroor dein: YouTube Song Link, Singer/Song Name, ya Song Audio Upload!",
+          "🎶",
+          "warning"
+        );
+        return;
+      }
+    }
+
     if (isLimitExhausted) {
       triggerAlert(
         "🔒 Free Demo Limit Reached!",
@@ -3251,95 +3287,168 @@ function App() {
                 {renderErrorNotice}
               </div>
             </div>
-          ) : isBlenderSongVideoMode ? (
-            /* Dedicated Blender Song Video Panel (newly added Ultra slot awaiting pipeline spec) */
+          ) : (isBlenderSongVideoMode || isCartoonBlender3DMaintenance) ? (
+            /* Open 3D Blender Studio Dashboard (Explainer/Story 3D OR Blender Song 3D — Client GPU Rendered) */
             <div style={{
-              background: 'linear-gradient(135deg, rgba(30, 27, 75, 0.72) 0%, rgba(15, 23, 42, 0.9) 100%)',
-              border: '2px solid rgba(244, 114, 182, 0.45)',
-              borderRadius: '20px',
-              padding: '2rem 1.5rem',
-              marginBottom: '1.5rem',
-              textAlign: 'center',
-              boxShadow: '0 8px 32px rgba(244, 114, 182, 0.16)'
-            }}>
-              <div style={{ maxWidth: '340px', margin: '0 auto 1.4rem auto', textAlign: 'left' }}>
-                <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '4px' }}>
-                  Category / Niche (Switch anytime)
-                </label>
-                <CustomSelect
-                  theme={theme}
-                  value={category}
-                  onChange={(val) => setCategory(val)}
-                  options={ULTRA_CATEGORIES.map(cat => ({
-                    value: cat,
-                    label: <span style={{display: 'flex', alignItems: 'center', gap: '6px'}}><Hash size={16} /> {cat.substring(cat.indexOf(' ') + 1)}</span>
-                  }))}
-                />
-              </div>
-              <div style={{ fontSize: '2.8rem', marginBottom: '0.6rem' }}>🎬</div>
-              <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.35rem', color: '#f472b6', fontWeight: '800' }}>
-                Blender Song Video — New Studio Slot Ready
-              </h3>
-              <p style={{ margin: '0 auto 1rem auto', maxWidth: '520px', fontSize: '0.92rem', color: '#cbd5e1', lineHeight: '1.55' }}>
-                Dedicated <b>Blender Song Video</b> option ⚡ Ultra me add ho chuka hai. Isme jo workflow aur 3D features chahiye woh abhi configure kiye jayenge!
-              </p>
-              <span style={{
-                display: 'inline-block',
-                padding: '6px 16px',
-                borderRadius: '999px',
-                background: 'rgba(244, 114, 182, 0.16)',
-                border: '1px solid rgba(244, 114, 182, 0.45)',
-                color: '#fbcfe8',
-                fontSize: '0.8rem',
-                fontWeight: '700'
-              }}>
-                🎶 New Mode Connected
-              </span>
-            </div>
-          ) : isCartoonBlender3DMaintenance ? (
-            /* Under Maintenance Notice for 3D Cartoon Blender New (keeps engine connected while blocking dashboard) */
-            <div style={{
-              background: 'linear-gradient(135deg, rgba(30, 27, 75, 0.72) 0%, rgba(15, 23, 42, 0.9) 100%)',
+              background: 'linear-gradient(135deg, rgba(30, 27, 75, 0.82) 0%, rgba(15, 23, 42, 0.94) 100%)',
               border: '2px solid rgba(245, 158, 11, 0.45)',
               borderRadius: '20px',
-              padding: '2rem 1.5rem',
+              padding: '1.6rem',
               marginBottom: '1.5rem',
-              textAlign: 'center',
-              boxShadow: '0 8px 32px rgba(245, 158, 11, 0.16)'
+              boxShadow: '0 10px 34px rgba(245, 158, 11, 0.14)'
             }}>
-              <div style={{ maxWidth: '340px', margin: '0 auto 1.4rem auto', textAlign: 'left' }}>
-                <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '4px' }}>
-                  Category / Niche (Switch anytime)
-                </label>
-                <CustomSelect
-                  theme={theme}
-                  value={category}
-                  onChange={(val) => setCategory(val)}
-                  options={ULTRA_CATEGORIES.map(cat => ({
-                    value: cat,
-                    label: <span style={{display: 'flex', alignItems: 'center', gap: '6px'}}><Hash size={16} /> {cat.substring(cat.indexOf(' ') + 1)}</span>
-                  }))}
-                />
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '1.25rem' }}>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#fbbf24', fontWeight: 800 }}>
+                    {isBlenderSongVideoMode ? '🎶 Blender 3D Song Studio (Your GPU)' : '🎬 Blender 3D Story & Explainer Studio (Your GPU)'}
+                  </h3>
+                  <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#cbd5e1' }}>
+                    Powered by Gemini AI Director + Studied 3D Cluster Rules • Rendered live on your Device GPU
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setCategory('🎬 3D Cartoon Blender New')}
+                    style={{
+                      padding: '8px 14px', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
+                      border: !isBlenderSongVideoMode ? '2px solid #fbbf24' : '1px solid rgba(255,255,255,0.18)',
+                      background: !isBlenderSongVideoMode ? 'rgba(251, 191, 36, 0.18)' : 'rgba(255,255,255,0.05)',
+                      color: !isBlenderSongVideoMode ? '#fde68a' : '#cbd5e1'
+                    }}
+                  >
+                    🎬 Explainer / Story
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCategory('🎬 Blender Song Video')}
+                    style={{
+                      padding: '8px 14px', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
+                      border: isBlenderSongVideoMode ? '2px solid #f472b6' : '1px solid rgba(255,255,255,0.18)',
+                      background: isBlenderSongVideoMode ? 'rgba(244, 114, 182, 0.20)' : 'rgba(255,255,255,0.05)',
+                      color: isBlenderSongVideoMode ? '#fbcfe8' : '#cbd5e1'
+                    }}
+                  >
+                    🎶 Song Video
+                  </button>
+                </div>
               </div>
-              <div style={{ fontSize: '2.8rem', marginBottom: '0.6rem' }}>🛠️</div>
-              <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.35rem', color: '#fbbf24', fontWeight: '800' }}>
-                3D Cartoon Blender New — Under Maintenance
-              </h3>
-              <p style={{ margin: '0 auto 1rem auto', maxWidth: '520px', fontSize: '0.92rem', color: '#cbd5e1', lineHeight: '1.55' }}>
-                This 3D Studio Engine is currently under active enhancement & maintenance. Video generation for this mode is temporarily paused — please switch to <b>After Effect Video</b>, <b>Color Anime</b>, <b>Documentary</b>, or <b>Song Video</b> above!
-              </p>
-              <span style={{
-                display: 'inline-block',
-                padding: '6px 16px',
-                borderRadius: '999px',
-                background: 'rgba(245, 158, 11, 0.16)',
-                border: '1px solid rgba(245, 158, 11, 0.45)',
-                color: '#fde68a',
-                fontSize: '0.8rem',
-                fontWeight: '700'
-              }}>
-                ⏳ Coming Back Soon With Upgrades
-              </span>
+
+              {isBlenderSongVideoMode ? (
+                <div style={{ display: 'grid', gap: '14px' }}>
+                  <div style={{ fontSize: '0.82rem', color: '#fbcfe8', fontWeight: 600 }}>
+                    Choose at least 1 Song Input: YouTube Song Link, Singer/Song Name (auto-picks random hit if only singer given), OR Upload MP3/WAV
+                  </div>
+                  <div className="responsive-grid-2">
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label>🔗 YouTube Song Link</label>
+                      <input
+                        type="text"
+                        placeholder="https://youtu.be/..."
+                        value={songUrl}
+                        onChange={(e) => setSongUrl(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label>🎙️ Singer Name (Required if no link/upload)</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Arijit Singh, Rapperiya Baalam..."
+                        value={singerName}
+                        onChange={(e) => setSingerName(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="responsive-grid-2">
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label>🎵 Song Name (Optional — blank = random hit of singer)</label>
+                      <input
+                        type="text"
+                        placeholder="Leave blank for random hit song..."
+                        value={songTitle}
+                        onChange={(e) => setSongTitle(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label>📤 Or Upload Song Audio (.mp3 / .wav / .m4a)</label>
+                      <input type="file" accept=".mp3,.wav,.m4a,.aac,.ogg" onChange={handleAudioFileUpload} />
+                      {isAudioUploading && <small style={{ color: '#fbbf24' }}>Uploading audio...</small>}
+                      {uploadedAudioPath && !isAudioUploading && <small style={{ color: '#4ade80' }}>✅ Audio ready: {uploadedAudioFile?.name}</small>}
+                    </div>
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label>📝 Song Lyrics / Scene Hints (Optional — Gemini auto-choreographs 3D beats)</label>
+                    <textarea
+                      rows="3"
+                      placeholder="Optional lyrics lines (each line = 1 3D beat scene)..."
+                      value={songLyrics}
+                      onChange={(e) => setSongLyrics(e.target.value)}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div style={{ display: 'grid', gap: '14px' }}>
+                  <div style={{ fontSize: '0.82rem', color: '#fde68a', fontWeight: 600 }}>
+                    Choose at least 1 Story Input: Write Script/Topic, Paste YouTube Video Link (extracts voice), OR Upload Voiceover Audio
+                  </div>
+                  <div className="responsive-grid-2">
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label>📝 Topic / Title</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Maharana Pratap Haldighati Story..."
+                        value={topic}
+                        onChange={(e) => setTopic(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label>🔗 Or YouTube Link (Auto-Extract Voice)</label>
+                      <input
+                        type="text"
+                        placeholder="https://youtu.be/... (optional)"
+                        value={songUrl}
+                        onChange={(e) => setSongUrl(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label>✍️ Full Script (Optional if YouTube Link or Voiceover uploaded)</label>
+                    <textarea
+                      rows="4"
+                      placeholder="Apni kahani ya explainer script yahan likhein — Gemini iske hisab se 3D characters & scenes banayega..."
+                      value={fullScript}
+                      onChange={(e) => setFullScript(e.target.value)}
+                    />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label>🎙️ Or Upload Voiceover Audio (.mp3 / .wav / .m4a)</label>
+                    <input type="file" accept=".mp3,.wav,.m4a,.aac,.ogg" onChange={handleAudioFileUpload} />
+                    {isAudioUploading && <small style={{ color: '#fbbf24' }}>Uploading voiceover...</small>}
+                    {uploadedAudioPath && !isAudioUploading && <small style={{ color: '#4ade80' }}>✅ Voiceover ready: {uploadedAudioFile?.name}</small>}
+                  </div>
+                </div>
+              )}
+
+              <div className="responsive-grid-2" style={{ marginTop: '14px' }}>
+                <div className="form-group" style={{ marginBottom: 0 }}>
+                  <label>📐 Aspect Ratio</label>
+                  <select value={aspectRatio} onChange={(e) => setAspectRatio(e.target.value)}>
+                    <option value="16:9">16:9 Landscape (YouTube)</option>
+                    <option value="9:16">9:16 Vertical (Shorts / Reels)</option>
+                  </select>
+                </div>
+                <div className="form-group" style={{ marginBottom: 0 }}>
+                  <label>⏱️ Target Duration ({duration}s)</label>
+                  <input
+                    type="range"
+                    min="15"
+                    max="90"
+                    step="5"
+                    value={duration}
+                    onChange={(e) => setDuration(parseInt(e.target.value, 10))}
+                  />
+                </div>
+              </div>
             </div>
           ) : (
             /* Regular Dashboard (Shown for all other 30+ categories) */

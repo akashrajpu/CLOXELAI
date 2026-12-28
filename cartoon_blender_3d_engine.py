@@ -602,47 +602,151 @@ def build_cartoon_blender_3d_video(req, job_id: str, job_dir: str, output_file: 
     print(f"🎉 [CARTOON BLENDER NEW 3D] Video ready -> {out_abs}")
 
 
+def _enrich_scenes_with_director_kb(scenes_cfg: list[dict], topic: str, aspect: str) -> list[dict]:
+    """Enrich every scene with studied Professor Of How / Zack D / Blender Director KB rules."""
+    try:
+        from blender_director_kb import plan_full_script
+        lines = [s.get("caption") or s.get("vo") or topic for s in scenes_cfg]
+        kb_plan = plan_full_script(lines, topic=topic, aspect=aspect)
+        for i, sc in enumerate(scenes_cfg):
+            if i < len(kb_plan):
+                kb = kb_plan[i]
+                sc["camera_style"] = kb.get("camera_angle") or kb.get("camera_motion") or "dynamic_orbit"
+                sc["lighting_grade"] = kb.get("lighting_grade") or kb.get("filter") or "cinematic"
+                sc["kb_duration"] = kb.get("duration_s", 6.0)
+    except Exception as e_kb:
+        print(f"⚠️ [Director KB] Enrichment skipped: {e_kb}")
+    return scenes_cfg
+
+
+def _gemini_plan_song_scenes(song_title: str, singer: str, raw_lyrics: list[str], dur: int, n_beats: int) -> dict:
+    """Call Gemini API + studied Blender Director KB to choreograph 3D scenes for a song."""
+    api_key = os.getenv("GEMINI_API_KEY")
+    if api_key:
+        lyrics_hint = "\n".join(raw_lyrics[:12]) if raw_lyrics else f"Song: {song_title} by {singer}"
+        prompt = (
+            f"You are an expert 3D Blender Music Video Director.\n"
+            f"Song='{song_title}', Singer='{singer}', Duration={dur}s, Beats={n_beats}.\n"
+            f"Lyrics/Theme:\n{lyrics_hint}\n\n"
+            "Return ONLY valid JSON:\n"
+            '{"mood": "one of epic|romantic|sad|horror|energetic", '
+            '"scenes": [{"id": 0, "caption": "short lyric or visual beat line", '
+            '"env": "one of temple|fire|hut|street|room|dawn", '
+            '"action": "one of march|confront|walk_scene|table_point|whisper|threshold|campfire", '
+            '"camera_style": "one of orbit|dolly_in|low_hero|dramatic_pan"}]}'
+        )
+        for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
+                    json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}},
+                    timeout=30,
+                )
+                if r.status_code == 200:
+                    parsed = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                    if parsed.get("scenes"):
+                        return parsed
+            except Exception as e_g:
+                print(f"⚠️ [Song Gemini Planner] {model} fallback: {e_g}")
+    return {}
+
+
 def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, cancel_check_fn=None) -> dict:
-    """Zero-GPU Server Planner: generates AI story scenes, TTS voiceover & mixed audio,
-    then hands off 100% of WebGL 3D GPU + video encoding to the user's browser!"""
+    """Zero-GPU Server Planner for 🎬 3D Cartoon Blender New (Story / Explainer):
+    Accepts YouTube link voice, written script/topic, OR uploaded voiceover audio.
+    Uses Gemini API + studied Blender Director KB, then renders 3D on User Browser GPU!"""
     print(f"⚡ [CLIENT GPU BUNDLE] Planning 3D Cartoon Blender scenes + audio on server for Job {job_id}...")
     studio_dir = Path(job_dir).resolve() / "cb3d"
     subprocess.run([sys.executable, str(SCRIPTS_DIR / "init_project.py"), str(studio_dir)], check=True)
 
     topic = (getattr(req, "topic", None) or "").strip()
     full_script = (getattr(req, "full_script", None) or "").strip()
+    yt_voice_url = (getattr(req, "song_url", None) or "").strip()
+    uploaded_audio = (getattr(req, "uploaded_audio_path", None) or "").strip()
+    raw_scenes = getattr(req, "scenes", None) or []
+
+    has_upload = bool(uploaded_audio and os.path.exists(uploaded_audio))
+    has_yt = bool(yt_voice_url and yt_voice_url.startswith("http"))
+    has_script = bool(full_script or topic or raw_scenes)
+    if not (has_upload or has_yt or has_script):
+        raise ValueError("Please provide a YouTube video link, write a script/topic, or upload a voiceover audio file.")
+
     mood, lang, tts_voice, badge = _detect_mood_and_lang(topic, full_script, getattr(req, "voice_id", ""))
-    plan = _plan_story_scenes(req, mood, lang, tts_voice)
-    scenes_cfg = plan["scenes"]
-
-    plan_path = studio_dir / "voice/story_plan.json"
-    plan_path.write_text(
-        json.dumps({"voice": tts_voice, "lang": lang, "scenes": scenes_cfg}, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
-
-    subprocess.run(
-        [sys.executable, str(studio_dir / "tts_director.py"), "--plan", str(plan_path), "--voice", tts_voice, "--lang", lang],
-        cwd=str(studio_dir),
-        check=True,
-    )
-    tl = json.loads((studio_dir / "voice/story_timeline.json").read_text(encoding="utf-8"))
-    cut_arr = [s["start"] for s in tl] + [tl[-1]["end"]]
-
-    if cancel_check_fn and cancel_check_fn():
-        return {}
-
-    subprocess.run(
-        [sys.executable, str(studio_dir / "mix_audio.py"), "--mood", mood, "--timeline", "voice/story_timeline.json", "--out", "voice/mix.wav"],
-        cwd=str(studio_dir),
-        check=True,
-    )
-    out_wav = Path(job_dir).resolve() / "client_mix.wav"
-    shutil.copy2(studio_dir / "voice/mix.wav", out_wav)
-
+    dur = int(getattr(req, "duration", 45) or 45)
+    dur = max(12, min(120, dur))
     aspect = "9:16" if (getattr(req, "video_type", "") == "short" or str(getattr(req, "aspect_ratio", "16:9")) == "9:16") else "16:9"
     width = 1080 if aspect == "9:16" else 1280
     height = 1920 if aspect == "9:16" else 720
+    out_wav = Path(job_dir).resolve() / "client_mix.wav"
+
+    # Path 1 / 2: External Voice Audio (Uploaded Voiceover OR YouTube Link Audio)
+    external_audio_ready = False
+    if has_upload:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", uploaded_audio, "-t", str(dur), "-ar", "44100", "-ac", "2", str(out_wav)],
+            timeout=35,
+            check=True,
+        )
+        external_audio_ready = out_wav.exists()
+    elif has_yt:
+        raw_dl = Path(job_dir).resolve() / "yt_voice.%(ext)s"
+        subprocess.run(
+            ["yt-dlp", "-x", "--audio-format", "wav", "-o", str(raw_dl), yt_voice_url],
+            timeout=55,
+            check=True,
+        )
+        dl_wav = Path(job_dir).resolve() / "yt_voice.wav"
+        if dl_wav.exists():
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", str(dl_wav), "-t", str(dur), "-ar", "44100", "-ac", "2", str(out_wav)],
+                timeout=35,
+                check=True,
+            )
+            external_audio_ready = out_wav.exists()
+
+    plan = _plan_story_scenes(req, mood, lang, tts_voice)
+    scenes_cfg = _enrich_scenes_with_director_kb(plan["scenes"], topic or "3D Story", aspect)
+
+    if external_audio_ready:
+        # Probe actual audio duration and distribute scenes evenly synced to external voice
+        try:
+            pr = subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(out_wav)],
+                capture_output=True, text=True, timeout=10,
+            )
+            actual_dur = max(8.0, min(float(dur), float(pr.stdout.strip() or dur)))
+        except Exception:
+            actual_dur = float(dur)
+        n_sc = max(1, len(scenes_cfg))
+        step = round(actual_dur / n_sc, 2)
+        tl, cut_arr = [], [0.0]
+        for i, sc in enumerate(scenes_cfg):
+            st_t = round(i * step, 2)
+            en_t = round((i + 1) * step, 2) if i < n_sc - 1 else round(actual_dur, 2)
+            tl.append({"id": i, "start": st_t, "end": en_t, "caption": sc.get("caption", "")})
+            cut_arr.append(en_t)
+    else:
+        plan_path = studio_dir / "voice/story_plan.json"
+        plan_path.write_text(
+            json.dumps({"voice": tts_voice, "lang": lang, "scenes": scenes_cfg}, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        subprocess.run(
+            [sys.executable, str(studio_dir / "tts_director.py"), "--plan", str(plan_path), "--voice", tts_voice, "--lang", lang],
+            cwd=str(studio_dir),
+            check=True,
+        )
+        tl = json.loads((studio_dir / "voice/story_timeline.json").read_text(encoding="utf-8"))
+        cut_arr = [s["start"] for s in tl] + [tl[-1]["end"]]
+        if cancel_check_fn and cancel_check_fn():
+            return {}
+        subprocess.run(
+            [sys.executable, str(studio_dir / "mix_audio.py"), "--mood", mood, "--timeline", "voice/story_timeline.json", "--out", "voice/mix.wav"],
+            cwd=str(studio_dir),
+            check=True,
+        )
+        shutil.copy2(studio_dir / "voice/mix.wav", out_wav)
+
     return {
         "engine": "cartoon_blender_3d",
         "job_id": job_id,
@@ -664,82 +768,86 @@ def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, can
 
 
 def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_check_fn=None) -> dict:
-    """Zero-GPU Server Planner for 🎬 Blender Song Video: fetches song audio + synced lyrics/beats,
-    then hands off 100% of 3D WebGL stage + audio-reactive rendering to the user's browser GPU!"""
-    print(f"🎶 [CLIENT GPU BUNDLE] Preparing Blender Song audio + 3D beat timeline for Job {job_id}...")
+    """Zero-GPU Server Planner for 🎬 Blender Song Video:
+    Requires YouTube Song Link, Singer/Song Name (auto-random hit by singer if no song title), OR Uploaded Song Audio.
+    Calls Gemini API + Director KB to choreograph 3D beats, then renders 100% on User Browser GPU!"""
+    import random as _rnd
+    print(f"🎶 [CLIENT GPU BUNDLE] Preparing Blender Song audio + Gemini 3D beat timeline for Job {job_id}...")
     jdir = Path(job_dir).resolve()
     jdir.mkdir(parents=True, exist_ok=True)
     out_mp3 = jdir / "client_song.mp3"
 
     singer = (getattr(req, "singer_name", None) or "").strip()
-    song_title = (getattr(req, "song_title", None) or getattr(req, "topic", None) or "Epic 3D Song").strip()
+    song_title = (getattr(req, "song_title", None) or "").strip()
     song_url = (getattr(req, "song_url", None) or "").strip()
+    uploaded_audio = (getattr(req, "uploaded_audio_path", None) or "").strip()
     dur = int(getattr(req, "duration", 30) or 30)
     dur = max(12, min(90, dur))
 
-    # 1. Acquire song audio safely via yt-dlp (if URL) or JioSaavn / fallback music
+    has_upload = bool(uploaded_audio and os.path.exists(uploaded_audio))
+    has_yt = bool(song_url and song_url.startswith("http"))
+    has_singer = bool(singer or song_title)
+    if not (has_upload or has_yt or has_singer):
+        raise ValueError("Please provide a YouTube song link, enter Singer/Song name, or upload a song audio file.")
+
+    # 1. Acquire song audio from Uploaded Audio -> YouTube Link -> Singer/Song Saavn Search (random hit if only singer!)
     acquired = False
-    if song_url and song_url.startswith("http"):
-        try:
-            raw_dl = jdir / "raw_song.%(ext)s"
-            subprocess.run(
-                ["yt-dlp", "-x", "--audio-format", "mp3", "-o", str(raw_dl), song_url],
-                timeout=45,
-                check=True,
-            )
-            dl_mp3 = jdir / "raw_song.mp3"
-            if dl_mp3.exists():
-                subprocess.run(
-                    ["ffmpeg", "-y", "-i", str(dl_mp3), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
-                    timeout=30,
-                    check=True,
-                )
-                acquired = out_mp3.exists()
-        except Exception as e_dl:
-            print(f"⚠️ [Blender Song] yt-dlp fallback: {e_dl}")
-
-    if not acquired and (singer or song_title):
-        try:
-            q = requests.utils.quote(f"{singer} {song_title}".strip())
-            r = requests.get(f"https://saavn.dev/api/search/songs?query={q}&limit=1", timeout=12)
-            if r.status_code == 200:
-                items = (r.json().get("data") or {}).get("results") or []
-                if items:
-                    urls = items[0].get("downloadUrl") or []
-                    best = urls[-1].get("url") if urls else None
-                    if best:
-                        raw_m4a = jdir / "saavn.mp4"
-                        raw_m4a.write_bytes(requests.get(best, timeout=20).content)
-                        subprocess.run(
-                            ["ffmpeg", "-y", "-i", str(raw_m4a), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
-                            timeout=30,
-                            check=True,
-                        )
-                        acquired = out_mp3.exists()
-        except Exception as e_sv:
-            print(f"⚠️ [Blender Song] Saavn fallback: {e_sv}")
-
-    if not acquired:
-        bg_choice = getattr(req, "bg_music", None) or "cool.mp3"
-        src_bg = REPO_ROOT / bg_choice
-        if not src_bg.exists():
-            src_bg = REPO_ROOT / "cool.mp3"
+    if has_upload:
         subprocess.run(
-            ["ffmpeg", "-y", "-i", str(src_bg), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
-            timeout=25,
+            ["ffmpeg", "-y", "-i", uploaded_audio, "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
+            timeout=35,
             check=True,
         )
+        acquired = out_mp3.exists()
 
-    # 2. Build synced 3D stage beats & lyrics timeline
+    if not acquired and has_yt:
+        raw_dl = jdir / "raw_song.%(ext)s"
+        subprocess.run(
+            ["yt-dlp", "-x", "--audio-format", "mp3", "-o", str(raw_dl), song_url],
+            timeout=50,
+            check=True,
+        )
+        dl_mp3 = jdir / "raw_song.mp3"
+        if dl_mp3.exists():
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", str(dl_mp3), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
+                timeout=30,
+                check=True,
+            )
+            acquired = out_mp3.exists()
+
+    if not acquired and has_singer:
+        q = requests.utils.quote(f"{singer} {song_title}".strip())
+        r = requests.get(f"https://saavn.dev/api/search/songs?query={q}&limit=8", timeout=15)
+        if r.status_code == 200:
+            items = (r.json().get("data") or {}).get("results") or []
+            if items:
+                picked = items[0] if song_title else _rnd.choice(items)
+                if not song_title:
+                    song_title = picked.get("name") or f"{singer} Hit Track"
+                urls = picked.get("downloadUrl") or []
+                best = urls[-1].get("url") if urls else None
+                if best:
+                    raw_m4a = jdir / "saavn.mp4"
+                    raw_m4a.write_bytes(requests.get(best, timeout=25).content)
+                    subprocess.run(
+                        ["ffmpeg", "-y", "-i", str(raw_m4a), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
+                        timeout=30,
+                        check=True,
+                    )
+                    acquired = out_mp3.exists()
+
+    if not acquired:
+        raise RuntimeError("Could not download or decode song audio from the provided source. Please try uploading the MP3 or checking the link/singer name.")
+
+    # 2. Call Gemini API + Director KB to choreograph bespoke 3D scenes & beat timeline
     raw_lyrics = [ln.strip() for ln in str(getattr(req, "song_lyrics", "") or "").splitlines() if ln.strip()]
-    if not raw_lyrics:
-        raw_lyrics = [
-            f"{song_title}",
-            "3D Blender Stage • Client GPU Render",
-            "Feel the Beat in Real-Time 3D",
-            "Cloxel AI Studio",
-        ]
-    n_beats = max(4, min(10, len(raw_lyrics)))
+    display_title = song_title or singer or "3D Blender Song"
+    n_beats = max(4, min(10, len(raw_lyrics) if raw_lyrics else round(dur / 5)))
+    gem = _gemini_plan_song_scenes(display_title, singer, raw_lyrics, dur, n_beats)
+    gem_scenes = gem.get("scenes") or []
+    song_mood = gem.get("mood") or (getattr(req, "song_mood", None) or "epic")
+
     step = round(dur / n_beats, 2)
     envs = ["fire", "temple", "dawn", "street", "hut", "room"]
     actions = ["march", "confront", "walk_scene", "table_point", "whisper"]
@@ -747,26 +855,29 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     for i in range(n_beats):
         st_t = round(i * step, 2)
         en_t = round((i + 1) * step, 2) if i < n_beats - 1 else float(dur)
-        line = raw_lyrics[i % len(raw_lyrics)]
+        gs = gem_scenes[i] if i < len(gem_scenes) else {}
+        line = gs.get("caption") or (raw_lyrics[i % len(raw_lyrics)] if raw_lyrics else display_title)
         scenes_cfg.append({
             "id": i,
             "key": f"beat_{i}",
             "caption": line,
             "vo": line,
-            "env": envs[i % len(envs)],
-            "action": actions[i % len(actions)],
+            "env": gs.get("env") or envs[i % len(envs)],
+            "action": gs.get("action") or actions[i % len(actions)],
+            "camera_style": gs.get("camera_style") or "orbit",
         })
         tl.append({"id": i, "start": st_t, "end": en_t, "caption": line})
         cut_arr.append(en_t)
 
     aspect = "9:16" if str(getattr(req, "aspect_ratio", "16:9")) == "9:16" else "16:9"
+    scenes_cfg = _enrich_scenes_with_director_kb(scenes_cfg, display_title, aspect)
     return {
         "engine": "blender_song_video",
         "job_id": job_id,
-        "title": song_title,
+        "title": display_title,
         "subtitle": singer or "Cloxel 3D Stage",
         "badge": "3D BLENDER SONG",
-        "mood": "epic",
+        "mood": song_mood,
         "lang": "Hindi" if re.search(r"[\u0900-\u097F]", " ".join(raw_lyrics)) else "English",
         "aspect_ratio": aspect,
         "width": 1080 if aspect == "9:16" else 1280,
