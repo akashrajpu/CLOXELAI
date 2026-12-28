@@ -3319,38 +3319,25 @@ function App() {
             }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '1.25rem' }}>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#fbbf24', fontWeight: 800 }}>
-                    {isBlenderSongVideoMode ? '🎶 Blender 3D Song Studio (Your GPU)' : '🎬 Blender 3D Story & Explainer Studio (Your GPU)'}
+                  <h3 style={{ margin: 0, fontSize: '1.25rem', color: isBlenderSongVideoMode ? '#f472b6' : '#fbbf24', fontWeight: 800 }}>
+                    {isBlenderSongVideoMode ? '🎶 Blender 3D Song Studio (Your GPU)' : '🎬 3D Cartoon Blender Studio — Explainer & Story (Your GPU)'}
                   </h3>
                   <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#cbd5e1' }}>
-                    Powered by Gemini AI Director + Studied 3D Cluster Rules • Rendered live on your Device GPU
+                    {isBlenderSongVideoMode
+                      ? 'Dedicated 3D Song Video Mode • Gemini AI Beat Choreography • Rendered on Your Device GPU'
+                      : 'Dedicated 3D Explainer & Story Mode • Gemini AI + Studied 3D Cluster Rules • Rendered on Your Device GPU'}
                   </p>
                 </div>
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button
-                    type="button"
-                    onClick={() => setCategory('🎬 3D Cartoon Blender New')}
-                    style={{
-                      padding: '8px 14px', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
-                      border: !isBlenderSongVideoMode ? '2px solid #fbbf24' : '1px solid rgba(255,255,255,0.18)',
-                      background: !isBlenderSongVideoMode ? 'rgba(251, 191, 36, 0.18)' : 'rgba(255,255,255,0.05)',
-                      color: !isBlenderSongVideoMode ? '#fde68a' : '#cbd5e1'
-                    }}
-                  >
-                    🎬 Explainer / Story
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCategory('🎬 Blender Song Video')}
-                    style={{
-                      padding: '8px 14px', borderRadius: '10px', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
-                      border: isBlenderSongVideoMode ? '2px solid #f472b6' : '1px solid rgba(255,255,255,0.18)',
-                      background: isBlenderSongVideoMode ? 'rgba(244, 114, 182, 0.20)' : 'rgba(255,255,255,0.05)',
-                      color: isBlenderSongVideoMode ? '#fbcfe8' : '#cbd5e1'
-                    }}
-                  >
-                    🎶 Song Video
-                  </button>
+                <div style={{ minWidth: '240px' }}>
+                  <CustomSelect
+                    theme={theme}
+                    value={category}
+                    onChange={(val) => setCategory(val)}
+                    options={ULTRA_CATEGORIES.map(cat => ({
+                      value: cat,
+                      label: <span style={{display: 'flex', alignItems: 'center', gap: '6px'}}><Hash size={15} /> {cat.substring(cat.indexOf(' ') + 1)}</span>
+                    }))}
+                  />
                 </div>
               </div>
 
