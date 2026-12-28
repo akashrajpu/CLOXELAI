@@ -3966,7 +3966,7 @@ function App() {
                 />
               )}
 
-              {jobStatus === 'processing' && (
+              {(jobStatus === 'initializing' || jobStatus === 'processing') && (
                 <div style={{ marginTop: '0.5rem' }}>
                   <lottie-player 
                     src="/loding.json" 

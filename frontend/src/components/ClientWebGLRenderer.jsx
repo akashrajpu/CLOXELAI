@@ -352,7 +352,8 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
 
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const decodedAudio = await audioCtx.decodeAudioData(audioArrBuf);
-        const dest = audioCtx.createMediaStreamAudioDestination();
+        const hasMediaStreamDest = typeof audioCtx.createMediaStreamDestination === 'function';
+        const dest = hasMediaStreamDest ? audioCtx.createMediaStreamDestination() : null;
         const analyser = audioCtx.createAnalyser();
         analyser.fftSize = 128;
         const freqData = new Uint8Array(analyser.frequencyBinCount);
@@ -360,34 +361,40 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         const source = audioCtx.createBufferSource();
         source.buffer = decodedAudio;
         source.connect(analyser);
-        analyser.connect(dest);
-        // Also softly monitor or keep silent during capture — keeping connected to dest records crisp audio!
+        if (dest) analyser.connect(dest);
 
-        const canvasStream = masterCanvas.captureStream(FPS);
-        const combinedStream = new MediaStream([
-          ...canvasStream.getVideoTracks(),
-          ...dest.stream.getAudioTracks(),
-        ]);
+        const hasCaptureStream = typeof masterCanvas.captureStream === 'function';
+        const tracks = hasCaptureStream ? [...masterCanvas.captureStream(FPS).getVideoTracks()] : [];
+        if (dest && dest.stream) tracks.push(...dest.stream.getAudioTracks());
 
-        const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-          ? 'video/webm;codecs=vp9,opus'
-          : 'video/webm';
-        // Keep uploaded file comfortably below WAF 25MB cap regardless of duration
-        const safeBitrate = Math.min(4000000, Math.max(900000, Math.floor((20 * 1024 * 1024 * 8) / Math.max(10, totalDur))));
-        const recorder = new MediaRecorder(combinedStream, {
-          mimeType,
-          videoBitsPerSecond: safeBitrate,
-        });
+        let recorder = null;
         const chunks = [];
-        recorder.ondataavailable = (ev) => {
-          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-        };
-
-        const renderDonePromise = new Promise((resolve) => {
-          recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
+        let resolveFallback = null;
+        let renderDonePromise = new Promise((resolve) => {
+          resolveFallback = resolve;
         });
 
-        recorder.start(250);
+        if (hasCaptureStream && typeof MediaRecorder !== 'undefined' && tracks.length > 0) {
+          const combinedStream = new MediaStream(tracks);
+          const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+            ? 'video/webm;codecs=vp9,opus'
+            : (MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '');
+          const safeBitrate = Math.min(4000000, Math.max(900000, Math.floor((20 * 1024 * 1024 * 8) / Math.max(10, totalDur))));
+          recorder = mimeType
+            ? new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: safeBitrate })
+            : new MediaRecorder(combinedStream, { videoBitsPerSecond: safeBitrate });
+          recorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+          };
+          renderDonePromise = new Promise((resolve) => {
+            recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType || 'video/webm' }));
+          });
+          recorder.start(250);
+        } else {
+          // If MediaRecorder/captureStream is unavailable, still play audio through speakers while previewing 3D
+          analyser.connect(audioCtx.destination);
+        }
+
         source.start(0);
         const startTime = performance.now();
 
@@ -395,7 +402,8 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           if (cancelled) return;
           const elapsed = (performance.now() - startTime) / 1000;
           if (elapsed >= totalDur) {
-            if (recorder.state === 'recording') recorder.stop();
+            if (recorder && recorder.state === 'recording') recorder.stop();
+            else if (resolveFallback) resolveFallback(null);
             try { source.stop(); } catch {}
             setProgress(100);
             return;
@@ -461,6 +469,11 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         rafId = requestAnimationFrame(animateFrame);
         const videoBlob = await renderDonePromise;
         if (cancelled) return;
+        if (!videoBlob) {
+          setPhaseLabel('3D Preview Completed (Use Chrome/Desktop for MP4/WebM Recording)');
+          if (onComplete) onComplete({ blobUrl: null, cloudinaryUrl: null });
+          return;
+        }
 
         const blobUrl = URL.createObjectURL(videoBlob);
         setLocalBlobUrl(blobUrl);
