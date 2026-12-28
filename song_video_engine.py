@@ -12166,7 +12166,8 @@ def download_youtube_song_audio(
                         "singer": cand_singers or clean_singer,
                         "duration": exact_dur,
                         "song_id": song_id,
-                        "lyrics_lines": jio_lyrics_lines
+                        "lyrics_lines": jio_lyrics_lines,
+                        "stream_url": hd_cdn_url,
                     }
     except Exception as e_cdn:
         print(f"⚠️ [Song Engine] Music CDN lookup note: {e_cdn}")

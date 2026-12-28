@@ -612,6 +612,103 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         rimLight.position.set(-3.5, 4.5, -5);
         scene.add(rimLight);
 
+        // Dynamic Gemini Scene-Code Prop Group (rebuilt per lyric line)
+        const dynamicPropGroup = new THREE.Group();
+        scene.add(dynamicPropGroup);
+
+        const buildDynamicSceneProps = (sceneCode = []) => {
+          while (dynamicPropGroup.children.length > 0) {
+            const child = dynamicPropGroup.children[0];
+            dynamicPropGroup.remove(child);
+          }
+          if (!Array.isArray(sceneCode)) return;
+          for (const spec of sceneCode.slice(0, 5)) {
+            if (!spec || typeof spec !== 'object') continue;
+            const kind = String(spec.type || 'glowing_lantern');
+            const px = Number(spec.x ?? 0);
+            const py = Number(spec.y ?? 0);
+            const pz = Number(spec.z ?? -1.5);
+            const sc = Math.max(0.4, Math.min(2.2, Number(spec.scale ?? 1.0)));
+            const colHex = String(spec.color || '#fbbf24');
+            const mat = new THREE.MeshStandardMaterial({
+              color: colHex,
+              emissive: colHex,
+              emissiveIntensity: 0.45,
+              roughness: 0.35,
+              metalness: 0.4,
+            });
+            const holder = new THREE.Group();
+
+            if (kind === 'sword_glow') {
+              const blade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.35, 0.03), mat);
+              const guard = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.07, 0.08), goldM);
+              guard.position.y = -0.45;
+              holder.add(blade, guard);
+            } else if (kind === 'war_banner') {
+              const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 2.8, 8), darkWoodM);
+              pole.position.y = 1.4;
+              const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 1.25, 6, 4), new THREE.MeshStandardMaterial({ color: colHex, side: THREE.DoubleSide, roughness: 0.6 }));
+              cloth.position.set(0.42, 2.1, 0);
+              holder.add(pole, cloth);
+            } else if (kind === 'shield_emblem') {
+              const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.08, 18), mat);
+              disc.rotation.x = Math.PI / 2;
+              holder.add(disc);
+            } else if (kind === 'torch_pillar') {
+              const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 1.8, 10), stoneM);
+              pil.position.y = 0.9;
+              const orb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), new THREE.MeshBasicMaterial({ color: 0xff8a1f }));
+              orb.position.y = 1.95;
+              holder.add(pil, orb);
+            } else if (kind === 'throne_gold') {
+              const seat = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.5, 0.9), goldM);
+              seat.position.y = 0.25;
+              const back = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.6, 0.18), goldM);
+              back.position.set(0, 1.0, -0.36);
+              holder.add(seat, back);
+            } else if (kind === 'horse_silhouette') {
+              const body = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 1.35), mat);
+              body.position.y = 1.05;
+              const neck = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.72, 0.26), mat);
+              neck.position.set(0, 1.55, 0.55); neck.rotation.x = 0.38;
+              for (const [lx, lz] of [[-0.2, 0.5], [0.2, 0.5], [-0.2, -0.5], [0.2, -0.5]]) {
+                const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.9, 8), mat);
+                leg.position.set(lx, 0.45, lz);
+                holder.add(leg);
+              }
+              holder.add(body, neck);
+            } else if (kind === 'flower_arch') {
+              const arch = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.12, 10, 28, Math.PI), mat);
+              arch.position.y = 1.1;
+              holder.add(arch);
+            } else if (kind === 'heart_aura') {
+              const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.045, 10, 32), mat);
+              ring.position.y = 1.2;
+              holder.add(ring);
+            } else if (kind === 'crescent_moon' || kind === 'star_cluster') {
+              const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 1), mat);
+              holder.add(orb);
+            } else if (kind === 'boat_wooden') {
+              const hull = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.32, 2.6), darkWoodM);
+              hull.position.y = 0.16;
+              holder.add(hull);
+            } else if (kind === 'floating_lotus') {
+              const lotus = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.24, 7), mat);
+              lotus.rotation.x = Math.PI;
+              holder.add(lotus);
+            } else {
+              // glowing_lantern / crystal_pillar default
+              const lan = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.36, 8), mat);
+              holder.add(lan);
+            }
+
+            holder.position.set(px, py, pz);
+            holder.scale.setScalar(sc);
+            holder.userData = { baseX: px, baseY: py, baseZ: pz, anim: String(spec.anim || 'float_spin') };
+            dynamicPropGroup.add(holder);
+          }
+        };
+
         // Load MakeHuman Characters
         setPhaseLabel('Loading 3D Characters & Environments into Your GPU...');
         const baseAssets = `${apiBase || ''}${payload.assets_base_url || '/cb3d-assets'}`;
@@ -634,12 +731,23 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         if (cancelled) return;
         scene.add(hero.root, companion.root);
 
-        // Audio Setup + Safe MediaRecorder
+        // Audio Setup + Direct CDN / Local / Server Audio Fetch
         setPhaseLabel('Syncing Song/Voice Audio & Starting Live 3D GPU Render...');
-        const audioFullUrl = `${apiBase || ''}${payload.audio_url}`;
-        const audioResp = await fetch(audioFullUrl);
-        if (!audioResp.ok) throw new Error('Failed to load audio track from server');
-        const audioArrBuf = await audioResp.arrayBuffer();
+        let audioArrBuf = null;
+        if (payload.direct_audio_url) {
+          try {
+            const cdnResp = await fetch(payload.direct_audio_url);
+            if (cdnResp.ok) audioArrBuf = await cdnResp.arrayBuffer();
+          } catch {
+            // Fall back to server proxy if direct CDN fails
+          }
+        }
+        if (!audioArrBuf) {
+          const audioFullUrl = `${apiBase || ''}${payload.audio_url}`;
+          const audioResp = await fetch(audioFullUrl);
+          if (!audioResp.ok) throw new Error('Failed to load audio track from server');
+          audioArrBuf = await audioResp.arrayBuffer();
+        }
 
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const decodedAudio = await audioCtx.decodeAudioData(audioArrBuf);
@@ -743,6 +851,32 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
 
             pMat.color.setHex(weather === 'rain' ? 0x93c5fd : (weather === 'embers' ? 0xff7b29 : 0xf472b6));
             pMat.size = weather === 'rain' ? 0.045 : 0.085;
+            if (beat.lighting_color) {
+              try { accentLight.color.set(beat.lighting_color); } catch {}
+            }
+            buildDynamicSceneProps(beat.scene_code || []);
+          }
+
+          // Animate Gemini-Generated Dynamic 3D Props
+          for (let di = 0; di < dynamicPropGroup.children.length; di++) {
+            const dp = dynamicPropGroup.children[di];
+            const ud = dp.userData || {};
+            const anim = ud.anim || 'float_spin';
+            if (anim === 'float_spin') {
+              dp.position.y = (ud.baseY || 0) + Math.sin(elapsed * 2.2 + di) * 0.14;
+              dp.rotation.y = elapsed * 0.9 + di;
+            } else if (anim === 'wave' || anim === 'sway') {
+              dp.rotation.z = Math.sin(elapsed * 3.0 + di) * 0.12;
+            } else if (anim === 'pulse_beat') {
+              const pScale = 1 + bass * 0.35;
+              dp.scale.setScalar(pScale);
+            } else if (anim === 'orbit_hero') {
+              const ang = elapsed * 0.8 + di * 1.5;
+              dp.position.x = Math.cos(ang) * 1.8;
+              dp.position.z = Math.sin(ang) * 1.8;
+            } else if (anim === 'rise_up') {
+              dp.position.y = (ud.baseY || 0) + k * 0.65;
+            }
           }
 
           // Animate Weather Particles
@@ -800,9 +934,15 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           waterfallStream.material.opacity = 0.78 + Math.sin(elapsed * 10) * 0.12;
           accentLight.intensity = 15 + Math.sin(elapsed * 8) * 3 + bass * 20;
 
-          // Cinematic Camera Cuts
+          // Cinematic Camera Cuts (supports Gemini custom camera paths!)
           let cx = 0, cy = 1.55, cz = 3.8, lx = 0, ly = 1.25, lz = 0.1;
-          if (camMode === 'dolly_in_hero') {
+          const cc = beat.camera_custom;
+          if (cc && Array.isArray(cc.start) && Array.isArray(cc.end) && cc.start.length === 3 && cc.end.length === 3) {
+            cx = THREE.MathUtils.lerp(Number(cc.start[0]) || 0, Number(cc.end[0]) || 0, k);
+            cy = THREE.MathUtils.lerp(Number(cc.start[1]) || 1.5, Number(cc.end[1]) || 1.5, k);
+            cz = THREE.MathUtils.lerp(Number(cc.start[2]) || 4.0, Number(cc.end[2]) || 3.2, k);
+            ly = Number(cc.lookY ?? 1.25);
+          } else if (camMode === 'dolly_in_hero') {
             cz = THREE.MathUtils.lerp(4.4, 2.2, k);
             cx = Math.sin(k * 0.6) * 0.8;
             cy = 1.48;

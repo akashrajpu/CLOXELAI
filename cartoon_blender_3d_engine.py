@@ -619,49 +619,103 @@ def _enrich_scenes_with_director_kb(scenes_cfg: list[dict], topic: str, aspect: 
     return scenes_cfg
 
 
-def _gemini_plan_song_scenes(song_title: str, singer: str, raw_lyrics: list[str], dur: int, n_beats: int, mood_hint: str = "romantic") -> dict:
-    """Call Gemini API + studied Blender Director KB to choreograph a UNIQUE 3D scene for EVERY lyric line."""
-    api_key = os.getenv("GEMINI_API_KEY")
-    if api_key:
-        numbered_lines = "\n".join(f"{idx}: {ln}" for idx, ln in enumerate(raw_lyrics[:n_beats])) if raw_lyrics else f"Song: {song_title} by {singer} ({n_beats} beats)"
-        prompt = (
-            f"You are a Master 3D Blender Music Video Director trained on 'Aaj Bhi' (love story), 'Shoorveer' (epic), and Professor Of How 3D craft.\n"
-            f"Song='{song_title}', Singer='{singer}', MoodHint='{mood_hint}', Duration={dur}s, ExactSceneCount={n_beats}.\n"
-            f"Lyric Lines (1 scene PER line — NEVER merge lines and NEVER repeat the same env+action back-to-back!):\n{numbered_lines}\n\n"
-            "CRITICAL RULE: Match the EXACT meaning of EACH lyric line:\n"
-            "- Example: 'tere bina nahi reh paunga' (loneliness/longing) -> env='royal_palace' or 'rainy_street', action='solo_look_moon' or 'kneel_pray', weather='rain'\n"
-            "- Example: 'tujhe ek aisi jagah le jau jahan koi na ho' (taking lover to peaceful paradise) -> env='mountain_waterfall' or 'flower_meadow', action='walk_together' or 'romantic_embrace', weather='petals'\n"
-            "- For love/romantic songs, heavily showcase: 'flower_meadow' (colorful flower bushes), 'mountain_waterfall' (mountain waterfall & stream), 'royal_palace' (beautiful glowing palace), 'moonlit_lake', 'rainy_street', 'sunrise_meadow'.\n\n"
-            "Return ONLY valid JSON:\n"
-            '{"mood": "one of romantic|epic|sad|horror|energetic", '
-            '"character_pair": "one of couple|warriors|solo_hero|mentor_youth", '
-            '"scenes": [{"id": 0, '
-            '"caption": "exact lyric line for this scene", '
-            '"env": "one of flower_meadow|mountain_waterfall|royal_palace|moonlit_lake|rainy_street|rooftop_city|campfire_forest|ancient_temple|battlefield_fort|sunrise_meadow", '
-            '"action": "one of slow_dance|romantic_embrace|walk_together|sit_bench|solo_look_moon|kneel_pray|sword_salute|dramatic_confront|hero_stand|explain_present", '
-            '"camera": "one of orbit_slow|dolly_in_hero|low_angle_epic|over_shoulder|crane_reveal|silhouette_wide", '
-            '"weather": "one of petals|rain|embers|fireflies|stars|none", '
-            '"sky_top": "#hex sky top color", '
-            '"sky_horizon": "#hex warm/moody horizon color"}]}\n'
-            f"Generate EXACTLY {n_beats} distinct scenes matching lines 0..{n_beats-1}."
-        )
-        for model in ("gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"):
-            try:
-                r = requests.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
-                    json={
-                        "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 8192},
-                    },
-                    timeout=45,
-                )
-                if r.status_code == 200:
-                    parsed = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
-                    if parsed.get("scenes"):
-                        return parsed
-            except Exception as e_g:
-                print(f"⚠️ [Song Gemini Planner] {model} fallback: {e_g}")
+def _gemini_plan_song_scenes_batch(
+    song_title: str,
+    singer: str,
+    batch_items: list[dict],
+    dur: int,
+    mood_hint: str,
+    api_key: str,
+) -> dict:
+    """Ask Gemini to deeply understand a batch of timestamped lyric lines and write custom 3D scene blueprints + props."""
+    numbered_lines = "\n".join(
+        f"{item['idx']} [{item['start']:.1f}s->{item['end']:.1f}s]: {item['text']}"
+        for item in batch_items
+    )
+    prompt = (
+        f"You are a Master 3D Blender Music Video Director & Three.js Technical Artist.\n"
+        f"Song='{song_title}', Singer='{singer}', MoodHint='{mood_hint}', TotalDuration={dur}s.\n"
+        f"First UNDERSTAND the story, emotion, and rhythm of these timestamped lyric lines, then write a UNIQUE 3D scene + custom 3D prop/camera blueprint for EVERY line:\n"
+        f"{numbered_lines}\n\n"
+        "RULES:\n"
+        "1. NEVER repeat the exact same env+action back-to-back. Match the exact meaning of each lyric line!\n"
+        "2. For each scene, choose:\n"
+        "   - env: flower_meadow|mountain_waterfall|royal_palace|moonlit_lake|rainy_street|rooftop_city|campfire_forest|ancient_temple|battlefield_fort|sunrise_meadow\n"
+        "   - action: slow_dance|romantic_embrace|walk_together|sit_bench|solo_look_moon|kneel_pray|sword_salute|dramatic_confront|hero_stand|explain_present\n"
+        "   - camera: orbit_slow|dolly_in_hero|low_angle_epic|over_shoulder|crane_reveal|silhouette_wide\n"
+        "   - weather: petals|rain|embers|fireflies|stars|none\n"
+        "   - lighting_color: '#hex' accent light matching line emotion\n"
+        "   - camera_custom: optional {\"start\": [x,y,z], \"end\": [x,y,z], \"lookY\": 1.3} (within x:-5..5, y:0.6..4.5, z:1.8..6.5)\n"
+        "   - scene_code: array of 1-3 custom 3D Three.js props to spawn for this exact lyric line! Each item:\n"
+        "     {\"type\": \"one of sword_glow|war_banner|shield_emblem|torch_pillar|throne_gold|horse_silhouette|flower_arch|glowing_lantern|floating_lotus|heart_aura|star_cluster|crescent_moon|crystal_pillar|boat_wooden\", "
+        "\"x\": float(-3.5..3.5), \"y\": float(0..3.5), \"z\": float(-4.5..1.5), \"scale\": float(0.6..1.8), \"color\": \"#hex\", \"anim\": \"one of float_spin|wave|pulse_beat|orbit_hero|rise_up|sway\"}\n\n"
+        "Return ONLY valid JSON:\n"
+        '{"mood": "romantic|epic|sad|horror|energetic", '
+        '"character_pair": "couple|warriors|solo_hero|mentor_youth", '
+        '"scenes": [{"id": <idx>, "caption": "<line>", "env": "...", "action": "...", "camera": "...", "weather": "...", "sky_top": "#hex", "sky_horizon": "#hex", "lighting_color": "#hex", "camera_custom": {"start":[x,y,z],"end":[x,y,z],"lookY":1.3}, "scene_code": [...]}]}'
+    )
+    for model in ("gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"):
+        try:
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 8192},
+                },
+                timeout=55,
+            )
+            if r.status_code == 200:
+                parsed = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                if parsed.get("scenes"):
+                    return parsed
+        except Exception as e_g:
+            print(f"⚠️ [Song Gemini Planner] {model} fallback: {e_g}")
     return {}
+
+
+def _gemini_plan_song_scenes(
+    song_title: str,
+    singer: str,
+    raw_lyrics: list[str],
+    dur: int,
+    n_beats: int,
+    mood_hint: str = "romantic",
+    synced_items: list[dict] | None = None,
+) -> dict:
+    """Call Gemini API in clean batches with exact timestamps so Gemini understands every lyric and writes custom 3D scene code."""
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        return {}
+
+    step = round(dur / max(1, n_beats), 2)
+    items = []
+    for i in range(n_beats):
+        if synced_items and i < len(synced_items):
+            st = float(synced_items[i].get("start", i * step))
+            en = float(synced_items[i].get("end", (i + 1) * step))
+            txt = str(synced_items[i].get("text") or "").strip()
+        else:
+            st = round(i * step, 2)
+            en = round((i + 1) * step, 2)
+            txt = raw_lyrics[i] if i < len(raw_lyrics) else f"{song_title} • Beat {i + 1}"
+        items.append({"idx": i, "start": st, "end": en, "text": txt})
+
+    all_scenes = []
+    mood_out = mood_hint
+    pair_out = None
+    batch_size = 28
+    for b_start in range(0, len(items), batch_size):
+        batch = items[b_start:b_start + batch_size]
+        res = _gemini_plan_song_scenes_batch(song_title, singer, batch, dur, mood_hint, api_key)
+        if res.get("mood") and b_start == 0:
+            mood_out = res["mood"]
+        if res.get("character_pair") and b_start == 0:
+            pair_out = res["character_pair"]
+        b_scenes = res.get("scenes") or []
+        for j, it in enumerate(batch):
+            sc = b_scenes[j] if j < len(b_scenes) else {}
+            all_scenes.append(sc)
+    return {"mood": mood_out, "character_pair": pair_out, "scenes": all_scenes}
 
 
 def _probe_audio_duration(audio_path: Path, fallback: float = 30.0, max_cap: float = 600.0) -> float:
@@ -898,8 +952,16 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     # Use exact synced vocal timestamps when available; otherwise space every ~5s
     use_synced_ts = bool(synced_items and len(synced_items) >= 6 and len(synced_items) == len(raw_lines_in))
     n_beats = len(synced_items) if use_synced_ts else max(10, min(52, len(raw_lyrics) if len(raw_lyrics) >= 10 else round(dur / 5.0)))
-    _prog(68, f"Choreographing {n_beats} 3D scenes with Gemini AI...")
-    gem = _gemini_plan_song_scenes(display_title, singer, (raw_lines_in if use_synced_ts else raw_lyrics), int(dur), n_beats, mood_hint=mood_hint)
+    _prog(68, f"Understanding lyrics & generating Gemini 3D scene code ({n_beats} scenes)...")
+    gem = _gemini_plan_song_scenes(
+        display_title,
+        singer,
+        (raw_lines_in if use_synced_ts else raw_lyrics),
+        int(dur),
+        n_beats,
+        mood_hint=mood_hint,
+        synced_items=(synced_items if use_synced_ts else None),
+    )
     gem_scenes = gem.get("scenes") or []
     song_mood = gem.get("mood") or mood_hint
     char_pair = gem.get("character_pair") or ("couple" if song_mood == "romantic" else "warriors")
@@ -959,6 +1021,45 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
         if chosen_act == "sit_bench" and chosen_env != "rainy_street":
             chosen_act = "walk_together" if i % 2 == 0 else ("sword_salute" if song_mood == "epic" else "slow_dance")
         sc_id = len(scenes_cfg)
+        sc_code = gs.get("scene_code") or []
+        if not sc_code:
+            ll = line.lower()
+            if any(w in ll for w in ("khadag", "talwar", "sword", "bhaala", "yoddha", "warrior", "shoorveer", "rana", "pratap", "shivaji")):
+                sc_code = [
+                    {"type": "sword_glow", "x": -1.3, "y": 1.3, "z": 0.4, "scale": 1.1, "color": "#f59e0b", "anim": "float_spin"},
+                    {"type": "war_banner", "x": 1.8, "y": 0.0, "z": -1.2, "scale": 1.1, "color": "#ea580c", "anim": "wave"},
+                ]
+            elif any(w in ll for w in ("ghoda", "horse", "chetak", "ran", "battle", "sena", "fauj")):
+                sc_code = [
+                    {"type": "horse_silhouette", "x": -1.8, "y": 0.0, "z": -1.4, "scale": 1.2, "color": "#1c1917", "anim": "pulse_beat"},
+                    {"type": "torch_pillar", "x": 1.9, "y": 0.0, "z": -1.2, "scale": 1.0, "color": "#fb923c", "anim": "pulse_beat"},
+                ]
+            elif any(w in ll for w in ("chaand", "moon", "raat", "night", "sitare", "taare", "star")):
+                sc_code = [
+                    {"type": "crescent_moon", "x": 0.0, "y": 2.8, "z": -3.2, "scale": 1.4, "color": "#fde68a", "anim": "float_spin"},
+                    {"type": "glowing_lantern", "x": -1.4, "y": 1.6, "z": -0.8, "scale": 0.9, "color": "#f472b6", "anim": "rise_up"},
+                ]
+            elif any(w in ll for w in ("phool", "flower", "bagh", "ishq", "pyaar", "love", "dil", "jaanu", "sanam")):
+                sc_code = [
+                    {"type": "flower_arch", "x": 0.0, "y": 0.0, "z": -1.8, "scale": 1.2, "color": "#f472b6", "anim": "sway"},
+                    {"type": "heart_aura", "x": 0.0, "y": 0.5, "z": 0.2, "scale": 1.1, "color": "#fb7185", "anim": "pulse_beat"},
+                ]
+            elif any(w in ll for w in ("mahal", "palace", "raja", "singhasan", "crown", "taj")):
+                sc_code = [
+                    {"type": "throne_gold", "x": 0.0, "y": 0.0, "z": -1.8, "scale": 1.1, "color": "#f59e0b", "anim": "pulse_beat"},
+                    {"type": "torch_pillar", "x": -2.0, "y": 0.0, "z": -1.2, "scale": 1.0, "color": "#fbbf24", "anim": "sway"},
+                ]
+            elif song_mood == "epic":
+                sc_code = [
+                    {"type": "shield_emblem", "x": -1.6, "y": 1.4, "z": -0.8, "scale": 1.0, "color": "#f59e0b", "anim": "float_spin"},
+                    {"type": "torch_pillar", "x": 1.8, "y": 0.0, "z": -1.4, "scale": 1.0, "color": "#f97316", "anim": "pulse_beat"},
+                ]
+            else:
+                sc_code = [
+                    {"type": "glowing_lantern", "x": -1.5, "y": 1.5, "z": -0.6, "scale": 1.0, "color": "#fbbf24", "anim": "rise_up"},
+                    {"type": "floating_lotus", "x": 1.4, "y": 0.4, "z": -0.5, "scale": 1.0, "color": "#f472b6", "anim": "float_spin"},
+                ]
+
         scenes_cfg.append({
             "id": sc_id,
             "key": f"beat_{sc_id}",
@@ -971,6 +1072,9 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
             "sky_top": gs.get("sky_top") or ("#1a0505" if song_mood == "epic" else "#13072e"),
             "sky_horizon": gs.get("sky_horizon") or ("#c2410c" if song_mood == "epic" else "#9d174d"),
             "props": gs.get("props") or ["moon", "trees", "lanterns"],
+            "lighting_color": gs.get("lighting_color") or ("#f97316" if song_mood == "epic" else "#f43f5e"),
+            "camera_custom": gs.get("camera_custom"),
+            "scene_code": sc_code,
             "character_pair": char_pair,
         })
         tl.append({"id": sc_id, "start": st_t, "end": en_t, "caption": line})
@@ -978,6 +1082,8 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
 
     aspect = "9:16" if str(getattr(req, "aspect_ratio", "16:9")) == "9:16" else "16:9"
     scenes_cfg = _enrich_scenes_with_director_kb(scenes_cfg, display_title, aspect)
+    stream_url = str((dl_info or {}).get("stream_url") or "")
+    direct_audio_url = stream_url if ("saavncdn.com" in stream_url and stream_url.startswith("http")) else ""
     _prog(95, "Handing over 3D Song stage to your Device GPU...")
     return {
         "engine": "blender_song_video",
@@ -995,5 +1101,6 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
         "timeline": tl,
         "cut_arr": cut_arr,
         "audio_url": f"/client-render-media/{job_id}/client_song.mp3",
+        "direct_audio_url": direct_audio_url,
         "assets_base_url": "/cb3d-assets",
     }
