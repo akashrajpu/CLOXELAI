@@ -711,21 +711,24 @@ def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, can
         )
         external_audio_ready = out_wav.exists()
     elif has_yt:
-        _prog(25, "Downloading voice track from YouTube link...")
-        raw_dl = Path(job_dir).resolve() / "yt_voice.%(ext)s"
-        subprocess.run(
-            ["yt-dlp", "-x", "--audio-format", "wav", "-o", str(raw_dl), yt_voice_url],
-            timeout=90,
-            check=True,
-        )
-        dl_wav = Path(job_dir).resolve() / "yt_voice.wav"
-        if dl_wav.exists():
-            subprocess.run(
-                ["ffmpeg", "-y", "-i", str(dl_wav), "-ar", "44100", "-ac", "2", str(out_wav)],
-                timeout=60,
-                check=True,
+        _prog(25, "Extracting voice track from YouTube link...")
+        try:
+            from song_video_engine import download_youtube_song_audio
+            res_aud = download_youtube_song_audio(
+                source_type="url",
+                song_url=yt_voice_url,
+                target_dir=str(Path(job_dir).resolve()),
             )
-            external_audio_ready = out_wav.exists()
+            aud_p = (res_aud or {}).get("audio_path")
+            if aud_p and os.path.exists(aud_p):
+                subprocess.run(
+                    ["ffmpeg", "-y", "-i", aud_p, "-ar", "44100", "-ac", "2", str(out_wav)],
+                    timeout=60,
+                    check=True,
+                )
+                external_audio_ready = out_wav.exists()
+        except Exception as e_ytv:
+            print(f"⚠️ [CB3D YT Voice] Fallback to TTS voiceover: {e_ytv}")
 
     _prog(45, "Planning 3D scenes with Gemini AI & Director KB...")
     plan = _plan_story_scenes(req, mood, lang, tts_voice)
@@ -816,71 +819,39 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     if not (has_upload or has_yt or has_singer):
         raise ValueError("Please provide a YouTube song link, enter Singer/Song name, or upload a song audio file.")
 
-    # 1. Acquire FULL song audio without arbitrary duration trimming
-    acquired = False
-    if has_upload:
-        _prog(30, "Converting uploaded song audio...")
-        subprocess.run(
-            ["ffmpeg", "-y", "-i", uploaded_audio, "-acodec", "libmp3lame", str(out_mp3)],
-            timeout=60,
-            check=True,
-        )
-        acquired = out_mp3.exists()
-
-    if not acquired and has_yt:
-        _prog(30, "Downloading song from YouTube link...")
-        if not song_title:
-            try:
-                t_res = subprocess.run(
-                    ["yt-dlp", "--get-title", "--no-playlist", song_url],
-                    capture_output=True, text=True, timeout=20,
-                )
-                yt_t = (t_res.stdout or "").strip().splitlines()[0].strip()
-                if yt_t:
-                    song_title = yt_t[:80]
-            except Exception:
-                pass
-        raw_dl = jdir / "raw_song.%(ext)s"
-        subprocess.run(
-            ["yt-dlp", "-x", "--audio-format", "mp3", "-o", str(raw_dl), song_url],
-            timeout=90,
-            check=True,
-        )
-        dl_mp3 = jdir / "raw_song.mp3"
-        if dl_mp3.exists():
-            shutil.move(str(dl_mp3), str(out_mp3))
-            acquired = out_mp3.exists()
-
-    if not acquired and has_singer:
-        _prog(30, f"Searching song for {singer or song_title}...")
-        q = requests.utils.quote(f"{singer} {song_title}".strip())
-        r = requests.get(f"https://saavn.dev/api/search/songs?query={q}&limit=8", timeout=15)
-        if r.status_code == 200:
-            items = (r.json().get("data") or {}).get("results") or []
-            if items:
-                picked = items[0] if song_title else _rnd.choice(items)
-                if not song_title:
-                    song_title = picked.get("name") or f"{singer} Hit Track"
-                urls = picked.get("downloadUrl") or []
-                best = urls[-1].get("url") if urls else None
-                if best:
-                    raw_m4a = jdir / "saavn.mp4"
-                    raw_m4a.write_bytes(requests.get(best, timeout=30).content)
-                    subprocess.run(
-                        ["ffmpeg", "-y", "-i", str(raw_m4a), "-acodec", "libmp3lame", str(out_mp3)],
-                        timeout=60,
-                        check=True,
-                    )
-                    acquired = out_mp3.exists()
-
-    if not acquired:
+    # 1. Acquire FULL song audio via battle-tested multi-CDN + SoundCloud + YouTube engine
+    _prog(30, "Fetching song audio (YouTube / Cloud CDN / Upload)...")
+    from song_video_engine import download_youtube_song_audio
+    src_type = "upload" if has_upload else ("url" if has_yt else "singer")
+    dl_info = download_youtube_song_audio(
+        source_type=src_type,
+        song_url=song_url if has_yt else None,
+        singer_name=singer or None,
+        song_title=song_title or None,
+        uploaded_audio_path=uploaded_audio if has_upload else None,
+        target_dir=str(jdir),
+        song_mood=(getattr(req, "song_mood", None) or "romantic"),
+    )
+    dl_path = (dl_info or {}).get("audio_path")
+    if not dl_path or not os.path.exists(dl_path) or os.path.getsize(dl_path) < 5000:
         raise RuntimeError("Could not download or decode song audio from the provided source. Please try uploading the MP3 or checking the link/singer name.")
+
+    if os.path.abspath(dl_path) != os.path.abspath(out_mp3):
+        shutil.copy2(dl_path, out_mp3)
+
+    if not song_title:
+        song_title = (dl_info or {}).get("title") or singer or "3D Blender Song"
+    if not singer:
+        singer = (dl_info or {}).get("artist") or ""
+    extra_lyrics = (dl_info or {}).get("jio_lyrics") or []
 
     # Auto-detect full natural song duration!
     dur = _probe_audio_duration(out_mp3, fallback=60.0, max_cap=420.0)
     _prog(62, f"Choreographing 3D song beats ({int(dur)}s) with Gemini AI...")
 
     raw_lyrics = [ln.strip() for ln in str(getattr(req, "song_lyrics", "") or "").splitlines() if ln.strip()]
+    if not raw_lyrics and extra_lyrics:
+        raw_lyrics = [str(ln).strip() for ln in extra_lyrics if str(ln).strip()]
     display_title = song_title or singer or "3D Blender Song"
     n_beats = max(6, min(28, len(raw_lyrics) if raw_lyrics else round(dur / 7)))
     gem = _gemini_plan_song_scenes(display_title, singer, raw_lyrics, int(dur), n_beats)
