@@ -703,7 +703,7 @@ def _gemini_plan_song_scenes(
     all_scenes = []
     mood_out = mood_hint
     pair_out = None
-    batch_size = 28
+    batch_size = 10
     for b_start in range(0, len(items), batch_size):
         batch = items[b_start:b_start + batch_size]
         res = _gemini_plan_song_scenes_batch(song_title, singer, batch, dur, mood_hint, api_key)
