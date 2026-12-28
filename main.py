@@ -2018,8 +2018,34 @@ def full_process(req: VideoRequest, job_id: str):
             (is_after_effect_editor or ("song video" in cat_low))
         )
         if is_blender_song_video:
-            print(f"🎬 [ROUTING] Blender Song Video slot triggered for Job {job_id} (awaiting pipeline config)...")
-            raise RuntimeError("Blender Song Video pipeline abhi configure ho raha hai.")
+            print(f"🎬 [CLIENT GPU ROUTING] Preparing Blender Song 3D bundle for Job {job_id} (Browser GPU Render)...")
+            from cartoon_blender_3d_engine import prepare_blender_song_client_bundle
+            payload = prepare_blender_song_client_bundle(
+                req=req,
+                job_id=job_id,
+                job_dir=job_dir,
+                cancel_check_fn=lambda: jobs.get(job_id, {}).get("status") == "cancelled",
+            )
+            if jobs.get(job_id, {}).get("status") == "cancelled":
+                return
+            display_title = req.song_title or req.singer_name or req.topic or "3D Blender Song Video"
+            gen_title, gen_desc = build_youtube_metadata(
+                topic=display_title,
+                full_script=req.song_lyrics or f"{display_title} 3D Blender Song Video",
+                video_type=req.video_type,
+            )
+            update_job_status(job_id, {
+                "status": "client_render_ready",
+                "dir": job_dir,
+                "title": gen_title,
+                "description": gen_desc,
+                "video_type": req.video_type,
+                "topic": display_title,
+                "user_id": req.user_id,
+                "client_render_payload": payload,
+                "created_at": datetime.utcnow(),
+            })
+            return
         if is_song_video:
             output_file = f"acoumation_video_{job_id}.mp4"
             with render_queue_lock:
@@ -2124,91 +2150,35 @@ def full_process(req: VideoRequest, job_id: str):
             ("cartoon blender new" in str(req.category).lower() or "3d cartoon blender" in str(req.category).lower())
         )
         if is_cartoon_blender_3d:
-            print(f"🎬 [ROUTING] Entering 3D Cartoon Blender New (Three.js + MakeHuman) Engine for Job {job_id}...")
-            output_file = f"acoumation_video_{job_id}.mp4"
-            with render_queue_lock:
-                release_system_memory()
-                from cartoon_blender_3d_engine import build_cartoon_blender_3d_video
-                build_cartoon_blender_3d_video(
-                    req=req,
-                    job_id=job_id,
-                    job_dir=job_dir,
-                    output_file=output_file,
-                    cancel_check_fn=lambda: jobs.get(job_id, {}).get("status") == "cancelled",
-                )
-                release_system_memory()
-
+            print(f"⚡ [CLIENT GPU ROUTING] Preparing 3D Cartoon Blender bundle for Job {job_id} (Browser GPU Render)...")
+            from cartoon_blender_3d_engine import prepare_cartoon_blender_3d_client_bundle
+            payload = prepare_cartoon_blender_3d_client_bundle(
+                req=req,
+                job_id=job_id,
+                job_dir=job_dir,
+                cancel_check_fn=lambda: jobs.get(job_id, {}).get("status") == "cancelled",
+            )
             if jobs.get(job_id, {}).get("status") == "cancelled":
-                print(f"🛑 [WORKFLOW CANCELLED] Job ID {job_id} was cancelled during 3D Cartoon Blender build.")
+                print(f"🛑 [WORKFLOW CANCELLED] Job ID {job_id} was cancelled during 3D Cartoon Blender planning.")
                 return
-
-            print(f"\n☁️ [PROGRESS 90%] STEP 6/6: Uploading Completed 3D Cartoon Blender Video to Cloudinary CDN...")
-            cloudinary_url = None
-            try:
-                upload_result = cloudinary.uploader.upload(output_file, resource_type="video")
-                cloudinary_url = upload_result.get("secure_url")
-                print(f"✅ Cloudinary HD CDN URL: {cloudinary_url}")
-                if cloudinary_url and os.path.exists(output_file):
-                    try:
-                        os.remove(output_file)
-                    except Exception:
-                        pass
-            except Exception as e:
-                print(f"⚠️ Cloudinary upload warning: {e}")
 
             full_script_content = req.full_script or " ".join([s.text for s in (req.scenes or []) if s.text]) or (req.topic or "3D Story Video")
             gen_title, gen_desc = build_youtube_metadata(
                 topic=req.topic or "3D Story Video",
                 full_script=full_script_content,
-                video_type=req.video_type
+                video_type=req.video_type,
             )
-
             update_job_status(job_id, {
-                "status": "completed",
-                "file": output_file,
+                "status": "client_render_ready",
                 "dir": job_dir,
-                "cloudinary_url": cloudinary_url,
                 "title": gen_title,
                 "description": gen_desc,
                 "video_type": req.video_type,
-                "topic": req.topic,
-                "created_at": datetime.utcnow()
+                "topic": req.topic or gen_title,
+                "user_id": req.user_id,
+                "client_render_payload": payload,
+                "created_at": datetime.utcnow(),
             })
-
-            clean_user_id = sanitize_alphanumeric_id(user_id) if user_id else None
-            if videos_collection is not None and user_id != "anonymous":
-                try:
-                    videos_collection.insert_one({
-                        "internal_id": clean_user_id or req.user_id,
-                        "job_id": job_id,
-                        "topic": req.topic or gen_title,
-                        "title": gen_title,
-                        "description": gen_desc,
-                        "video_type": req.video_type,
-                        "cloudinary_url": cloudinary_url,
-                        "created_at": datetime.utcnow()
-                    })
-                    print(f"✅ 3D Cartoon Blender history saved to MongoDB for user {req.user_id}: {gen_title}")
-                except Exception as e_vid_hist:
-                    print(f"❌ Failed to save 3D Cartoon Blender history to DB: {e_vid_hist}")
-
-            if users_collection is not None and clean_user_id:
-                try:
-                    history_entry = {
-                        "job_id": job_id,
-                        "title": gen_title,
-                        "topic": req.topic or gen_title,
-                        "video_type": req.video_type,
-                        "cloudinary_url": cloudinary_url,
-                        "created_at": datetime.utcnow()
-                    }
-                    users_collection.update_one(
-                        {"internal_id": clean_user_id},
-                        {"$push": {"video_history": {"$each": [history_entry], "$slice": -50}}}
-                    )
-                except Exception as e_hist:
-                    print(f"⚠️ History save error: {e_hist}")
-
             return
 
         is_motion_after_effects = bool(
@@ -6240,6 +6210,109 @@ async def global_exception_handler(request: Request, exc: Exception):
             "incident_id": incident_id
         }
     )
+
+@app.get("/client-render-media/{job_id}/{filename}")
+async def get_client_render_media(job_id: str, filename: str):
+    clean_job_id = sanitize_alphanumeric_id(job_id)
+    safe_name = os.path.basename(filename)
+    if safe_name not in ("client_mix.wav", "client_song.mp3"):
+        raise HTTPException(status_code=403, detail="Invalid media asset")
+    job = jobs.get(clean_job_id)
+    if not job and rendering_jobs is not None:
+        try:
+            job = rendering_jobs.find_one({"job_id": clean_job_id}, {"_id": 0})
+        except Exception:
+            pass
+    job_dir = (job or {}).get("dir") or f"temp_{clean_job_id}"
+    file_path = os.path.join(job_dir, safe_name)
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail="Client render audio not found")
+    mtype = "audio/wav" if safe_name.endswith(".wav") else "audio/mpeg"
+    return FileResponse(file_path, media_type=mtype)
+
+
+@app.post("/complete-client-render/{job_id}")
+async def complete_client_render(job_id: str, file: UploadFile = File(...)):
+    clean_job_id = sanitize_alphanumeric_id(job_id)
+    job = jobs.get(clean_job_id)
+    if not job and rendering_jobs is not None:
+        try:
+            job = rendering_jobs.find_one({"job_id": clean_job_id}, {"_id": 0})
+        except Exception:
+            pass
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+
+    ext = ".mp4" if (file.filename or "").lower().endswith(".mp4") else ".webm"
+    out_file = f"acoumation_video_{clean_job_id}{ext}"
+    with open(out_file, "wb") as f:
+        shutil.copyfileobj(file.file, f)
+
+    cloudinary_url = None
+    try:
+        upload_result = cloudinary.uploader.upload(out_file, resource_type="video")
+        cloudinary_url = upload_result.get("secure_url")
+        if cloudinary_url and os.path.exists(out_file):
+            os.remove(out_file)
+    except Exception as e_up:
+        print(f"⚠️ Client-render Cloudinary upload skipped: {e_up}")
+
+    gen_title = job.get("title") or "Cloxel 3D Client GPU Video"
+    gen_desc = job.get("description") or ""
+    v_type = job.get("video_type") or "ultra"
+    topic_val = job.get("topic") or gen_title
+    raw_uid = job.get("user_id") or "anonymous"
+    clean_uid = sanitize_alphanumeric_id(raw_uid) if raw_uid else None
+
+    update_job_status(clean_job_id, {
+        "status": "completed",
+        "file": out_file,
+        "cloudinary_url": cloudinary_url,
+        "title": gen_title,
+        "description": gen_desc,
+        "video_type": v_type,
+        "topic": topic_val,
+        "rendered_on": "client_gpu",
+        "completed_at": datetime.utcnow(),
+    })
+
+    if videos_collection is not None and raw_uid != "anonymous":
+        try:
+            videos_collection.insert_one({
+                "internal_id": clean_uid or raw_uid,
+                "job_id": clean_job_id,
+                "topic": topic_val,
+                "title": gen_title,
+                "description": gen_desc,
+                "video_type": v_type,
+                "cloudinary_url": cloudinary_url,
+                "created_at": datetime.utcnow(),
+            })
+        except Exception:
+            pass
+
+    if users_collection is not None and clean_uid:
+        try:
+            history_entry = {
+                "job_id": clean_job_id,
+                "title": gen_title,
+                "topic": topic_val,
+                "video_type": v_type,
+                "cloudinary_url": cloudinary_url,
+                "created_at": datetime.utcnow(),
+            }
+            users_collection.update_one(
+                {"internal_id": clean_uid},
+                {"$push": {"video_history": {"$each": [history_entry], "$slice": -50}}},
+            )
+        except Exception:
+            pass
+
+    return {"status": "completed", "cloudinary_url": cloudinary_url, "job_id": clean_job_id}
+
+
+if os.path.isdir("cb3d_assets"):
+    app.mount("/cb3d-assets", StaticFiles(directory="cb3d_assets"), name="cb3d_assets")
 
 if os.path.isdir("frontend/dist"):
     app.mount("/", StaticFiles(directory="frontend/dist", html=True), name="frontend")

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Auth from './Auth';
 import YouTubeIntegration from './YouTubeIntegration';
+import ClientWebGLRenderer from './components/ClientWebGLRenderer';
 import { Smartphone, Monitor, Zap, Film, Settings, Sparkles, Clock, Palette, Mic, Music, Layout, Hash, Dices, Clapperboard, MonitorPlay, User, Sun, Scroll, Circle, Ban, Rocket, Box, Square, Tv, Compass, Upload, Activity, Heart, HeartCrack, Moon, Flame, Layers, Search } from 'lucide-react';
 import { PHONK_VISUALIZER_CATEGORIES, PHONK_VISUALIZER_PRESETS, MOOD_VISUALIZER_INFO } from './phonkVisualizers';
 
@@ -641,6 +642,7 @@ function App() {
   const pollIntervalRef = useRef(null);
   const [cloudinaryUrl, setCloudinaryUrl] = useState(null);
   const [downloadUrl, setDownloadUrl] = useState(null);
+  const [clientRenderPayload, setClientRenderPayload] = useState(null);
   const [isGeneratingScript, setIsGeneratingScript] = useState(false);
   const [history, setHistory] = useState(() => {
     try {
@@ -1582,17 +1584,7 @@ function App() {
   };
 
   const handleGenerateVideo = async () => {
-    if (isGeneratingVideo || jobStatus === 'processing' || jobStatus === 'initializing') return;
-
-    if (isCartoonBlender3DMaintenance) {
-      triggerAlert("🛠️ Under Maintenance", "3D Cartoon Blender New engine is currently under maintenance while we enhance it. Please choose another Ultra mode for now!", "🛠️", "warning");
-      return;
-    }
-
-    if (isBlenderSongVideoMode) {
-      triggerAlert("🎬 Blender Song Video", "Blender Song Video mode abhi add kiya gaya hai — aapke instructions ke baad iska pipeline active ho jayega!", "🎬", "info");
-      return;
-    }
+    if (isGeneratingVideo || jobStatus === 'processing' || jobStatus === 'initializing' || jobStatus === 'client_rendering') return;
 
     if (isAfterEffectEditorMode && !uploadedEditVideoPath) {
       triggerAlert("🎬 Upload Your Video First", "Please upload an MP4/MOV/MKV video file for AI After Effects editing!", "🎬", "warning");
@@ -1625,6 +1617,7 @@ function App() {
     setJobId(null);
     setCloudinaryUrl(null);
     setDownloadUrl(null);
+    setClientRenderPayload(null);
     
     try {
       const response = await fetch(`${API_BASE}/generate-custom-video`, {
@@ -1790,6 +1783,15 @@ function App() {
         }
 
         notFoundStrikes = 0;
+        if (data.status === 'client_render_ready' && data.client_render_payload) {
+          if (pollIntervalRef.current) {
+            clearInterval(pollIntervalRef.current);
+            pollIntervalRef.current = null;
+          }
+          setClientRenderPayload(data.client_render_payload);
+          setJobStatus('client_rendering');
+          return;
+        }
         setJobStatus(data.status);
         
         if (data.status === 'completed' || data.status === 'failed' || data.status === 'cancelled') {
@@ -3820,6 +3822,33 @@ function App() {
               <div className={`status-badge status-${jobStatus}`} style={{ display: 'inline-block', padding: '6px 14px', borderRadius: '20px', fontSize: '0.85rem', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '12px' }}>
                 Status: {jobStatus.toUpperCase()}
               </div>
+
+              {jobStatus === 'client_rendering' && clientRenderPayload && (
+                <ClientWebGLRenderer
+                  payload={clientRenderPayload}
+                  apiBase={API_BASE}
+                  onComplete={({ blobUrl, cloudinaryUrl: cldUrl }) => {
+                    if (cldUrl) setCloudinaryUrl(cldUrl);
+                    setDownloadUrl(blobUrl || `${API_BASE}/download/${clientRenderPayload.job_id}`);
+                    setJobStatus('completed');
+                    setIsGeneratingVideo(false);
+                    if (userId) {
+                      try { localStorage.removeItem(`cloxel_active_job_${userId}`); } catch (e) {}
+                      fetchHistory();
+                      fetchSubscriptionStatus();
+                    }
+                  }}
+                  onError={(errMsg) => {
+                    setJobStatus(null);
+                    setIsGeneratingVideo(false);
+                    setRenderError({
+                      title: '⚠️ Browser GPU Render Error',
+                      reason: errMsg,
+                      action: 'Ensure WebGL is enabled in your browser and try again.',
+                    });
+                  }}
+                />
+              )}
 
               {jobStatus === 'processing' && (
                 <div style={{ marginTop: '0.5rem' }}>

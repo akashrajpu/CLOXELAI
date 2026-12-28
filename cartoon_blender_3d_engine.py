@@ -600,3 +600,181 @@ def build_cartoon_blender_3d_video(req, job_id: str, job_dir: str, output_file: 
         check=True,
     )
     print(f"🎉 [CARTOON BLENDER NEW 3D] Video ready -> {out_abs}")
+
+
+def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, cancel_check_fn=None) -> dict:
+    """Zero-GPU Server Planner: generates AI story scenes, TTS voiceover & mixed audio,
+    then hands off 100% of WebGL 3D GPU + video encoding to the user's browser!"""
+    print(f"⚡ [CLIENT GPU BUNDLE] Planning 3D Cartoon Blender scenes + audio on server for Job {job_id}...")
+    studio_dir = Path(job_dir).resolve() / "cb3d"
+    subprocess.run([sys.executable, str(SCRIPTS_DIR / "init_project.py"), str(studio_dir)], check=True)
+
+    topic = (getattr(req, "topic", None) or "").strip()
+    full_script = (getattr(req, "full_script", None) or "").strip()
+    mood, lang, tts_voice, badge = _detect_mood_and_lang(topic, full_script, getattr(req, "voice_id", ""))
+    plan = _plan_story_scenes(req, mood, lang, tts_voice)
+    scenes_cfg = plan["scenes"]
+
+    plan_path = studio_dir / "voice/story_plan.json"
+    plan_path.write_text(
+        json.dumps({"voice": tts_voice, "lang": lang, "scenes": scenes_cfg}, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    subprocess.run(
+        [sys.executable, str(studio_dir / "tts_director.py"), "--plan", str(plan_path), "--voice", tts_voice, "--lang", lang],
+        cwd=str(studio_dir),
+        check=True,
+    )
+    tl = json.loads((studio_dir / "voice/story_timeline.json").read_text(encoding="utf-8"))
+    cut_arr = [s["start"] for s in tl] + [tl[-1]["end"]]
+
+    if cancel_check_fn and cancel_check_fn():
+        return {}
+
+    subprocess.run(
+        [sys.executable, str(studio_dir / "mix_audio.py"), "--mood", mood, "--timeline", "voice/story_timeline.json", "--out", "voice/mix.wav"],
+        cwd=str(studio_dir),
+        check=True,
+    )
+    out_wav = Path(job_dir).resolve() / "client_mix.wav"
+    shutil.copy2(studio_dir / "voice/mix.wav", out_wav)
+
+    aspect = "9:16" if (getattr(req, "video_type", "") == "short" or str(getattr(req, "aspect_ratio", "16:9")) == "9:16") else "16:9"
+    width = 1080 if aspect == "9:16" else 1280
+    height = 1920 if aspect == "9:16" else 720
+    return {
+        "engine": "cartoon_blender_3d",
+        "job_id": job_id,
+        "title": plan.get("title", topic or "3D Story"),
+        "subtitle": plan.get("subtitle", ""),
+        "badge": badge,
+        "mood": mood,
+        "lang": lang,
+        "aspect_ratio": aspect,
+        "width": width,
+        "height": height,
+        "fps": 24,
+        "scenes": scenes_cfg,
+        "timeline": tl,
+        "cut_arr": cut_arr,
+        "audio_url": f"/client-render-media/{job_id}/client_mix.wav",
+        "assets_base_url": "/cb3d-assets",
+    }
+
+
+def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_check_fn=None) -> dict:
+    """Zero-GPU Server Planner for 🎬 Blender Song Video: fetches song audio + synced lyrics/beats,
+    then hands off 100% of 3D WebGL stage + audio-reactive rendering to the user's browser GPU!"""
+    print(f"🎶 [CLIENT GPU BUNDLE] Preparing Blender Song audio + 3D beat timeline for Job {job_id}...")
+    jdir = Path(job_dir).resolve()
+    jdir.mkdir(parents=True, exist_ok=True)
+    out_mp3 = jdir / "client_song.mp3"
+
+    singer = (getattr(req, "singer_name", None) or "").strip()
+    song_title = (getattr(req, "song_title", None) or getattr(req, "topic", None) or "Epic 3D Song").strip()
+    song_url = (getattr(req, "song_url", None) or "").strip()
+    dur = int(getattr(req, "duration", 30) or 30)
+    dur = max(12, min(90, dur))
+
+    # 1. Acquire song audio safely via yt-dlp (if URL) or JioSaavn / fallback music
+    acquired = False
+    if song_url and song_url.startswith("http"):
+        try:
+            raw_dl = jdir / "raw_song.%(ext)s"
+            subprocess.run(
+                ["yt-dlp", "-x", "--audio-format", "mp3", "-o", str(raw_dl), song_url],
+                timeout=45,
+                check=True,
+            )
+            dl_mp3 = jdir / "raw_song.mp3"
+            if dl_mp3.exists():
+                subprocess.run(
+                    ["ffmpeg", "-y", "-i", str(dl_mp3), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
+                    timeout=30,
+                    check=True,
+                )
+                acquired = out_mp3.exists()
+        except Exception as e_dl:
+            print(f"⚠️ [Blender Song] yt-dlp fallback: {e_dl}")
+
+    if not acquired and (singer or song_title):
+        try:
+            q = requests.utils.quote(f"{singer} {song_title}".strip())
+            r = requests.get(f"https://saavn.dev/api/search/songs?query={q}&limit=1", timeout=12)
+            if r.status_code == 200:
+                items = (r.json().get("data") or {}).get("results") or []
+                if items:
+                    urls = items[0].get("downloadUrl") or []
+                    best = urls[-1].get("url") if urls else None
+                    if best:
+                        raw_m4a = jdir / "saavn.mp4"
+                        raw_m4a.write_bytes(requests.get(best, timeout=20).content)
+                        subprocess.run(
+                            ["ffmpeg", "-y", "-i", str(raw_m4a), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
+                            timeout=30,
+                            check=True,
+                        )
+                        acquired = out_mp3.exists()
+        except Exception as e_sv:
+            print(f"⚠️ [Blender Song] Saavn fallback: {e_sv}")
+
+    if not acquired:
+        bg_choice = getattr(req, "bg_music", None) or "cool.mp3"
+        src_bg = REPO_ROOT / bg_choice
+        if not src_bg.exists():
+            src_bg = REPO_ROOT / "cool.mp3"
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(src_bg), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
+            timeout=25,
+            check=True,
+        )
+
+    # 2. Build synced 3D stage beats & lyrics timeline
+    raw_lyrics = [ln.strip() for ln in str(getattr(req, "song_lyrics", "") or "").splitlines() if ln.strip()]
+    if not raw_lyrics:
+        raw_lyrics = [
+            f"{song_title}",
+            "3D Blender Stage • Client GPU Render",
+            "Feel the Beat in Real-Time 3D",
+            "Cloxel AI Studio",
+        ]
+    n_beats = max(4, min(10, len(raw_lyrics)))
+    step = round(dur / n_beats, 2)
+    envs = ["fire", "temple", "dawn", "street", "hut", "room"]
+    actions = ["march", "confront", "walk_scene", "table_point", "whisper"]
+    scenes_cfg, tl, cut_arr = [], [], [0.0]
+    for i in range(n_beats):
+        st_t = round(i * step, 2)
+        en_t = round((i + 1) * step, 2) if i < n_beats - 1 else float(dur)
+        line = raw_lyrics[i % len(raw_lyrics)]
+        scenes_cfg.append({
+            "id": i,
+            "key": f"beat_{i}",
+            "caption": line,
+            "vo": line,
+            "env": envs[i % len(envs)],
+            "action": actions[i % len(actions)],
+        })
+        tl.append({"id": i, "start": st_t, "end": en_t, "caption": line})
+        cut_arr.append(en_t)
+
+    aspect = "9:16" if str(getattr(req, "aspect_ratio", "16:9")) == "9:16" else "16:9"
+    return {
+        "engine": "blender_song_video",
+        "job_id": job_id,
+        "title": song_title,
+        "subtitle": singer or "Cloxel 3D Stage",
+        "badge": "3D BLENDER SONG",
+        "mood": "epic",
+        "lang": "Hindi" if re.search(r"[\u0900-\u097F]", " ".join(raw_lyrics)) else "English",
+        "aspect_ratio": aspect,
+        "width": 1080 if aspect == "9:16" else 1280,
+        "height": 1920 if aspect == "9:16" else 720,
+        "fps": 24,
+        "scenes": scenes_cfg,
+        "timeline": tl,
+        "cut_arr": cut_arr,
+        "audio_url": f"/client-render-media/{job_id}/client_song.mp3",
+        "assets_base_url": "/cb3d-assets",
+    }
