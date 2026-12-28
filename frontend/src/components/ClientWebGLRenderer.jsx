@@ -245,6 +245,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         const cutArr = payload.cut_arr || [0, 10];
         const totalDur = cutArr[cutArr.length - 1] || 15;
         const isDark = ['horror', 'thriller', 'sad'].includes(payload.mood);
+        const isRomantic = payload.mood === 'romantic';
 
         const masterCanvas = displayCanvasRef.current;
         if (!masterCanvas) return;
@@ -264,8 +265,9 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         renderer.toneMappingExposure = isDark ? 1.05 : 1.18;
 
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(isDark ? 0x050811 : 0x17253a);
-        scene.fog = new THREE.FogExp2(isDark ? 0x050811 : 0x17253a, isDark ? 0.045 : 0.025);
+        const bgHex = isRomantic ? 0x240b24 : (isDark ? 0x050811 : 0x17253a);
+        scene.background = new THREE.Color(bgHex);
+        scene.fog = new THREE.FogExp2(bgHex, isDark ? 0.045 : 0.024);
         scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 
         const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 80);
@@ -301,22 +303,22 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         const pGeo = new THREE.BufferGeometry();
         pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
         const pMat = new THREE.PointsMaterial({
-          color: payload.engine === 'blender_song_video' ? 0xf59e0b : (isDark ? 0xff7733 : 0xa5f3fc),
-          size: 0.055,
+          color: isRomantic ? 0xf472b6 : (payload.engine === 'blender_song_video' ? 0xf59e0b : (isDark ? 0xff7733 : 0xa5f3fc)),
+          size: 0.06,
           transparent: true,
-          opacity: 0.85,
+          opacity: 0.88,
         });
         const particles = new THREE.Points(pGeo, pMat);
         scene.add(particles);
 
         // Key, Rim & Warm Fire Lights
-        const keyLight = new THREE.SpotLight(isDark ? 0x9ec5ff : 0xfff1d6, isDark ? 32 : 45, 28, 0.65, 0.7, 1.6);
+        const keyLight = new THREE.SpotLight(isRomantic ? 0xffb3d9 : (isDark ? 0x9ec5ff : 0xfff1d6), isDark ? 32 : 45, 28, 0.65, 0.7, 1.6);
         keyLight.position.set(3.5, 5.2, 4.5);
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(1024, 1024);
         scene.add(keyLight);
 
-        const fireLight = new THREE.PointLight(0xff6b1a, isDark ? 16 : 8, 12, 1.8);
+        const fireLight = new THREE.PointLight(isRomantic ? 0xf43f5e : 0xff6b1a, isDark ? 16 : 10, 12, 1.8);
         fireLight.position.set(-1.1, 1.2, 1.2);
         scene.add(fireLight);
 

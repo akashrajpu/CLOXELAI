@@ -60,7 +60,7 @@ def _plan_story_scenes(req, mood: str, lang: str, tts_voice: str) -> dict:
             '"action": "one of threshold|campfire|whisper|table_point|march|handoff|walk_scene|confront"}]}\n'
             f"Use {lang} script for title, subtitle, caption, and vo. Make exactly {target_n} scenes."
         )
-        for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        for model in ("gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"):
             try:
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
@@ -635,7 +635,7 @@ def _gemini_plan_song_scenes(song_title: str, singer: str, raw_lyrics: list[str]
             '"action": "one of march|confront|walk_scene|table_point|whisper|threshold|campfire", '
             '"camera_style": "one of orbit|dolly_in|low_hero|dramatic_pan"}]}'
         )
-        for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        for model in ("gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"):
             try:
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
@@ -829,6 +829,17 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
 
     if not acquired and has_yt:
         _prog(30, "Downloading song from YouTube link...")
+        if not song_title:
+            try:
+                t_res = subprocess.run(
+                    ["yt-dlp", "--get-title", "--no-playlist", song_url],
+                    capture_output=True, text=True, timeout=20,
+                )
+                yt_t = (t_res.stdout or "").strip().splitlines()[0].strip()
+                if yt_t:
+                    song_title = yt_t[:80]
+            except Exception:
+                pass
         raw_dl = jdir / "raw_song.%(ext)s"
         subprocess.run(
             ["yt-dlp", "-x", "--audio-format", "mp3", "-o", str(raw_dl), song_url],
