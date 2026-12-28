@@ -6296,6 +6296,29 @@ async def complete_client_render(
         update_job_status(clean_job_id, {"status": "client_render_ready"})
         raise
 
+    # Convert seekless WebM (MediaRecorder VFR 1000fps, no Cues) -> crisp 24fps seekable MP4 (+faststart)!
+    final_mp4 = f"acoumation_video_{clean_job_id}.mp4"
+    if ext != ".mp4":
+        try:
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-fflags", "+genpts", "-i", out_file,
+                    "-r", "24", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                    "-movflags", "+faststart", final_mp4,
+                ],
+                timeout=180,
+                check=True,
+            )
+            if os.path.exists(final_mp4) and os.path.getsize(final_mp4) > 5000:
+                try:
+                    os.remove(out_file)
+                except Exception:
+                    pass
+                out_file = final_mp4
+        except Exception as e_mp4:
+            print(f"⚠️ WebM->MP4 remux fallback (using original): {e_mp4}")
+
     cloudinary_url = None
     try:
         upload_result = cloudinary.uploader.upload(out_file, resource_type="video")

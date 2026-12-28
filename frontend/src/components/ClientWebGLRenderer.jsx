@@ -667,9 +667,14 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
 
         if (hasCaptureStream && typeof MediaRecorder !== 'undefined' && tracks.length > 0) {
           const combinedStream = new MediaStream(tracks);
-          const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-            ? 'video/webm;codecs=vp9,opus'
-            : (MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '');
+          const mimeCandidates = [
+            'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+            'video/mp4',
+            'video/webm;codecs=vp8,opus',
+            'video/webm',
+          ];
+          const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+          const isMp4Native = mimeType.includes('mp4');
           const safeBitrate = Math.min(4000000, Math.max(900000, Math.floor((20 * 1024 * 1024 * 8) / Math.max(10, totalDur))));
           recorder = mimeType
             ? new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: safeBitrate })
@@ -678,7 +683,10 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             if (ev.data && ev.data.size > 0) chunks.push(ev.data);
           };
           renderDonePromise = new Promise((resolve) => {
-            recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType || 'video/webm' }));
+            recorder.onstop = () => resolve({
+              blob: new Blob(chunks, { type: mimeType || 'video/webm' }),
+              ext: isMp4Native ? 'mp4' : 'webm',
+            });
           });
           recorder.start(250);
         } else {
@@ -837,22 +845,23 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         };
 
         rafId = requestAnimationFrame(animateFrame);
-        const videoBlob = await renderDonePromise;
+        const recResult = await renderDonePromise;
         if (cancelled) return;
-        if (!videoBlob) {
-          setPhaseLabel('3D Preview Completed (Use Chrome/Desktop for MP4/WebM Recording)');
+        if (!recResult || !recResult.blob) {
+          setPhaseLabel('3D Preview Completed (Use Chrome/Desktop for MP4 Recording)');
           if (onComplete) onComplete({ blobUrl: null, cloudinaryUrl: null });
           return;
         }
 
+        const videoBlob = recResult.blob;
+        const recExt = recResult.ext || 'webm';
         const blobUrl = URL.createObjectURL(videoBlob);
-        setLocalBlobUrl(blobUrl);
-        setPhaseLabel('Uploading Your GPU-Rendered Video to Cloud History...');
+        setPhaseLabel('Finalizing Seekable MP4 Video & Uploading to Cloud...');
         setUploading(true);
 
         const fd = new FormData();
         fd.append('user_id', userId || 'anonymous');
-        fd.append('file', videoBlob, `cloxel_gpu_${payload.job_id}.webm`);
+        fd.append('file', videoBlob, `cloxel_gpu_${payload.job_id}.${recExt}`);
         let cldUrl = null;
         try {
           const upRes = await fetch(`${apiBase || ''}/complete-client-render/${payload.job_id}`, {
@@ -866,9 +875,11 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         } catch (upErr) {
           console.warn('Cloud upload skipped (local download still ready):', upErr);
         }
+        // Prefer seekable Cloudinary MP4 URL if available; otherwise fallback to local blob
+        setLocalBlobUrl(cldUrl || blobUrl);
         setUploading(false);
-        setPhaseLabel('Completed on Your GPU!');
-        if (onComplete) onComplete({ blobUrl, cloudinaryUrl: cldUrl });
+        setPhaseLabel('Seekable MP4 Video Ready!');
+        if (onComplete) onComplete({ blobUrl: cldUrl || blobUrl, cloudinaryUrl: cldUrl });
       } catch (err) {
         if (!cancelled) {
           console.error('ClientWebGLRenderer Error:', err);
@@ -933,7 +944,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         <div style={{ marginTop: '12px', display: 'flex', gap: '10px', justifyContent: 'center' }}>
           <a
             href={localBlobUrl}
-            download={`cloxel_3d_gpu_${payload?.job_id || 'video'}.webm`}
+            download={`cloxel_3d_gpu_${payload?.job_id || 'video'}.mp4`}
             style={{
               padding: '10px 18px',
               borderRadius: '10px',
@@ -944,7 +955,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
               fontSize: '0.9rem',
             }}
           >
-            ⬇️ Download 3D GPU Video (.webm)
+            ⬇️ Download 3D GPU Video (.mp4)
           </a>
         </div>
       )}
