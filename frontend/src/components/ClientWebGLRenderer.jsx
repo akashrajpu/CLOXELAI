@@ -500,6 +500,96 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         envFort.add(lintel, flagPole, bhagwaFlag);
         scene.add(envFort);
 
+        // 6. Natural Flower Bushes & Colorful Meadow (`flower_meadow` / `sunrise_meadow`)
+        const envFlowers = new THREE.Group();
+        const meadowGround = new THREE.Mesh(
+          new THREE.PlaneGeometry(60, 60),
+          new THREE.MeshStandardMaterial({ color: 0x1e4d2b, roughness: 0.92 })
+        );
+        meadowGround.rotation.x = -Math.PI / 2; meadowGround.position.y = 0.01;
+        envFlowers.add(meadowGround);
+        const flowerPalette = [0xf43f5e, 0xfbbf24, 0xec4899, 0xa855f7, 0xf97316, 0xfde047];
+        const bushLeafM = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.85 });
+        for (let fi = 0; fi < 22; fi++) {
+          const ang = (fi / 22) * Math.PI * 2;
+          const rad = 2.6 + (fi % 4) * 1.35;
+          const bx = Math.cos(ang) * rad;
+          const bz = Math.sin(ang) * rad - 0.5;
+          const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.58 + (fi % 3) * 0.14, 1), bushLeafM);
+          bush.position.set(bx, 0.35, bz); bush.castShadow = true;
+          envFlowers.add(bush);
+          const fMat = new THREE.MeshStandardMaterial({ color: flowerPalette[fi % flowerPalette.length], emissive: flowerPalette[fi % flowerPalette.length], emissiveIntensity: 0.25, roughness: 0.45 });
+          for (let bi = 0; bi < 6; bi++) {
+            const fl = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), fMat);
+            fl.position.set(bx + Math.cos(bi * 1.1) * 0.42, 0.55 + (bi % 2) * 0.18, bz + Math.sin(bi * 1.1) * 0.42);
+            envFlowers.add(fl);
+          }
+        }
+        const fTree1 = createTreeGroup(0xf472b6, 0x3b2314, 1.3); fTree1.position.set(-4.2, 0, -3.5);
+        const fTree2 = createTreeGroup(0x22c55e, 0x3b2314, 1.4); fTree2.position.set(4.5, 0, -4.0);
+        envFlowers.add(fTree1, fTree2);
+        scene.add(envFlowers);
+
+        // 7. Mountain Waterfall (`mountain_waterfall` — Pahad + Pani ka Jharna + River + Mist)
+        const envWaterfall = new THREE.Group();
+        const cliffMat = new THREE.MeshStandardMaterial({ color: 0x3f3a36, roughness: 0.94, flatShading: true });
+        for (const [mx, my, mz, mr, mh] of [[-5.5, 4.5, -9, 4.8, 10], [5.2, 4.2, -9.2, 4.6, 9.5], [0, 5.2, -10.5, 5.5, 11.5]]) {
+          const peak = new THREE.Mesh(new THREE.ConeGeometry(mr, mh, 7), cliffMat);
+          peak.position.set(mx, my, mz);
+          envWaterfall.add(peak);
+        }
+        const waterfallStream = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.2, 8.2),
+          new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.88, side: THREE.DoubleSide })
+        );
+        waterfallStream.position.set(0, 4.1, -6.2);
+        const waterfallMist = new THREE.Mesh(
+          new THREE.SphereGeometry(1.4, 14, 14),
+          new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.52 })
+        );
+        waterfallMist.scale.set(1.8, 0.55, 1.1);
+        waterfallMist.position.set(0, 0.25, -5.8);
+        const riverPool = new THREE.Mesh(
+          new THREE.PlaneGeometry(18, 16),
+          new THREE.MeshPhysicalMaterial({ color: 0x0c4a6e, roughness: 0.08, metalness: 0.55, clearcoat: 1.0 })
+        );
+        riverPool.rotation.x = -Math.PI / 2; riverPool.position.set(0, 0.02, -1.5);
+        const bankRock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.8, 1), cliffMat);
+        bankRock.scale.set(1.5, 0.28, 1.1); bankRock.position.set(0, 0.05, 0.6);
+        const wfBush1 = createTreeGroup(0x16a34a, 0x3b2314, 1.15); wfBush1.position.set(-3.4, 0, -2.5);
+        const wfBush2 = createTreeGroup(0xf472b6, 0x3b2314, 1.1); wfBush2.position.set(3.5, 0, -2.8);
+        envWaterfall.add(waterfallStream, waterfallMist, riverPool, bankRock, wfBush1, wfBush2);
+        scene.add(envWaterfall);
+
+        // 8. Grand Royal Palace (`royal_palace` — Khubsurat Mahal + Domes + Lotus Pool)
+        const envPalace = new THREE.Group();
+        const marbleM = new THREE.MeshStandardMaterial({ color: 0xf1e6d2, roughness: 0.35 });
+        const palaceBody = new THREE.Mesh(new THREE.BoxGeometry(11.5, 4.2, 3.2), marbleM);
+        palaceBody.position.set(0, 2.1, -6.5); palaceBody.castShadow = true;
+        envPalace.add(palaceBody);
+        for (const [dx, dr, dh] of [[0, 1.55, 5.2], [-3.8, 1.05, 4.6], [3.8, 1.05, 4.6]]) {
+          const dome = new THREE.Mesh(new THREE.SphereGeometry(dr, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.6), marbleM);
+          dome.position.set(dx, dh - 0.6, -6.5);
+          const finial = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.75, 10), goldM);
+          finial.position.set(dx, dh + dr * 0.72, -6.5);
+          envPalace.add(dome, finial);
+        }
+        for (const ax of [-3.6, -1.8, 0, 1.8, 3.6]) {
+          const archGlow = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.1, 2.2),
+            new THREE.MeshBasicMaterial({ color: 0xfde047 })
+          );
+          archGlow.position.set(ax, 1.4, -4.88);
+          envPalace.add(archGlow);
+        }
+        const lotusPool = new THREE.Mesh(
+          new THREE.PlaneGeometry(7.5, 3.2),
+          new THREE.MeshPhysicalMaterial({ color: 0x0e7490, roughness: 0.06, clearcoat: 1.0 })
+        );
+        lotusPool.rotation.x = -Math.PI / 2; lotusPool.position.set(0, 0.02, -2.6);
+        envPalace.add(lotusPool);
+        scene.add(envPalace);
+
         // Weather Particle System (Petals / Rain / Embers)
         const pCount = 260;
         const pPos = new Float32Array(pCount * 3);
@@ -639,12 +729,15 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             skyMat.map = buildGradientSkyTex(beat.sky_top || '#13072e', beat.sky_horizon || '#9d174d');
             skyMat.needsUpdate = true;
 
-            envLake.visible = (env === 'moonlit_lake' || env === 'sunrise_meadow');
+            envLake.visible = (env === 'moonlit_lake');
             envStreet.visible = (env === 'rainy_street');
             envCity.visible = (env === 'rooftop_city' || env === 'hitech_lab');
             envForest.visible = (env === 'campfire_forest' || env === 'mountain_cliff');
             envFort.visible = (env === 'ancient_temple' || env === 'battlefield_fort' || env === 'palace_courtyard');
-            ground.visible = !envLake.visible;
+            envFlowers.visible = (env === 'flower_meadow' || env === 'sunrise_meadow');
+            envWaterfall.visible = (env === 'mountain_waterfall');
+            envPalace.visible = (env === 'royal_palace');
+            ground.visible = !(envLake.visible || envFlowers.visible || envWaterfall.visible);
 
             pMat.color.setHex(weather === 'rain' ? 0x93c5fd : (weather === 'embers' ? 0xff7b29 : 0xf472b6));
             pMat.size = weather === 'rain' ? 0.045 : 0.085;
@@ -699,8 +792,10 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           applyCharacterPose(hero, action, elapsed, k, bass, false);
           applyCharacterPose(companion, action, elapsed, k, bass, true);
 
-          // Flicker flame & lights dynamically with beat
+          // Flicker flame, animate waterfall mist & pulse lights dynamically with beat
           flameMesh.scale.set(1 + bass * 0.35, 1 + Math.sin(elapsed * 16) * 0.2 + bass * 0.5, 1 + bass * 0.35);
+          waterfallMist.scale.set(1.7 + Math.sin(elapsed * 4) * 0.18, 0.55 + bass * 0.25, 1.1 + Math.cos(elapsed * 4) * 0.12);
+          waterfallStream.material.opacity = 0.78 + Math.sin(elapsed * 10) * 0.12;
           accentLight.intensity = 15 + Math.sin(elapsed * 8) * 3 + bass * 20;
 
           // Cinematic Camera Cuts

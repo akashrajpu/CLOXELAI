@@ -620,36 +620,40 @@ def _enrich_scenes_with_director_kb(scenes_cfg: list[dict], topic: str, aspect: 
 
 
 def _gemini_plan_song_scenes(song_title: str, singer: str, raw_lyrics: list[str], dur: int, n_beats: int, mood_hint: str = "romantic") -> dict:
-    """Call Gemini API + studied Blender Director KB to choreograph rich, unique 3D scenes & animations per beat."""
+    """Call Gemini API + studied Blender Director KB to choreograph a UNIQUE 3D scene for EVERY lyric line."""
     api_key = os.getenv("GEMINI_API_KEY")
     if api_key:
-        lyrics_hint = "\n".join(raw_lyrics[:18]) if raw_lyrics else f"Song: {song_title} by {singer}"
+        numbered_lines = "\n".join(f"{idx}: {ln}" for idx, ln in enumerate(raw_lyrics[:n_beats])) if raw_lyrics else f"Song: {song_title} by {singer} ({n_beats} beats)"
         prompt = (
-            f"You are an award-winning 3D Blender Music Video Director (like 'Aaj Bhi' 3D love story & 'Shoorveer' epic 3D).\n"
-            f"Song='{song_title}', Singer='{singer}', MoodHint='{mood_hint}', Duration={dur}s, TotalBeats={n_beats}.\n"
-            f"Lyrics/Theme:\n{lyrics_hint}\n\n"
-            "Create a UNIQUE, emotionally moving 3D visual story across all beats (NEVER repeat the same environment/action twice in a row!).\n"
-            "For romantic/love songs, build a cinematic love story (meeting under moonlit trees, walking in rain under streetlamps, sitting on pier by glowing lake, slow dance under lanterns, emotional separation/reunion).\n"
+            f"You are a Master 3D Blender Music Video Director trained on 'Aaj Bhi' (love story), 'Shoorveer' (epic), and Professor Of How 3D craft.\n"
+            f"Song='{song_title}', Singer='{singer}', MoodHint='{mood_hint}', Duration={dur}s, ExactSceneCount={n_beats}.\n"
+            f"Lyric Lines (1 scene PER line — NEVER merge lines and NEVER repeat the same env+action back-to-back!):\n{numbered_lines}\n\n"
+            "CRITICAL RULE: Match the EXACT meaning of EACH lyric line:\n"
+            "- Example: 'tere bina nahi reh paunga' (loneliness/longing) -> env='royal_palace' or 'rainy_street', action='solo_look_moon' or 'kneel_pray', weather='rain'\n"
+            "- Example: 'tujhe ek aisi jagah le jau jahan koi na ho' (taking lover to peaceful paradise) -> env='mountain_waterfall' or 'flower_meadow', action='walk_together' or 'romantic_embrace', weather='petals'\n"
+            "- For love/romantic songs, heavily showcase: 'flower_meadow' (colorful flower bushes), 'mountain_waterfall' (mountain waterfall & stream), 'royal_palace' (beautiful glowing palace), 'moonlit_lake', 'rainy_street', 'sunrise_meadow'.\n\n"
             "Return ONLY valid JSON:\n"
             '{"mood": "one of romantic|epic|sad|horror|energetic", '
             '"character_pair": "one of couple|warriors|solo_hero|mentor_youth", '
             '"scenes": [{"id": 0, '
-            '"caption": "short poetic Hindi/English lyric or story line matching this beat", '
-            '"env": "one of moonlit_lake|rainy_street|rooftop_city|campfire_forest|ancient_temple|battlefield_fort|palace_courtyard|mountain_cliff|sunrise_meadow|hitech_lab", '
+            '"caption": "exact lyric line for this scene", '
+            '"env": "one of flower_meadow|mountain_waterfall|royal_palace|moonlit_lake|rainy_street|rooftop_city|campfire_forest|ancient_temple|battlefield_fort|sunrise_meadow", '
             '"action": "one of slow_dance|romantic_embrace|walk_together|sit_bench|solo_look_moon|kneel_pray|sword_salute|dramatic_confront|hero_stand|explain_present", '
             '"camera": "one of orbit_slow|dolly_in_hero|low_angle_epic|over_shoulder|crane_reveal|silhouette_wide", '
             '"weather": "one of petals|rain|embers|fireflies|stars|none", '
-            '"sky_top": "#hex dark top sky color", '
-            '"sky_horizon": "#hex warm/moody horizon color", '
-            '"props": ["2-4 items from: moon,water,trees,lanterns,streetlamp,bench,campfire,pillars,fort_wall,flags,skyline,diyas"]}]}\n'
-            f"Generate exactly {n_beats} rich, distinct scenes."
+            '"sky_top": "#hex sky top color", '
+            '"sky_horizon": "#hex warm/moody horizon color"}]}\n'
+            f"Generate EXACTLY {n_beats} distinct scenes matching lines 0..{n_beats-1}."
         )
         for model in ("gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"):
             try:
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
-                    json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}},
-                    timeout=35,
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 8192},
+                    },
+                    timeout=45,
                 )
                 if r.status_code == 200:
                     parsed = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
@@ -858,11 +862,17 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     dur = _probe_audio_duration(out_mp3, fallback=60.0, max_cap=420.0)
     _prog(62, f"Choreographing 3D song beats ({int(dur)}s) with Gemini AI...")
 
-    raw_lyrics = [ln.strip() for ln in str(getattr(req, "song_lyrics", "") or "").splitlines() if ln.strip()]
-    if not raw_lyrics and extra_lyrics:
-        raw_lyrics = [str(ln).strip() for ln in extra_lyrics if str(ln).strip()]
+    # Split every lyric line + long comma/conjunction phrases so every line gets its own unique 3D scene!
+    raw_lines_in = [ln.strip() for ln in str(getattr(req, "song_lyrics", "") or "").splitlines() if ln.strip()]
+    if not raw_lines_in and extra_lyrics:
+        raw_lines_in = [str(ln).strip() for ln in extra_lyrics if str(ln).strip()]
+    raw_lyrics = []
+    for ln in raw_lines_in:
+        parts = [p.strip() for p in re.split(r"(?<=[,।|])\s+|\s+(?=(?:और|लेकिन|पर|तुझे|जहाँ|aur|lekin|tujhe|jahan)\b)", ln, flags=re.I) if p.strip()]
+        raw_lyrics.extend(parts if len(parts) > 1 else [ln])
+
     display_title = song_title or singer or "3D Blender Song"
-    n_beats = max(6, min(28, len(raw_lyrics) if raw_lyrics else round(dur / 7)))
+    n_beats = max(8, min(48, len(raw_lyrics) if raw_lyrics else round(dur / 5.5)))
     mood_hint = getattr(req, "song_mood", None) or "romantic"
     gem = _gemini_plan_song_scenes(display_title, singer, raw_lyrics, int(dur), n_beats, mood_hint=mood_hint)
     gem_scenes = gem.get("scenes") or []
@@ -871,9 +881,9 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
 
     step = round(dur / n_beats, 2)
     envs_default = (
-        ["moonlit_lake", "rainy_street", "rooftop_city", "sunrise_meadow", "palace_courtyard", "campfire_forest"]
+        ["flower_meadow", "mountain_waterfall", "royal_palace", "moonlit_lake", "rainy_street", "sunrise_meadow", "rooftop_city"]
         if song_mood in ("romantic", "sad")
-        else ["battlefield_fort", "mountain_cliff", "ancient_temple", "campfire_forest", "rooftop_city", "sunrise_meadow"]
+        else ["battlefield_fort", "mountain_waterfall", "ancient_temple", "campfire_forest", "royal_palace", "rooftop_city"]
     )
     actions_default = (
         ["slow_dance", "walk_together", "sit_bench", "romantic_embrace", "solo_look_moon"]
