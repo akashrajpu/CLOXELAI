@@ -638,6 +638,8 @@ function App() {
   
   const [jobId, setJobId] = useState(null);
   const [jobStatus, setJobStatus] = useState(null);
+  const [jobProgress, setJobProgress] = useState(0);
+  const [jobStageMsg, setJobStageMsg] = useState('Initializing AI Video Pipeline...');
   const [renderError, setRenderError] = useState(null);
   const pollIntervalRef = useRef(null);
   const [cloudinaryUrl, setCloudinaryUrl] = useState(null);
@@ -1174,6 +1176,14 @@ function App() {
                 console.log("🎬 Resuming video rendering after page refresh:", savedJob.jobId);
                 setJobId(savedJob.jobId);
                 setJobStatus(data.status);
+        if (typeof data.progress === 'number') {
+          setJobProgress((prev) => Math.max(prev, Math.min(99, data.progress)));
+        } else if (data.status === 'processing') {
+          setJobProgress((prev) => (prev < 92 ? Math.min(92, prev + 1) : prev));
+        }
+        if (data.progress_message) {
+          setJobStageMsg(data.progress_message);
+        }
                 setIsGeneratingVideo(true);
                 pollStatus(savedJob.jobId);
               } else if (data.status === 'completed') {
@@ -1650,6 +1660,8 @@ function App() {
     setRenderError(null);
     setIsGeneratingVideo(true);
     setJobStatus('initializing');
+    setJobProgress(4);
+    setJobStageMsg('Preparing AI Director & Audio Engine...');
     setJobId(null);
     setCloudinaryUrl(null);
     setDownloadUrl(null);
@@ -1829,6 +1841,14 @@ function App() {
           return;
         }
         setJobStatus(data.status);
+        if (typeof data.progress === 'number') {
+          setJobProgress((prev) => Math.max(prev, Math.min(99, data.progress)));
+        } else if (data.status === 'processing') {
+          setJobProgress((prev) => (prev < 92 ? Math.min(92, prev + 1) : prev));
+        }
+        if (data.progress_message) {
+          setJobStageMsg(data.progress_message);
+        }
         
         if (data.status === 'completed' || data.status === 'failed' || data.status === 'cancelled') {
           if (pollIntervalRef.current) {
@@ -3438,15 +3458,14 @@ function App() {
                   </select>
                 </div>
                 <div className="form-group" style={{ marginBottom: 0 }}>
-                  <label>⏱️ Target Duration ({duration}s)</label>
-                  <input
-                    type="range"
-                    min="15"
-                    max="90"
-                    step="5"
-                    value={duration}
-                    onChange={(e) => setDuration(parseInt(e.target.value, 10))}
-                  />
+                  <label>⏱️ Duration Mode</label>
+                  <div style={{
+                    padding: '10px 12px', borderRadius: '10px',
+                    background: 'rgba(251, 191, 36, 0.10)', border: '1px solid rgba(251, 191, 36, 0.35)',
+                    color: '#fde68a', fontSize: '0.82rem', fontWeight: 600
+                  }}>
+                    🤖 Auto-Decided from Full Script / Song Length
+                  </div>
                 </div>
               </div>
             </div>
@@ -3970,11 +3989,19 @@ function App() {
                     loop 
                     autoplay
                   ></lottie-player>
-                  <h4 style={{ color: '#ffffff', fontSize: '1.15rem', marginTop: '10px', marginBottom: '6px', fontWeight: '800' }}>
-                    🎬 Rendering Your AI Video...
+                  <h4 style={{ color: '#ffffff', fontSize: '1.15rem', marginTop: '10px', marginBottom: '8px', fontWeight: '800' }}>
+                    🎬 Rendering Your AI Video... ({jobProgress}%)
                   </h4>
-                  <p style={{ color: '#c084fc', fontSize: '0.85rem', fontWeight: 'bold', marginBottom: '6px' }}>
-                    Combining Voice, Visual Clips, Subtitles & Background Music
+                  <div style={{ maxWidth: '420px', margin: '0 auto 10px auto', height: '10px', background: 'rgba(15, 23, 42, 0.85)', borderRadius: '999px', overflow: 'hidden', border: '1px solid rgba(168, 85, 247, 0.35)' }}>
+                    <div style={{
+                      width: `${Math.max(4, jobProgress)}%`,
+                      height: '100%',
+                      background: 'linear-gradient(90deg, #a855f7, #f59e0b)',
+                      transition: 'width 0.4s ease'
+                    }} />
+                  </div>
+                  <p style={{ color: '#c084fc', fontSize: '0.88rem', fontWeight: 'bold', marginBottom: '6px' }}>
+                    {jobStageMsg || 'Combining Voice, Visual Clips, Subtitles & Background Music'}
                   </p>
                   <p style={{ color: '#94a3b8', fontSize: '0.8rem', margin: 0 }}>
                     💡 You can keep using the dashboard! Edit scripts, change settings, or view history while rendering proceeds.

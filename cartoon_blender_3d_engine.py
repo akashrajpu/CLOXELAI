@@ -651,11 +651,34 @@ def _gemini_plan_song_scenes(song_title: str, singer: str, raw_lyrics: list[str]
     return {}
 
 
-def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, cancel_check_fn=None) -> dict:
+def _probe_audio_duration(audio_path: Path, fallback: float = 30.0, max_cap: float = 600.0) -> float:
+    """Probe exact natural duration of an audio file using ffprobe."""
+    try:
+        pr = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(audio_path)],
+            capture_output=True, text=True, timeout=10,
+        )
+        val = float(pr.stdout.strip() or 0)
+        if val > 1.0:
+            return round(min(max_cap, val), 2)
+    except Exception:
+        pass
+    return float(fallback)
+
+
+def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, cancel_check_fn=None, progress_cb=None) -> dict:
     """Zero-GPU Server Planner for 🎬 3D Cartoon Blender New (Story / Explainer):
     Accepts YouTube link voice, written script/topic, OR uploaded voiceover audio.
-    Uses Gemini API + studied Blender Director KB, then renders 3D on User Browser GPU!"""
+    Auto-decides full duration from script or audio, uses Gemini + Director KB, then renders on Browser GPU!"""
+    def _prog(pct: int, msg: str):
+        if progress_cb:
+            try:
+                progress_cb(pct, msg)
+            except Exception:
+                pass
+
     print(f"⚡ [CLIENT GPU BUNDLE] Planning 3D Cartoon Blender scenes + audio on server for Job {job_id}...")
+    _prog(12, "Initializing 3D Story Workspace...")
     studio_dir = Path(job_dir).resolve() / "cb3d"
     subprocess.run([sys.executable, str(SCRIPTS_DIR / "init_project.py"), str(studio_dir)], check=True)
 
@@ -672,51 +695,44 @@ def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, can
         raise ValueError("Please provide a YouTube video link, write a script/topic, or upload a voiceover audio file.")
 
     mood, lang, tts_voice, badge = _detect_mood_and_lang(topic, full_script, getattr(req, "voice_id", ""))
-    dur = int(getattr(req, "duration", 45) or 45)
-    dur = max(12, min(120, dur))
     aspect = "9:16" if (getattr(req, "video_type", "") == "short" or str(getattr(req, "aspect_ratio", "16:9")) == "9:16") else "16:9"
     width = 1080 if aspect == "9:16" else 1280
     height = 1920 if aspect == "9:16" else 720
     out_wav = Path(job_dir).resolve() / "client_mix.wav"
 
-    # Path 1 / 2: External Voice Audio (Uploaded Voiceover OR YouTube Link Audio)
+    # Path 1 / 2: External Voice Audio (Uploaded Voiceover OR YouTube Link Audio) — keep full natural duration!
     external_audio_ready = False
     if has_upload:
+        _prog(28, "Processing uploaded voiceover audio...")
         subprocess.run(
-            ["ffmpeg", "-y", "-i", uploaded_audio, "-t", str(dur), "-ar", "44100", "-ac", "2", str(out_wav)],
-            timeout=35,
+            ["ffmpeg", "-y", "-i", uploaded_audio, "-ar", "44100", "-ac", "2", str(out_wav)],
+            timeout=60,
             check=True,
         )
         external_audio_ready = out_wav.exists()
     elif has_yt:
+        _prog(25, "Downloading voice track from YouTube link...")
         raw_dl = Path(job_dir).resolve() / "yt_voice.%(ext)s"
         subprocess.run(
             ["yt-dlp", "-x", "--audio-format", "wav", "-o", str(raw_dl), yt_voice_url],
-            timeout=55,
+            timeout=90,
             check=True,
         )
         dl_wav = Path(job_dir).resolve() / "yt_voice.wav"
         if dl_wav.exists():
             subprocess.run(
-                ["ffmpeg", "-y", "-i", str(dl_wav), "-t", str(dur), "-ar", "44100", "-ac", "2", str(out_wav)],
-                timeout=35,
+                ["ffmpeg", "-y", "-i", str(dl_wav), "-ar", "44100", "-ac", "2", str(out_wav)],
+                timeout=60,
                 check=True,
             )
             external_audio_ready = out_wav.exists()
 
+    _prog(45, "Planning 3D scenes with Gemini AI & Director KB...")
     plan = _plan_story_scenes(req, mood, lang, tts_voice)
     scenes_cfg = _enrich_scenes_with_director_kb(plan["scenes"], topic or "3D Story", aspect)
 
     if external_audio_ready:
-        # Probe actual audio duration and distribute scenes evenly synced to external voice
-        try:
-            pr = subprocess.run(
-                ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(out_wav)],
-                capture_output=True, text=True, timeout=10,
-            )
-            actual_dur = max(8.0, min(float(dur), float(pr.stdout.strip() or dur)))
-        except Exception:
-            actual_dur = float(dur)
+        actual_dur = _probe_audio_duration(out_wav, fallback=45.0, max_cap=600.0)
         n_sc = max(1, len(scenes_cfg))
         step = round(actual_dur / n_sc, 2)
         tl, cut_arr = [], [0.0]
@@ -725,7 +741,9 @@ def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, can
             en_t = round((i + 1) * step, 2) if i < n_sc - 1 else round(actual_dur, 2)
             tl.append({"id": i, "start": st_t, "end": en_t, "caption": sc.get("caption", "")})
             cut_arr.append(en_t)
+        _prog(90, "Syncing 3D scene timeline to voiceover...")
     else:
+        _prog(60, "Synthesizing expressive AI voiceover for full script...")
         plan_path = studio_dir / "voice/story_plan.json"
         plan_path.write_text(
             json.dumps({"voice": tts_voice, "lang": lang, "scenes": scenes_cfg}, indent=2, ensure_ascii=False),
@@ -740,6 +758,7 @@ def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, can
         cut_arr = [s["start"] for s in tl] + [tl[-1]["end"]]
         if cancel_check_fn and cancel_check_fn():
             return {}
+        _prog(85, "Mixing cinematic background score & SFX...")
         subprocess.run(
             [sys.executable, str(studio_dir / "mix_audio.py"), "--mood", mood, "--timeline", "voice/story_timeline.json", "--out", "voice/mix.wav"],
             cwd=str(studio_dir),
@@ -747,6 +766,7 @@ def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, can
         )
         shutil.copy2(studio_dir / "voice/mix.wav", out_wav)
 
+    _prog(96, "Handing over 3D scenes to your Device GPU...")
     return {
         "engine": "cartoon_blender_3d",
         "job_id": job_id,
@@ -767,12 +787,20 @@ def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, can
     }
 
 
-def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_check_fn=None) -> dict:
+def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_check_fn=None, progress_cb=None) -> dict:
     """Zero-GPU Server Planner for 🎬 Blender Song Video:
     Requires YouTube Song Link, Singer/Song Name (auto-random hit by singer if no song title), OR Uploaded Song Audio.
-    Calls Gemini API + Director KB to choreograph 3D beats, then renders 100% on User Browser GPU!"""
+    Auto-decides full duration from song audio, calls Gemini + Director KB, then renders on User Browser GPU!"""
     import random as _rnd
+    def _prog(pct: int, msg: str):
+        if progress_cb:
+            try:
+                progress_cb(pct, msg)
+            except Exception:
+                pass
+
     print(f"🎶 [CLIENT GPU BUNDLE] Preparing Blender Song audio + Gemini 3D beat timeline for Job {job_id}...")
+    _prog(15, "Fetching song audio...")
     jdir = Path(job_dir).resolve()
     jdir.mkdir(parents=True, exist_ok=True)
     out_mp3 = jdir / "client_song.mp3"
@@ -781,8 +809,6 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     song_title = (getattr(req, "song_title", None) or "").strip()
     song_url = (getattr(req, "song_url", None) or "").strip()
     uploaded_audio = (getattr(req, "uploaded_audio_path", None) or "").strip()
-    dur = int(getattr(req, "duration", 30) or 30)
-    dur = max(12, min(90, dur))
 
     has_upload = bool(uploaded_audio and os.path.exists(uploaded_audio))
     has_yt = bool(song_url and song_url.startswith("http"))
@@ -790,33 +816,32 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     if not (has_upload or has_yt or has_singer):
         raise ValueError("Please provide a YouTube song link, enter Singer/Song name, or upload a song audio file.")
 
-    # 1. Acquire song audio from Uploaded Audio -> YouTube Link -> Singer/Song Saavn Search (random hit if only singer!)
+    # 1. Acquire FULL song audio without arbitrary duration trimming
     acquired = False
     if has_upload:
+        _prog(30, "Converting uploaded song audio...")
         subprocess.run(
-            ["ffmpeg", "-y", "-i", uploaded_audio, "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
-            timeout=35,
+            ["ffmpeg", "-y", "-i", uploaded_audio, "-acodec", "libmp3lame", str(out_mp3)],
+            timeout=60,
             check=True,
         )
         acquired = out_mp3.exists()
 
     if not acquired and has_yt:
+        _prog(30, "Downloading song from YouTube link...")
         raw_dl = jdir / "raw_song.%(ext)s"
         subprocess.run(
             ["yt-dlp", "-x", "--audio-format", "mp3", "-o", str(raw_dl), song_url],
-            timeout=50,
+            timeout=90,
             check=True,
         )
         dl_mp3 = jdir / "raw_song.mp3"
         if dl_mp3.exists():
-            subprocess.run(
-                ["ffmpeg", "-y", "-i", str(dl_mp3), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
-                timeout=30,
-                check=True,
-            )
+            shutil.move(str(dl_mp3), str(out_mp3))
             acquired = out_mp3.exists()
 
     if not acquired and has_singer:
+        _prog(30, f"Searching song for {singer or song_title}...")
         q = requests.utils.quote(f"{singer} {song_title}".strip())
         r = requests.get(f"https://saavn.dev/api/search/songs?query={q}&limit=8", timeout=15)
         if r.status_code == 200:
@@ -829,10 +854,10 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
                 best = urls[-1].get("url") if urls else None
                 if best:
                     raw_m4a = jdir / "saavn.mp4"
-                    raw_m4a.write_bytes(requests.get(best, timeout=25).content)
+                    raw_m4a.write_bytes(requests.get(best, timeout=30).content)
                     subprocess.run(
-                        ["ffmpeg", "-y", "-i", str(raw_m4a), "-t", str(dur), "-acodec", "libmp3lame", str(out_mp3)],
-                        timeout=30,
+                        ["ffmpeg", "-y", "-i", str(raw_m4a), "-acodec", "libmp3lame", str(out_mp3)],
+                        timeout=60,
                         check=True,
                     )
                     acquired = out_mp3.exists()
@@ -840,11 +865,14 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     if not acquired:
         raise RuntimeError("Could not download or decode song audio from the provided source. Please try uploading the MP3 or checking the link/singer name.")
 
-    # 2. Call Gemini API + Director KB to choreograph bespoke 3D scenes & beat timeline
+    # Auto-detect full natural song duration!
+    dur = _probe_audio_duration(out_mp3, fallback=60.0, max_cap=420.0)
+    _prog(62, f"Choreographing 3D song beats ({int(dur)}s) with Gemini AI...")
+
     raw_lyrics = [ln.strip() for ln in str(getattr(req, "song_lyrics", "") or "").splitlines() if ln.strip()]
     display_title = song_title or singer or "3D Blender Song"
-    n_beats = max(4, min(10, len(raw_lyrics) if raw_lyrics else round(dur / 5)))
-    gem = _gemini_plan_song_scenes(display_title, singer, raw_lyrics, dur, n_beats)
+    n_beats = max(6, min(28, len(raw_lyrics) if raw_lyrics else round(dur / 7)))
+    gem = _gemini_plan_song_scenes(display_title, singer, raw_lyrics, int(dur), n_beats)
     gem_scenes = gem.get("scenes") or []
     song_mood = gem.get("mood") or (getattr(req, "song_mood", None) or "epic")
 
@@ -871,6 +899,7 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
 
     aspect = "9:16" if str(getattr(req, "aspect_ratio", "16:9")) == "9:16" else "16:9"
     scenes_cfg = _enrich_scenes_with_director_kb(scenes_cfg, display_title, aspect)
+    _prog(95, "Handing over 3D Song stage to your Device GPU...")
     return {
         "engine": "blender_song_video",
         "job_id": job_id,

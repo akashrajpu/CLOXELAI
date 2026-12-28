@@ -2025,6 +2025,7 @@ def full_process(req: VideoRequest, job_id: str):
                 job_id=job_id,
                 job_dir=job_dir,
                 cancel_check_fn=lambda: jobs.get(job_id, {}).get("status") == "cancelled",
+                progress_cb=lambda pct, msg: update_job_status(job_id, {"progress": pct, "progress_message": msg}),
             )
             if jobs.get(job_id, {}).get("status") == "cancelled":
                 return
@@ -2157,6 +2158,7 @@ def full_process(req: VideoRequest, job_id: str):
                 job_id=job_id,
                 job_dir=job_dir,
                 cancel_check_fn=lambda: jobs.get(job_id, {}).get("status") == "cancelled",
+                progress_cb=lambda pct, msg: update_job_status(job_id, {"progress": pct, "progress_message": msg}),
             )
             if jobs.get(job_id, {}).get("status") == "cancelled":
                 print(f"🛑 [WORKFLOW CANCELLED] Job ID {job_id} was cancelled during 3D Cartoon Blender planning.")
@@ -2390,6 +2392,7 @@ def full_process(req: VideoRequest, job_id: str):
                 print(f"🛑 [WORKFLOW CANCELLED] User cancelled Job ID {job_id} at Scene {i+1}. Stopping immediately...")
                 return
             sc_progress = 10 + int(((i + 1) / total_scenes) * 40)
+            update_job_status(job_id, {"progress": sc_progress, "progress_message": f"Building scene {i+1}/{total_scenes}..."})
             print(f"\n🎙️ [PROGRESS {sc_progress}%] STEP 2 & 3 ({i+1}/{total_scenes}): Synthesizing Voice & Fetching Assets for Scene {i+1}...")
             
             a_path = os.path.join(job_dir, f"audio_{i}.mp3")
