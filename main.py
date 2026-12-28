@@ -3110,7 +3110,9 @@ def full_process(req: VideoRequest, job_id: str):
         except Exception:
             pass
         try:
-            if os.path.exists(job_dir):
+            if jobs.get(job_id, {}).get("status") == "client_render_ready":
+                print(f"⏳ [CLIENT GPU] Preserving {job_dir} audio for browser GPU download...")
+            elif os.path.exists(job_dir):
                 shutil.rmtree(job_dir, ignore_errors=True)
                 print(f"🧹 Cleaned up temp scene directory: {job_dir}")
         except Exception as err:
