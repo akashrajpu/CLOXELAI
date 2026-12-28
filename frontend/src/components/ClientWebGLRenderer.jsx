@@ -357,7 +357,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         const glCanvas = document.createElement('canvas');
         glCanvas.width = glW;
         glCanvas.height = glH;
-        renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, powerPreference: 'high-performance' });
+        renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(1);
         renderer.setSize(glW, glH, false);
         renderer.shadowMap.enabled = true;
@@ -762,6 +762,10 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         source.connect(analyser);
         if (dest) analyser.connect(dest);
 
+        // Paint initial dark frame before captureStream() so video track starts immediately with valid frames
+        ctx2d.fillStyle = '#090d16';
+        ctx2d.fillRect(0, 0, W, H);
+
         const hasCaptureStream = typeof masterCanvas.captureStream === 'function';
         const tracks = hasCaptureStream ? [...masterCanvas.captureStream(FPS).getVideoTracks()] : [];
         if (dest && dest.stream) tracks.push(...dest.stream.getAudioTracks());
@@ -775,11 +779,14 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
 
         if (hasCaptureStream && typeof MediaRecorder !== 'undefined' && tracks.length > 0) {
           const combinedStream = new MediaStream(tracks);
+          // Prefer rock-solid WebM VP8+Opus (Chrome/Android/Edge) -> server remuxes to seekable H.264 MP4!
+          // Keep MP4 only as fallback for iOS Safari which lacks WebM MediaRecorder.
           const mimeCandidates = [
+            'video/webm;codecs=vp8,opus',
+            'video/webm;codecs=vp9,opus',
+            'video/webm',
             'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
             'video/mp4',
-            'video/webm;codecs=vp8,opus',
-            'video/webm',
           ];
           const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
           const isMp4Native = mimeType.includes('mp4');
@@ -981,7 +988,11 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             setProgress(Math.min(99, Math.round((elapsed / totalDur) * 100)));
             setPhaseLabel(`Rendering 3D Scene ${beatIdx + 1}/${scenesList.length} on Your GPU (${Math.round(elapsed)}s / ${Math.round(totalDur)}s)`);
           }
-          rafId = requestAnimationFrame(animateFrame);
+          if (typeof document !== 'undefined' && document.hidden) {
+            rafId = setTimeout(animateFrame, Math.round(1000 / FPS));
+          } else {
+            rafId = requestAnimationFrame(animateFrame);
+          }
         };
 
         rafId = requestAnimationFrame(animateFrame);
