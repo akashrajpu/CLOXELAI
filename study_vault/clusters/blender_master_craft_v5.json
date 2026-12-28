@@ -1,0 +1,1450 @@
+{
+  "schema_version": "5.0-master-craft",
+  "studied_corpus": {
+    "videos_count": 15,
+    "total_minutes_studied": 325.6,
+    "total_cues_mined": 6835,
+    "channels": {
+      "Professor Of How": [
+        {
+          "id": "vMrV3wI_cpY",
+          "topic": "Street-Dogs Crisis & Solution",
+          "dur_s": 1723.9,
+          "avg_shot_s": 4.16,
+          "cues": 800
+        },
+        {
+          "id": "aV1SXJ9Km_0",
+          "topic": "Nuclear Winter Apocalypse",
+          "dur_s": 1322.7,
+          "avg_shot_s": 2.78,
+          "cues": 600
+        },
+        {
+          "id": "2rNngXiqWzY",
+          "topic": "26/11 Taj Hotel Attack",
+          "dur_s": 1706.8,
+          "avg_shot_s": 4.12,
+          "cues": 799
+        },
+        {
+          "id": "wvQP7YeW6ss",
+          "topic": "Starlink vs Jio Tech Rivalry",
+          "dur_s": 1708.0,
+          "avg_shot_s": 5.13,
+          "cues": 787
+        },
+        {
+          "id": "5Ha0OiIW1ro",
+          "topic": "Saddam Hussein Manhunt",
+          "dur_s": 1694.5,
+          "avg_shot_s": 7.07,
+          "cues": 767
+        },
+        {
+          "id": "txuFqQG0G_w",
+          "topic": "1971 India-Pakistan War",
+          "dur_s": 2517.7,
+          "avg_shot_s": 5.39,
+          "cues": 1153
+        },
+        {
+          "id": "kCntm8Z2Oag",
+          "topic": "Kakori Train Action Heist",
+          "dur_s": 1462.0,
+          "avg_shot_s": 5.68,
+          "cues": 678
+        },
+        {
+          "id": "dKvb6G56vPo",
+          "topic": "Sivakasi Firecrackers Expose",
+          "dur_s": 1447.0,
+          "avg_shot_s": 4.36,
+          "cues": 656
+        }
+      ],
+      "Dhruv Rathee 3D": [
+        {
+          "id": "-e72F_bBcqA",
+          "topic": "Uttarkashi 41 Workers Tunnel Rescue",
+          "dur_s": 1459.0,
+          "avg_shot_s": 4.96,
+          "cues": 595
+        }
+      ],
+      "Fern (Pure 3D Mystery Cinema)": [
+        {
+          "id": "03PJMQ5b2PE",
+          "topic": "The Jewel Thieves Who Outsmarted the World",
+          "dur_s": 1284.0,
+          "avg_shot_s": 2.12
+        }
+      ],
+      "Animagraffs (Pure Blender Engineering)": [
+        {
+          "id": "PRWwXeRIvoI",
+          "topic": "How Nuclear Power Works",
+          "dur_s": 2807.0,
+          "avg_shot_s": 88.0
+        }
+      ],
+      "Jared Owen (Pure Blender Cutaways)": [
+        {
+          "id": "0AqxJn_iLxs",
+          "topic": "How the Orion Spacecraft Works",
+          "dur_s": 883.1,
+          "avg_shot_s": 8.79
+        },
+        {
+          "id": "VRpHuznm0j0",
+          "topic": "How Does a Spacesuit Work?",
+          "dur_s": 781.1,
+          "avg_shot_s": 9.47
+        }
+      ],
+      "Zack D Films (3D Story Shorts)": [
+        {
+          "id": "uHjkkrlJHXM",
+          "topic": "How Wall Street Got Its Name",
+          "dur_s": 31.7,
+          "avg_shot_s": 4.29
+        },
+        {
+          "id": "0cKZiJCtCzA",
+          "topic": "Spider-Man Tray Scene Physics",
+          "dur_s": 32.0,
+          "avg_shot_s": 6.94
+        }
+      ]
+    },
+    "measured_cue_trigger_frequencies_4906_cues": {
+      "location_map_move": "15.8% (774 hits)",
+      "question_hook_pivot": "12.9% (632 hits)",
+      "contrast_twist": "9.9% (486 hits)",
+      "stat_shock_number": "7.9% (389 hits)",
+      "anatomy_symptom_xray": "5.2% (254 hits)",
+      "cold_open_or_time_hook": "5.2% (253 hits)",
+      "underground_internal": "4.0% (198 hits)",
+      "solution_step_action": "3.3% (164 hits)",
+      "proof_document_cite": "2.0% (97 hits)",
+      "chapter_pivot_reset": "0.5% (25 hits — every video's structural hinge)"
+    }
+  },
+  "forensic_measurements_v5": {
+    "ZackD_Short_WallSt": {
+      "id": "uHjkkrlJHXM",
+      "audio": {
+        "analyzed_s": 31.7,
+        "median_db": -12.7,
+        "dynamic_range_p95_p10_db": 19.8,
+        "impact_spikes_per_min": 3.8,
+        "dramatic_pauses_per_min": 0.0,
+        "sample_pauses": []
+      },
+      "visual": {
+        "frames_sampled_2fps": 63,
+        "luma_p10_shadow": 0.213,
+        "luma_p50_mid": 0.456,
+        "luma_p90_hi": 0.674,
+        "contrast_ratio_p90_p10": 3.16,
+        "saturation_median": 0.243,
+        "saturation_p95_accent": 0.656,
+        "shadow_R_minus_B": 0.061,
+        "highlight_R_minus_B": -0.001,
+        "center_to_edge_sharpness_dof": 1.1,
+        "active_camera_motion_pct": 100.0,
+        "median_intra_motion": 0.1003,
+        "shot_count": 15,
+        "shot_p25_s": 1.0,
+        "shot_median_s": 1.5,
+        "shot_p75_s": 2.5
+      }
+    },
+    "ZackD_Short_SpiderMan": {
+      "id": "0cKZiJCtCzA",
+      "audio": {
+        "analyzed_s": 32.0,
+        "median_db": -11.4,
+        "dynamic_range_p95_p10_db": 19.8,
+        "impact_spikes_per_min": 3.8,
+        "dramatic_pauses_per_min": 0.0,
+        "sample_pauses": []
+      },
+      "visual": {
+        "frames_sampled_2fps": 64,
+        "luma_p10_shadow": 0.183,
+        "luma_p50_mid": 0.381,
+        "luma_p90_hi": 0.599,
+        "contrast_ratio_p90_p10": 3.27,
+        "saturation_median": 0.356,
+        "saturation_p95_accent": 0.766,
+        "shadow_R_minus_B": 0.086,
+        "highlight_R_minus_B": 0.088,
+        "center_to_edge_sharpness_dof": 0.96,
+        "active_camera_motion_pct": 100.0,
+        "median_intra_motion": 0.0925,
+        "shot_count": 6,
+        "shot_p25_s": 2.0,
+        "shot_median_s": 2.25,
+        "shot_p75_s": 2.88
+      }
+    },
+    "Fern_JewelHeist": {
+      "id": "03PJMQ5b2PE",
+      "audio": {
+        "analyzed_s": 300.0,
+        "median_db": -17.6,
+        "dynamic_range_p95_p10_db": 19.5,
+        "impact_spikes_per_min": 25.8,
+        "dramatic_pauses_per_min": 2.6,
+        "sample_pauses": [
+          [
+            93.15,
+            0.35
+          ],
+          [
+            104.2,
+            0.3
+          ],
+          [
+            108.3,
+            0.3
+          ],
+          [
+            115.3,
+            0.65
+          ],
+          [
+            119.95,
+            0.65
+          ],
+          [
+            142.4,
+            0.3
+          ],
+          [
+            148.45,
+            0.45
+          ],
+          [
+            186.9,
+            0.7
+          ]
+        ]
+      },
+      "visual": {
+        "frames_sampled_2fps": 600,
+        "luma_p10_shadow": 0.065,
+        "luma_p50_mid": 0.213,
+        "luma_p90_hi": 0.668,
+        "contrast_ratio_p90_p10": 10.23,
+        "saturation_median": 0.187,
+        "saturation_p95_accent": 0.762,
+        "shadow_R_minus_B": 0.001,
+        "highlight_R_minus_B": 0.028,
+        "center_to_edge_sharpness_dof": 1.58,
+        "active_camera_motion_pct": 97.3,
+        "median_intra_motion": 0.0301,
+        "shot_count": 118,
+        "shot_p25_s": 1.0,
+        "shot_median_s": 1.5,
+        "shot_p75_s": 3.0
+      }
+    },
+    "PoH_SivakasiDisaster": {
+      "id": "dKvb6G56vPo",
+      "audio": {
+        "analyzed_s": 300.0,
+        "median_db": -18.1,
+        "dynamic_range_p95_p10_db": 15.3,
+        "impact_spikes_per_min": 15.4,
+        "dramatic_pauses_per_min": 0.2,
+        "sample_pauses": [
+          [
+            99.45,
+            0.3
+          ]
+        ]
+      },
+      "visual": {
+        "frames_sampled_2fps": 600,
+        "luma_p10_shadow": 0.078,
+        "luma_p50_mid": 0.339,
+        "luma_p90_hi": 0.604,
+        "contrast_ratio_p90_p10": 7.7,
+        "saturation_median": 0.237,
+        "saturation_p95_accent": 0.799,
+        "shadow_R_minus_B": -0.004,
+        "highlight_R_minus_B": 0.115,
+        "center_to_edge_sharpness_dof": 1.04,
+        "active_camera_motion_pct": 94.3,
+        "median_intra_motion": 0.0359,
+        "shot_count": 56,
+        "shot_p25_s": 3.0,
+        "shot_median_s": 4.5,
+        "shot_p75_s": 7.12
+      }
+    },
+    "PoH_KakoriHistorical": {
+      "id": "kCntm8Z2Oag",
+      "audio": {
+        "analyzed_s": 300.0,
+        "median_db": -18.3,
+        "dynamic_range_p95_p10_db": 18.6,
+        "impact_spikes_per_min": 24.8,
+        "dramatic_pauses_per_min": 0.8,
+        "sample_pauses": [
+          [
+            29.3,
+            1.35
+          ],
+          [
+            33.05,
+            1.0
+          ],
+          [
+            195.1,
+            0.25
+          ],
+          [
+            200.8,
+            0.25
+          ]
+        ]
+      },
+      "visual": {
+        "frames_sampled_2fps": 600,
+        "luma_p10_shadow": 0.069,
+        "luma_p50_mid": 0.199,
+        "luma_p90_hi": 0.451,
+        "contrast_ratio_p90_p10": 6.5,
+        "saturation_median": 0.23,
+        "saturation_p95_accent": 0.961,
+        "shadow_R_minus_B": 0.025,
+        "highlight_R_minus_B": 0.182,
+        "center_to_edge_sharpness_dof": 1.58,
+        "active_camera_motion_pct": 94.3,
+        "median_intra_motion": 0.0443,
+        "shot_count": 48,
+        "shot_p25_s": 2.5,
+        "shot_median_s": 4.25,
+        "shot_p75_s": 7.5
+      }
+    },
+    "PoH_26_11_Attack": {
+      "id": "2rNngXiqWzY",
+      "audio": {
+        "analyzed_s": 300.0,
+        "median_db": -18.5,
+        "dynamic_range_p95_p10_db": 14.8,
+        "impact_spikes_per_min": 8.8,
+        "dramatic_pauses_per_min": 0.0,
+        "sample_pauses": []
+      },
+      "visual": {
+        "frames_sampled_2fps": 600,
+        "luma_p10_shadow": 0.09,
+        "luma_p50_mid": 0.356,
+        "luma_p90_hi": 0.606,
+        "contrast_ratio_p90_p10": 6.76,
+        "saturation_median": 0.27,
+        "saturation_p95_accent": 0.857,
+        "shadow_R_minus_B": 0.011,
+        "highlight_R_minus_B": 0.138,
+        "center_to_edge_sharpness_dof": 0.91,
+        "active_camera_motion_pct": 90.1,
+        "median_intra_motion": 0.0321,
+        "shot_count": 61,
+        "shot_p25_s": 2.5,
+        "shot_median_s": 4.0,
+        "shot_p75_s": 6.5
+      }
+    },
+    "PoH_NuclearWinter": {
+      "id": "aV1SXJ9Km_0",
+      "audio": {
+        "analyzed_s": 300.0,
+        "median_db": -20.0,
+        "dynamic_range_p95_p10_db": 16.4,
+        "impact_spikes_per_min": 13.2,
+        "dramatic_pauses_per_min": 0.4,
+        "sample_pauses": [
+          [
+            111.65,
+            0.3
+          ],
+          [
+            112.4,
+            0.25
+          ]
+        ]
+      },
+      "visual": {
+        "frames_sampled_2fps": 600,
+        "luma_p10_shadow": 0.092,
+        "luma_p50_mid": 0.386,
+        "luma_p90_hi": 0.627,
+        "contrast_ratio_p90_p10": 6.8,
+        "saturation_median": 0.187,
+        "saturation_p95_accent": 0.841,
+        "shadow_R_minus_B": 0.017,
+        "highlight_R_minus_B": 0.136,
+        "center_to_edge_sharpness_dof": 1.18,
+        "active_camera_motion_pct": 96.7,
+        "median_intra_motion": 0.0468,
+        "shot_count": 105,
+        "shot_p25_s": 1.5,
+        "shot_median_s": 2.0,
+        "shot_p75_s": 3.5
+      }
+    },
+    "PoH_StreetDogs": {
+      "id": "vMrV3wI_cpY",
+      "audio": {
+        "analyzed_s": 300.0,
+        "median_db": -22.4,
+        "dynamic_range_p95_p10_db": 14.8,
+        "impact_spikes_per_min": 12.0,
+        "dramatic_pauses_per_min": 0.0,
+        "sample_pauses": []
+      },
+      "visual": {
+        "frames_sampled_2fps": 600,
+        "luma_p10_shadow": 0.059,
+        "luma_p50_mid": 0.165,
+        "luma_p90_hi": 0.512,
+        "contrast_ratio_p90_p10": 8.7,
+        "saturation_median": 0.2,
+        "saturation_p95_accent": 0.661,
+        "shadow_R_minus_B": 0.0,
+        "highlight_R_minus_B": 0.1,
+        "center_to_edge_sharpness_dof": 1.08,
+        "active_camera_motion_pct": 87.9,
+        "median_intra_motion": 0.0296,
+        "shot_count": 56,
+        "shot_p25_s": 2.0,
+        "shot_median_s": 4.0,
+        "shot_p75_s": 6.62
+      }
+    },
+    "Dhruv_UttarkashiTunnel": {
+      "id": "-e72F_bBcqA",
+      "audio": {
+        "analyzed_s": 300.0,
+        "median_db": -14.5,
+        "dynamic_range_p95_p10_db": 18.4,
+        "impact_spikes_per_min": 8.6,
+        "dramatic_pauses_per_min": 0.8,
+        "sample_pauses": [
+          [
+            77.2,
+            1.0
+          ],
+          [
+            86.2,
+            0.3
+          ],
+          [
+            149.0,
+            0.25
+          ],
+          [
+            153.9,
+            0.3
+          ]
+        ]
+      },
+      "visual": {
+        "frames_sampled_2fps": 600,
+        "luma_p10_shadow": 0.103,
+        "luma_p50_mid": 0.235,
+        "luma_p90_hi": 0.516,
+        "contrast_ratio_p90_p10": 5.04,
+        "saturation_median": 0.159,
+        "saturation_p95_accent": 0.779,
+        "shadow_R_minus_B": 0.036,
+        "highlight_R_minus_B": 0.107,
+        "center_to_edge_sharpness_dof": 2.04,
+        "active_camera_motion_pct": 95.3,
+        "median_intra_motion": 0.0392,
+        "shot_count": 59,
+        "shot_p25_s": 1.75,
+        "shot_median_s": 4.0,
+        "shot_p75_s": 7.0
+      }
+    },
+    "Animagraffs_NuclearPlant": {
+      "id": "PRWwXeRIvoI",
+      "audio": {
+        "analyzed_s": 300.0,
+        "median_db": -26.2,
+        "dynamic_range_p95_p10_db": 39.8,
+        "impact_spikes_per_min": 72.0,
+        "dramatic_pauses_per_min": 14.6,
+        "sample_pauses": [
+          [
+            169.4,
+            0.4
+          ],
+          [
+            173.35,
+            0.5
+          ],
+          [
+            174.95,
+            0.25
+          ],
+          [
+            176.2,
+            0.3
+          ],
+          [
+            178.2,
+            0.3
+          ],
+          [
+            181.95,
+            0.5
+          ],
+          [
+            185.7,
+            0.45
+          ],
+          [
+            186.2,
+            0.65
+          ]
+        ]
+      },
+      "visual": {
+        "frames_sampled_2fps": 600,
+        "luma_p10_shadow": 0.45,
+        "luma_p50_mid": 0.594,
+        "luma_p90_hi": 0.855,
+        "contrast_ratio_p90_p10": 1.9,
+        "saturation_median": 0.067,
+        "saturation_p95_accent": 0.161,
+        "shadow_R_minus_B": -0.015,
+        "highlight_R_minus_B": -0.002,
+        "center_to_edge_sharpness_dof": 1.69,
+        "active_camera_motion_pct": 92.1,
+        "median_intra_motion": 0.0378,
+        "shot_count": 0,
+        "shot_p25_s": 0.0,
+        "shot_median_s": 0.0,
+        "shot_p75_s": 0.0
+      }
+    },
+    "JaredOwen_Orion": {
+      "id": "0AqxJn_iLxs",
+      "audio": {
+        "analyzed_s": 300.0,
+        "median_db": -23.2,
+        "dynamic_range_p95_p10_db": 26.7,
+        "impact_spikes_per_min": 72.6,
+        "dramatic_pauses_per_min": 3.8,
+        "sample_pauses": [
+          [
+            10.6,
+            0.3
+          ],
+          [
+            12.55,
+            0.3
+          ],
+          [
+            30.15,
+            0.35
+          ],
+          [
+            61.75,
+            0.55
+          ],
+          [
+            109.65,
+            0.45
+          ],
+          [
+            112.55,
+            0.55
+          ],
+          [
+            115.35,
+            0.55
+          ],
+          [
+            115.95,
+            0.25
+          ]
+        ]
+      },
+      "visual": {
+        "frames_sampled_2fps": 600,
+        "luma_p10_shadow": 0.0,
+        "luma_p50_mid": 0.008,
+        "luma_p90_hi": 0.404,
+        "contrast_ratio_p90_p10": 20.22,
+        "saturation_median": 0.013,
+        "saturation_p95_accent": 0.921,
+        "shadow_R_minus_B": -0.005,
+        "highlight_R_minus_B": 0.018,
+        "center_to_edge_sharpness_dof": 2.06,
+        "active_camera_motion_pct": 76.2,
+        "median_intra_motion": 0.0284,
+        "shot_count": 36,
+        "shot_p25_s": 3.0,
+        "shot_median_s": 4.75,
+        "shot_p75_s": 8.25
+      }
+    },
+    "Shoorveer_RanaSanga_QHX": {
+      "id": "QHXfx7C4WUE",
+      "title": "SHOORVEER Tribute to RANA SANGA",
+      "audio": {
+        "analyzed_s": 238.5,
+        "median_db": -9.7,
+        "dynamic_range_p95_p10_db": 13.2,
+        "dramatic_pauses_per_min": 0.5
+      },
+      "visual": {
+        "luma_p10_shadow": 0.058,
+        "luma_p50_mid": 0.183,
+        "luma_p90_hi": 0.36,
+        "contrast_ratio_p90_p10": 6.25,
+        "saturation_median": 0.643,
+        "saturation_p95_accent": 0.987,
+        "shadow_R_minus_B": 0.142,
+        "highlight_R_minus_B": 0.324,
+        "center_to_edge_sharpness_dof": 1.66,
+        "active_camera_motion_pct": 97.8,
+        "median_intra_motion": 0.0456,
+        "shot_count": 41,
+        "shot_p25_s": 2.5,
+        "shot_median_s": 3.0,
+        "shot_p75_s": 7.5
+      }
+    },
+    "Shoorveer_Chhaava_AGIj": {
+      "id": "AGIj_S7_p1M",
+      "title": "SHOORVEER Tribute to Chhatrapati Sambhaji Maharaj | CHHAAVA",
+      "audio": {
+        "analyzed_s": 260.0,
+        "median_db": -10.5,
+        "dynamic_range_p95_p10_db": 9.8,
+        "dramatic_pauses_per_min": 0.2
+      },
+      "visual": {
+        "luma_p10_shadow": 0.019,
+        "luma_p50_mid": 0.121,
+        "luma_p90_hi": 0.343,
+        "contrast_ratio_p90_p10": 17.16,
+        "saturation_median": 0.832,
+        "saturation_p95_accent": 0.997,
+        "shadow_R_minus_B": 0.12,
+        "highlight_R_minus_B": 0.473,
+        "center_to_edge_sharpness_dof": 2.23,
+        "active_camera_motion_pct": 96.3,
+        "shot_count": 63,
+        "shot_p25_s": 1.5,
+        "shot_median_s": 2.5,
+        "shot_p75_s": 4.75
+      }
+    },
+    "Shoorveer_BappaRawal_DDo": {
+      "id": "DDo_RPrYZH0",
+      "title": "SHOORVEER Tribute to Bappa Rawal",
+      "audio": {
+        "analyzed_s": 260.0,
+        "median_db": -11.0,
+        "dynamic_range_p95_p10_db": 10.7,
+        "impact_spikes_per_min": 1.2,
+        "dramatic_pauses_per_min": 0.2
+      },
+      "visual": {
+        "luma_p10_shadow": 0.217,
+        "luma_p50_mid": 0.564,
+        "luma_p90_hi": 0.912,
+        "contrast_ratio_p90_p10": 4.19,
+        "saturation_median": 0.478,
+        "saturation_p95_accent": 0.992,
+        "shadow_R_minus_B": 0.052,
+        "highlight_R_minus_B": 0.38,
+        "center_to_edge_sharpness_dof": 1.4,
+        "active_camera_motion_pct": 97.5,
+        "shot_count": 78,
+        "shot_p25_s": 1.0,
+        "shot_median_s": 2.5,
+        "shot_p75_s": 4.38
+      }
+    }
+  },
+  "clusters": {
+    "1_shot_pacing_and_camera": {
+      "fern_mystery_cinema": {
+        "avg_shot_s": 2.1,
+        "range_s": [
+          1.2,
+          3.2
+        ],
+        "lens_mm": 35,
+        "camera": "shattering_glass_macro -> cctv_high -> board_glide",
+        "opening_rule": "Start mid-crash/action macro with timestamp HUD (`APRIL 15, 2007 9:45 PM`), never wide static"
+      },
+      "nuclear_disaster_urgent": {
+        "avg_shot_s": 2.8,
+        "range_s": [
+          1.5,
+          4.0
+        ],
+        "lens_mm": 28,
+        "camera": "fast_dolly_push + radial_blur_whip",
+        "opening_rule": "Immediate cockpit/disaster POV quote -> 1s pitch-black beat -> wide city blast"
+      },
+      "crime_investigation_social": {
+        "avg_shot_s": 4.1,
+        "range_s": [
+          2.2,
+          5.5
+        ],
+        "lens_mm": 35,
+        "camera": "host_2s <-> 3D_diorama_2s <-> xray_or_clip_1.5s",
+        "opening_rule": "Alternating cadence: NEVER hold 1 visual >3.5s during opening 90s hook"
+      },
+      "geopolitics_tech_comparison": {
+        "avg_shot_s": 5.2,
+        "range_s": [
+          3.5,
+          7.0
+        ],
+        "lens_mm": 32,
+        "camera": "ortho_pan + split_screen_50_50 + vertical_altitude_scale",
+        "opening_rule": "Rivalry diorama (boxing ring / opposing capitals) + social tweet card"
+      },
+      "historical_heist_thriller": {
+        "avg_shot_s": 5.7,
+        "range_s": [
+          3.8,
+          8.0
+        ],
+        "lens_mm": 36,
+        "camera": "locked_cam_time_morph + train_compartment_tracking",
+        "opening_rule": "Emotional climax teaser -> map origin pin -> side-scrolling vehicle diorama"
+      },
+      "manhunt_thriller_bunker": {
+        "avg_shot_s": 7.0,
+        "range_s": [
+          4.5,
+          9.0
+        ],
+        "lens_mm": 38,
+        "camera": "slow_creep_push + subterranean_cross_section",
+        "opening_rule": "Night thermal searchlight raid -> underground cross-section descent"
+      },
+      "blender_technical_cutaway": {
+        "avg_shot_s": 9.0,
+        "range_s": [
+          6.5,
+          13.0
+        ],
+        "lens_mm": 40,
+        "camera": "continuous_orbital_glide + shell_transparency_fade",
+        "opening_rule": "Assembled object -> fade/slice outer shell 90 deg + add black human scale silhouette"
+      },
+      "animagraffs_continuous_tour": {
+        "avg_shot_s": 24.0,
+        "range_s": [
+          12.0,
+          60.0
+        ],
+        "lens_mm": 42,
+        "camera": "zero_cut_continuous_morph + internal_fluid_flow",
+        "opening_rule": "Zoom through translucent concrete dome directly into working core without cutting"
+      },
+      "short_story_viral_3d": {
+        "avg_shot_s": 1.6,
+        "range_s": [
+          1.0,
+          2.5
+        ],
+        "lens_mm": 35,
+        "camera": "mid_action_closeup -> 90_deg_overhead -> sky_tilt_hero",
+        "opening_rule": "1s close action -> 2s drone reveal -> macro insert on noun"
+      },
+      "shoorveer_war_anthem": {
+        "avg_shot_s": 3.0,
+        "shot_p25_s": 2.5,
+        "shot_p75_s": 7.5,
+        "camera_grammar": "Whip-blur vertical/diagonal speed-pan transitions slamming into war arrow impact, low hero worm-eye sweeps over fort battlements & Blood Moon ridge, continuous 97.8% motion + camera shake",
+        "transitions": [
+          "speed_whip_blur_0.25s",
+          "chromatic_prism_flare",
+          "scalloped_arch_parchment_ink_bleed",
+          "sword_diagonal_slash_wipe"
+        ],
+        "typography_3d": "Chiseled extruded gold metallic Devanagari with filigree divider bars + volumetric top-down god rays inside stone frieze"
+      }
+    },
+    "2_pause_and_hold_rules": {
+      "cold_open_quote_drop": {
+        "trigger_cues": [
+          "dialogue quote",
+          "confirm visual",
+          "negotiate",
+          "goliyon ki aawaz",
+          "target spotted",
+          "गोलियों की आवाज",
+          "काम कर रहे थे",
+          "मजदूर काम"
+        ],
+        "hold_s": [
+          1.8,
+          3.9
+        ],
+        "visual": "1.0s pitch-black screen OR slow zoom on ominous 3D diorama + sub-bass boom drop in silence"
+      },
+      "chapter_root_pivot": {
+        "trigger_cues": [
+          "shuru se shuru karte hain",
+          "शुरू से शुरू करते हैं",
+          "pehle jaana padega",
+          "story starts",
+          "शुरू से",
+          "आइए जानते हैं",
+          "काकोरी ट्रेन एक्शन"
+        ],
+        "hold_s": [
+          2.0,
+          2.7
+        ],
+        "visual": "1s black beat -> Disclaimer slate -> Locked-camera Present-Day to Past dissolve (`200 yrs back` / `1984` pill flip)"
+      },
+      "twist_reveal_micro_pause": {
+        "trigger_cues": [
+          "aur...",
+          "lekin...",
+          "nakli",
+          "khilauna",
+          "sirf ek",
+          "खिलौना",
+          "नकली",
+          "सिर्फ",
+          "धोखा"
+        ],
+        "hold_s": [
+          1.6,
+          2.1
+        ],
+        "visual": "Hold frame with tight zoom-in + rising whoosh before flashing the reveal cutout"
+      },
+      "aftermath_devastation_linger": {
+        "trigger_cues": [
+          "gira di",
+          "jaanein chali gayi",
+          "khatam ho gaya",
+          "dar",
+          "bina kisi madad",
+          "प्रभावित",
+          "तबाही",
+          "मौत",
+          "जान",
+          "सुरंग डह"
+        ],
+        "hold_s": [
+          2.5,
+          5.8
+        ],
+        "visual": "Linger silently on smoke/ruins/memorial/framed portraits while score swells"
+      }
+    },
+    "3_cutout_and_overlay_grammar": {
+      "clay_color_coded_characters": {
+        "when": "Sensitive tragedies, packed sheds, terrorists vs victims, or illegal supervisors",
+        "cues": [
+          "mar gaye",
+          "attack",
+          "bheed",
+          "10,000",
+          "rabies",
+          "terrorist",
+          "laash",
+          "victim",
+          "crowd",
+          "लाश",
+          "हमला",
+          "भीड़",
+          "आतंक",
+          "मजदूर",
+          "फैक्ट्री"
+        ],
+        "visual": "Victims/crowds = matte emerald-green OR cobalt-blue clay figures; threats/negligent bosses = terracotta-red clay; active hero = full-color MakeHuman/porcelain"
+      },
+      "time_travel_locked_morph": {
+        "when": "Jumping backward or forward 20-200 years at the exact same location",
+        "cues": [
+          "saal pehle",
+          "साल पहले",
+          "200 yrs",
+          "100 साल",
+          "aaj ki nahi",
+          "आज की नहीं",
+          "present day"
+        ],
+        "visual": "Keep camera locked identically on street/factory; crossfade modern vehicles/glass out into sepia vintage architecture & flip bottom red pill (`Present Day` -> `1984` -> `1813`)"
+      },
+      "dual_split_screen_action": {
+        "when": "Simultaneous events happening across two separate cities/rooms (handler & shooter, control room & tank)",
+        "cues": [
+          "udhar",
+          "doosri taraf",
+          "दूसरी तरफ",
+          "phone par",
+          "फोन पे",
+          "एक तरफ",
+          "karachi"
+        ],
+        "visual": "50/50 split-screen with thin vertical glowing divider line showing both 3D locations acting in sync"
+      },
+      "newspaper_marker_sweep": {
+        "when": "Real proof, Supreme Court/government/CBI/WHO reports, historical headlines",
+        "cues": [
+          "report",
+          "WHO",
+          "CBI",
+          "supreme court",
+          "tribune",
+          "times of india",
+          "nytimes",
+          "newslaundry",
+          "indian express",
+          "PIB",
+          "sarkari",
+          "saboot",
+          "akhabar",
+          "data",
+          "रिपोर्ट",
+          "सुप्रीम कोर्ट",
+          "सबूत",
+          "सरकारी",
+          "अखबार"
+        ],
+        "visual": "Tilt paper 2-4 deg over blurred dark graph-grid desk, sweep glowing golden-yellow marker across key quote, pin circular photo or government seal (`PESO`/`WHO`) in corner"
+      },
+      "tweet_or_quote_card": {
+        "when": "Direct statement by leader, CEO, scientist, or whistleblower",
+        "cues": [
+          "tweet",
+          "kaha",
+          "bola",
+          "statement",
+          "ne kaha",
+          "post",
+          "likhta hai",
+          "quoted",
+          "ट्वीट",
+          "कहा",
+          "बोला",
+          "बयान"
+        ],
+        "visual": "Clean rounded X/Quote card over blurred studio + circular headshot + yellow marker underline on key phrase (or sepia portrait + quote on dark left space for historical leaders)"
+      },
+      "hexagon_or_memorial_portrait_roster": {
+        "when": "Introducing numbered team members, heroes, suspects, or commemorating victims",
+        "cues": [
+          "pehla",
+          "doosra",
+          "teesra",
+          "सदस्य",
+          "हीरो",
+          "22 auratein",
+          "क्रांतिकारी",
+          "names",
+          "team",
+          "members",
+          "heroes"
+        ],
+        "visual": "Sharp white/red hexagon portrait cards with circled index (`1, 2, 3`) OR dark wall of identical framed portraits with marigold garlands (`haar`) + panning camera"
+      },
+      "3d_pedestal_step_chain": {
+        "when": "Multi-step solutions, rescue options (`FIVE OPTION PLAN`), cause-and-effect chains",
+        "cues": [
+          "step",
+          "option",
+          "plan",
+          "solution",
+          "tarika",
+          "process",
+          "helpline",
+          "सॉल्यूशन",
+          "समाधान",
+          "कदम",
+          "पहला",
+          "दूसरा",
+          "विकल्प"
+        ],
+        "visual": "Dark charcoal studio stage with circular lit pedestal discs / radial company hub (`ONGC`/`NHIDCL`) linked by glowing curved white or dotted yellow arrows"
+      },
+      "pinboard_string_network": {
+        "when": "Detective work, conspiracies, intelligence trail (`Project Pink Panther` / `Saddam`)",
+        "cues": [
+          "link",
+          "network",
+          "mastermind",
+          "dhoondh",
+          "address",
+          "clue",
+          "conspiracy",
+          "sajish",
+          "intelligence",
+          "साजिश",
+          "नेटवर्क",
+          "खुफिया",
+          "सुराग"
+        ],
+        "visual": "Dark investigation board covered in polaroids, maps, interpol notices & torn notes linked by glowing thin crimson or yellow threads + smooth tilted DOF glide"
+      },
+      "floating_stat_pill_and_ratio_array": {
+        "when": "Exact weight, timer, ratio (`9 OUT OF 10`), mortality rate, stamp (`SOLD` / `REJECTED`)",
+        "cues": [
+          "sec",
+          "minute",
+          "kg",
+          "lakh",
+          "crore",
+          "percent",
+          "%",
+          "out of",
+          "every day",
+          "har roz",
+          "लाख",
+          "करोड़",
+          "प्रतिशत",
+          "में से",
+          "स्टाम्प"
+        ],
+        "visual": "High-contrast pill badge (`4400 KG`, `28 sec`, `~60 METERS`), OR 10-icon ratio grid (`9` lit orange vs `1` dim), OR red rectangular rubber stamp slapping onto 3D map/building"
+      },
+      "3d_space_target_and_checkmarks": {
+        "when": "Identifying specific culprit, coach, landmine, or auditing/counting units in wide scene",
+        "cues": [
+          "yeh exact",
+          "target",
+          "ginti",
+          "accountability",
+          "spotted",
+          "sandook",
+          "landmine",
+          "गिनती",
+          "निशाना",
+          "संदूक"
+        ],
+        "visual": "Glow whole target in emerald/orange + bounce pink/yellow arrow OR float red dashed circle / green checkmarks (`✓`) / red `X` directly inside 3D world space"
+      },
+      "torn_paper_split_wipe": {
+        "when": "Contrasting calm before disaster vs sudden chaos, or rich vs poor split",
+        "cues": [
+          "lekin achanak",
+          "लेकिन अचानक",
+          "contrast",
+          "compare",
+          "दूसरी तरफ"
+        ],
+        "visual": "Jagged vertical torn-paper white border edge sweeping or dividing peaceful color footage from dramatic documentary photo"
+      },
+      "rajput_scalloped_arch_parchment": {
+        "cues": [
+          "mewar",
+          "rana",
+          "sanga",
+          "chittor",
+          "khanwa",
+          "history",
+          "raja",
+          "kshatriya",
+          "राणा",
+          "मेवाड़",
+          "इतिहास"
+        ],
+        "visual_rule": "3D multifoil scalloped Mehrab arch foreground framing burnt-edge Mewar parchment manuscript + watercolor battle art + chiseled gold Devanagari"
+      }
+    },
+    "4_blender_3d_cutaway_and_lineup": {
+      "xray_anatomy_organ_cutaway": {
+        "when": "Medical symptom, poison effect, lungs/throat/brain reaction",
+        "cues": [
+          "gale",
+          "saans",
+          "lungs",
+          "dil",
+          "brain",
+          "jhatke",
+          "poison",
+          "zeher",
+          "disease",
+          "bimari",
+          "गले",
+          "सांस",
+          "फेफड़",
+          "दिल",
+          "दिमाग",
+          "झटके",
+          "ज़हर"
+        ],
+        "blender_setup": "Semi-transparent cyan Fresnel glass human bust + bright glowing crimson pulsing hotspot on affected organ"
+      },
+      "subterranean_soil_cross_section": {
+        "when": "Underground bunkers, storage tanks, collapsed tunnels (`900mm Pipes`), pipes, mines",
+        "cues": [
+          "zameen ke neeche",
+          "underground",
+          "bunker",
+          "gaddha",
+          "tank",
+          "tunnel",
+          "surang",
+          "pipe",
+          "buried",
+          "mine",
+          "जमीन के नीचे",
+          "टैंक",
+          "बंकर",
+          "गड्ढा",
+          "सुरंग"
+        ],
+        "blender_setup": "Side soil cross-section with measurement callout (`~60 METERS`), concrete chamber + single warm practical bulb OR glowing red drill vector inside transparent rock"
+      },
+      "exploded_shell_and_thermal_flow": {
+        "when": "Explaining machines, reactors, rockets, scrubbers, suits, pressure vessels",
+        "cues": [
+          "kaise kaam",
+          "mechanism",
+          "andar",
+          "device",
+          "scrubber",
+          "valve",
+          "engine",
+          "spacecraft",
+          "suit",
+          "reactor",
+          "मशीन",
+          "इंजन",
+          "वॉल्व"
+        ],
+        "blender_setup": "Fade outer metal/concrete dome to 15% glass opacity, show red-to-blue thermal gradient flow through pipes, add black human silhouette for true scale"
+      },
+      "side_by_side_scale_or_jail_lineup": {
+        "when": "Comparing models/heights (`12 KM vs 3 KM`), worker headcounts (`41 WORKERS`), or parallel multi-city events",
+        "cues": [
+          "comparison",
+          "vs",
+          "badlaav",
+          "evolution",
+          "size",
+          "pehle vs ab",
+          "41",
+          "teeno",
+          "लगभग",
+          "तुलना",
+          "तीनों"
+        ],
+        "blender_setup": "Dark void gradient, subjects/workers/stages lined left-to-right on X-axis with giant 3D glowing yellow text (`41 WORKERS`) behind OR city nameplates below (`GORAKHPUR / FAIZABAD / NAINI`)"
+      },
+      "3d_perspective_timeline_runway": {
+        "when": "Chronological multi-year progression (`1947 -> 1971`, `1979 -> 2003`, `2010 -> 2030`)",
+        "cues": [
+          "timeline",
+          "194",
+          "197",
+          "198",
+          "199",
+          "200",
+          "201",
+          "202",
+          "saalon mein",
+          "history",
+          "इतिहास",
+          "साल"
+        ],
+        "blender_setup": "Tilted 3D studio floor marked with extruded ticks & ribbon bars; vertical image cards rise straight up as camera flies down the timeline"
+      },
+      "rajput_war_fort_bastion_and_weapons": {
+        "cues": [
+          "talwar",
+          "baan",
+          "fort",
+          "qila",
+          "armor",
+          "horse",
+          "flag",
+          "bhagwa",
+          "sword",
+          "तलवार",
+          "बाण",
+          "किला"
+        ],
+        "setup": "Spawn from Pack 15 (Rana_Sanga_Rajput_Warrior, Chittorgarh_Fort_Bastion_Gateway, Rajput_Talwar_Gold_Hilt, War_Arrow_Ground_Impact, Surya_Chakra_War_Wheel, Rajput_Cavalry_Rider_Horse, Mewar_Parchment_War_Map, Aravalli_Battlefield_BloodMoon_Set)"
+      },
+      "blender_25d_pinterest_cutout_song": {
+        "cues": [
+          "blender song video",
+          "2.5d",
+          "cutout",
+          "shoorveer",
+          "maharana",
+          "shivaji",
+          "sambhaji",
+          "bappa rawal",
+          "bhakti",
+          "romantic"
+        ],
+        "studied_videos": [
+          "QHXfx7C4WUE",
+          "AGIj_S7_p1M",
+          "DDo_RPrYZH0"
+        ],
+        "layer_stack": [
+          "Layer 1 (Sky/World): Moody crimson-amber or golden sunset world gradient + glowing Blood Moon / Sunburst",
+          "Layer 2 (3D Vault Architecture z=+4..+8m): Chittorgarh bastions, Aravalli ridges, Mewar parchment map, palaces/temples from blender_asset_vault",
+          "Layer 3 (Pinterest BG-Removed Cutouts z=+0.5..+2.5m): Lyric-matched Pinterest illustrations lifted to RGBA via bg_remover (Apple Vision Saliency/Person + rembg fallback) & mounted via vault_lib.spawn_cutout_plane with rim emission & 2.5D parallax",
+          "Layer 4 (Foreground Occluder z=-2.5..-3.5m): Blurred scalloped stone arch, prison bars, spears, tree branch or palace balustrade (f/2.2-f/2.6 DOF -> 1.4x-2.23x sharpness dropoff)",
+          "Layer 5 (Typography & FX): Z-layered extruded metallic gold Devanagari placed cleanly in sky negative space or over glowing smoke + whip-blur transitions + embers & optical flare flashes"
+        ]
+      }
+    },
+    "5_color_grade_and_filter_rules": {
+      "bw_archival_flashback": {
+        "cues": [
+          "194",
+          "extinction",
+          "90 percent khatam",
+          "world war",
+          "purana zamana",
+          "siren",
+          "british",
+          "अंग्रेज",
+          "पुराना",
+          "execution"
+        ],
+        "blender_grade": "High-contrast monochrome / sterile white-grey clinical walls (or yellow aura glow on shadow photo)"
+      },
+      "night_thermal_searchlight": {
+        "cues": [
+          "raat",
+          "night",
+          "raid",
+          "helicopter",
+          "chhupa",
+          "dark",
+          "blackout",
+          "रात",
+          "अंधेरे"
+        ],
+        "blender_grade": "Deep midnight blue-slate (#0b1524) + crisp white volumetric light cones + emissive red alert marker"
+      },
+      "fern_porcelain_teal_noir": {
+        "cues": [
+          "heist",
+          "chori",
+          "mystery",
+          "vault",
+          "police",
+          "store",
+          "night guard",
+          "चोरी",
+          "रहस्य"
+        ],
+        "blender_grade": "Deep cyan-teal noir ambiance (#0b2226) + pale matte characters OR stark crimson suspect rim-light"
+      },
+      "crimson_crisis_alarm": {
+        "cues": [
+          "khatra",
+          "200 crore",
+          "explosion",
+          "disaster",
+          "leak",
+          "tabahi",
+          "alarm",
+          "लीक",
+          "खतर",
+          "तबाही",
+          "ज़हरीली",
+          "blast"
+        ],
+        "blender_grade": "Dark crimson key/rim glow + desaturated shadows + fast red optical light-leak cut + dual `HH:MM | DD-MM-YYYY` red LED HUD"
+      },
+      "warm_tungsten_interrogation": {
+        "cues": [
+          "band kamra",
+          "sawaal",
+          "secret",
+          "conspiracy",
+          "khufiya",
+          "negotiate",
+          "बंद कमरे",
+          "साजिश"
+        ],
+        "blender_grade": "Single overhead warm sodium/tungsten pool (#ff9c42) + deep black ambient falloff"
+      },
+      "cold_hospital_teal": {
+        "cues": [
+          "hospital",
+          "doctor",
+          "mareez",
+          "ward",
+          "vaccine",
+          "clinic",
+          "death",
+          "अस्पताल",
+          "डॉक्टर",
+          "मरीज"
+        ],
+        "blender_grade": "Desaturated cool slate-teal fluorescent fill + soft sterile reflections"
+      },
+      "sepia_parchment_dossier": {
+        "cues": [
+          "document",
+          "file",
+          "judgment",
+          "budget",
+          "evidence",
+          "treaty",
+          "रिपोर्ट",
+          "सुप्रीम कोर्ट",
+          "सबूत"
+        ],
+        "blender_grade": "Warm cream/parchment tint + edge DOF blur (8-12px) + yellow highlight accent"
+      },
+      "tactical_satellite_amber": {
+        "cues": [
+          "map",
+          "india",
+          "pakistan",
+          "iraq",
+          "border",
+          "km",
+          "sea route",
+          "satellite",
+          "नक्शा",
+          "बॉर्डर"
+        ],
+        "blender_grade": "Shaded matte contour terrain + saturated polygon fill + glowing distance measurement vector (`150 km` / `550 km`)"
+      },
+      "golden_solution_hope": {
+        "cues": [
+          "solution",
+          "success",
+          "zero",
+          "netherlands",
+          "model",
+          "future",
+          "bachaya",
+          "सॉल्यूशन",
+          "समाधान",
+          "भविष्य"
+        ],
+        "blender_grade": "Warm golden-hour sunlight + clean sunlit architecture + crisp green checkmarks"
+      },
+      "shoorveer_crimson_ember_godrays": {
+        "cues": [
+          "shoorveer",
+          "rana",
+          "sanga",
+          "rajput",
+          "yuddha",
+          "rakta",
+          "agni",
+          "talwar",
+          "khanwa",
+          "शूरवीर",
+          "राणा",
+          "रक्त",
+          "ज्वाला"
+        ],
+        "blender_grade": "Call vault_lib.setup_shoorveer_crimson_filter(scene): deep crimson-charcoal horizon fog (#6E0905->#080202), Blood Moon + diagonal top amber god-rays, AgX Medium High Contrast, FOG_GLOW glare (0.85), lens dispersion (0.005), warm shadow (R-B=+0.142) & ember-gold highlight (R-B=+0.324) split-tone + dark 8mm vignette"
+      }
+    },
+    "6_sound_design_triggers": {
+      "paper_rustle": [
+        "newspaper",
+        "report",
+        "file",
+        "Supreme Court",
+        "WHO",
+        "CBI",
+        "रिपोर्ट",
+        "सुप्रीम कोर्ट"
+      ],
+      "marker_highlight_swoosh": [
+        "yellow highlight",
+        "data point",
+        "percentage",
+        "red underline",
+        "लाख",
+        "प्रतिशत"
+      ],
+      "sub_bass_impact": [
+        "cold_open_pause",
+        "death toll",
+        "200 crore",
+        "explosion",
+        "chapter reset",
+        "शुरू से",
+        "लीक",
+        "41 workers"
+      ],
+      "whoosh_whip": [
+        "rapid montage cut",
+        "3D pedestal step advance",
+        "timeline flyover",
+        "Step",
+        "torn paper"
+      ],
+      "radar_sonar_ping": [
+        "map target dot",
+        "distance measurement",
+        "location reveal",
+        "नक्शा",
+        "km"
+      ],
+      "glass_shatter_or_siren": [
+        "crash",
+        "heist",
+        "emergency",
+        "nuclear",
+        "air raid",
+        "tank leak",
+        "1:00 AM",
+        "जहरीली गैस"
+      ]
+    }
+  },
+  "v5_craft_engineering_rules": {
+    "1_9x16_vertical_reels_grammar": {
+      "measured_benchmarks": "Zack D Films (med_shot 1.5s-2.25s, motion=100.0%) + Fern (med_shot 1.5s, contrast=10.23x, spikes/min=25.8)",
+      "target_micro_shot_count_for_40s": "18 to 24 crisp beats (1.5s - 2.3s avg, NEVER >3.5s on a single angle)",
+      "frame_fill_rule": "Hero subject/prop/face fills 55%-80% of vertical frame height; cut between Extreme Macro (85mm), Low Worm-Eye Hero (24mm), 90-deg Top-Down Bird's-Eye, OTS Foreground Blur, and Clean Cutaway",
+      "angle_jump_rule": "Every cut must shift camera azimuth >= 45 deg OR switch shot scale (Wide -> Macro -> Top-Down) so two consecutive frames never look like the same posture",
+      "caption_rule": "Pure white bold Hindi/English phrase (2-4 words per beat) with dark stroke/drop-shadow at y=73% vertical height; ZERO heavy black bars stretching across the bottom",
+      "motion_continuity": "100% of frames must have smooth ease-in-out dolly/orbit/push or subtle handheld drift (zero dead static holds except deliberate 0.8s pitch-black pause drops)"
+    },
+    "2_three_plane_staging_and_dof": {
+      "measured_benchmarks": "Dhruv Tunnel DOF=2.04x | Jared Owen DOF=2.06x | Animagraffs DOF=1.69x | Fern DOF=1.58x | PoH Kakori DOF=1.58x",
+      "rule": "Never leave midground empty on a flat plane. Build 3 layers: (1) Defocused foreground occluder (rusted pipe, chainlink fence, medical glass, window frame), (2) Razor-sharp rim-lit hero in mid-plane, (3) Volumetric hazy/lit city or industrial silhouette behind",
+      "camera_fstop": "Use f/2.0 - f/2.8 for macro gauges/valves/dossiers/faces, f/3.5 - f/4.5 for medium dioramas, and f/8.0+ only for full overhead maps"
+    },
+    "3_color_60_30_10_and_contrast_curve": {
+      "measured_benchmarks": "Fern luma=0.065/0.213/0.668 (C=10.23x), sat=0.187->0.762 | PoH Kakori sat=0.23->0.961 | Dhruv sat=0.159->0.779",
+      "rule": "Keep 60%-70% of architectural/street environment desaturated (saturation <= 0.25, shadow luma 0.06-0.10), 25%-30% cool/slate shadow fill (blue/cyan shadow bias), and reserve >0.75 saturation ONLY for the 10% narrative target (crimson alarm/MIC tank, toxic chartreuse haze, emerald clay victim, or glowing orange focus prop)"
+    },
+    "4_blender_geometry_detail_standards": {
+      "industrial_facility_ucil": "NO plain cylinders/boxes. Tanks need hemispherical/torispherical end-caps, saddle cradles, bolted manway flanges, circumferential weld/stiffener rings, overhead pipe manifolds with 90-deg elbows & red valve handwheels, caged vertical ladders, concrete dikes/curbs, steel truss walkways, and a 1.8m human scale figure for instant scale perception (Animagraffs rule)",
+      "indian_street_architecture": "NO flat rectangles with yellow box windows. Build stepped parapets, pitched corrugated tin/tile roofs with overhanging rafters, recessed window frames with wooden shutters, front verandas/pillars, roadside curbs & wet reflective puddles, utility poles with sagging catenary wires, handcarts/bicycles/crates",
+      "xray_medical_cutaway": "Multi-part anatomical bust (outer Fresnel cyan ghost glass at 0.22 opacity + internal translucent ribcage bars & spine + glowing pulsing crimson trachea rings + bifurcated dual bronchi & lung lobes + swirling toxic green vapor particles entering airway)",
+      "memorial_and_interiors": "Never float frames in empty black void. Mount carved wooden portrait frames with marigold ('genda') garlands onto textured interior plaster walls, lit by warm practical tungsten wall sconce + mourning foreground silhouettes (PoH Sivakasi rule)",
+      "maps_and_dossiers": "1920x1920 crisp high-DPI canvas textures: (a) 3D extruded gold/slate terrain relief + glowing animated dashed plume/wind vector + concentric shockwave/radius rings (`1 KM`, `3 KM`, `5 KM`, `500,000+`); (b) Angled multi-layer investigation folder/newspaper at 3-deg tilt + circular seal + REAL animated yellow highlighter stroke sweeping text + red investigation pinboard strings"
+    },
+    "5_compositor_and_audio_sync": {
+      "compositor_chain": "AgX Medium High Contrast -> Glare (FOG_GLOW, threshold 1.15, size 7) -> Subtle Lens Dispersion (0.004-0.006) -> Soft Radial Vignette -> Optional 16mm grain",
+      "audio_density": "Target 15-26 subtle SFX/impact transients per minute (every ~2.3-3.5s: sub-bass thump on cuts, pressurized valve hiss on E-610 macro, siren pulse on alarm, paper rustle + marker swoosh on dossier, radar ping on map shockwaves) + 0.3s-0.6s micro-pauses before reveal lines"
+    }
+  }
+}

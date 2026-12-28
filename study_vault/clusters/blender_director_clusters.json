@@ -1,0 +1,171 @@
+{
+  "schema_version": "4.0-deep-clusters",
+  "studied_corpus": {
+    "videos_count": 15,
+    "total_minutes_studied": 325.6,
+    "total_cues_mined": 6835,
+    "channels": {
+      "Professor Of How": [
+        {"id": "vMrV3wI_cpY", "topic": "Street-Dogs Crisis & Solution", "dur_s": 1723.9, "avg_shot_s": 4.16, "cues": 800},
+        {"id": "aV1SXJ9Km_0", "topic": "Nuclear Winter Apocalypse", "dur_s": 1322.7, "avg_shot_s": 2.78, "cues": 600},
+        {"id": "2rNngXiqWzY", "topic": "26/11 Taj Hotel Attack", "dur_s": 1706.8, "avg_shot_s": 4.12, "cues": 799},
+        {"id": "wvQP7YeW6ss", "topic": "Starlink vs Jio Tech Rivalry", "dur_s": 1708.0, "avg_shot_s": 5.13, "cues": 787},
+        {"id": "5Ha0OiIW1ro", "topic": "Saddam Hussein Manhunt", "dur_s": 1694.5, "avg_shot_s": 7.07, "cues": 767},
+        {"id": "txuFqQG0G_w", "topic": "1971 India-Pakistan War", "dur_s": 2517.7, "avg_shot_s": 5.39, "cues": 1153},
+        {"id": "kCntm8Z2Oag", "topic": "Kakori Train Action Heist", "dur_s": 1462.0, "avg_shot_s": 5.68, "cues": 678},
+        {"id": "dKvb6G56vPo", "topic": "Sivakasi Firecrackers Expose", "dur_s": 1447.0, "avg_shot_s": 4.36, "cues": 656}
+      ],
+      "Dhruv Rathee 3D": [
+        {"id": "-e72F_bBcqA", "topic": "Uttarkashi 41 Workers Tunnel Rescue", "dur_s": 1459.0, "avg_shot_s": 4.96, "cues": 595}
+      ],
+      "Fern (Pure 3D Mystery Cinema)": [
+        {"id": "03PJMQ5b2PE", "topic": "The Jewel Thieves Who Outsmarted the World", "dur_s": 1284.0, "avg_shot_s": 2.12}
+      ],
+      "Animagraffs (Pure Blender Engineering)": [
+        {"id": "PRWwXeRIvoI", "topic": "How Nuclear Power Works", "dur_s": 2807.0, "avg_shot_s": 88.0}
+      ],
+      "Jared Owen (Pure Blender Cutaways)": [
+        {"id": "0AqxJn_iLxs", "topic": "How the Orion Spacecraft Works", "dur_s": 883.1, "avg_shot_s": 8.79},
+        {"id": "VRpHuznm0j0", "topic": "How Does a Spacesuit Work?", "dur_s": 781.1, "avg_shot_s": 9.47}
+      ],
+      "Zack D Films (3D Story Shorts)": [
+        {"id": "uHjkkrlJHXM", "topic": "How Wall Street Got Its Name", "dur_s": 31.7, "avg_shot_s": 4.29},
+        {"id": "0cKZiJCtCzA", "topic": "Spider-Man Tray Scene Physics", "dur_s": 32.0, "avg_shot_s": 6.94}
+      ]
+    },
+    "measured_cue_trigger_frequencies_4906_cues": {
+      "location_map_move": "15.8% (774 hits)",
+      "question_hook_pivot": "12.9% (632 hits)",
+      "contrast_twist": "9.9% (486 hits)",
+      "stat_shock_number": "7.9% (389 hits)",
+      "anatomy_symptom_xray": "5.2% (254 hits)",
+      "cold_open_or_time_hook": "5.2% (253 hits)",
+      "underground_internal": "4.0% (198 hits)",
+      "solution_step_action": "3.3% (164 hits)",
+      "proof_document_cite": "2.0% (97 hits)",
+      "chapter_pivot_reset": "0.5% (25 hits — every video's structural hinge)"
+    }
+  },
+  "clusters": {
+    "1_shot_pacing_and_camera": {
+      "fern_mystery_cinema": {"avg_shot_s": 2.1, "range_s": [1.2, 3.2], "lens_mm": 35, "camera": "shattering_glass_macro -> cctv_high -> board_glide", "opening_rule": "Start mid-crash/action macro with timestamp HUD (`APRIL 15, 2007 9:45 PM`), never wide static"},
+      "nuclear_disaster_urgent": {"avg_shot_s": 2.8, "range_s": [1.5, 4.0], "lens_mm": 28, "camera": "fast_dolly_push + radial_blur_whip", "opening_rule": "Immediate cockpit/disaster POV quote -> 1s pitch-black beat -> wide city blast"},
+      "crime_investigation_social": {"avg_shot_s": 4.1, "range_s": [2.2, 5.5], "lens_mm": 35, "camera": "host_2s <-> 3D_diorama_2s <-> xray_or_clip_1.5s", "opening_rule": "Alternating cadence: NEVER hold 1 visual >3.5s during opening 90s hook"},
+      "geopolitics_tech_comparison": {"avg_shot_s": 5.2, "range_s": [3.5, 7.0], "lens_mm": 32, "camera": "ortho_pan + split_screen_50_50 + vertical_altitude_scale", "opening_rule": "Rivalry diorama (boxing ring / opposing capitals) + social tweet card"},
+      "historical_heist_thriller": {"avg_shot_s": 5.7, "range_s": [3.8, 8.0], "lens_mm": 36, "camera": "locked_cam_time_morph + train_compartment_tracking", "opening_rule": "Emotional climax teaser -> map origin pin -> side-scrolling vehicle diorama"},
+      "manhunt_thriller_bunker": {"avg_shot_s": 7.0, "range_s": [4.5, 9.0], "lens_mm": 38, "camera": "slow_creep_push + subterranean_cross_section", "opening_rule": "Night thermal searchlight raid -> underground cross-section descent"},
+      "blender_technical_cutaway": {"avg_shot_s": 9.0, "range_s": [6.5, 13.0], "lens_mm": 40, "camera": "continuous_orbital_glide + shell_transparency_fade", "opening_rule": "Assembled object -> fade/slice outer shell 90 deg + add black human scale silhouette"},
+      "animagraffs_continuous_tour": {"avg_shot_s": 24.0, "range_s": [12.0, 60.0], "lens_mm": 42, "camera": "zero_cut_continuous_morph + internal_fluid_flow", "opening_rule": "Zoom through translucent concrete dome directly into working core without cutting"},
+      "short_story_viral_3d": {"avg_shot_s": 1.6, "range_s": [1.0, 2.5], "lens_mm": 35, "camera": "mid_action_closeup -> 90_deg_overhead -> sky_tilt_hero", "opening_rule": "1s close action -> 2s drone reveal -> macro insert on noun"}
+    },
+    "2_pause_and_hold_rules": {
+      "cold_open_quote_drop": {"trigger_cues": ["dialogue quote", "confirm visual", "negotiate", "goliyon ki aawaz", "target spotted", "गोलियों की आवाज", "काम कर रहे थे", "मजदूर काम"], "hold_s": [1.8, 3.9], "visual": "1.0s pitch-black screen OR slow zoom on ominous 3D diorama + sub-bass boom drop in silence"},
+      "chapter_root_pivot": {"trigger_cues": ["shuru se shuru karte hain", "शुरू से शुरू करते हैं", "pehle jaana padega", "story starts", "शुरू से", "आइए जानते हैं", "काकोरी ट्रेन एक्शन"], "hold_s": [2.0, 2.7], "visual": "1s black beat -> Disclaimer slate -> Locked-camera Present-Day to Past dissolve (`200 yrs back` / `1984` pill flip)"},
+      "twist_reveal_micro_pause": {"trigger_cues": ["aur...", "lekin...", "nakli", "khilauna", "sirf ek", "खिलौना", "नकली", "सिर्फ", "धोखा"], "hold_s": [1.6, 2.1], "visual": "Hold frame with tight zoom-in + rising whoosh before flashing the reveal cutout"},
+      "aftermath_devastation_linger": {"trigger_cues": ["gira di", "jaanein chali gayi", "khatam ho gaya", "dar", "bina kisi madad", "प्रभावित", "तबाही", "मौत", "जान", "सुरंग डह"], "hold_s": [2.5, 5.8], "visual": "Linger silently on smoke/ruins/memorial/framed portraits while score swells"}
+    },
+    "3_cutout_and_overlay_grammar": {
+      "clay_color_coded_characters": {
+        "when": "Sensitive tragedies, packed sheds, terrorists vs victims, or illegal supervisors",
+        "cues": ["mar gaye", "attack", "bheed", "10,000", "rabies", "terrorist", "laash", "victim", "crowd", "लाश", "हमला", "भीड़", "आतंक", "मजदूर", "फैक्ट्री"],
+        "visual": "Victims/crowds = matte emerald-green OR cobalt-blue clay figures; threats/negligent bosses = terracotta-red clay; active hero = full-color MakeHuman/porcelain"
+      },
+      "time_travel_locked_morph": {
+        "when": "Jumping backward or forward 20-200 years at the exact same location",
+        "cues": ["saal pehle", "साल पहले", "200 yrs", "100 साल", "aaj ki nahi", "आज की नहीं", "present day"],
+        "visual": "Keep camera locked identically on street/factory; crossfade modern vehicles/glass out into sepia vintage architecture & flip bottom red pill (`Present Day` -> `1984` -> `1813`)"
+      },
+      "dual_split_screen_action": {
+        "when": "Simultaneous events happening across two separate cities/rooms (handler & shooter, control room & tank)",
+        "cues": ["udhar", "doosri taraf", "दूसरी तरफ", "phone par", "फोन पे", "एक तरफ", "karachi"],
+        "visual": "50/50 split-screen with thin vertical glowing divider line showing both 3D locations acting in sync"
+      },
+      "newspaper_marker_sweep": {
+        "when": "Real proof, Supreme Court/government/CBI/WHO reports, historical headlines",
+        "cues": ["report", "WHO", "CBI", "supreme court", "tribune", "times of india", "nytimes", "newslaundry", "indian express", "PIB", "sarkari", "saboot", "akhabar", "data", "रिपोर्ट", "सुप्रीम कोर्ट", "सबूत", "सरकारी", "अखबार"],
+        "visual": "Tilt paper 2-4 deg over blurred dark graph-grid desk, sweep glowing golden-yellow marker across key quote, pin circular photo or government seal (`PESO`/`WHO`) in corner"
+      },
+      "tweet_or_quote_card": {
+        "when": "Direct statement by leader, CEO, scientist, or whistleblower",
+        "cues": ["tweet", "kaha", "bola", "statement", "ne kaha", "post", "likhta hai", "quoted", "ट्वीट", "कहा", "बोला", "बयान"],
+        "visual": "Clean rounded X/Quote card over blurred studio + circular headshot + yellow marker underline on key phrase (or sepia portrait + quote on dark left space for historical leaders)"
+      },
+      "hexagon_or_memorial_portrait_roster": {
+        "when": "Introducing numbered team members, heroes, suspects, or commemorating victims",
+        "cues": ["pehla", "doosra", "teesra", "सदस्य", "हीरो", "22 auratein", "क्रांतिकारी", "names", "team", "members", "heroes"],
+        "visual": "Sharp white/red hexagon portrait cards with circled index (`1, 2, 3`) OR dark wall of identical framed portraits with marigold garlands (`haar`) + panning camera"
+      },
+      "3d_pedestal_step_chain": {
+        "when": "Multi-step solutions, rescue options (`FIVE OPTION PLAN`), cause-and-effect chains",
+        "cues": ["step", "option", "plan", "solution", "tarika", "process", "helpline", "सॉल्यूशन", "समाधान", "कदम", "पहला", "दूसरा", "विकल्प"],
+        "visual": "Dark charcoal studio stage with circular lit pedestal discs / radial company hub (`ONGC`/`NHIDCL`) linked by glowing curved white or dotted yellow arrows"
+      },
+      "pinboard_string_network": {
+        "when": "Detective work, conspiracies, intelligence trail (`Project Pink Panther` / `Saddam`)",
+        "cues": ["link", "network", "mastermind", "dhoondh", "address", "clue", "conspiracy", "sajish", "intelligence", "साजिश", "नेटवर्क", "खुफिया", "सुराग"],
+        "visual": "Dark investigation board covered in polaroids, maps, interpol notices & torn notes linked by glowing thin crimson or yellow threads + smooth tilted DOF glide"
+      },
+      "floating_stat_pill_and_ratio_array": {
+        "when": "Exact weight, timer, ratio (`9 OUT OF 10`), mortality rate, stamp (`SOLD` / `REJECTED`)",
+        "cues": ["sec", "minute", "kg", "lakh", "crore", "percent", "%", "out of", "every day", "har roz", "लाख", "करोड़", "प्रतिशत", "में से", "स्टाम्प"],
+        "visual": "High-contrast pill badge (`4400 KG`, `28 sec`, `~60 METERS`), OR 10-icon ratio grid (`9` lit orange vs `1` dim), OR red rectangular rubber stamp slapping onto 3D map/building"
+      },
+      "3d_space_target_and_checkmarks": {
+        "when": "Identifying specific culprit, coach, landmine, or auditing/counting units in wide scene",
+        "cues": ["yeh exact", "target", "ginti", "accountability", "spotted", "sandook", "landmine", "गिनती", "निशाना", "संदूक"],
+        "visual": "Glow whole target in emerald/orange + bounce pink/yellow arrow OR float red dashed circle / green checkmarks (`✓`) / red `X` directly inside 3D world space"
+      },
+      "torn_paper_split_wipe": {
+        "when": "Contrasting calm before disaster vs sudden chaos, or rich vs poor split",
+        "cues": ["lekin achanak", "लेकिन अचानक", "contrast", "compare", "दूसरी तरफ"],
+        "visual": "Jagged vertical torn-paper white border edge sweeping or dividing peaceful color footage from dramatic documentary photo"
+      }
+    },
+    "4_blender_3d_cutaway_and_lineup": {
+      "xray_anatomy_organ_cutaway": {
+        "when": "Medical symptom, poison effect, lungs/throat/brain reaction",
+        "cues": ["gale", "saans", "lungs", "dil", "brain", "jhatke", "poison", "zeher", "disease", "bimari", "गले", "सांस", "फेफड़", "दिल", "दिमाग", "झटके", "ज़हर"],
+        "blender_setup": "Semi-transparent cyan Fresnel glass human bust + bright glowing crimson pulsing hotspot on affected organ"
+      },
+      "subterranean_soil_cross_section": {
+        "when": "Underground bunkers, storage tanks, collapsed tunnels (`900mm Pipes`), pipes, mines",
+        "cues": ["zameen ke neeche", "underground", "bunker", "gaddha", "tank", "tunnel", "surang", "pipe", "buried", "mine", "जमीन के नीचे", "टैंक", "बंकर", "गड्ढा", "सुरंग"],
+        "blender_setup": "Side soil cross-section with measurement callout (`~60 METERS`), concrete chamber + single warm practical bulb OR glowing red drill vector inside transparent rock"
+      },
+      "exploded_shell_and_thermal_flow": {
+        "when": "Explaining machines, reactors, rockets, scrubbers, suits, pressure vessels",
+        "cues": ["kaise kaam", "mechanism", "andar", "device", "scrubber", "valve", "engine", "spacecraft", "suit", "reactor", "मशीन", "इंजन", "वॉल्व"],
+        "blender_setup": "Fade outer metal/concrete dome to 15% glass opacity, show red-to-blue thermal gradient flow through pipes, add black human silhouette for true scale"
+      },
+      "side_by_side_scale_or_jail_lineup": {
+        "when": "Comparing models/heights (`12 KM vs 3 KM`), worker headcounts (`41 WORKERS`), or parallel multi-city events",
+        "cues": ["comparison", "vs", "badlaav", "evolution", "size", "pehle vs ab", "41", "teeno", "लगभग", "तुलना", "तीनों"],
+        "blender_setup": "Dark void gradient, subjects/workers/stages lined left-to-right on X-axis with giant 3D glowing yellow text (`41 WORKERS`) behind OR city nameplates below (`GORAKHPUR / FAIZABAD / NAINI`)"
+      },
+      "3d_perspective_timeline_runway": {
+        "when": "Chronological multi-year progression (`1947 -> 1971`, `1979 -> 2003`, `2010 -> 2030`)",
+        "cues": ["timeline", "194", "197", "198", "199", "200", "201", "202", "saalon mein", "history", "इतिहास", "साल"],
+        "blender_setup": "Tilted 3D studio floor marked with extruded ticks & ribbon bars; vertical image cards rise straight up as camera flies down the timeline"
+      }
+    },
+    "5_color_grade_and_filter_rules": {
+      "bw_archival_flashback": {"cues": ["194", "extinction", "90 percent khatam", "world war", "purana zamana", "siren", "british", "अंग्रेज", "पुराना", "execution"], "blender_grade": "High-contrast monochrome / sterile white-grey clinical walls (or yellow aura glow on shadow photo)"},
+      "night_thermal_searchlight": {"cues": ["raat", "night", "raid", "helicopter", "chhupa", "dark", "blackout", "रात", "अंधेरे"], "blender_grade": "Deep midnight blue-slate (#0b1524) + crisp white volumetric light cones + emissive red alert marker"},
+      "fern_porcelain_teal_noir": {"cues": ["heist", "chori", "mystery", "vault", "police", "store", "night guard", "चोरी", "रहस्य"], "blender_grade": "Deep cyan-teal noir ambiance (#0b2226) + pale matte characters OR stark crimson suspect rim-light"},
+      "crimson_crisis_alarm": {"cues": ["khatra", "200 crore", "explosion", "disaster", "leak", "tabahi", "alarm", "लीक", "खतर", "तबाही", "ज़हरीली", "blast"], "blender_grade": "Dark crimson key/rim glow + desaturated shadows + fast red optical light-leak cut + dual `HH:MM | DD-MM-YYYY` red LED HUD"},
+      "warm_tungsten_interrogation": {"cues": ["band kamra", "sawaal", "secret", "conspiracy", "khufiya", "negotiate", "बंद कमरे", "साजिश"], "blender_grade": "Single overhead warm sodium/tungsten pool (#ff9c42) + deep black ambient falloff"},
+      "cold_hospital_teal": {"cues": ["hospital", "doctor", "mareez", "ward", "vaccine", "clinic", "death", "अस्पताल", "डॉक्टर", "मरीज"], "blender_grade": "Desaturated cool slate-teal fluorescent fill + soft sterile reflections"},
+      "sepia_parchment_dossier": {"cues": ["document", "file", "judgment", "budget", "evidence", "treaty", "रिपोर्ट", "सुप्रीम कोर्ट", "सबूत"], "blender_grade": "Warm cream/parchment tint + edge DOF blur (8-12px) + yellow highlight accent"},
+      "tactical_satellite_amber": {"cues": ["map", "india", "pakistan", "iraq", "border", "km", "sea route", "satellite", "नक्शा", "बॉर्डर"], "blender_grade": "Shaded matte contour terrain + saturated polygon fill + glowing distance measurement vector (`150 km` / `550 km`)"},
+      "golden_solution_hope": {"cues": ["solution", "success", "zero", "netherlands", "model", "future", "bachaya", "सॉल्यूशन", "समाधान", "भविष्य"], "blender_grade": "Warm golden-hour sunlight + clean sunlit architecture + crisp green checkmarks"}
+    },
+    "6_sound_design_triggers": {
+      "paper_rustle": ["newspaper", "report", "file", "Supreme Court", "WHO", "CBI", "रिपोर्ट", "सुप्रीम कोर्ट"],
+      "marker_highlight_swoosh": ["yellow highlight", "data point", "percentage", "red underline", "लाख", "प्रतिशत"],
+      "sub_bass_impact": ["cold_open_pause", "death toll", "200 crore", "explosion", "chapter reset", "शुरू से", "लीक", "41 workers"],
+      "whoosh_whip": ["rapid montage cut", "3D pedestal step advance", "timeline flyover", "Step", "torn paper"],
+      "radar_sonar_ping": ["map target dot", "distance measurement", "location reveal", "नक्शा", "km"],
+      "glass_shatter_or_siren": ["crash", "heist", "emergency", "nuclear", "air raid", "tank leak", "1:00 AM", "जहरीली गैस"]
+    }
+  }
+}

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "House_Interior_Furnished_Walkthrough",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "house interior",
+      "ghar",
+      "room",
+      "bedroom",
+      "living room",
+      "kitchen",
+      "furniture",
+      "chairs",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Courtroom_Interior_Hall",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "courtroom",
+      "court",
+      "adalat",
+      "judge",
+      "hall",
+      "room",
+      "chairs",
+      "trial",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Hospital_Ward_ICU_Interior",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "hospital",
+      "icu",
+      "ward",
+      "room",
+      "beds",
+      "aspatal",
+      "doctor",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "School_Classroom_Interior",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "classroom",
+      "school",
+      "bench",
+      "desk",
+      "board",
+      "vidyalaya",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Police_Station_Jail_Interior",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "police station",
+      "jail",
+      "lockup",
+      "thana",
+      "prison",
+      "desk",
+      "bars",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Parliament_Assembly_Hall_Interior",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "parliament",
+      "lok sabha",
+      "assembly",
+      "sansad",
+      "hall",
+      "benches",
+      "politics",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "News_Podcast_Studio_Interior",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "news studio",
+      "podcast",
+      "tv studio",
+      "anchor",
+      "desk",
+      "chairs",
+      "media",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Office_Conference_Room_Interior",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "office",
+      "conference room",
+      "meeting",
+      "table",
+      "chairs",
+      "corporate",
+      "ceo",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Restaurant_Dhaba_Dining_Interior",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "restaurant",
+      "dhaba",
+      "hotel",
+      "cafe",
+      "dining",
+      "tables",
+      "chairs",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Palace_Royal_Darbar_Hall",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "palace",
+      "darbar",
+      "mahal",
+      "throne",
+      "king",
+      "mughal",
+      "hall",
+      "history",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Bank_Vault_Lobby_Interior",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "bank",
+      "vault",
+      "gold",
+      "cash",
+      "heist",
+      "lobby",
+      "counters",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Science_Forensic_Lab_Interior",
+    "pack": "14_walkthrough_interiors_buildings.blend",
+    "category": "interiors_walkthrough",
+    "keywords": [
+      "lab",
+      "science",
+      "forensic",
+      "chemistry",
+      "microscope",
+      "room",
+      "research",
+      "walkthrough"
+    ]
+  }
+]

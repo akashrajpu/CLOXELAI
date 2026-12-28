@@ -730,11 +730,22 @@ def lookup_sentiment_ae_fx(
 # ---------------------------------------------------------------------------
 
 BLENDER_DOC_PLAYBOOK: Dict[str, Any] = {
-    "version": "2.0-blender-doc",
+    "version": "4.0-deep-clusters",
     "sources": [
-        "Dhruv Rathee (yLvj0KEDsDc Overpopulation Crisis, -e72F_bBcqA Uttarkashi 3D Animation)",
-        "Professor Of How (txuFqQG0G_w 1971 3D Diorama & Tactical Map Documentary)",
+        "Professor Of How (8 videos / 6,835 cues: Street-Dogs, Nuclear Winter, 26/11 Taj, Starlink vs Jio, Saddam Hussein, 1971 War, Kakori Heist, Sivakasi Firecrackers)",
+        "Dhruv Rathee 3D (-e72F_bBcqA Uttarkashi Tunnel 41 Workers, yLvj0KEDsDc Overpopulation)",
+        "Fern Pure 3D Cinema (03PJMQ5b2PE Pink Panther Jewel Thieves, 2.12s mystery pacing)",
+        "Animagraffs Blender Engineering (PRWwXeRIvoI Nuclear Power Plant, continuous cutaway)",
+        "Jared Owen Blender Cutaways (0AqxJn_iLxs Orion Spacecraft, VRpHuznm0j0 Spacesuit)",
+        "Zack D Films (uHjkkrlJHXM Wall Street, 0cKZiJCtCzA Spider-Man Tray Physics)",
     ],
+    "studied_director_clusters_file": "study_vault/clusters/blender_director_clusters.json",
+    "pause_and_hold_rules": {
+        "cold_open_quote_drop_s": [1.8, 2.8],
+        "chapter_root_pivot_s": [2.1, 2.4],
+        "twist_reveal_micro_pause_s": [1.6, 2.0],
+        "aftermath_devastation_linger_s": [2.6, 5.8],
+    },
     "camera_physics": {
         "depth_planes": {"far_bg": 0.28, "mid_volumetric": 0.58, "near_hero": 1.0},
         "easing": "ease_in_out_quint (16*x^5) + micro_breathing_sin + spring_overshoot",
@@ -1046,9 +1057,21 @@ def get_blender_doc_prompt_context(topic: str, scenes_meta: List[Dict[str, Any]]
         kw = sc.get("keyword", "")
         r = lookup_documentary_playbook_rules(f"{kw} {txt}", topic=topic)
         mood = r.get("mood", "stat_callout_explainer")
+        extra_dir = ""
+        try:
+            import blender_director_kb
+            d_plan = blender_director_kb.direct_scene(f"{kw} {txt}", topic=topic, scene_idx=i, total_scenes=len(scenes_meta))
+            p_hold = f", hold={d_plan['pause_hold']['hold_s']}s ({d_plan['pause_hold']['type']})" if d_plan.get("pause_hold") else ""
+            extra_dir = (
+                f", shot~{d_plan['pacing_and_camera'].get('avg_shot_s', 4.1)}s, "
+                f"cutout={d_plan['cutout_style'].get('type')}, cutaway={d_plan['blender_3d_setup'].get('type')}, "
+                f"grade={d_plan['color_filter'].get('type')}{p_hold}"
+            )
+        except Exception:
+            pass
         lines.append(
             f"  - Scene {i} [{mood}]: archetype='{r.get('archetype_3d')}', palette='{r.get('palette')}', accent_rgb={r.get('accent_rgb')}, "
-            f"filter='{r.get('filter')}', transition_out='{r.get('transition_out')}', sfx='{r.get('sfx')}'"
+            f"filter='{r.get('filter')}', transition_out='{r.get('transition_out')}', sfx='{r.get('sfx')}'{extra_dir}"
         )
         seen_moods.add(mood)
 

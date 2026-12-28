@@ -1,0 +1,235 @@
+[
+  {
+    "id": "MIC_Pressure_Tank_E610",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "tank",
+      "pressure vessel",
+      "bhopal",
+      "e610",
+      "chemical",
+      "industrial"
+    ]
+  },
+  {
+    "id": "Flanged_Pipe_Elbow_Valve",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "pipe",
+      "valve",
+      "flange",
+      "wheel",
+      "plumbing",
+      "plant"
+    ]
+  },
+  {
+    "id": "Industrial_Cooling_Tower",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "cooling tower",
+      "power plant",
+      "nuclear",
+      "steam",
+      "factory"
+    ]
+  },
+  {
+    "id": "Nuclear_Reactor_Cutaway",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "reactor",
+      "nuclear",
+      "cutaway",
+      "animagraffs",
+      "energy",
+      "core"
+    ]
+  },
+  {
+    "id": "Analog_PSI_Dial_Gauge",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "gauge",
+      "dial",
+      "psi",
+      "meter",
+      "pressure",
+      "clock"
+    ]
+  },
+  {
+    "id": "Solar_Panel_Array",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "solar panel",
+      "renewable",
+      "energy",
+      "electricity",
+      "green"
+    ]
+  },
+  {
+    "id": "Wind_Turbine",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "wind turbine",
+      "windmill",
+      "energy",
+      "power"
+    ]
+  },
+  {
+    "id": "Radar_Dish_Station",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "radar",
+      "satellite",
+      "dish",
+      "starlink",
+      "telecom",
+      "military"
+    ]
+  },
+  {
+    "id": "Ballistic_Missile",
+    "pack": "09_industrial_vfx.blend",
+    "category": "military",
+    "keywords": [
+      "missile",
+      "rocket",
+      "nuclear",
+      "war",
+      "weapon",
+      "launch"
+    ]
+  },
+  {
+    "id": "Explosion_Blast_Plume",
+    "pack": "09_industrial_vfx.blend",
+    "category": "vfx",
+    "keywords": [
+      "explosion",
+      "blast",
+      "fire",
+      "smoke",
+      "dhamaka",
+      "bomb"
+    ]
+  },
+  {
+    "id": "Pedestal_Step_Disc",
+    "pack": "09_industrial_vfx.blend",
+    "category": "vfx",
+    "keywords": [
+      "pedestal",
+      "disc",
+      "step",
+      "solution",
+      "stage",
+      "poh"
+    ]
+  },
+  {
+    "id": "Target_Beacon_Pin",
+    "pack": "09_industrial_vfx.blend",
+    "category": "vfx",
+    "keywords": [
+      "pin",
+      "target",
+      "beacon",
+      "marker",
+      "location",
+      "map"
+    ]
+  },
+  {
+    "id": "Hydroelectric_Dam_Spillway",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "dam",
+      "bandh",
+      "hydroelectric",
+      "water",
+      "spillway",
+      "bhakra",
+      "sardar sarovar"
+    ]
+  },
+  {
+    "id": "Oil_Rig_Platform",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "oil rig",
+      "offshore",
+      "petroleum",
+      "drilling",
+      "sea",
+      "energy"
+    ]
+  },
+  {
+    "id": "Factory_Robot_Arm",
+    "pack": "09_industrial_vfx.blend",
+    "category": "industrial",
+    "keywords": [
+      "robot",
+      "factory",
+      "automation",
+      "ai",
+      "manufacturing",
+      "arm"
+    ]
+  },
+  {
+    "id": "Artillery_Howitzer_Cannon",
+    "pack": "09_industrial_vfx.blend",
+    "category": "military",
+    "keywords": [
+      "cannon",
+      "artillery",
+      "howitzer",
+      "bofors",
+      "army",
+      "war",
+      "weapon"
+    ]
+  },
+  {
+    "id": "Fire_Flame_Cluster",
+    "pack": "09_industrial_vfx.blend",
+    "category": "vfx",
+    "keywords": [
+      "fire",
+      "aag",
+      "flame",
+      "burning",
+      "disaster",
+      "vfx"
+    ]
+  },
+  {
+    "id": "Smoke_Plume_Cloud",
+    "pack": "09_industrial_vfx.blend",
+    "category": "vfx",
+    "keywords": [
+      "smoke",
+      "dhuan",
+      "gas",
+      "cloud",
+      "pollution",
+      "bhopal",
+      "disaster"
+    ]
+  }
+]

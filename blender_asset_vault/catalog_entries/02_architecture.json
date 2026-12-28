@@ -1,0 +1,292 @@
+[
+  {
+    "id": "MudHutThatch",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "hut",
+      "jhopdi",
+      "mud",
+      "village",
+      "home",
+      "ghar",
+      "kacha"
+    ]
+  },
+  {
+    "id": "VillageBrickHouse",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "house",
+      "home",
+      "ghar",
+      "brick",
+      "village",
+      "veranda",
+      "town"
+    ]
+  },
+  {
+    "id": "OldTownMultiStorey",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "building",
+      "town",
+      "bazaar",
+      "shop",
+      "mohalla",
+      "ghar",
+      "home",
+      "india"
+    ]
+  },
+  {
+    "id": "BungalowColonial",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "bungalow",
+      "villa",
+      "mansion",
+      "bde ghar",
+      "colonial",
+      "home"
+    ]
+  },
+  {
+    "id": "ModernGlassSkyscraper",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "skyscraper",
+      "tower",
+      "office",
+      "hq",
+      "modern",
+      "city",
+      "glass",
+      "bde ghar"
+    ]
+  },
+  {
+    "id": "ApartmentBlock5Floor",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "apartment",
+      "flat",
+      "building",
+      "city",
+      "society",
+      "residential"
+    ]
+  },
+  {
+    "id": "HospitalBuilding",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "hospital",
+      "aspatal",
+      "clinic",
+      "medical",
+      "emergency",
+      "red cross"
+    ]
+  },
+  {
+    "id": "SchoolBuilding",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "school",
+      "college",
+      "vidyalaya",
+      "education",
+      "study"
+    ]
+  },
+  {
+    "id": "PoliceStationThana",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "police",
+      "thana",
+      "crime",
+      "station",
+      "law",
+      "jail"
+    ]
+  },
+  {
+    "id": "HinduTempleShikhara",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "temple",
+      "mandir",
+      "shikhara",
+      "hindu",
+      "worship",
+      "india"
+    ]
+  },
+  {
+    "id": "MosqueDomeMinaret",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "mosque",
+      "masjid",
+      "dome",
+      "minaret",
+      "islamic",
+      "prayer"
+    ]
+  },
+  {
+    "id": "FactoryIndustrialShed",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "factory",
+      "karkhana",
+      "plant",
+      "industry",
+      "warehouse",
+      "shed",
+      "chimney"
+    ]
+  },
+  {
+    "id": "Airport_Terminal_ATC",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "airport",
+      "terminal",
+      "atc",
+      "flight",
+      "runway",
+      "hawai adda"
+    ]
+  },
+  {
+    "id": "Railway_Station_Platform",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "railway station",
+      "platform",
+      "train",
+      "station",
+      "india"
+    ]
+  },
+  {
+    "id": "Parliament_Sansad_Bhavan",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "parliament",
+      "sansad",
+      "government",
+      "delhi",
+      "politics",
+      "democracy"
+    ]
+  },
+  {
+    "id": "Supreme_Court_Dome",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "supreme court",
+      "court",
+      "adalat",
+      "judge",
+      "law",
+      "verdict"
+    ]
+  },
+  {
+    "id": "Shopping_Mall_Complex",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "mall",
+      "shopping",
+      "market",
+      "cinema",
+      "building",
+      "city"
+    ]
+  },
+  {
+    "id": "Petrol_Fuel_Station",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "petrol pump",
+      "gas station",
+      "fuel",
+      "diesel",
+      "oil"
+    ]
+  },
+  {
+    "id": "Stadium_Cricket_Arena",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "stadium",
+      "cricket",
+      "sports",
+      "arena",
+      "match",
+      "crowd"
+    ]
+  },
+  {
+    "id": "Church_Bell_Spire",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "church",
+      "cathedral",
+      "chapel",
+      "christian",
+      "building"
+    ]
+  },
+  {
+    "id": "Wooden_Cabin_Forest",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "cabin",
+      "wooden house",
+      "forest",
+      "horror",
+      "hut",
+      "cottage"
+    ]
+  },
+  {
+    "id": "Luxury_Villa_Pool",
+    "pack": "02_architecture_buildings.blend",
+    "category": "architecture",
+    "keywords": [
+      "villa",
+      "mansion",
+      "luxury",
+      "pool",
+      "bungalow",
+      "rich",
+      "home"
+    ]
+  }
+]

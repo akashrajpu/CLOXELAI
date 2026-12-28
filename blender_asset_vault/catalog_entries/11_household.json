@@ -1,0 +1,331 @@
+[
+  {
+    "id": "Sofa_3Seater",
+    "pack": "11_household_food_tech.blend",
+    "category": "household",
+    "keywords": [
+      "sofa",
+      "couch",
+      "living room",
+      "furniture",
+      "ghar"
+    ]
+  },
+  {
+    "id": "Double_Bed_Blanket",
+    "pack": "11_household_food_tech.blend",
+    "category": "household",
+    "keywords": [
+      "bed",
+      "bistar",
+      "bedroom",
+      "sleep",
+      "home"
+    ]
+  },
+  {
+    "id": "Dining_Table_Set",
+    "pack": "11_household_food_tech.blend",
+    "category": "household",
+    "keywords": [
+      "dining table",
+      "chairs",
+      "furniture",
+      "kitchen",
+      "family"
+    ]
+  },
+  {
+    "id": "Television_LED_Stand",
+    "pack": "11_household_food_tech.blend",
+    "category": "electronics",
+    "keywords": [
+      "tv",
+      "television",
+      "news",
+      "screen",
+      "media"
+    ]
+  },
+  {
+    "id": "Refrigerator_Fridge",
+    "pack": "11_household_food_tech.blend",
+    "category": "household",
+    "keywords": [
+      "fridge",
+      "refrigerator",
+      "kitchen",
+      "appliance"
+    ]
+  },
+  {
+    "id": "Gas_Stove_Cylinder",
+    "pack": "11_household_food_tech.blend",
+    "category": "household",
+    "keywords": [
+      "gas stove",
+      "lpg",
+      "cylinder",
+      "kitchen",
+      "cooking",
+      "rasoi"
+    ]
+  },
+  {
+    "id": "Bookshelf_Books",
+    "pack": "11_household_food_tech.blend",
+    "category": "household",
+    "keywords": [
+      "bookshelf",
+      "books",
+      "kitab",
+      "library",
+      "study",
+      "office"
+    ]
+  },
+  {
+    "id": "Smartphone_Glowing",
+    "pack": "11_household_food_tech.blend",
+    "category": "electronics",
+    "keywords": [
+      "phone",
+      "smartphone",
+      "mobile",
+      "app",
+      "screen"
+    ]
+  },
+  {
+    "id": "Laptop_Open",
+    "pack": "11_household_food_tech.blend",
+    "category": "electronics",
+    "keywords": [
+      "laptop",
+      "computer",
+      "hacker",
+      "coding",
+      "office"
+    ]
+  },
+  {
+    "id": "Cash_Gold_Wealth",
+    "pack": "11_household_food_tech.blend",
+    "category": "finance",
+    "keywords": [
+      "cash",
+      "money",
+      "paisa",
+      "gold",
+      "rupee",
+      "treasure",
+      "bribe"
+    ]
+  },
+  {
+    "id": "Indian_Thali_Plate",
+    "pack": "11_household_food_tech.blend",
+    "category": "food",
+    "keywords": [
+      "food",
+      "khana",
+      "thali",
+      "roti",
+      "plate",
+      "dinner"
+    ]
+  },
+  {
+    "id": "Tea_Cup_Saucer",
+    "pack": "11_household_food_tech.blend",
+    "category": "food",
+    "keywords": [
+      "tea",
+      "chai",
+      "cup",
+      "coffee",
+      "hotel"
+    ]
+  },
+  {
+    "id": "Medical_Syringe_Vial",
+    "pack": "11_household_food_tech.blend",
+    "category": "medical",
+    "keywords": [
+      "syringe",
+      "vaccine",
+      "injection",
+      "medicine",
+      "doctor",
+      "rabies"
+    ]
+  },
+  {
+    "id": "Rifle_Documentary_Prop",
+    "pack": "11_household_food_tech.blend",
+    "category": "props_crime",
+    "keywords": [
+      "rifle",
+      "gun",
+      "weapon",
+      "army",
+      "26/11",
+      "kakori",
+      "military"
+    ]
+  },
+  {
+    "id": "Podcast_Studio_Mic",
+    "pack": "11_household_food_tech.blend",
+    "category": "electronics",
+    "keywords": [
+      "microphone",
+      "mic",
+      "podcast",
+      "studio",
+      "voice"
+    ]
+  },
+  {
+    "id": "Memorial_Portrait_Frame",
+    "pack": "11_household_food_tech.blend",
+    "category": "props_memorial",
+    "keywords": [
+      "memorial",
+      "portrait",
+      "frame",
+      "garland",
+      "haar",
+      "tribute",
+      "bhopal",
+      "sivakasi"
+    ]
+  },
+  {
+    "id": "Ceiling_Fan_3Blade",
+    "pack": "11_household_food_tech.blend",
+    "category": "household",
+    "keywords": [
+      "fan",
+      "pankha",
+      "ceiling fan",
+      "room",
+      "home"
+    ]
+  },
+  {
+    "id": "Washing_Machine_Front",
+    "pack": "11_household_food_tech.blend",
+    "category": "household",
+    "keywords": [
+      "washing machine",
+      "laundry",
+      "appliance",
+      "home"
+    ]
+  },
+  {
+    "id": "Wardrobe_Almirah",
+    "pack": "11_household_food_tech.blend",
+    "category": "household",
+    "keywords": [
+      "almirah",
+      "wardrobe",
+      "closet",
+      "cupboard",
+      "bedroom"
+    ]
+  },
+  {
+    "id": "Desktop_PC_DualMonitor",
+    "pack": "11_household_food_tech.blend",
+    "category": "electronics",
+    "keywords": [
+      "desktop",
+      "pc",
+      "computer",
+      "monitor",
+      "coding",
+      "hacker",
+      "trading"
+    ]
+  },
+  {
+    "id": "DSLR_Camera_Tripod",
+    "pack": "11_household_food_tech.blend",
+    "category": "electronics",
+    "keywords": [
+      "camera",
+      "dslr",
+      "tripod",
+      "reporter",
+      "news",
+      "photo",
+      "filming"
+    ]
+  },
+  {
+    "id": "Guitar_Acoustic",
+    "pack": "11_household_food_tech.blend",
+    "category": "music",
+    "keywords": [
+      "guitar",
+      "music",
+      "song",
+      "instrument",
+      "singing",
+      "concert"
+    ]
+  },
+  {
+    "id": "Cricket_Bat_Ball_Stumps",
+    "pack": "11_household_food_tech.blend",
+    "category": "sports",
+    "keywords": [
+      "cricket",
+      "bat",
+      "ball",
+      "stumps",
+      "wicket",
+      "sports",
+      "ipl"
+    ]
+  },
+  {
+    "id": "Trophy_Gold_Cup",
+    "pack": "11_household_food_tech.blend",
+    "category": "sports",
+    "keywords": [
+      "trophy",
+      "cup",
+      "winner",
+      "champion",
+      "award",
+      "gold"
+    ]
+  },
+  {
+    "id": "First_Aid_Kit_Box",
+    "pack": "11_household_food_tech.blend",
+    "category": "medical",
+    "keywords": [
+      "first aid",
+      "medical box",
+      "medicine",
+      "doctor",
+      "emergency"
+    ]
+  },
+  {
+    "id": "Burger_Fries_Tray",
+    "pack": "11_household_food_tech.blend",
+    "category": "food",
+    "keywords": [
+      "burger",
+      "fries",
+      "fast food",
+      "junk food",
+      "meal"
+    ]
+  }
+]

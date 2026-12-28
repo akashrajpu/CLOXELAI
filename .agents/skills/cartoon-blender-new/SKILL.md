@@ -65,7 +65,29 @@ python3 tts_director.py --plan voice/story_plan.json --voice Charon --lang Hindi
 
 ---
 
-## 3. Cast & 3D World (`cast.py` + `web/scene.js`)
+## 3. Cast, Clustered Direction & 3D World (`cast.py` + `web/scene.js`)
+
+Before writing `cast.py` and 3D scenes:
+1. **Check the CATELL 3D Asset Vault First (`blender_asset_vault/asset_vault_loader.py`):** Query `python3 /Users/mrakash/Desktop/CATELL/blender_asset_vault/asset_vault_loader.py "<keyword>"` (indexed in `asset_catalog.json`) to reuse pre-built, realistic PBR Blender 3D packs instead of rebuilding from scratch:
+   - `01_nature_trees_rocks.blend` (Banyan, Peepal, Neem, Mango, Palm, Pine, Crops, Rocks, Himalayas, Soil cutaway)
+   - `02_architecture_buildings.blend` (Mud Hut, Village Brick, Old Town, Bungalow, Skyscraper, Apartments, Hospital, School, Police Station, Temple, Mosque, Factory)
+   - `03_roads_walls_gates.blend` (Roads, Streets, Railway, Brick/Plaster Walls, Fences, Jail Bars, Brick Piles, Mansion/Checkpost Gates, Flyover Bridge)
+   - `04_humans_wardrobe_clay_xray.blend` (18 dressed rigged MakeHuman humans + Clay proxies + X-Ray Anatomy Bust)
+   - `05_animals_livestock.blend` (Cow/Gaye, Buffalo/Bhains, Dog, Horse, Elephant, Tiger, Lion, Goat, Camel, Crow, Vulture, Cobra)
+   - `06_vehicles_transport.blend` (Sedan, Auto-Rickshaw, Police Jeep, Ambulance, Bus, Tractor, Excavator, Train, Fighter Jet, Helicopter, Cargo Ship, Boat)
+   - `07_interiors_props.blend` (Hospital Bed, ECG Monitor, IV Drip, Desk, Chair, Cork Pinboard, Hanging Lamp, Streetlamp, Charpai, Crates, Matka, CCTV)
+   - `08_landmarks_india_world.blend` (Statue of Unity Gujarat, Taj Mahal, India Gate, Red Fort, Qutub Minar, Gateway of India, Golden Temple, Hawa Mahal, Charminar, Ram Mandir, Eiffel Tower, Statue of Liberty, Burj Khalifa, Giza Pyramid, Big Ben, Colosseum)
+   - `09_industrial_vfx.blend` (Pressure Tank E-610, Flanged Valves, Cooling Tower, Nuclear Reactor Cutaway, PSI Dial, Solar, Wind Turbine, Radar, Missile, Explosion Plume, Pedestal, Target Pin)
+   - `10_world_country_maps_relief.blend` (4K World Satellite Plate + 242 extruded country slabs + 35 Indian states)
+   - `11_household_food_tech.blend` (Sofa, Double Bed, Dining Table, TV, Fridge, Gas Stove, Bookshelf, Smartphone, Laptop, Cash/Gold, Thali, Tea Cup, Syringe, Rifle, Podcast Mic, Memorial Portrait)
+   - `12_space_science.blend` (4K UV Earth Globe, Moon, Sun, ISRO LVM3 Rocket, Satellite, Spacecraft Capsule, Asteroid).
+   Only model net-new custom objects that do not exist in the vault.
+2. **Run the learned Director Clusters v5.0 Engine** (`python3 /Users/mrakash/Desktop/CATELL/blender_director_kb.py` or inspect `resources/director_clusters.json`, distilled from **325+ minutes / 6,835 cues** across Professor Of How, Fern, Dhruv Rathee 3D, Animagraffs, Jared Owen & Zack D Films Shorts):
+- **Genre Pacing & 9:16 Micro-Cuts:** `1.5s–2.3s` micro-cuts (`18–24` shots per `40s` Reel, `>=45°` angle jump every cut, `100%` continuous ease camera motion — zero static holds) vs `2.8s–9.0s` long-form documentary cuts.
+- **3-Plane Staging & Measured Shallow DOF (`1.58x–2.06x`):** Always stage a defocused foreground occluder (pipe, bars, glass, foliage) + rim-lit hero midground filling `55–80%` frame height + hazy lit background (`f/2.0–f/2.8` macros, `f/3.5–f/4.5` dioramas).
+- **Color 60-30-10 & Contrast (`6.5x–10.2x`):** Keep 60–70% of architectural/street sets muted (`sat <= 0.25`), 25–30% cool/slate shadows (`luma 0.06–0.10`), and reserve `sat >= 0.75` strictly for the 10% narrative target (`crimson alarm`, `emerald clay victim`, glowing hazard prop).
+- **Rich Procedural Geometry (zero plain boxes/cylinders):** Domed end-caps, bolted manway flanges, pipe elbows with valve wheels, brick houses with overhanging pitched roofs/shutters/curbs/catenary wires, multi-part X-ray ribcage+trachea+lungs, and interior memorial walls with marigold garlands.
+- **Clean 9:16 Kinetic Captions:** Crisp white bold `2–4` word phrases with dark stroke/shadow at `y=73%` (no heavy black bars across the bottom) + `AgX` + `FOG_GLOW` + subtle lens dispersion + `15–26` SFX transients/min.
 
 1. **Bake Cast:** Write `cast.py` using MakeHuman macros, distinct face targets, hair/beards, `HighPolyEyes`, `Teeth_Base`, `Sari1`, `male_casualsuit01`, and `smock` coats/kurtas. Verify available skin/proxy names under `vendor/mhdata/package/public/data/`, then run:
    ```bash
@@ -96,9 +118,10 @@ Check every shot for dark exposure, camera clipping, hand-to-prop contact, face 
 
 ---
 
-## 5. Parallel GPU Render, Sound Mix, Overlays & Final Assembly
+## 5. Parallel GPU Render (Three.js) / Fast Single-GPU Blender Render, Sound Mix & Assembly
 
-1. **Render shots in parallel (`1280x720 @ 24fps` for 16:9, or `1080x1920 @ 24fps` for 9:16) with `GPU=1` (`BypassSandbox: true`):**
+- **Blender 4.4.3 Eevee Next Performance Rule (Measured on macOS Intel/Metal):** Run **1 single persistent Blender worker** (`-s 1 -e N -a` with `taa_render_samples = 4`, `use_raytracing = False`, `Glare quality = "MEDIUM"`, `use_motion_blur = False`) rather than spawning 2–3 parallel Blender workers (which causes Metal GPU contention and slows renders 1.8x–3.5x). Always composite overlays in **1 single FFmpeg pass** (`overlay=0:0:enable='between(t,...)'`, `-preset veryfast`), never frame-by-frame PIL re-encoding.
+- **Three.js WebGL Mode:** Render shots in parallel (`1280x720 @ 24fps` for 16:9, or `1080x1920 @ 24fps` for 9:16) with `GPU=1` (`BypassSandbox: true`):**
    ```bash
    GPU=1 node render.mjs 8201 0,2,4,6 1280 24 16:9
    GPU=1 node render.mjs 8202 1,3,5,7 1280 24 16:9

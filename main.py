@@ -2004,14 +2004,22 @@ def full_process(req: VideoRequest, job_id: str):
         print(f"🎬 Processing video for User: {user_id} (Category: {req.category}, Video Type: {req.video_type})")
         
         cat_low = str(req.category or "").lower()
+        is_blender_song_video = bool(
+            (str(req.video_type or '').lower() == "ultra") and
+            ("blender song video" in cat_low)
+        )
         is_after_effect_editor = bool(
             (str(req.video_type or '').lower() == "ultra") and
             ("after effect video editor" in cat_low or "after effect song" in cat_low or "after effects song" in cat_low)
         )
         is_song_video = bool(
             (str(req.video_type or '').lower() == "ultra") and
+            not is_blender_song_video and
             (is_after_effect_editor or ("song video" in cat_low))
         )
+        if is_blender_song_video:
+            print(f"🎬 [ROUTING] Blender Song Video slot triggered for Job {job_id} (awaiting pipeline config)...")
+            raise RuntimeError("Blender Song Video pipeline abhi configure ho raha hai.")
         if is_song_video:
             output_file = f"acoumation_video_{job_id}.mp4"
             with render_queue_lock:

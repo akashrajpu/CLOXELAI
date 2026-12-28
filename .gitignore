@@ -31,3 +31,20 @@ cb3d_runtime/
 !cb3d_assets/**
 !cb3d_assets/**/*.png
 !cb3d_assets/**/*.jpg
+
+# Blender backup & temporary render workspaces
+*.blend1
+*.wav
+*.vtt
+bhopal_reel_40s/
+blender_1min_project/
+blender_realistic_full/
+fox_burrow_short/
+india_pak_map_10s/
+love_song_3d_studio/
+blender_asset_vault/previews/_tmp_*/
+
+# .blend packs exceeding GitHub 100MB limit (generated via build_all_vault.py)
+blender_asset_vault/packs/04_humans_wardrobe_clay_xray.blend
+blender_asset_vault/packs/24_ancient_armies_fighting_hordes.blend
+blender_asset_vault/packs/27_zaOgZ2_rajput_anthem_characters.blend

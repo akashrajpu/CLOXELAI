@@ -43,6 +43,7 @@ const STANDARD_CATEGORIES = [
 
 const ULTRA_CATEGORIES = [
   '🎬 3D Cartoon Blender New',
+  '🎬 Blender Song Video',
   '🎵 Song Video',
   '✨ After Effect Video',
   '🎨 Color Anime (After Effects)',
@@ -532,7 +533,11 @@ function App() {
     (category || '').toLowerCase().includes('after effect video editor') ||
     (category || '').toLowerCase().includes('after effect song')
   );
-  const isSongVideoMode = (videoType === 'ultra') && (
+  const isBlenderSongVideoMode = (videoType === 'ultra') && (
+    category === '🎬 Blender Song Video' ||
+    (category || '').toLowerCase().includes('blender song video')
+  );
+  const isSongVideoMode = (videoType === 'ultra') && !isBlenderSongVideoMode && (
     category === '🎵 Song Video' ||
     (category || '').toLowerCase().includes('song video')
   );
@@ -1581,6 +1586,11 @@ function App() {
 
     if (isCartoonBlender3DMaintenance) {
       triggerAlert("🛠️ Under Maintenance", "3D Cartoon Blender New engine is currently under maintenance while we enhance it. Please choose another Ultra mode for now!", "🛠️", "warning");
+      return;
+    }
+
+    if (isBlenderSongVideoMode) {
+      triggerAlert("🎬 Blender Song Video", "Blender Song Video mode abhi add kiya gaya hai — aapke instructions ke baad iska pipeline active ho jayega!", "🎬", "info");
       return;
     }
 
@@ -3238,6 +3248,51 @@ function App() {
                 )}
                 {renderErrorNotice}
               </div>
+            </div>
+          ) : isBlenderSongVideoMode ? (
+            /* Dedicated Blender Song Video Panel (newly added Ultra slot awaiting pipeline spec) */
+            <div style={{
+              background: 'linear-gradient(135deg, rgba(30, 27, 75, 0.72) 0%, rgba(15, 23, 42, 0.9) 100%)',
+              border: '2px solid rgba(244, 114, 182, 0.45)',
+              borderRadius: '20px',
+              padding: '2rem 1.5rem',
+              marginBottom: '1.5rem',
+              textAlign: 'center',
+              boxShadow: '0 8px 32px rgba(244, 114, 182, 0.16)'
+            }}>
+              <div style={{ maxWidth: '340px', margin: '0 auto 1.4rem auto', textAlign: 'left' }}>
+                <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '4px' }}>
+                  Category / Niche (Switch anytime)
+                </label>
+                <CustomSelect
+                  theme={theme}
+                  value={category}
+                  onChange={(val) => setCategory(val)}
+                  options={ULTRA_CATEGORIES.map(cat => ({
+                    value: cat,
+                    label: <span style={{display: 'flex', alignItems: 'center', gap: '6px'}}><Hash size={16} /> {cat.substring(cat.indexOf(' ') + 1)}</span>
+                  }))}
+                />
+              </div>
+              <div style={{ fontSize: '2.8rem', marginBottom: '0.6rem' }}>🎬</div>
+              <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.35rem', color: '#f472b6', fontWeight: '800' }}>
+                Blender Song Video — New Studio Slot Ready
+              </h3>
+              <p style={{ margin: '0 auto 1rem auto', maxWidth: '520px', fontSize: '0.92rem', color: '#cbd5e1', lineHeight: '1.55' }}>
+                Dedicated <b>Blender Song Video</b> option ⚡ Ultra me add ho chuka hai. Isme jo workflow aur 3D features chahiye woh abhi configure kiye jayenge!
+              </p>
+              <span style={{
+                display: 'inline-block',
+                padding: '6px 16px',
+                borderRadius: '999px',
+                background: 'rgba(244, 114, 182, 0.16)',
+                border: '1px solid rgba(244, 114, 182, 0.45)',
+                color: '#fbcfe8',
+                fontSize: '0.8rem',
+                fontWeight: '700'
+              }}>
+                🎶 New Mode Connected
+              </span>
             </div>
           ) : isCartoonBlender3DMaintenance ? (
             /* Under Maintenance Notice for 3D Cartoon Blender New (keeps engine connected while blocking dashboard) */

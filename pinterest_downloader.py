@@ -97,9 +97,36 @@ def get_video_dimensions(filepath: str) -> tuple:
 
     return None, None
 
+def _has_fake_checkerboard_or_clipart(im) -> bool:
+    """Reject baked fake PNG alpha checkerboards (grey/white tiles inside JPGs) & flat white vector clipart."""
+    try:
+        import numpy as np
+        rgb = im.convert("RGB")
+        w, h = rgb.size
+        arr = np.asarray(rgb, dtype=np.float32)
+        # 1. Flat white/paper vector clipart check (>52% near-white pixels across canvas)
+        white_frac = float(((arr[:, :, 0] > 242) & (arr[:, :, 1] > 242) & (arr[:, :, 2] > 242)).mean())
+        if white_frac > 0.48:
+            return True
+        # 2. Fake baked alpha checkerboard detection in corners (neutral grey ~180..220 vs white ~245..255 tiles)
+        cs = min(64, w // 4, h // 4)
+        if cs >= 24:
+            for patch in (arr[:cs, :cs], arr[:cs, -cs:], arr[-cs:, :cs], arr[-cs:, -cs:]):
+                chroma = np.max(patch, axis=2) - np.min(patch, axis=2)
+                lum = np.mean(patch, axis=2)
+                is_grey = (chroma < 10.0) & (lum > 175.0) & (lum < 228.0)
+                is_wht = (chroma < 10.0) & (lum >= 242.0)
+                if float(is_grey.mean()) > 0.25 and float(is_wht.mean()) > 0.25:
+                    return True
+    except Exception:
+        pass
+    return False
+
+
 def is_valid_hd_photo(filepath: str, min_dim: int = 350, orientation: str = None, allow_any_aspect: bool = False) -> bool:
     """
     Verifies that the downloaded file is a non-corrupt, valid high-resolution image
+    (free of fake baked alpha checkerboards & flat white clip-art)
     and strictly matches requested aspect ratio / orientation (9:16 portrait vs 16:9 landscape),
     unless allow_any_aspect is True (for transparent cutouts, maps, and collage assets).
     """
@@ -112,6 +139,8 @@ def is_valid_hd_photo(filepath: str, min_dim: int = 350, orientation: str = None
         with Image.open(filepath) as im:
             w, h = im.width, im.height
             if w < min_dim or h < min_dim:
+                return False
+            if _has_fake_checkerboard_or_clipart(im):
                 return False
             
             # If allow_any_aspect is True (e.g. cutouts, maps, objects), skip portrait/landscape filter

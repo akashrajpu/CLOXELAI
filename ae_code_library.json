@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "description": "Keyword-indexed, sectored After Effects Python code library built from Gemini generations.",
-  "updated_at": "2026-12-20T09:01:39.109313+00:00",
+  "updated_at": "2026-12-26T13:06:00.951905+00:00",
   "stats": {
     "total_full_scripts": 9,
     "total_scene_sectors": 42,
@@ -15859,7 +15859,7 @@
           "spotlight"
         ],
         "python_code": "def bl_3d_parallax_stage(base_bg_pil, fg_cutout_rgba, t_norm, rim_rgb=(255, 78, 68), blur_px=13):\n    from PIL import ImageFilter, ImageEnhance\n    import math\n    w, h = base_bg_pil.size\n    e = 16.0 * (t_norm ** 5) if t_norm < 0.5 else 1.0 - ((-2.0 * t_norm + 2.0) ** 5) / 2.0\n    bg_blur = base_bg_pil.filter(ImageFilter.GaussianBlur(max(2, int(blur_px * (1.0 - 0.15 * e)))))\n    z0_scale = 1.0 + 0.06 * e\n    bw, bh = int(w * z0_scale), int(h * z0_scale)\n    frame = bg_blur.resize((bw, bh)).crop(((bw - w) // 2, (bh - h) // 2, (bw - w) // 2 + w, (bh - h) // 2 + h)).convert(\"RGBA\")\n    if fg_cutout_rgba is not None:\n        glow = Image.new(\"RGBA\", fg_cutout_rgba.size, (*rim_rgb, 0))\n        glow.putalpha(fg_cutout_rgba.split()[3].point(lambda a: int(a * 0.55)))\n        glow = glow.filter(ImageFilter.GaussianBlur(12))\n        cx, cy = w // 2, int(h * 0.52 + math.sin(e * 6.28) * h * 0.008)\n        frame.alpha_composite(glow, (cx - glow.width // 2, cy - glow.height // 2))\n        frame.alpha_composite(fg_cutout_rgba, (cx - fg_cutout_rgba.width // 2, cy - fg_cutout_rgba.height // 2))\n    return frame",
-        "usage_count": 2,
+        "usage_count": 4,
         "created_at": "2026-12-16T14:59:38.035418+00:00"
       }
     ],
@@ -15913,7 +15913,7 @@
           "1971"
         ],
         "python_code": "def bl_archival_dossier_dof(doc_pil, t_norm, size=(1280, 720)):\n    from PIL import Image, ImageFilter, ImageDraw\n    w, h = size\n    e = 1.0 - (1.0 - max(0.0, min(1.0, t_norm))) ** 3\n    sharp = doc_pil.resize((w, h), Image.Resampling.LANCZOS).convert(\"RGBA\")\n    soft = sharp.filter(ImageFilter.GaussianBlur(8))\n    mask = Image.new(\"L\", (w, h), 0)\n    md = ImageDraw.Draw(mask)\n    cy = int(h * (0.48 - 0.04 * e))\n    band = int(h * 0.24)\n    md.rectangle((0, cy - band, w, cy + band), fill=255)\n    mask = mask.filter(ImageFilter.GaussianBlur(36))\n    return Image.composite(sharp, soft, mask)",
-        "usage_count": 2,
+        "usage_count": 4,
         "created_at": "2026-12-16T14:59:38.035510+00:00"
       }
     ],
@@ -15967,7 +15967,7 @@
           "strategy"
         ],
         "python_code": "def bl_tactical_map_stage(canvas_rgba, p0, p1, prog, accent=(255, 175, 58)):\n    from PIL import ImageDraw\n    import math\n    d = ImageDraw.Draw(canvas_rgba, \"RGBA\")\n    ctrl = ((p0[0] + p1[0]) // 2, min(p0[1], p1[1]) - 90)\n    steps = max(2, int(36 * max(0.0, min(1.0, prog))))\n    pts = []\n    for i in range(steps + 1):\n        u = i / 36.0\n        x = int((1 - u)**2 * p0[0] + 2*(1 - u)*u * ctrl[0] + u**2 * p1[0])\n        y = int((1 - u)**2 * p0[1] + 2*(1 - u)*u * ctrl[1] + u**2 * p1[1])\n        pts.append((x, y))\n    if len(pts) >= 2:\n        d.line(pts, fill=(*accent, 235), width=5)\n        hx, hy = pts[-1]\n        r = int(16 + 10 * abs(math.sin(prog * 9.0)))\n        d.ellipse((hx - r, hy - r, hx + r, hy + r), outline=(*accent, 200), width=3)\n    return canvas_rgba",
-        "usage_count": 2,
+        "usage_count": 4,
         "created_at": "2026-12-16T14:59:38.035575+00:00"
       }
     ],
@@ -16023,7 +16023,7 @@
           "future"
         ],
         "python_code": "def bl_volumetric_cyber_stage(canvas_rgba, t_sec, stat_label=\"14%\", sub_label=\"GLOBAL SHARE\"):\n    from PIL import ImageDraw\n    import math\n    w, h = canvas_rgba.size\n    d = ImageDraw.Draw(canvas_rgba, \"RGBA\")\n    cx, cy = int(w * 0.78), int(h * 0.45)\n    for k, rad in enumerate((95, 78, 60)):\n        ang = t_sec * (0.35 + 0.15 * k) * (1 if k % 2 == 0 else -1)\n        x0, y0 = cx + int(math.cos(ang) * 4), cy + int(math.sin(ang) * 4)\n        d.arc((x0 - rad, y0 - rad, x0 + rad, y0 + rad), start=int(ang * 57) % 360, end=(int(ang * 57) + 270) % 360, fill=(110, 225, 255, 165), width=6 - k)\n    return canvas_rgba",
-        "usage_count": 2,
+        "usage_count": 4,
         "created_at": "2026-12-16T14:59:38.035642+00:00"
       }
     ],
@@ -16076,7 +16076,7 @@
           "focus"
         ],
         "python_code": "def bl_dusk_rim_spotlight(canvas_rgba, t_sec, seed=42):\n    from PIL import ImageDraw\n    import random, math\n    w, h = canvas_rgba.size\n    d = ImageDraw.Draw(canvas_rgba, \"RGBA\")\n    rng = random.Random(seed)\n    for i in range(18):\n        bx = rng.randint(0, w)\n        by = rng.randint(0, h)\n        px = int((bx + t_sec * rng.uniform(12, 28) * (1 if i % 2 == 0 else -1)) % w)\n        py = int((by - t_sec * rng.uniform(10, 24)) % h)\n        r = rng.randint(2, 5)\n        alpha = int(55 + 45 * math.sin(t_sec * 2.5 + i))\n        d.ellipse((px - r, py - r, px + r, py + r), fill=(255, 215, 145, max(15, alpha)))\n    return canvas_rgba",
-        "usage_count": 2,
+        "usage_count": 4,
         "created_at": "2026-12-16T14:59:38.035699+00:00"
       }
     ],
@@ -16128,7 +16128,7 @@
           "easing"
         ],
         "python_code": "def bl_motion_blur_whip_transition(arr_rgb, p_out, mode=\"light_leak_anamorphic\"):\n    import numpy as np\n    if p_out <= 0.0:\n        return arr_rgb\n    out = arr_rgb.astype(np.float32)\n    h, w, _ = out.shape\n    if mode == \"motion_blur_whip\":\n        shift = max(2, int(w * 0.035 * p_out))\n        smear = (out + np.roll(out, shift, axis=1) + np.roll(out, -shift, axis=1)) / 3.0\n        return np.clip(smear * (1.0 - 0.35 * p_out), 0, 255).astype(np.uint8)\n    # anamorphic light leak sweep\n    xs = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]\n    flare = np.exp(-((xs - (1.0 - p_out)) ** 2) / 0.045) * p_out * 185.0\n    out[:, :, 0] += flare[:, :, None][:, :, 0] * 1.15\n    out[:, :, 1] += flare[:, :, None][:, :, 0] * 0.55\n    out[:, :, 2] += flare[:, :, None][:, :, 0] * 0.25\n    return np.clip(out, 0, 255).astype(np.uint8)",
-        "usage_count": 2,
+        "usage_count": 4,
         "created_at": "2026-12-16T14:59:38.035752+00:00"
       }
     ],
@@ -18068,11 +18068,34 @@
     ]
   },
   "blender_doc_playbook": {
-    "version": "2.0-blender-doc",
+    "version": "4.0-deep-clusters",
     "sources": [
-      "Dhruv Rathee (yLvj0KEDsDc Overpopulation Crisis, -e72F_bBcqA Uttarkashi 3D Animation)",
-      "Professor Of How (txuFqQG0G_w 1971 3D Diorama & Tactical Map Documentary)"
+      "Professor Of How (8 videos / 6,835 cues: Street-Dogs, Nuclear Winter, 26/11 Taj, Starlink vs Jio, Saddam Hussein, 1971 War, Kakori Heist, Sivakasi Firecrackers)",
+      "Dhruv Rathee 3D (-e72F_bBcqA Uttarkashi Tunnel 41 Workers, yLvj0KEDsDc Overpopulation)",
+      "Fern Pure 3D Cinema (03PJMQ5b2PE Pink Panther Jewel Thieves, 2.12s mystery pacing)",
+      "Animagraffs Blender Engineering (PRWwXeRIvoI Nuclear Power Plant, continuous cutaway)",
+      "Jared Owen Blender Cutaways (0AqxJn_iLxs Orion Spacecraft, VRpHuznm0j0 Spacesuit)",
+      "Zack D Films (uHjkkrlJHXM Wall Street, 0cKZiJCtCzA Spider-Man Tray Physics)"
     ],
+    "studied_director_clusters_file": "study_vault/clusters/blender_director_clusters.json",
+    "pause_and_hold_rules": {
+      "cold_open_quote_drop_s": [
+        1.8,
+        2.8
+      ],
+      "chapter_root_pivot_s": [
+        2.1,
+        2.4
+      ],
+      "twist_reveal_micro_pause_s": [
+        1.6,
+        2.0
+      ],
+      "aftermath_devastation_linger_s": [
+        2.6,
+        5.8
+      ]
+    },
     "camera_physics": {
       "depth_planes": {
         "far_bg": 0.28,

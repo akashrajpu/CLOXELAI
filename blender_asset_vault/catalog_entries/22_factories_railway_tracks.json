@@ -1,0 +1,165 @@
+[
+  {
+    "id": "Mega_DoubleLine_Electrified_Railway",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "railway_tracks",
+    "keywords": [
+      "patri",
+      "railway track",
+      "double track",
+      "train track",
+      "ohe",
+      "signal",
+      "sleepers",
+      "rails"
+    ]
+  },
+  {
+    "id": "Railway_Junction_Switch_Turnout_Yard",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "railway_tracks",
+    "keywords": [
+      "patri",
+      "railway switch",
+      "turnout",
+      "junction",
+      "kaanta",
+      "train yard",
+      "buffer stop"
+    ]
+  },
+  {
+    "id": "Giant_Truss_Railway_River_Bridge",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "railway_tracks",
+    "keywords": [
+      "railway bridge",
+      "train bridge",
+      "patri",
+      "truss bridge",
+      "river bridge",
+      "steel bridge"
+    ]
+  },
+  {
+    "id": "Indian_Railway_Level_Crossing_Phatak",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "railway_tracks",
+    "keywords": [
+      "railway phatak",
+      "level crossing",
+      "patri",
+      "barrier gate",
+      "train crossing",
+      "road track"
+    ]
+  },
+  {
+    "id": "Mega_Steel_Blast_Furnace_Plant",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "mega_factories",
+    "keywords": [
+      "steel factory",
+      "blast furnace",
+      "steel plant",
+      "foundry",
+      "smelter",
+      "factory",
+      "iron plant"
+    ]
+  },
+  {
+    "id": "Colossal_Petrochemical_Refinery",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "mega_factories",
+    "keywords": [
+      "refinery",
+      "oil factory",
+      "petrochemical",
+      "gas factory",
+      "chemical plant",
+      "pipes",
+      "tanks"
+    ]
+  },
+  {
+    "id": "Giant_Car_Assembly_Robot_Plant",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "mega_factories",
+    "keywords": [
+      "car factory",
+      "auto plant",
+      "robot factory",
+      "assembly line",
+      "automobile",
+      "factory"
+    ]
+  },
+  {
+    "id": "Massive_Cement_Rotary_Kiln_Plant",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "mega_factories",
+    "keywords": [
+      "cement factory",
+      "rotary kiln",
+      "silos",
+      "concrete plant",
+      "crusher",
+      "factory"
+    ]
+  },
+  {
+    "id": "Mega_Thermal_Power_Plant_Station",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "mega_factories",
+    "keywords": [
+      "power plant",
+      "thermal power",
+      "cooling tower",
+      "electricity",
+      "chimney",
+      "factory",
+      "bijli ghar"
+    ]
+  },
+  {
+    "id": "Clean_Pharma_Food_Silo_Factory",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "mega_factories",
+    "keywords": [
+      "pharma factory",
+      "food factory",
+      "dairy plant",
+      "textile",
+      "cleanroom",
+      "stainless silos",
+      "solar factory"
+    ]
+  },
+  {
+    "id": "Giant_Shipyard_Goliath_Crane_Foundry",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "mega_factories",
+    "keywords": [
+      "shipyard",
+      "goliath crane",
+      "drydock",
+      "heavy machinery",
+      "gantry crane",
+      "factory"
+    ]
+  },
+  {
+    "id": "Mega_Fertilizer_Paper_Clarifier_Mill",
+    "pack": "22_factories_railway_tracks.blend",
+    "category": "mega_factories",
+    "keywords": [
+      "paper mill",
+      "fertilizer factory",
+      "chemical factory",
+      "clarifier tank",
+      "digester",
+      "factory"
+    ]
+  }
+]

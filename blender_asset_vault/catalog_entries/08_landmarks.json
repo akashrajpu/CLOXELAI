@@ -1,0 +1,454 @@
+[
+  {
+    "id": "Statue_of_Unity_Gujarat",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "statue of unity",
+      "gujarat",
+      "kevadia",
+      "patel",
+      "sardar patel",
+      "monument",
+      "india"
+    ]
+  },
+  {
+    "id": "Statue_of_Liberty_NYC",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "statue of liberty",
+      "usa",
+      "america",
+      "new york",
+      "landmark"
+    ]
+  },
+  {
+    "id": "Mahatma_Gandhi_Statue",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "gandhi",
+      "mahatma gandhi",
+      "statue",
+      "bapu",
+      "rajghat",
+      "sabarmati",
+      "india"
+    ]
+  },
+  {
+    "id": "Shiva_Adiyogi_Bust",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "adiyogi",
+      "shiva",
+      "mahadev",
+      "statue",
+      "coimbatore",
+      "isha",
+      "yoga"
+    ]
+  },
+  {
+    "id": "Lord_Buddha_Statue",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "buddha",
+      "gautam buddha",
+      "statue",
+      "bodh gaya",
+      "sarnath",
+      "peace",
+      "gold"
+    ]
+  },
+  {
+    "id": "Swami_Vivekananda_Statue",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "vivekananda",
+      "kanyakumari",
+      "statue",
+      "monk",
+      "india"
+    ]
+  },
+  {
+    "id": "Christ_the_Redeemer_Rio",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "christ the redeemer",
+      "rio",
+      "brazil",
+      "statue",
+      "wonder",
+      "landmark"
+    ]
+  },
+  {
+    "id": "Taj_Mahal_Agra",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "taj mahal",
+      "agra",
+      "marble",
+      "wonder",
+      "monument",
+      "india",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Dargah_Sharif_Mazar",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "dargah",
+      "mazar",
+      "ajmer sharif",
+      "haji ali",
+      "shrine",
+      "islamic",
+      "sufi",
+      "chadar",
+      "india",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Kedarnath_Temple_Himalaya",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "kedarnath",
+      "temple",
+      "mandir",
+      "shiva",
+      "himalaya",
+      "uttarakhand",
+      "lingam",
+      "india",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Jama_Masjid_Delhi",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "jama masjid",
+      "mosque",
+      "masjid",
+      "delhi",
+      "india",
+      "eid",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "India_Gate_Delhi",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "india gate",
+      "delhi",
+      "new delhi",
+      "capital",
+      "monument"
+    ]
+  },
+  {
+    "id": "Red_Fort_Lahori_Gate",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "red fort",
+      "lal qila",
+      "delhi",
+      "independence",
+      "monument"
+    ]
+  },
+  {
+    "id": "Qutub_Minar_Delhi",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "qutub minar",
+      "delhi",
+      "tower",
+      "monument",
+      "heritage"
+    ]
+  },
+  {
+    "id": "Gateway_of_India_Mumbai",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "gateway of india",
+      "mumbai",
+      "26/11",
+      "maharashtra",
+      "sea",
+      "monument"
+    ]
+  },
+  {
+    "id": "Golden_Temple_Harmandir",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "golden temple",
+      "amritsar",
+      "punjab",
+      "harmandir sahib",
+      "gurudwara",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Hawa_Mahal_Jaipur",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "hawa mahal",
+      "jaipur",
+      "rajasthan",
+      "palace",
+      "pink city"
+    ]
+  },
+  {
+    "id": "Charminar_Hyderabad",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "charminar",
+      "hyderabad",
+      "telangana",
+      "monument"
+    ]
+  },
+  {
+    "id": "Ram_Mandir_Ayodhya",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "ram mandir",
+      "ayodhya",
+      "up",
+      "temple",
+      "nagara",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Lotus_Temple_Delhi",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "lotus temple",
+      "delhi",
+      "bahai",
+      "flower",
+      "temple",
+      "architecture",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Victoria_Memorial_Kolkata",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "victoria memorial",
+      "kolkata",
+      "west bengal",
+      "marble",
+      "museum",
+      "india",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Kashi_Vishwanath_Temple",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "kashi vishwanath",
+      "varanasi",
+      "banaras",
+      "temple",
+      "shiva",
+      "gold",
+      "india",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Gothic_Cathedral_Church",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "cathedral",
+      "church",
+      "notre dame",
+      "vatican",
+      "gothic",
+      "pews",
+      "altar",
+      "europe",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "White_House_Washington",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "white house",
+      "usa",
+      "washington",
+      "president",
+      "oval office",
+      "america",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Grand_Mosque_Kaaba_Mecca",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "kaaba",
+      "mecca",
+      "makkah",
+      "masjid al haram",
+      "islamic",
+      "hajj",
+      "walkthrough"
+    ]
+  },
+  {
+    "id": "Konark_Sun_Wheel",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "konark",
+      "sun temple",
+      "odisha",
+      "wheel",
+      "chakra",
+      "heritage"
+    ]
+  },
+  {
+    "id": "Sanchi_Stupa",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_india",
+    "keywords": [
+      "sanchi",
+      "stupa",
+      "madhya pradesh",
+      "buddhist",
+      "ashoka",
+      "heritage"
+    ]
+  },
+  {
+    "id": "Eiffel_Tower_Paris",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "eiffel tower",
+      "paris",
+      "france",
+      "europe",
+      "landmark"
+    ]
+  },
+  {
+    "id": "Burj_Khalifa_Dubai",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "burj khalifa",
+      "dubai",
+      "uae",
+      "tower",
+      "tallest",
+      "landmark"
+    ]
+  },
+  {
+    "id": "Great_Pyramid_Giza",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "pyramid",
+      "egypt",
+      "giza",
+      "pharaoh",
+      "ancient",
+      "landmark"
+    ]
+  },
+  {
+    "id": "Big_Ben_London",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "big ben",
+      "london",
+      "uk",
+      "england",
+      "clock",
+      "landmark"
+    ]
+  },
+  {
+    "id": "Colosseum_Rome",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "colosseum",
+      "rome",
+      "italy",
+      "arena",
+      "gladiator",
+      "landmark"
+    ]
+  },
+  {
+    "id": "Sydney_Opera_House",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "sydney opera house",
+      "australia",
+      "sydney",
+      "landmark"
+    ]
+  },
+  {
+    "id": "Great_Wall_China_Tower",
+    "pack": "08_landmarks_india_world.blend",
+    "category": "landmarks_world",
+    "keywords": [
+      "great wall",
+      "china",
+      "wall",
+      "fort",
+      "landmark"
+    ]
+  }
+]

@@ -120,18 +120,20 @@ COLOR_ANIME_THEMES = {
     "emerald_space": {
         "name": "emerald_space",
         "is_dark": True,
-        "bg": (8, 10, 15),
+        "bg_style": "cosmic",
+        "bg": (8, 12, 16),
         "primary_neon": (0, 230, 118, 255),    # Vibrant emerald neon green (#00e676)
         "glow_rgb": (0, 230, 118),
         "accent": (255, 255, 255, 255),
         "card_bg": (15, 23, 42, 235),
         "card_border": (0, 230, 118, 190),
         "halo_color": (255, 255, 255, 220),
-        "prop_type": "dollar_bill"
+        "prop_type": "none"
     },
     "cyan_cyber": {
         "name": "cyan_cyber",
         "is_dark": True,
+        "bg_style": "cosmic",
         "bg": (6, 12, 22),
         "primary_neon": (0, 229, 255, 255),    # Electric cyan (#00e5ff)
         "glow_rgb": (0, 229, 255),
@@ -141,9 +143,63 @@ COLOR_ANIME_THEMES = {
         "halo_color": (200, 245, 255, 220),
         "prop_type": "cyber_hex"
     },
+    "paper_blueprint": {
+        "name": "paper_blueprint",
+        "is_dark": True,
+        "bg_style": "blueprint",
+        "bg": (12, 28, 52),                     # Architectural blueprint navy paper
+        "primary_neon": (56, 189, 248, 255),    # Blueprint sky cyan (#38bdf8)
+        "glow_rgb": (56, 189, 248),
+        "accent": (240, 248, 255, 255),
+        "card_bg": (14, 34, 64, 238),
+        "card_border": (56, 189, 248, 200),
+        "halo_color": (186, 230, 253, 220),
+        "prop_type": "cyber_hex"
+    },
+    "parchment_warm": {
+        "name": "parchment_warm",
+        "is_dark": False,
+        "bg_style": "paper",
+        "bg": (236, 226, 204),                  # Textured warm editorial newsprint paper
+        "primary_neon": (194, 65, 12, 255),     # Burnt terracotta editorial orange-red
+        "secondary": (30, 64, 175, 255),        # Classic editorial cobalt blue
+        "glow_rgb": (217, 119, 6),
+        "accent": (24, 24, 28, 255),            # Crisp editorial ink black
+        "card_bg": (250, 245, 234, 245),
+        "card_border": (194, 65, 12, 185),
+        "halo_color": (194, 65, 12, 200),
+        "prop_type": "paper_tape"
+    },
+    "violet_nebula": {
+        "name": "violet_nebula",
+        "is_dark": True,
+        "bg_style": "cosmic",
+        "bg": (16, 10, 30),                     # Deep indigo-violet studio
+        "primary_neon": (192, 132, 252, 255),   # Soft electric violet (#c084fc)
+        "glow_rgb": (168, 85, 247),
+        "accent": (255, 255, 255, 255),
+        "card_bg": (28, 18, 48, 235),
+        "card_border": (192, 132, 252, 195),
+        "halo_color": (233, 213, 255, 220),
+        "prop_type": "none"
+    },
+    "slate_studio": {
+        "name": "slate_studio",
+        "is_dark": True,
+        "bg_style": "editorial_dark",
+        "bg": (20, 22, 28),                     # Matte charcoal editorial studio
+        "primary_neon": (251, 191, 36, 255),    # Crisp studio amber (#fbbf24)
+        "glow_rgb": (245, 158, 11),
+        "accent": (248, 250, 252, 255),
+        "card_bg": (30, 34, 42, 240),
+        "card_border": (251, 191, 36, 190),
+        "halo_color": (253, 230, 138, 220),
+        "prop_type": "none"
+    },
     "space_cosmos": {
         "name": "space_cosmos",
         "is_dark": True,
+        "bg_style": "cosmic",
         "bg": (6, 8, 14),
         "primary_neon": (0, 230, 118, 255),
         "glow_rgb": (0, 200, 120),
@@ -156,8 +212,9 @@ COLOR_ANIME_THEMES = {
     "gold_luxury": {
         "name": "gold_luxury",
         "is_dark": True,
-        "bg": (12, 10, 8),
-        "primary_neon": (255, 215, 0, 255),    # Metallic gold (#ffd700)
+        "bg_style": "cosmic",
+        "bg": (14, 11, 8),
+        "primary_neon": (255, 215, 0, 255),     # Metallic gold (#ffd700)
         "glow_rgb": (255, 190, 30),
         "accent": (255, 255, 255, 255),
         "card_bg": (30, 24, 16, 235),
@@ -168,25 +225,27 @@ COLOR_ANIME_THEMES = {
     "crimson_alert": {
         "name": "crimson_alert",
         "is_dark": True,
-        "bg": (18, 6, 8),
-        "primary_neon": (244, 63, 94, 255),    # Neon crimson red (#f43f5e)
+        "bg_style": "editorial_dark",
+        "bg": (22, 8, 12),
+        "primary_neon": (244, 63, 94, 255),     # Neon crimson red (#f43f5e)
         "glow_rgb": (239, 68, 68),
         "accent": (255, 255, 255, 255),
         "card_bg": (38, 12, 16, 235),
         "card_border": (244, 63, 94, 190),
         "halo_color": (255, 200, 210, 220),
-        "prop_type": "warning_tri"
+        "prop_type": "none"
     },
     "bauhaus_minimal": {
         "name": "bauhaus_minimal",
         "is_dark": False,
+        "bg_style": "paper",
         "bg": (244, 240, 230),                  # Warm vintage cream paper
-        "primary_neon": (230, 40, 30, 255),     # Bauhaus primary red
+        "primary_neon": (220, 38, 38, 255),     # Bauhaus primary red
         "secondary": (245, 166, 35, 255),       # Bauhaus warm amber/yellow
         "glow_rgb": (245, 166, 35),
         "accent": (20, 24, 30, 255),            # Deep architectural ink black
         "card_bg": (255, 255, 255, 245),
-        "card_border": (220, 215, 200, 200),
+        "card_border": (210, 200, 182, 220),
         "halo_color": (245, 166, 35, 220),
         "prop_type": "paper_tape"
     }
@@ -413,21 +472,24 @@ class FlyingPropInstance:
 
 class FlyingPropsEngine:
     """
-    Manages 5-7 dynamic 3D flying props with realistic physics:
-    - 3D tumbling (perspective scale compression along X).
-    - 2D rotation with velocity.
-    - Multi-plane depth parallax (foreground props move faster with depth blur; background move slower).
+    Manages dynamic 3D flying props with realistic physics:
+    - Strictly gates dollar bills so currency props ONLY appear when script/topic is wealth/money related.
     """
-    def __init__(self, theme_name: str, width: int, height: int):
+    def __init__(self, theme_name: str, width: int, height: int, allow_dollar: bool = False):
         self.width = width
         self.height = height
         self.theme_name = theme_name
+        self.allow_dollar = allow_dollar
         self.props: List[FlyingPropInstance] = []
         self._init_props()
 
     def _init_props(self):
         theme = COLOR_ANIME_THEMES.get(self.theme_name, COLOR_ANIME_THEMES["emerald_space"])
-        p_type = theme.get("prop_type", "dollar_bill")
+        p_type = "dollar_bill" if self.allow_dollar else theme.get("prop_type", "none")
+        if p_type == "dollar_bill" and not self.allow_dollar:
+            p_type = "none"
+        if not p_type or p_type == "none":
+            return
 
         # Deterministic seed per theme for smooth render consistency
         rng = np.random.RandomState(hash(self.theme_name) % 100000)
@@ -469,12 +531,14 @@ class FlyingPropsEngine:
 
     def render_layer(self, canvas: Image.Image, t: float, plane: str = "bg"):
         """Renders either background or foreground props onto the canvas."""
+        if not self.props:
+            return
         for p in self.props:
             if p.depth_plane != plane:
                 continue
 
             # 1. Base Sprite
-            if p.prop_type == "dollar_bill":
+            if p.prop_type == "dollar_bill" and self.allow_dollar:
                 base_sprite = get_dollar_bill_sprite(180, 90)
             elif p.prop_type == "asteroid":
                 base_sprite = get_asteroid_sprite(140)
@@ -485,7 +549,7 @@ class FlyingPropsEngine:
             elif p.prop_type == "paper_tape":
                 base_sprite = get_paper_tape_sprite(180, 45, color_name=p.extra)
             else:
-                base_sprite = get_dollar_bill_sprite(180, 90)
+                continue
 
             # 2. Scale & 3D Tumbling Factor
             flip_val = abs(math.cos(p.flip0 + t * p.flip_spd))
@@ -519,26 +583,50 @@ class FlyingPropsEngine:
 # Background Canvas Generators (Dark Cosmic Starry Space & Vintage Bauhaus Clean)
 # ---------------------------------------------------------------------------
 def create_dark_cosmic_base(width: int, height: int, theme_name: str = "emerald_space") -> Tuple[Image.Image, Dict[str, Any]]:
-    """Creates a high-production dark cosmic space canvas with twinkling stars and atmospheric nebula glow."""
+    """Creates a style-matched Color Anime canvas (cosmic, blueprint paper, editorial studio, or warm textured paper)."""
     theme = COLOR_ANIME_THEMES.get(theme_name, COLOR_ANIME_THEMES["emerald_space"])
+    bg_style = theme.get("bg_style", "cosmic")
+    if bg_style == "paper":
+        return create_bauhaus_clean_base(width, height, theme_name=theme_name)
+
     bg_rgb = theme["bg"]
     glow_rgb = theme["glow_rgb"]
 
-    # 1. Base dark background
     canvas = Image.new("RGBA", (width, height), bg_rgb + (255,))
     draw = ImageDraw.Draw(canvas, "RGBA")
 
-    # 2. Procedural Starfield (140 stars with deterministic seed)
-    rng = np.random.RandomState(1337)
-    for _ in range(140):
-        sx = int(rng.randint(20, width - 20))
-        sy = int(rng.randint(20, height - 20))
-        sr = int(rng.choice([1, 1, 2, 2, 3]))
-        alpha = int(rng.randint(90, 230))
-        star_c = (230, 245, 255, alpha) if rng.rand() > 0.3 else (glow_rgb[0], glow_rgb[1], glow_rgb[2], alpha)
-        draw.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=star_c)
+    if bg_style == "blueprint":
+        # Fine engineering drafting grid + subtle measurement ticks
+        grid_step = max(36, width // 14)
+        minor_c = (glow_rgb[0], glow_rgb[1], glow_rgb[2], 24)
+        major_c = (glow_rgb[0], glow_rgb[1], glow_rgb[2], 52)
+        for idx_x, gx in enumerate(range(0, width, grid_step)):
+            draw.line([(gx, 0), (gx, height)], fill=major_c if idx_x % 4 == 0 else minor_c, width=1)
+        for idx_y, gy in enumerate(range(0, height, grid_step)):
+            draw.line([(0, gy), (width, gy)], fill=major_c if idx_y % 4 == 0 else minor_c, width=1)
+    elif bg_style == "editorial_dark":
+        # Subtle editorial halftone dot texture + faint horizontal scanlines
+        rng = np.random.RandomState(2026)
+        dot_step = max(28, width // 20)
+        for gx in range(dot_step // 2, width, dot_step):
+            for gy in range(dot_step // 2, height, dot_step):
+                draw.ellipse([gx - 1, gy - 1, gx + 1, gy + 1], fill=(255, 255, 255, 18))
+        for _ in range(45):
+            sx = int(rng.randint(20, width - 20))
+            sy = int(rng.randint(20, height - 20))
+            draw.ellipse([sx - 1, sy - 1, sx + 1, sy + 1], fill=(glow_rgb[0], glow_rgb[1], glow_rgb[2], 95))
+    else:
+        # Procedural Starfield (110 stars with deterministic seed)
+        rng = np.random.RandomState(1337 + (hash(theme_name) % 997))
+        for _ in range(110):
+            sx = int(rng.randint(20, width - 20))
+            sy = int(rng.randint(20, height - 20))
+            sr = int(rng.choice([1, 1, 2, 2]))
+            alpha = int(rng.randint(75, 210))
+            star_c = (230, 245, 255, alpha) if rng.rand() > 0.35 else (glow_rgb[0], glow_rgb[1], glow_rgb[2], alpha)
+            draw.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=star_c)
 
-    # 3. Soft Volumetric Nebula Glow (Radial Gaussian Glow)
+    # Soft Volumetric Radial Spotlight Glow
     glow_mask = Image.new("L", (width, height), 0)
     g_draw = ImageDraw.Draw(glow_mask)
     gcx = width // 2
@@ -551,11 +639,10 @@ def create_dark_cosmic_base(width: int, height: int, theme_name: str = "emerald_
     glow_np[:, :, 0] = glow_rgb[0]
     glow_np[:, :, 1] = glow_rgb[1]
     glow_np[:, :, 2] = glow_rgb[2]
-    glow_np[:, :, 3] = (np.array(glow_mask, dtype=np.float32) * 0.38).astype(np.uint8)
-    glow_layer = Image.fromarray(glow_np, "RGBA")
-    canvas = Image.alpha_composite(canvas, glow_layer)
+    glow_np[:, :, 3] = (np.array(glow_mask, dtype=np.float32) * 0.34).astype(np.uint8)
+    canvas = Image.alpha_composite(canvas, Image.fromarray(glow_np, "RGBA"))
 
-    # 4. Cinematic Vignette
+    # Cinematic Vignette
     vignette = Image.new("L", (width, height), 0)
     v_draw = ImageDraw.Draw(vignette)
     v_draw.ellipse([(-60, -60), (width + 60, height + 60)], fill=255)
@@ -568,21 +655,38 @@ def create_dark_cosmic_base(width: int, height: int, theme_name: str = "emerald_
     return canvas, theme
 
 
-def create_bauhaus_clean_base(width: int, height: int) -> Tuple[Image.Image, Dict[str, Any]]:
-    """Creates a vintage warm cream paper canvas with minimalist crosshairs (Bauhaus / Architecture style)."""
-    theme = COLOR_ANIME_THEMES["bauhaus_minimal"]
-    canvas = Image.new("RGBA", (width, height), theme["bg"] + (255,))
+def create_bauhaus_clean_base(width: int, height: int, theme_name: str = "bauhaus_minimal") -> Tuple[Image.Image, Dict[str, Any]]:
+    """Creates a vintage warm cream / newsprint editorial paper canvas with subtle grain and drafting marks."""
+    theme = COLOR_ANIME_THEMES.get(theme_name, COLOR_ANIME_THEMES["bauhaus_minimal"])
+    bg_rgb = theme["bg"]
+    # Subtle paper fiber grain via numpy
+    rng = np.random.RandomState(42 + (hash(theme_name) % 500))
+    noise = rng.randint(-7, 8, (height, width, 1), dtype=np.int16)
+    base_arr = np.empty((height, width, 4), dtype=np.uint8)
+    for c_i in range(3):
+        base_arr[:, :, c_i] = np.clip(int(bg_rgb[c_i]) + noise[:, :, 0], 0, 255).astype(np.uint8)
+    base_arr[:, :, 3] = 255
+    canvas = Image.fromarray(base_arr, "RGBA")
     draw = ImageDraw.Draw(canvas, "RGBA")
 
-    # Minimalist grid crosses (+)
-    step_x = width // 6
-    step_y = height // 10
-    cross_col = (180, 175, 160, 160)
-    arm = 6
-    for gx in range(step_x, width, step_x):
-        for gy in range(step_y, height, step_y):
-            draw.line([(gx - arm, gy), (gx + arm, gy)], fill=cross_col, width=1)
-            draw.line([(gx, gy - arm), (gx, gy + arm)], fill=cross_col, width=1)
+    if theme_name == "parchment_warm":
+        # Ruled editorial paper lines + warm kraft margin accent
+        rule_c = (182, 168, 145, 70)
+        line_gap = max(44, height // 18)
+        for gy in range(line_gap, height, line_gap):
+            draw.line([(0, gy), (width, gy)], fill=rule_c, width=1)
+        margin_x = int(width * 0.08)
+        draw.line([(margin_x, 0), (margin_x, height)], fill=(194, 65, 12, 75), width=2)
+    else:
+        # Minimalist Bauhaus architectural grid crosses (+)
+        step_x = max(48, width // 6)
+        step_y = max(48, height // 10)
+        cross_col = (165, 158, 142, 145)
+        arm = 6
+        for gx in range(step_x, width, step_x):
+            for gy in range(step_y, height, step_y):
+                draw.line([(gx - arm, gy), (gx + arm, gy)], fill=cross_col, width=1)
+                draw.line([(gx, gy - arm), (gx, gy + arm)], fill=cross_col, width=1)
 
     return canvas, theme
 
@@ -825,8 +929,9 @@ def draw_glassmorphism_pill_badge(
     ix = x1 + 18
     iy = curr_y - icon_s // 2
     draw.rectangle([(ix, iy), (ix + icon_s, iy + icon_s)], fill=theme["primary_neon"])
-    # Badge text
-    draw.text((ix + icon_s + 14, curr_y), text, fill=(255, 255, 255, 255), font=font_badge, anchor="lm")
+    # Badge text (contrast-safe for both light paper and dark studio cards)
+    badge_txt_col = (255, 255, 255, 255) if theme.get("is_dark", True) else (22, 26, 34, 255)
+    draw.text((ix + icon_s + 14, curr_y), text, fill=badge_txt_col, font=font_badge, anchor="lm")
 
 
 def draw_stacked_checklist_cards(
@@ -964,28 +1069,64 @@ def draw_curved_pointer_callouts(
 # ---------------------------------------------------------------------------
 # Scene Element Detection (Punchy Words, Themes & Layout Resolvers)
 # ---------------------------------------------------------------------------
-def detect_color_anime_scene_elements(scene_text: str, main_topic: str = "") -> Dict[str, Any]:
+def detect_color_anime_scene_elements(scene_text: str, main_topic: str = "", scene_index: int = 0) -> Dict[str, Any]:
     """
-    Resolves theme palette, punchy kinetic word, and UI layout type based on scene text.
+    Resolves diverse script-aligned theme palette (cosmic, blueprint, warm editorial paper,
+    dark studio, crimson alert), punchy kinetic word, topic subtitle, and wealth flag.
+    Rotates across compatible palettes by scene_index so consecutive scenes never look identical.
     """
     text_lower = (scene_text or "").lower()
     topic_lower = (main_topic or "").lower()
+    combined_lower = f"{text_lower} {topic_lower}"
 
-    # 1. Alert / Warning Context
-    is_alert = any(k in text_lower for k in ["scam", "धोखा", "alert", "danger", "खतरा", "risk", "fake", "trap", "warning", "नुकसान", "बर्बाद"])
+    # 1. Alert / Warning / Mistake / Error Context
+    is_alert = any(k in text_lower for k in [
+        "scam", "धोखा", "alert", "danger", "खतरा", "risk", "fake", "trap",
+        "warning", "नुकसान", "बर्बाद", "गलती", "mistake", "error", "bug", "crash"
+    ])
 
     # 2. Checklist / Condition Context
-    is_checklist = any(k in text_lower for k in ["even if", "अगर", "शर्त", "नियम", "challenge", "pass", "rules", "steps", "points", "तरीके"])
+    is_checklist = any(k in text_lower for k in [
+        "even if", "अगर", "शर्त", "नियम", "challenge", "pass", "rules", "steps", "points", "तरीके"
+    ])
 
-    # 3. Bauhaus / Minimalist Architecture Context
-    is_bauhaus = any(k in text_lower for k in ["bauhaus", "architecture", "design", "curves", "details", "minimal", "building", "नक्शा", "आर्किटेक्चर"])
+    # 3. Paper / Story / Example / Design Context (uses warm cream / newsprint paper bases)
+    is_bauhaus = any(k in text_lower for k in [
+        "bauhaus", "architecture", "design", "curves", "details", "minimal", "building",
+        "नक्शा", "आर्किटेक्चर", "मान लीजिए", "उदाहरण", "example", "रिकॉर्ड", "record",
+        "इतिहास", "पुराने", "old version", "version", "वर्जन", "paper", "दस्तावेज"
+    ])
 
-    # 4. Wealth / Cash / Money Context
-    is_wealth = any(k in text_lower for k in ["money", "cash", "dollar", "पैसा", "कमाई", "profit", "trading", "crypto", "rich", "wealth", "अमीर"])
+    # 4. Wealth / Cash / Money Context (strictly gates flying dollar bills!)
+    is_wealth = any(k in combined_lower for k in [
+        "money", "cash", "dollar", "पैसा", "कमाई", "profit", "trading", "crypto",
+        "rich", "wealth", "अमीर", "dollar", "डॉलर", "करोड़", "crore", "million",
+        "billion", "stock market", "income", "salary", "रुपये", "rupee", "business", "revenue"
+    ])
 
     # 5. Extract Giant Punchy Word for Kinetic Typography Layer
     PUNCHY_KEYWORDS = [
-        # Specific High-Drama Phrases (Check FIRST)
+        # Coding / Software / GitHub / Tech
+        ("open source", "OPEN SOURCE", "collaborating through"),
+        ("version control", "GIT CONTROL", "powered by"),
+        ("github", "GITHUB", "the world of"),
+        ("git ", "GIT SYSTEM", "tracked with"),
+        ("git की", "GIT REWIND", "time travel via"),
+        ("डेवलपर", "DEVELOPERS", "millions of"),
+        ("developer", "DEVELOPERS", "millions of"),
+        ("कोड", "CODING", "writing the"),
+        ("code", "CODING", "writing the"),
+        ("वेबसाइट", "WEBSITE", "building your"),
+        ("website", "WEBSITE", "building your"),
+        ("प्रोजेक्ट", "PROJECTS", "sharing real"),
+        ("project", "PROJECTS", "building real"),
+        ("आइडिया", "IDEAS", "turning bold"),
+        ("प्लेटफॉर्म", "PLATFORM", "one global"),
+        ("platform", "PLATFORM", "one global"),
+        ("योगदान", "CONTRIBUTE", "open source"),
+        ("भविष्य", "THE FUTURE", "shaping"),
+        ("future", "THE FUTURE", "shaping"),
+        # Specific High-Drama Phrases
         ("पीछे छोड़ पाएगा", "INDIA VS USA", "the ultimate question"),
         ("पीछे छोड़", "SUPREMACY", "the race for"),
         ("सवाल", "WHO WINS?", "the ultimate question"),
@@ -997,6 +1138,7 @@ def detect_color_anime_scene_elements(scene_text: str, main_topic: str = "") -> 
         ("पुरानी ताकत", "RISING BHARAT", "reclaiming ancient"),
         # Core Topical Words
         ("तकनीक", "INNOVATION", "power of cutting edge"),
+        ("टेक्नोलॉजी", "TECHNOLOGY", "shaping modern"),
         ("आधुनिक", "FUTURISTIC", "advancing through"),
         ("technology", "TECHNOLOGY", "cutting edge"),
         ("tech", "INNOVATION", "cutting edge"),
@@ -1030,7 +1172,6 @@ def detect_color_anime_scene_elements(scene_text: str, main_topic: str = "") -> 
         ("एआई", "ARTIFICIAL", "the power of"),
         ("स्पेस", "COSMOS", "journey to the"),
         ("अंतरिक्ष", "COSMOS", "journey to the"),
-        ("कोड", "CODING", "building the"),
         ("सफलता", "SUCCESS", "how to achieve"),
         ("success", "SUCCESS", "how to achieve"),
         ("पैसा", "CAPITAL", "unlocking the"),
@@ -1056,35 +1197,63 @@ def detect_color_anime_scene_elements(scene_text: str, main_topic: str = "") -> 
             break
 
     if not selected_punchy:
-        clean_words = [w.upper() for w in re.findall(r'[a-zA-Z]+', scene_text) if len(w) >= 4]
+        clean_words = [w.upper() for w in re.findall(r'[a-zA-Z]+', scene_text) if len(w) >= 3]
         if clean_words:
             selected_punchy = clean_words[0][:12]
             selected_intro = "focus on"
         elif main_topic:
             top_w = re.findall(r'[a-zA-Z]+', main_topic)
-            selected_punchy = (top_w[0] if top_w else "FOCUS").upper()[:12]
-            selected_intro = "master the"
+            selected_punchy = (top_w[0] if top_w else "DISCOVER").upper()[:12]
+            selected_intro = "explore"
         else:
-            selected_punchy = "DISCIPLINE"
-            selected_intro = "so you can"
+            selected_punchy = "INSIGHT"
+            selected_intro = "discover the"
 
-    # 6. Resolve Theme based on scene context
+    # 6. Resolve Diverse Background Theme based on script + scene_index (NEVER stuck on 1 BG!)
+    is_tech_or_code = any(k in combined_lower for k in [
+        "github", "git", "code", "coding", "कोड", "डेवलपर", "developer", "tech", "टेक्नोलॉजी",
+        "तकनीक", "ai", "cyber", "digital", "microchip", "software", "open source", "वेबसाइट", "प्लेटफॉर्म"
+    ])
+    is_space = any(k in combined_lower for k in ["space", "अंतरिक्ष", "तारे", "galaxy", "moon", "ग्रह", "cosmos", "rocket"])
+    is_heritage = any(k in text_lower for k in ["चिड़िया", "सोना", "gold", "golden", "इतिहास", "heritage", "हजारों साल"])
+
     if is_alert:
         theme_name = "crimson_alert"
+    elif is_heritage:
+        heritage_pool = ["gold_luxury", "parchment_warm", "slate_studio"]
+        theme_name = heritage_pool[scene_index % len(heritage_pool)]
     elif is_bauhaus:
-        theme_name = "bauhaus_minimal"
-    elif any(k in text_lower for k in ["चिड़िया", "सोना", "gold", "golden", "इतिहास", "heritage", "हजारों साल"]):
-        theme_name = "gold_luxury"
-    elif any(k in text_lower for k in ["तकनीक", "tech", "technology", "आधुनिक", "ai", "cyber", "digital", "microchip"]):
-        theme_name = "cyan_cyber"
-    elif any(k in text_lower for k in ["पीछे छोड़", "सवाल", "who wins", "clash", "vs", "race"]):
-        theme_name = "crimson_alert"
+        paper_pool = ["parchment_warm", "bauhaus_minimal", "paper_blueprint"]
+        theme_name = paper_pool[scene_index % len(paper_pool)]
+    elif is_tech_or_code:
+        # Cycle cleanly across cyan cyber, architectural blueprint, warm newsprint paper, violet, slate, bauhaus, emerald!
+        tech_pool = [
+            "cyan_cyber",
+            "parchment_warm",
+            "paper_blueprint",
+            "violet_nebula",
+            "bauhaus_minimal",
+            "slate_studio",
+            "emerald_space",
+        ]
+        theme_name = tech_pool[scene_index % len(tech_pool)]
+    elif is_space:
+        space_pool = ["space_cosmos", "violet_nebula", "cyan_cyber", "paper_blueprint"]
+        theme_name = space_pool[scene_index % len(space_pool)]
     elif is_wealth:
-        theme_name = "emerald_space"
-    elif any(k in text_lower for k in ["space", "अंतरिक्ष", "तारे", "galaxy", "moon", "ग्रह"]):
-        theme_name = "space_cosmos"
+        wealth_pool = ["emerald_space", "gold_luxury", "slate_studio", "parchment_warm"]
+        theme_name = wealth_pool[scene_index % len(wealth_pool)]
     else:
-        theme_name = "emerald_space"
+        general_pool = ["slate_studio", "parchment_warm", "cyan_cyber", "violet_nebula", "bauhaus_minimal", "paper_blueprint"]
+        theme_name = general_pool[scene_index % len(general_pool)]
+
+    theme_is_paper = COLOR_ANIME_THEMES.get(theme_name, {}).get("bg_style") == "paper"
+
+    # Topic-aligned clean ASCII card subtitle (replaces legacy hardcoded slogans!)
+    topic_clean = re.sub(r'[^a-zA-Z0-9\s&+-]', '', main_topic or "").strip()
+    card_subtitle = f"{selected_intro.upper()} {selected_punchy}".strip()
+    if topic_clean:
+        card_subtitle = f"{topic_clean.upper()[:24]} • {selected_punchy[:14]}"
 
     # 7. Extract Checklist Items if checklist mode
     checklist_items = []
@@ -1093,18 +1262,20 @@ def detect_color_anime_scene_elements(scene_text: str, main_topic: str = "") -> 
         if len(parts) >= 2:
             checklist_items = parts[:2]
         else:
-            checklist_items = ["Even if you pass.", "Even if you're profitable."]
+            checklist_items = ["Step-by-step trackable workflow.", "Clean reversible history & backup."]
 
     return {
         "giant_word": selected_punchy,
         "intro_phrase": selected_intro,
+        "card_subtitle": card_subtitle[:45],
         "is_alert": is_alert,
         "is_checklist": is_checklist,
-        "is_bauhaus": is_bauhaus,
+        "is_bauhaus": theme_is_paper,
+        "is_wealth": is_wealth,
         "checklist_items": checklist_items,
         "theme_name": theme_name,
-        "alert_title": "SCAM ALERT" if is_alert else "",
-        "alert_sub": scene_text[:32] if is_alert else ""
+        "alert_title": "BUG / ALERT" if (is_alert and is_tech_or_code) else ("ALERT" if is_alert else ""),
+        "alert_sub": selected_punchy if is_alert else ""
     }
 
 
@@ -1175,20 +1346,22 @@ def draw_sleek_floating_topic_card(
     x1 = cx + card_w // 2
     y1 = cy + card_h // 2
 
-    # Dark frosted card body with glowing neon border
-    draw.rounded_rectangle([(x0, y0), (x1, y1)], radius=16, fill=(12, 18, 30, 235), outline=theme["card_border"], width=2)
+    # Card body adapts cleanly to light paper vs dark studio themes
+    is_dark = theme.get("is_dark", True)
+    card_fill = theme.get("card_bg", (12, 18, 30, 235))
+    sub_fill = (220, 230, 245, 230) if is_dark else (35, 42, 55, 235)
+    draw.rounded_rectangle([(x0, y0), (x1, y1)], radius=16, fill=card_fill, outline=theme["card_border"], width=2)
     # Top accent line
     draw.line([(x0 + 20, y0), (x0 + 100, y0)], fill=theme["primary_neon"], width=3)
 
-    # Sanitize subtitle to ensure clean Latin characters (avoid tofu rectangles)
-    if re.search(r'[\u0900-\u097F]', subtitle):
-        subtitle = "RECLAIMING ANCIENT STRENGTH & GLORY"
+    if not subtitle or not str(subtitle).strip():
+        subtitle = title.upper()[:28]
 
     # Title & Subtitle inside card
-    font_title = get_clean_font(int(width * 0.038), font_type="bold")
-    font_sub = get_clean_font(int(width * 0.025), font_type="sans")
+    font_title = get_clean_font(int(width * 0.038), font_type="bold", is_devanagari=has_devanagari(title))
+    font_sub = get_clean_font(int(width * 0.025), font_type="sans", is_devanagari=has_devanagari(subtitle))
     draw.text((x0 + 24, y0 + 16), title.upper()[:28], fill=theme["primary_neon"], font=font_title, anchor="lt")
-    draw.text((x0 + 24, y0 + 48), subtitle[:45], fill=(220, 230, 245, 230), font=font_sub, anchor="lt")
+    draw.text((x0 + 24, y0 + 48), str(subtitle)[:45], fill=sub_fill, font=font_sub, anchor="lt")
 
 
 # ---------------------------------------------------------------------------
@@ -1199,7 +1372,7 @@ def draw_cutout_name_pill(draw: ImageDraw.ImageDraw, label: str, cx: int, bottom
     if not label:
         return
     clean_lbl = label.upper().strip()
-    f_lbl = get_clean_font(20, font_type="bold")
+    f_lbl = get_clean_font(20, font_type="bold", is_devanagari=has_devanagari(clean_lbl))
     tb = f_lbl.getbbox(clean_lbl)
     tw = tb[2] - tb[0]
     th = tb[3] - tb[1]
@@ -1208,12 +1381,210 @@ def draw_cutout_name_pill(draw: ImageDraw.ImageDraw, label: str, cx: int, bottom
     by1 = bottom_y + 12
     bx2 = cx + tw // 2 + pad_x
     by2 = by1 + th + pad_y * 2
-    p_a = int(220 * max(0.0, min(1.0, alpha)))
+    p_a = int(225 * max(0.0, min(1.0, alpha)))
     if p_a <= 0:
         return
+    is_dark = theme.get("is_dark", True)
+    pill_fill = (12, 18, 30, p_a) if is_dark else (255, 252, 245, p_a)
+    txt_col = (255, 255, 255, int(250 * max(0.0, min(1.0, alpha)))) if is_dark else (20, 24, 32, int(250 * max(0.0, min(1.0, alpha))))
     neon_c = theme["primary_neon"][:3] + (p_a,)
-    draw.rounded_rectangle([(bx1, by1), (bx2, by2)], radius=12, fill=(12, 18, 30, p_a), outline=neon_c, width=2)
-    draw.text((cx, (by1 + by2) // 2), clean_lbl, fill=(255, 255, 255, int(250 * max(0.0, min(1.0, alpha)))), font=f_lbl, anchor="mm")
+    draw.rounded_rectangle([(bx1, by1), (bx2, by2)], radius=12, fill=pill_fill, outline=neon_c, width=2)
+    draw.text((cx, (by1 + by2) // 2), clean_lbl, fill=txt_col, font=f_lbl, anchor="mm")
+
+
+# ---------------------------------------------------------------------------
+# Topic-Wise Entity & Visual Query Builder + Clean Cutout Fetcher (Color Anime Exclusive)
+# ---------------------------------------------------------------------------
+_WATERMARK_HINTS = (
+    "vecteezy", "shutterstock", "istock", "dreamstime", "alamy", "getty",
+    "123rf", "depositphotos", "watermark", "stockphoto", "freepik_premium"
+)
+
+_COLOR_ANIME_CONCEPT_RULES = [
+    (["open source", "ओपन सोर्स", "योगदान", "contribute"], "software engineers team coding together illustration", "OPEN SOURCE"),
+    (["version control", "गिट", "git ", "git की", "वर्जन", "बदलाव का रिकॉर्ड"], "git branch workflow tree diagram developer", "VERSION CTRL"),
+    (["वेबसाइट", "website", "bug", "गलती", "error"], "web developer debugging website code laptop", "DEBUGGING"),
+    (["github", "गिटहब"], "github logo octocat 3d developer", "GITHUB"),
+    (["डेवलपर", "developer", "कोड", "coding", "प्रोग्राम", "program"], "software developer coding computer dark neon", "DEVELOPER"),
+    (["प्लेटफॉर्म", "platform", "ऑनलाइन स्टोर", "cloud", "server"], "cloud server network coding workstation", "CLOUD REPO"),
+    (["आइडिया", "idea", "भविष्य", "future", "टेक्नोलॉजी", "technology", "ai"], "futuristic technology hologram glowing brain", "INNOVATION"),
+    (["स्पेस", "अंतरिक्ष", "space", "moon", "चाँद", "rocket"], "astronaut helmet space neon portrait", "SPACE"),
+    (["पैसा", "dollar", "money", "rich", "trading", "crypto"], "stack of money gold coins finance", "WEALTH"),
+    (["इतिहास", "history", "ancient", "प्राचीन", "king", "warrior"], "ancient royal warrior portrait dramatic", "HISTORY"),
+]
+
+
+def _is_clean_visual_candidate(img_path: str) -> bool:
+    """Rejects flat black icons/checkmarks, tiny thumbnails, and watermarked stock thumbnails."""
+    if not img_path or not os.path.exists(img_path) or os.path.getsize(img_path) < 3500:
+        return False
+    low_name = os.path.basename(img_path).lower()
+    if any(w in low_name for w in _WATERMARK_HINTS):
+        return False
+    try:
+        with Image.open(img_path) as im:
+            w, h = im.size
+            if w < 180 or h < 180:
+                return False
+            rgba = im.convert("RGBA")
+            arr = np.array(rgba)
+            alpha = arr[:, :, 3]
+            visible = arr[alpha > 40][:, :3]
+            if visible.shape[0] < 400:
+                return False
+            # Reject flat single-color icons like pure black checkmarks/arrows
+            rgb_std = float(np.std(visible))
+            mean_luma = float(np.mean(visible))
+            if rgb_std < 14.0 and mean_luma < 45.0:
+                return False
+            # Reject fake-PNG checkerboard backgrounds (alternating neutral light gray ~204 & white ~255 tiles)
+            rgb_img = rgba.resize((128, 128), Image.BILINEAR)
+            r_arr = np.array(rgb_img)[:, :, :3].astype(np.int16)
+            neutral = (np.abs(r_arr[:, :, 0] - r_arr[:, :, 1]) <= 4) & (np.abs(r_arr[:, :, 1] - r_arr[:, :, 2]) <= 4)
+            checker_tone = neutral & (((r_arr[:, :, 0] >= 190) & (r_arr[:, :, 0] <= 218)) | (r_arr[:, :, 0] >= 245))
+            if float(np.mean(checker_tone)) > 0.38:
+                # Verify checkerboard alternation in a center patch
+                diffs = np.abs(np.diff(r_arr[:, :, 0], axis=1))
+                alt_ratio = float(np.mean((diffs >= 25) & (diffs <= 65)))
+                if alt_ratio > 0.04:
+                    return False
+            return True
+    except Exception:
+        return False
+
+
+def build_color_anime_topic_entities(
+    scene_text: str,
+    main_topic: str = "",
+    scene_index: int = 0
+) -> List[Dict[str, str]]:
+    """
+    Produces clean, topic-aligned English visual queries and ASCII labels for Color Anime.
+    Never returns garbled literal Hindi word fragments or Devanagari pill labels.
+    """
+    txt = (scene_text or "").strip()
+    t_low = txt.lower()
+    topic_clean = re.sub(r'[^a-zA-Z0-9\s&+-]', ' ', main_topic or "").strip()
+
+    matched_concepts: List[Tuple[str, str]] = []
+    for kws, query, label in _COLOR_ANIME_CONCEPT_RULES:
+        if any(k in t_low for k in kws):
+            matched_concepts.append((query, label))
+
+    # Deduplicate labels while preserving order
+    seen_lbls = set()
+    unique_concepts: List[Tuple[str, str]] = []
+    for q, lbl in matched_concepts:
+        if lbl not in seen_lbls:
+            seen_lbls.add(lbl)
+            unique_concepts.append((q, lbl))
+
+    # Only use 2 cutouts when explicitly comparing or contrasting; otherwise 1 crisp subject per scene
+    is_comparison = any(sep in t_low for sep in [" vs ", " versus ", " बनाम ", "नहीं, बल्कि", "सिर्फ ", " या "])
+    max_entities = 2 if is_comparison else 1
+
+    if not unique_concepts:
+        en_phrase = ""
+        try:
+            from web_image_fetcher import translate_to_visual_english
+            en_phrase = translate_to_visual_english(txt, main_topic) or ""
+        except Exception:
+            en_phrase = ""
+
+        # Strip generic filler noise
+        noise = {
+            "cinematic", "animation", "photo", "video", "isolated", "transparent", "png",
+            "cutout", "place", "name", "like", "this", "after", "all", "help", "you", "very",
+            "such", "just", "only", "make", "today", "remember", "imagine", "suppose"
+        }
+        words = [w for w in re.findall(r'[a-zA-Z0-9]+', en_phrase) if w.lower() not in noise and len(w) >= 3]
+        core_q = " ".join(words[:4]).strip()
+        if topic_clean and topic_clean.lower() not in core_q.lower():
+            core_q = f"{topic_clean} {core_q}".strip()
+        if not core_q or len(core_q.split()) < 2:
+            core_q = f"{topic_clean or 'futuristic tech'} digital illustration 3d"
+        lbl = " ".join(w.upper() for w in words[:2]) if words else (topic_clean.upper()[:14] or "TECH")
+        unique_concepts = [(core_q, lbl[:15])]
+
+    # Rotate slightly if exact same concept repeats across multiple lines of same script
+    if len(unique_concepts) == 1 and scene_index > 0:
+        angle_variants = [
+            "3d illustration dark lighting",
+            "neon vector artwork",
+            "editorial minimal concept art",
+            "isometric 3d render",
+        ]
+        q0, l0 = unique_concepts[0]
+        q0 = f"{q0} {angle_variants[scene_index % len(angle_variants)]}"
+        unique_concepts[0] = (q0, l0)
+
+    entities: List[Dict[str, str]] = []
+    for q, lbl in unique_concepts[:max_entities]:
+        clean_lbl = re.sub(r'[^A-Z0-9\s/-]', '', lbl.upper()).strip() or "VISUAL"
+        entities.append({
+            "raw": txt[:40],
+            "clean_en": q,
+            "label": clean_lbl[:15],
+            "search": f"{q} isolated aesthetic illustration",
+        })
+    return entities
+
+
+def fetch_clean_color_anime_cutouts(
+    entities: List[Dict[str, str]],
+    output_dir: str,
+    used_media_ids: Optional[set] = None
+) -> List[str]:
+    """
+    Downloads high-quality, non-watermarked, topic-matched visuals for Color Anime
+    and converts them cleanly into transparent cutouts.
+    """
+    os.makedirs(output_dir, exist_ok=True)
+    used_ids = used_media_ids if used_media_ids is not None else set()
+    prepared: List[str] = []
+
+    from collage_cutout_engine import make_transparent_cutout
+
+    for idx, ent in enumerate(entities):
+        clean_en = ent.get("clean_en", "tech illustration").strip()
+        search_q = ent.get("search", clean_en)
+        slug = re.sub(r'[^a-zA-Z0-9]', '_', clean_en)[:22]
+        out_png = os.path.join(output_dir, f"color_anime_cutout_{idx}_{slug}.png")
+        chosen_raw = None
+
+        # 1. Search Pinterest HD photos/illustrations (filtering out monochrome icons & watermarks)
+        try:
+            from pinterest_downloader import fetch_pinterest_photos_via_gallery_dl
+            cands = fetch_pinterest_photos_via_gallery_dl(
+                search_q, limit=6, output_dir=output_dir, used_media_ids=used_ids, orientation="any"
+            )
+            for pf in (cands or []):
+                if _is_clean_visual_candidate(pf):
+                    chosen_raw = pf
+                    break
+        except Exception as e_p:
+            print(f"⚠️ [Color Anime Cutout Pinterest notice]: {e_p}")
+
+        # 2. Pexels / Web HD fallback if Pinterest returned unusable icons
+        if not chosen_raw:
+            try:
+                from web_image_fetcher import fetch_web_image
+                web_fb = os.path.join(output_dir, f"ca_web_{idx}_{slug}.jpg")
+                if fetch_web_image(clean_en, web_fb, orientation="square") and _is_clean_visual_candidate(web_fb):
+                    chosen_raw = web_fb
+            except Exception as e_w:
+                print(f"⚠️ [Color Anime Web Image notice]: {e_w}")
+
+        if chosen_raw and os.path.exists(chosen_raw):
+            try:
+                c_pil = make_transparent_cutout(chosen_raw, output_png=out_png)
+                if c_pil is not None and _is_clean_visual_candidate(out_png):
+                    prepared.append(out_png)
+                    continue
+            except Exception as e_cut:
+                print(f"⚠️ [Color Anime Cutout Strip notice]: {e_cut}")
+
+    return prepared
 
 
 # ---------------------------------------------------------------------------
@@ -1243,19 +1614,19 @@ def render_color_anime_motion_clip(
     duration = max(3.0, float(duration))
     total_frames = int(duration * fps)
 
-    # 1. Resolve Scene Metadata & Theme
-    meta = detect_color_anime_scene_elements(scene_text, main_topic)
+    # 1. Resolve Scene Metadata & Diverse Theme (rotates across scenes cleanly!)
+    meta = detect_color_anime_scene_elements(scene_text, main_topic, scene_index=scene_index)
     theme_name = meta["theme_name"]
     is_bauhaus = meta.get("is_bauhaus", False)
 
-    # 2. Base Canvas Generator
+    # 2. Base Canvas Generator (Paper, Blueprint, Editorial Dark, or Cosmic)
     if is_bauhaus:
-        canvas_base, theme = create_bauhaus_clean_base(w, h)
+        canvas_base, theme = create_bauhaus_clean_base(w, h, theme_name=theme_name)
     else:
         canvas_base, theme = create_dark_cosmic_base(w, h, theme_name=theme_name)
 
-    # 3. Initialize Flying 3D Props Engine
-    props_engine = FlyingPropsEngine(theme_name=theme_name, width=w, height=h)
+    # 3. Initialize Flying 3D Props Engine (Dollar bills strictly ONLY for money/wealth topics!)
+    props_engine = FlyingPropsEngine(theme_name=theme_name, width=w, height=h, allow_dollar=meta.get("is_wealth", False))
 
     # 4. Prepare and clean character/object cutouts
     from collage_cutout_engine import make_transparent_cutout, sharpen_cutout, create_cutout_drop_shadow
@@ -1416,12 +1787,15 @@ def render_color_anime_motion_clip(
             intro_clean = meta.get("intro_phrase", "").strip()
             title_clean = meta.get("giant_word", "").strip()
             if title_clean:
+                is_dark = theme.get("is_dark", True)
                 font_title = get_clean_font(int(w * 0.12), font_type="giant")
                 f_intro = get_clean_font(int(w * 0.038), font_type="sans")
                 intro_y = text_center_y - int(w * 0.12)
                 if intro_clean:
-                    draw.text((w // 2, intro_y), intro_clean, fill=(240, 245, 255, 220), font=f_intro, anchor="mm")
-                draw.text((w // 2 + 4, text_center_y + 4), title_clean, fill=(0, 0, 0, 180), font=font_title, anchor="mm")
+                    intro_col = (240, 245, 255, 225) if is_dark else (35, 42, 54, 225)
+                    draw.text((w // 2, intro_y), intro_clean, fill=intro_col, font=f_intro, anchor="mm")
+                sh_col = (0, 0, 0, 180) if is_dark else (180, 170, 150, 150)
+                draw.text((w // 2 + 4, text_center_y + 4), title_clean, fill=sh_col, font=font_title, anchor="mm")
                 draw.text((w // 2, text_center_y), title_clean, fill=theme["primary_neon"], font=font_title, anchor="mm")
 
         # -------------------------------------------------------------------
@@ -1564,18 +1938,22 @@ def render_color_anime_motion_clip(
         # -------------------------------------------------------------------
         if layout_mode == "floating_card":
             card_title = meta.get("giant_word", "KEY INSIGHT")
-            card_sub = "RECLAIMING ANCIENT STRENGTH & GLORY"
+            card_sub = meta.get("card_subtitle", card_title)
             draw_sleek_floating_topic_card(draw, title=card_title, subtitle=card_sub, width=w, y_pos=int(h * 0.16), theme=theme, t=t)
         elif layout_mode == "portal_halo":
-            pill_text = (meta["intro_phrase"].upper() + " " + meta["giant_word"]).strip() or "ANCIENT ERA"
+            pill_text = (meta["intro_phrase"].upper() + " " + meta["giant_word"]).strip() or meta.get("card_subtitle", "KEY INSIGHT")
             draw_glassmorphism_pill_badge(draw, text=pill_text, width=w, y_pos=int(h * 0.86), theme=theme, t=t, badge_type="pill")
         elif layout_mode == "heritage_pedestal":
-            draw_glassmorphism_pill_badge(draw, text="THOUSANDS OF YEARS OF HERITAGE", width=w, y_pos=int(h * 0.86), theme=theme, t=t, badge_type="pill")
+            ped_text = meta.get("card_subtitle") or meta.get("giant_word", "FEATURE HIGHLIGHT")
+            draw_glassmorphism_pill_badge(draw, text=ped_text, width=w, y_pos=int(h * 0.86), theme=theme, t=t, badge_type="pill")
         elif meta.get("is_alert"):
             draw_scam_alert_card(draw, title=meta.get("alert_title", "SCAM ALERT"), subtitle=meta.get("alert_sub", scene_text), width=w, y_pos=int(h * 0.85), theme=theme, t=t)
-        elif is_bauhaus:
+        elif is_bauhaus and any(k in txt_lower for k in ["bauhaus", "curves", "architecture", "design", "नक्शा"]):
             draw_glassmorphism_pill_badge(draw, text="after", width=w, y_pos=int(h * 0.12), theme=theme, t=t, badge_type="after")
             draw_curved_pointer_callouts(draw, w, h, bauhaus_callouts, theme, t=t)
+        elif is_bauhaus:
+            badge_lbl = meta.get("card_subtitle") or meta.get("giant_word", "EDITORIAL")
+            draw_glassmorphism_pill_badge(draw, text=badge_lbl, width=w, y_pos=int(h * 0.86), theme=theme, t=t, badge_type="pill")
 
         # -------------------------------------------------------------------
         # LAYER 8: Dynamic Purposeful Camera Zoom In / Zoom Out (Zero Jitter)

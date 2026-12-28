@@ -1,0 +1,229 @@
+[
+  {
+    "id": "Hospital_Bed_Metal",
+    "pack": "07_interiors_props.blend",
+    "category": "props_hospital",
+    "keywords": [
+      "hospital bed",
+      "patient",
+      "aspatal",
+      "clinic",
+      "bed"
+    ]
+  },
+  {
+    "id": "ECG_Heart_Monitor",
+    "pack": "07_interiors_props.blend",
+    "category": "props_hospital",
+    "keywords": [
+      "ecg",
+      "heart monitor",
+      "hospital",
+      "pulse",
+      "icu",
+      "medical"
+    ]
+  },
+  {
+    "id": "IV_Drip_Stand",
+    "pack": "07_interiors_props.blend",
+    "category": "props_hospital",
+    "keywords": [
+      "iv drip",
+      "saline",
+      "hospital",
+      "medical"
+    ]
+  },
+  {
+    "id": "Executive_Wooden_Desk",
+    "pack": "07_interiors_props.blend",
+    "category": "props_office",
+    "keywords": [
+      "desk",
+      "table",
+      "office",
+      "interrogation",
+      "boss",
+      "judge"
+    ]
+  },
+  {
+    "id": "Office_Swivel_Chair",
+    "pack": "07_interiors_props.blend",
+    "category": "props_office",
+    "keywords": [
+      "chair",
+      "kursi",
+      "office",
+      "seat"
+    ]
+  },
+  {
+    "id": "Pinboard_Cork_Strings",
+    "pack": "07_interiors_props.blend",
+    "category": "props_office",
+    "keywords": [
+      "pinboard",
+      "conspiracy",
+      "crime",
+      "investigation",
+      "detective",
+      "evidence",
+      "cbi"
+    ]
+  },
+  {
+    "id": "Hanging_Tungsten_Lamp",
+    "pack": "07_interiors_props.blend",
+    "category": "props_office",
+    "keywords": [
+      "lamp",
+      "interrogation",
+      "bulb",
+      "light",
+      "noir"
+    ]
+  },
+  {
+    "id": "Streetlamp_Sodium",
+    "pack": "07_interiors_props.blend",
+    "category": "props_street",
+    "keywords": [
+      "streetlamp",
+      "light",
+      "khamba",
+      "road",
+      "night"
+    ]
+  },
+  {
+    "id": "Charpai_Cot",
+    "pack": "07_interiors_props.blend",
+    "category": "props_village",
+    "keywords": [
+      "charpai",
+      "khatiya",
+      "cot",
+      "bed",
+      "village",
+      "india"
+    ]
+  },
+  {
+    "id": "Wood_Crate_Stack",
+    "pack": "07_interiors_props.blend",
+    "category": "props_street",
+    "keywords": [
+      "crate",
+      "box",
+      "barrel",
+      "drum",
+      "warehouse",
+      "dock"
+    ]
+  },
+  {
+    "id": "Clay_Matka_Pot",
+    "pack": "07_interiors_props.blend",
+    "category": "props_village",
+    "keywords": [
+      "matka",
+      "pot",
+      "ghada",
+      "water",
+      "clay",
+      "village"
+    ]
+  },
+  {
+    "id": "CCTV_Security_Camera",
+    "pack": "07_interiors_props.blend",
+    "category": "props_office",
+    "keywords": [
+      "cctv",
+      "camera",
+      "surveillance",
+      "security",
+      "heist",
+      "fern"
+    ]
+  },
+  {
+    "id": "Courtroom_Judge_Bench",
+    "pack": "07_interiors_props.blend",
+    "category": "props_office",
+    "keywords": [
+      "court",
+      "judge",
+      "bench",
+      "gavel",
+      "adalat",
+      "law",
+      "trial"
+    ]
+  },
+  {
+    "id": "Server_Rack_DataCenter",
+    "pack": "07_interiors_props.blend",
+    "category": "electronics",
+    "keywords": [
+      "server",
+      "data center",
+      "ai",
+      "cyber",
+      "computer",
+      "rack"
+    ]
+  },
+  {
+    "id": "Safe_Vault_Door_Gold",
+    "pack": "07_interiors_props.blend",
+    "category": "props_office",
+    "keywords": [
+      "safe",
+      "vault",
+      "bank",
+      "locker",
+      "heist",
+      "tijori"
+    ]
+  },
+  {
+    "id": "Lab_Microscope_Beakers",
+    "pack": "07_interiors_props.blend",
+    "category": "props_medical",
+    "keywords": [
+      "microscope",
+      "lab",
+      "science",
+      "beaker",
+      "chemistry",
+      "research"
+    ]
+  },
+  {
+    "id": "Classroom_Desk_Bench",
+    "pack": "07_interiors_props.blend",
+    "category": "props_office",
+    "keywords": [
+      "school desk",
+      "bench",
+      "classroom",
+      "student",
+      "study"
+    ]
+  },
+  {
+    "id": "Wheelchair_Medical",
+    "pack": "07_interiors_props.blend",
+    "category": "props_medical",
+    "keywords": [
+      "wheelchair",
+      "hospital",
+      "patient",
+      "medical",
+      "disabled"
+    ]
+  }
+]

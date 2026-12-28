@@ -136,15 +136,97 @@ def remove_background_pro(img_pil: Image.Image) -> Image.Image:
     img.putalpha(smoothed_mask)
     return img
 
+def crop_transparent_bounds(img_rgba: Image.Image, pad: int = 8) -> Image.Image:
+    """Tightly trim outer empty alpha margin so 2.5D Blender cutout planes fill cleanly."""
+    img_rgba = img_rgba.convert("RGBA")
+    alpha = img_rgba.getchannel("A")
+    bbox = alpha.point(lambda a: 255 if a > 20 else 0).getbbox()
+    if not bbox:
+        return img_rgba
+    w, h = img_rgba.size
+    x0 = max(0, bbox[0] - pad)
+    y0 = max(0, bbox[1] - pad)
+    x1 = min(w, bbox[2] + pad)
+    y1 = min(h, bbox[3] + pad)
+    return img_rgba.crop((x0, y0, x1, y1))
+
+
+def remove_bg_macos_vision(img_pil: Image.Image) -> Optional[Image.Image]:
+    """Use macOS Vision AI (Person Segmentation + Objectness Saliency) for zero-API neural cutouts."""
+    try:
+        import Vision
+        import Quartz
+        from Foundation import NSData
+    except Exception:
+        return None
+
+    rgb = img_pil.convert("RGB")
+    buf = io.BytesIO()
+    rgb.save(buf, format="PNG")
+    ns_data = NSData.dataWithBytes_length_(buf.getvalue(), len(buf.getvalue()))
+    handler = Vision.VNImageRequestHandler.alloc().initWithData_options_(ns_data, None)
+
+    req_person = Vision.VNGeneratePersonSegmentationRequest.alloc().initWithCompletionHandler_(None)
+    req_person.setQualityLevel_(Vision.VNGeneratePersonSegmentationRequestQualityLevelAccurate)
+    req_sal = Vision.VNGenerateObjectnessBasedSaliencyImageRequest.alloc().initWithCompletionHandler_(None)
+
+    ok, _ = handler.performRequests_error_([req_person, req_sal], None)
+    if not ok:
+        return None
+
+    ctx = Quartz.CIContext.contextWithOptions_(None)
+    cs = Quartz.CGColorSpaceCreateDeviceGray()
+    w, h = rgb.size
+
+    def _pb_to_gray(res_list):
+        if not res_list:
+            return None
+        pb = res_list[0].pixelBuffer()
+        ci = Quartz.CIImage.imageWithCVPixelBuffer_(pb)
+        png_bytes = ctx.PNGRepresentationOfImage_format_colorSpace_options_(ci, Quartz.kCIFormatL8, cs, None)
+        if not png_bytes:
+            return None
+        m = Image.open(io.BytesIO(bytes(png_bytes))).convert("L").resize((w, h), Image.Resampling.LANCZOS)
+        return np.array(m, dtype=np.float32)
+
+    p_arr = _pb_to_gray(req_person.results())
+    s_arr = _pb_to_gray(req_sal.results())
+
+    final_arr = None
+    if p_arr is not None and float((p_arr > 120.0).mean()) >= 0.035:
+        if s_arr is not None:
+            thr = max(60.0, float(np.percentile(s_arr, 50)))
+            s_boost = np.clip((s_arr - thr) * 2.3, 0.0, 255.0)
+            final_arr = np.maximum(p_arr, s_boost)
+        else:
+            final_arr = p_arr
+    elif s_arr is not None:
+        thr = max(48.0, float(np.percentile(s_arr, 42)))
+        s_boost = np.clip((s_arr - thr) * 2.5, 0.0, 255.0)
+        solid_frac = float((s_boost > 128.0).mean())
+        # Reject fragmented/shredded saliency masks (<8% solid area eats dark-clothed characters!)
+        if 0.08 <= solid_frac <= 0.88:
+            final_arr = s_boost
+
+    if final_arr is None:
+        return None
+
+    out = rgb.convert("RGBA")
+    mask_pil = Image.fromarray(np.clip(final_arr, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius=1.0))
+    out.putalpha(mask_pil)
+    return out
+
+
 def remove_background(
     input_image: Union[str, Path, Image.Image, bytes],
     output_path: Optional[Union[str, Path]] = None,
     bg_color: Optional[Union[str, Tuple[int, int, int]]] = None,
-    api_key: Optional[str] = None
+    api_key: Optional[str] = None,
+    trim_transparent: bool = False,
 ) -> Image.Image:
     """
     Removes background using Remove.bg API (via REMOVE_BG_API_KEY env var or api_key param)
-    with automatic local fallbacks.
+    with automatic local fallbacks (rembg, macOS Vision neural segmentation, and edge-guided contour floodfill).
     """
     effective_api_key = api_key or os.getenv("REMOVE_BG_API_KEY") or os.getenv("REMOVEBG_API_KEY")
 
@@ -179,7 +261,13 @@ def remove_background(
             pass
 
     if result_img is None:
+        result_img = remove_bg_macos_vision(img)
+
+    if result_img is None:
         result_img = remove_background_pro(img)
+
+    if trim_transparent and bg_color is None:
+        result_img = crop_transparent_bounds(result_img)
 
     if bg_color is not None:
         if isinstance(bg_color, str):
