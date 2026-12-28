@@ -862,17 +862,32 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     dur = _probe_audio_duration(out_mp3, fallback=60.0, max_cap=420.0)
     _prog(62, f"Choreographing 3D song beats ({int(dur)}s) with Gemini AI...")
 
-    # Split every lyric line + long comma/conjunction phrases so every line gets its own unique 3D scene!
+    # Ensure rich per-line/per-beat pacing (~1 new 3D scene every 5 seconds!)
     raw_lines_in = [ln.strip() for ln in str(getattr(req, "song_lyrics", "") or "").splitlines() if ln.strip()]
     if not raw_lines_in and extra_lyrics:
         raw_lines_in = [str(ln).strip() for ln in extra_lyrics if str(ln).strip()]
+    if len(raw_lines_in) < 6:
+        try:
+            from song_video_engine import fetch_song_synced_lyrics
+            fetched_lyr = fetch_song_synced_lyrics(
+                song_title=song_title or "",
+                singer_name=singer or "",
+                audio_path=str(out_mp3),
+                desired_duration=int(dur),
+            )
+            if fetched_lyr:
+                raw_lines_in = [str(x.get("text") or x).strip() for x in fetched_lyr if str(x.get("text") or x).strip()]
+        except Exception as e_fl:
+            print(f"⚠️ [Blender Song Lyrics] Synced lyrics fallback: {e_fl}")
+
     raw_lyrics = []
     for ln in raw_lines_in:
         parts = [p.strip() for p in re.split(r"(?<=[,।|])\s+|\s+(?=(?:और|लेकिन|पर|तुझे|जहाँ|aur|lekin|tujhe|jahan)\b)", ln, flags=re.I) if p.strip()]
         raw_lyrics.extend(parts if len(parts) > 1 else [ln])
 
     display_title = song_title or singer or "3D Blender Song"
-    n_beats = max(8, min(48, len(raw_lyrics) if raw_lyrics else round(dur / 5.5)))
+    # Always generate at least 1 scene every ~5s (e.g. 260s song -> ~48 unique scenes, NEVER stuck on 8 scenes!)
+    n_beats = max(10, min(52, len(raw_lyrics) if len(raw_lyrics) >= 10 else round(dur / 5.0)))
     mood_hint = getattr(req, "song_mood", None) or "romantic"
     gem = _gemini_plan_song_scenes(display_title, singer, raw_lyrics, int(dur), n_beats, mood_hint=mood_hint)
     gem_scenes = gem.get("scenes") or []
@@ -881,29 +896,37 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
 
     step = round(dur / n_beats, 2)
     envs_default = (
-        ["flower_meadow", "mountain_waterfall", "royal_palace", "moonlit_lake", "rainy_street", "sunrise_meadow", "rooftop_city"]
+        ["flower_meadow", "mountain_waterfall", "royal_palace", "moonlit_lake", "rainy_street", "sunrise_meadow", "rooftop_city", "campfire_forest"]
         if song_mood in ("romantic", "sad")
         else ["battlefield_fort", "mountain_waterfall", "ancient_temple", "campfire_forest", "royal_palace", "rooftop_city"]
     )
     actions_default = (
-        ["slow_dance", "walk_together", "sit_bench", "romantic_embrace", "solo_look_moon"]
+        ["slow_dance", "walk_together", "romantic_embrace", "solo_look_moon", "sit_bench"]
         if song_mood in ("romantic", "sad")
         else ["hero_stand", "sword_salute", "dramatic_confront", "kneel_pray", "walk_together"]
     )
     cams_default = ["orbit_slow", "dolly_in_hero", "silhouette_wide", "over_shoulder", "crane_reveal", "low_angle_epic"]
     scenes_cfg, tl, cut_arr = [], [], [0.0]
+    prev_env = None
     for i in range(n_beats):
         st_t = round(i * step, 2)
         en_t = round((i + 1) * step, 2) if i < n_beats - 1 else float(dur)
         gs = gem_scenes[i] if i < len(gem_scenes) else {}
-        line = gs.get("caption") or (raw_lyrics[i % len(raw_lyrics)] if raw_lyrics else display_title)
+        line = gs.get("caption") or (raw_lyrics[i % len(raw_lyrics)] if raw_lyrics else f"{display_title} • Part {i + 1}")
+        chosen_env = gs.get("env") or envs_default[i % len(envs_default)]
+        if chosen_env == prev_env:
+            chosen_env = envs_default[(i + 1) % len(envs_default)]
+        prev_env = chosen_env
+        chosen_act = gs.get("action") or actions_default[i % len(actions_default)]
+        if chosen_act == "sit_bench" and chosen_env != "rainy_street":
+            chosen_act = "walk_together" if i % 2 == 0 else "slow_dance"
         scenes_cfg.append({
             "id": i,
             "key": f"beat_{i}",
             "caption": line,
             "vo": line,
-            "env": gs.get("env") or envs_default[i % len(envs_default)],
-            "action": gs.get("action") or actions_default[i % len(actions_default)],
+            "env": chosen_env,
+            "action": chosen_act,
             "camera": gs.get("camera") or gs.get("camera_style") or cams_default[i % len(cams_default)],
             "weather": gs.get("weather") or ("petals" if song_mood == "romantic" else ("rain" if song_mood == "sad" else "embers")),
             "sky_top": gs.get("sky_top") or ("#13072e" if song_mood == "romantic" else "#090d16"),

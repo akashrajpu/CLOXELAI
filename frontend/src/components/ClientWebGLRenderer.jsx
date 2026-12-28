@@ -1,10 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 const MORPHS = [
   'eye-left-closure', 'eye-right-closure', 'eye-left-opened-up', 'eye-right-opened-up',
@@ -355,28 +351,25 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         masterCanvas.height = H;
         const ctx2d = masterCanvas.getContext('2d');
 
+        // Render WebGL at fast smooth 75% resolution (zero lag!) and draw onto crisp HD masterCanvas
+        const glW = Math.round(W * 0.75);
+        const glH = Math.round(H * 0.75);
         const glCanvas = document.createElement('canvas');
-        glCanvas.width = W;
-        glCanvas.height = H;
-        renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, powerPreference: 'high-performance' });
-        renderer.setSize(W, H, false);
+        glCanvas.width = glW;
+        glCanvas.height = glH;
+        renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(1);
+        renderer.setSize(glW, glH, false);
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFShadowMap;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.12;
+        renderer.toneMappingExposure = 1.05;
 
         const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(isRomantic ? 0x1a0826 : 0x0b101d, 0.022);
+        scene.fog = new THREE.FogExp2(isRomantic ? 0x1a0826 : 0x0b101d, 0.020);
         scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 
         const cam = new THREE.PerspectiveCamera(42, W / H, 0.08, 120);
-
-        // Cinema Post-Processing (Bloom for glowing Moon, Lanterns, Fire & Streetlamps)
-        composer = new EffectComposer(renderer);
-        composer.addPass(new RenderPass(scene, cam));
-        const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.52, 0.55, 0.72);
-        composer.addPass(bloomPass);
-        composer.addPass(new OutputPass());
 
         // Sky Dome + Glowing Moon / Sun + Starfield
         const skyMat = new THREE.MeshBasicMaterial({
@@ -576,8 +569,8 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         }
         for (const ax of [-3.6, -1.8, 0, 1.8, 3.6]) {
           const archGlow = new THREE.Mesh(
-            new THREE.PlaneGeometry(1.1, 2.2),
-            new THREE.MeshBasicMaterial({ color: 0xfde047 })
+            new THREE.PlaneGeometry(1.0, 2.0),
+            new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.75, roughness: 0.3 })
           );
           archGlow.position.set(ax, 1.4, -4.88);
           envPalace.add(archGlow);
@@ -605,10 +598,10 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(particles);
 
         // Lighting Rig (Key Spot + Warm Accent + Cool Rim)
-        const keyLight = new THREE.SpotLight(0xffd6e7, 52, 32, 0.65, 0.7, 1.4);
+        const keyLight = new THREE.SpotLight(0xffd6e7, 45, 32, 0.65, 0.7, 1.4);
         keyLight.position.set(3.8, 5.5, 4.8);
         keyLight.castShadow = true;
-        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.mapSize.set(512, 512);
         scene.add(keyLight);
 
         const accentLight = new THREE.PointLight(0xf43f5e, 18, 16, 1.6);
@@ -695,6 +688,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         source.start(0);
         const startTime = performance.now();
         let lastBeatIdx = -1;
+        let lastUiTick = 0;
 
         const animateFrame = () => {
           if (cancelled) return;
@@ -826,14 +820,19 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           cam.position.set(cx, cy, cz);
           cam.lookAt(lx, ly, lz);
 
-          composer.render();
+          renderer.render(scene, cam);
 
-          // Composite Bloomed 3D WebGL frame + Cinema Letterbox + Lyrics onto master canvas
+          // Composite smooth 3D WebGL frame + Cinema Letterbox + Lyrics onto master canvas
           ctx2d.drawImage(glCanvas, 0, 0, W, H);
           drawOverlayText(ctx2d, W, H, elapsed, payload, beat);
 
-          setProgress(Math.min(99, Math.round((elapsed / totalDur) * 100)));
-          setPhaseLabel(`Rendering 3D Scene ${beatIdx + 1}/${scenesList.length} on Your GPU (${Math.round(elapsed)}s / ${Math.round(totalDur)}s)`);
+          // Throttle React UI updates to 2Hz so main thread never lags 3D rendering!
+          const nowMs = performance.now();
+          if (nowMs - lastUiTick > 500) {
+            lastUiTick = nowMs;
+            setProgress(Math.min(99, Math.round((elapsed / totalDur) * 100)));
+            setPhaseLabel(`Rendering 3D Scene ${beatIdx + 1}/${scenesList.length} on Your GPU (${Math.round(elapsed)}s / ${Math.round(totalDur)}s)`);
+          }
           rafId = requestAnimationFrame(animateFrame);
         };
 
