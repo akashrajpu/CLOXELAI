@@ -48,9 +48,11 @@ def _plan_story_scenes(req, mood: str, lang: str, tts_voice: str) -> dict:
 
     api_key = os.getenv("GEMINI_API_KEY") or getattr(req, "api_key", None)
     if api_key and not raw_scenes:
-        src_hint = f"Use and adapt this user script verbatim where possible:\n{full_script}" if full_script else f"Write an original gripping story on topic: {topic}"
+        from director_verified_engine import DOCUMENTARY_EXAMPLES
+        src_hint = f"Use and adapt this user script verbatim where possible:\n{full_script}" if full_script else f"Create a gripping documentary/story on: {topic}"
         prompt = (
-            f"You are a 3D Story Director. Language={lang}, Genre/Mood={mood}, TargetScenes={target_n}.\n"
+            f"You are a 3D Documentary & Story Director. Language={lang}, Genre/Mood={mood}, TargetScenes={target_n}.\n"
+            f"{DOCUMENTARY_EXAMPLES}\n"
             f"{src_hint}\n\n"
             "Return ONLY valid JSON with keys:\n"
             '{"title": "short catchy title (max 5 words)", "subtitle": "short 3-word tagline", "scenes": ['
@@ -60,8 +62,8 @@ def _plan_story_scenes(req, mood: str, lang: str, tts_voice: str) -> dict:
             '"action": "one of explain_present|walk_together|dramatic_confront|solo_look_moon|kneel_pray|hero_stand|slow_dance|sit_bench", '
             '"camera": "one of orbit_slow|dolly_in_hero|low_angle_epic|over_shoulder|crane_reveal|silhouette_wide", '
             '"weather": "one of fireflies|embers|rain|petals|stars|none", '
-            '"lighting_color": "#hex"}]}'
-            f"Use {lang} script for title, subtitle, caption, and vo. Make exactly {target_n} scenes."
+            '"lighting_color": "#hex"}]}\n'
+            f"Use {lang} script for title, subtitle, caption, and vo. Make exactly {target_n} unique scenes (NEVER repeat env+camera back-to-back)."
         )
         for model in ("gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"):
             try:
@@ -638,8 +640,10 @@ def _gemini_plan_song_scenes_batch(
         f"{item['idx']} [{item['start']:.1f}s->{item['end']:.1f}s]: {item['text']}"
         for item in batch_items
     )
+    from director_verified_engine import SONG_EXAMPLES
     prompt = (
         f"You are a Master 3D Blender Music Video Director & Three.js Technical Artist.\n"
+        f"{SONG_EXAMPLES}\n"
         f"Song='{song_title}', Singer='{singer}', MoodHint='{mood_hint}', TotalDuration={dur}s.\n"
         f"First UNDERSTAND the story, emotion, and rhythm of these timestamped lyric lines, then write a UNIQUE 3D scene + custom 3D prop/camera blueprint for EVERY line:\n"
         f"{numbered_lines}\n\n"
@@ -826,9 +830,11 @@ def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, can
         except Exception as e_ytv:
             print(f"⚠️ [CB3D YT Voice] Fallback to AI voiceover: {e_ytv}")
 
-    _prog(45, "Planning 3D scenes with Gemini AI & Director KB...")
+    _prog(45, "Planning & AI-verifying 3D documentary scenes...")
     plan = _plan_story_scenes(req, mood, lang, tts_voice)
     scenes_cfg = _enrich_scenes_with_director_kb(plan["scenes"], topic or "3D Story", aspect)
+    from director_verified_engine import verify_and_fix_scene_plan
+    scenes_cfg = verify_and_fix_scene_plan(scenes_cfg, mode="documentary", context_hint=(full_script or topic or "3D Documentary"))
 
     if external_audio_ready:
         actual_dur = _probe_audio_duration(out_wav, fallback=45.0, max_cap=600.0)
@@ -1124,6 +1130,8 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
 
     aspect = "9:16" if str(getattr(req, "aspect_ratio", "16:9")) == "9:16" else "16:9"
     scenes_cfg = _enrich_scenes_with_director_kb(scenes_cfg, display_title, aspect)
+    from director_verified_engine import verify_and_fix_scene_plan
+    scenes_cfg = verify_and_fix_scene_plan(scenes_cfg, mode="song", context_hint=display_title)
     stream_url = str((dl_info or {}).get("stream_url") or "")
     direct_audio_url = stream_url if ("saavncdn.com" in stream_url and stream_url.startswith("http")) else ""
     _prog(95, "Handing over 3D Song stage to your Device GPU...")

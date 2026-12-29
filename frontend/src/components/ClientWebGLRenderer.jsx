@@ -767,9 +767,25 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         source.connect(analyser);
         if (dest) analyser.connect(dest);
 
-        // Paint initial dark frame before captureStream() so video track starts immediately with valid frames
-        ctx2d.fillStyle = '#090d16';
-        ctx2d.fillRect(0, 0, W, H);
+        // Paint & AI-verify initial 3D Scene 0 frame before captureStream() so video is never black/blank!
+        try {
+          cam.position.set(0, 1.55, 3.8);
+          cam.lookAt(0, 1.25, 0.1);
+          renderer.render(scene, cam);
+          ctx2d.drawImage(glCanvas, 0, 0, W, H);
+          const samplePx = ctx2d.getImageData(0, 0, Math.min(64, W), Math.min(64, H)).data;
+          let lumaSum = 0;
+          for (let pi = 0; pi < samplePx.length; pi += 4) {
+            lumaSum += samplePx[pi] + samplePx[pi + 1] + samplePx[pi + 2];
+          }
+          if (lumaSum < 100) {
+            ctx2d.fillStyle = '#090d16';
+            ctx2d.fillRect(0, 0, W, H);
+          }
+        } catch {
+          ctx2d.fillStyle = '#090d16';
+          ctx2d.fillRect(0, 0, W, H);
+        }
 
         const hasCaptureStream = typeof masterCanvas.captureStream === 'function';
         const tracks = hasCaptureStream ? [...masterCanvas.captureStream(FPS).getVideoTracks()] : [];

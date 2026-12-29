@@ -1612,13 +1612,12 @@ function App() {
       const hasStorySource = Boolean(
         (songUrl && songUrl.trim()) ||
         (fullScript && fullScript.trim()) ||
-        (topic && topic.trim()) ||
         (uploadedAudioPath && uploadedAudioPath.trim())
       );
       if (!hasStorySource) {
         triggerAlert(
           "🎬 Story / Voice Source Required",
-          "3D Blender Explainer video banane ke liye kam se kam ek option zaroor dein: YouTube Video Link, Written Script/Topic, ya Voiceover Audio Upload!",
+          "3D Blender Documentary/Story video banane ke liye kam se kam ek option zaroor dein: Full Script likhein, YouTube Video Link dalein, ya Voiceover Audio Upload karein!",
           "🎬",
           "warning"
         );
@@ -3396,27 +3395,16 @@ function App() {
               ) : (
                 <div style={{ display: 'grid', gap: '14px' }}>
                   <div style={{ fontSize: '0.82rem', color: '#fde68a', fontWeight: 600 }}>
-                    Choose at least 1 Story Input: Write Script/Topic, Paste YouTube Video Link (extracts voice), OR Upload Voiceover Audio
+                    🎬 Documentary / Story Mode Only (No Songs) — Choose: Write Full Script, Paste YouTube Video Link (extracts spoken voice), OR Upload Voiceover Audio
                   </div>
-                  <div className="responsive-grid-2">
-                    <div className="form-group" style={{ marginBottom: 0 }}>
-                      <label>📝 Topic / Title</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Maharana Pratap Haldighati Story..."
-                        value={topic}
-                        onChange={(e) => setTopic(e.target.value)}
-                      />
-                    </div>
-                    <div className="form-group" style={{ marginBottom: 0 }}>
-                      <label>🔗 Or YouTube Link (Auto-Extract Voice)</label>
-                      <input
-                        type="text"
-                        placeholder="https://youtu.be/... (optional)"
-                        value={songUrl}
-                        onChange={(e) => setSongUrl(e.target.value)}
-                      />
-                    </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label>🔗 YouTube Video Link (Auto-Extract Spoken Voice)</label>
+                    <input
+                      type="text"
+                      placeholder="https://youtu.be/... (optional)"
+                      value={songUrl}
+                      onChange={(e) => setSongUrl(e.target.value)}
+                    />
                   </div>
                   <div className="form-group" style={{ marginBottom: 0 }}>
                     <label>✍️ Full Script (Optional if YouTube Link or Voiceover uploaded)</label>

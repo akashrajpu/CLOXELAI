@@ -13,9 +13,34 @@ from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 import numpy as np
+import requests
 from PIL import Image
 
 RULES_PATH = Path("/Users/mrakash/Desktop/CATELL/study_vault/nitish_reel_study/learned_director_rules.json")
+
+DOCUMENTARY_EXAMPLES = """
+STUDIED DOCUMENTARY & EXPLAINER BENCHMARKS (FOLLOW THIS EXACT CRAFT):
+1. Nitish Rajput Style (Geopolitics / History):
+   - Angled 3D world/regional scenes with glowing zone markers, dramatic Teal & Orange or Deep Indigo + Amber lighting, crisp subject focus, source-grounded clarity.
+2. Professor Of How Style (3D Science / System Explainer):
+   - Dynamic camera gliding between distinct 3D environments (hitech lab -> battlefield_fort -> mountain_waterfall -> royal_palace) with custom 3D props explaining each sentence visually.
+3. Zack D Films Style (Macro-to-Wide Dramatic Reveal):
+   - Close dolly_in_hero on key moment, then crane_reveal / orbit_slow pull-back showing full scale and consequence.
+4. Instagram 2.5D Parallax Reels (DhgwtOXzOSK / DXOWScJD8H3):
+   - Layered depth, directional shadows, glowing mood accents, zero static flat shots, every single sentence gets its own distinct camera angle & environment.
+"""
+
+SONG_EXAMPLES = """
+STUDIED MUSIC VIDEO BENCHMARKS (FOLLOW THIS EXACT CRAFT):
+1. SHOORVEER (QHXfx7C4WUE - Epic War):
+   - Macro hero reveal -> battlefield_fort / ancient_temple -> tilted 3D war props (sword_glow, war_banner, shield_emblem, horse_silhouette) -> crimson/amber/storm lighting shifts.
+2. Aaj Bhi (oUOZ3OZac1I - Emotional Love):
+   - Rainy streetlamp & park bench (rainy_street + sit_bench) -> moonlit_lake + slow_dance -> emotional lighting shifts matching heartbreak vs hope.
+3. Apna Bana Le (40s Continuous Romance):
+   - Consecutive identical repeated lyric lines stay in ONE continuous shot (zero pointless cut), while new lines glide across rose_meadow, royal_palace, and golden sunrise.
+4. Alaakaa Loovaa (Emotion-Locked Visuals):
+   - Soft romantic lines -> flower_meadow/rose pink; bass drop/swagger -> rooftop_city/electric cyan; festive -> royal_palace/gold; fierce climax -> battlefield_fort/crimson embers.
+"""
 
 CAMERA_MOVES = [
     "dolly_push_in",
@@ -144,3 +169,92 @@ def verify_rendered_scene_frame(
         "std_luma": round(std_luma, 2),
         "diff_vs_prev": round(diff_score, 2) if diff_score is not None else None,
     }
+
+
+def verify_and_fix_scene_plan(
+    scenes: List[Dict[str, Any]],
+    mode: str = "documentary",
+    context_hint: str = "",
+    api_key: str | None = None,
+) -> List[Dict[str, Any]]:
+    """
+    Claude-style AI Verification Gate for every planned scene before handing off to GPU:
+      1. Calls Gemini AI Critic (when API key available) to verify each scene's env, action, camera & emotion match.
+      2. Guarantees ZERO back-to-back duplicate env+action+camera combinations.
+    """
+    if not scenes:
+        return scenes
+
+    key = api_key or os.getenv("GEMINI_API_KEY")
+    valid_envs = [
+        "flower_meadow", "mountain_waterfall", "royal_palace", "moonlit_lake",
+        "rainy_street", "rooftop_city", "campfire_forest", "ancient_temple",
+        "battlefield_fort", "sunrise_meadow",
+    ]
+    valid_cams = ["orbit_slow", "dolly_in_hero", "low_angle_epic", "over_shoulder", "crane_reveal", "silhouette_wide"]
+
+    if key and len(scenes) <= 45:
+        try:
+            summary = [
+                {
+                    "id": sc.get("id", idx),
+                    "line": (sc.get("caption") or sc.get("vo") or "")[:90],
+                    "env": sc.get("env"),
+                    "action": sc.get("action"),
+                    "camera": sc.get("camera"),
+                }
+                for idx, sc in enumerate(scenes)
+            ]
+            ref_guide = SONG_EXAMPLES if mode == "song" else DOCUMENTARY_EXAMPLES
+            critic_prompt = (
+                f"You are a Strict AI Film Verification Critic ({mode.upper()} mode). Context='{context_hint[:120]}'.\n"
+                f"{ref_guide}\n"
+                f"Inspect these planned scenes:\n{json.dumps(summary, ensure_ascii=False)}\n\n"
+                "Verify EVERY scene: fix any scene where env/action/camera repeats back-to-back OR fails to match the line emotion.\n"
+                f"Allowed env: {', '.join(valid_envs)}\nAllowed camera: {', '.join(valid_cams)}\n"
+                'Return ONLY JSON: {"fixes": [{"id": 0, "env": "...", "action": "...", "camera": "...", "lighting_color": "#hex"}]} (only include scenes that need improvement, or empty list [] if all pass).'
+            )
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={key}",
+                json={
+                    "contents": [{"parts": [{"text": critic_prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 4096},
+                },
+                timeout=22,
+            )
+            if r.status_code == 200:
+                parsed = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                fixes = {int(fx["id"]): fx for fx in (parsed.get("fixes") or []) if isinstance(fx, dict) and "id" in fx}
+                if fixes:
+                    print(f"🔍 [AI Scene Verifier] Applied {len(fixes)} Gemini visual upgrades ({mode}).")
+                    for idx, sc in enumerate(scenes):
+                        sid = int(sc.get("id", idx))
+                        if sid in fixes:
+                            fx = fixes[sid]
+                            if fx.get("env") in valid_envs:
+                                sc["env"] = fx["env"]
+                            if fx.get("action"):
+                                sc["action"] = fx["action"]
+                            if fx.get("camera") in valid_cams:
+                                sc["camera"] = fx["camera"]
+                            if fx.get("lighting_color"):
+                                sc["lighting_color"] = fx["lighting_color"]
+        except Exception as e_ver:
+            print(f"⚠️ [AI Scene Verifier] Deterministic fallback check: {e_ver}")
+
+    # Strict deterministic anti-repetition pass so consecutive scenes are NEVER identical
+    prev_env, prev_cam = None, None
+    for idx, sc in enumerate(scenes):
+        if sc.get("env") not in valid_envs:
+            sc["env"] = valid_envs[idx % len(valid_envs)]
+        if sc.get("env") == prev_env:
+            sc["env"] = valid_envs[(valid_envs.index(sc["env"]) + 1) % len(valid_envs)]
+        prev_env = sc["env"]
+
+        if sc.get("camera") not in valid_cams:
+            sc["camera"] = valid_cams[idx % len(valid_cams)]
+        if sc.get("camera") == prev_cam:
+            sc["camera"] = valid_cams[(valid_cams.index(sc["camera"]) + 1) % len(valid_cams)]
+        prev_cam = sc["camera"]
+
+    return scenes
