@@ -828,13 +828,14 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             setProgress(100);
             return;
           }
+          let beatIdx = 0;
+          let beat = {};
           try {
           analyser.getByteFrequencyData(freqData);
           const bass = freqData.slice(0, 8).reduce((a, b) => a + b, 0) / (8 * 255);
 
-          let beatIdx = 0;
           while (beatIdx < cutArr.length - 2 && elapsed >= cutArr[beatIdx + 1]) beatIdx++;
-          const beat = scenesList[beatIdx] || {};
+          beat = scenesList[beatIdx] || {};
           const segStart = cutArr[beatIdx] || 0;
           const segEnd = cutArr[beatIdx + 1] || totalDur;
           const k = Math.min(1, Math.max(0, (elapsed - segStart) / Math.max(0.1, segEnd - segStart)));
