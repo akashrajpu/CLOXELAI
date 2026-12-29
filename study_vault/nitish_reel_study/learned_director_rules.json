@@ -1,0 +1,17 @@
+{
+  "studied_references": [
+    "https://www.instagram.com/reel/DhgwtOXzOSK/",
+    "https://www.instagram.com/reel/DhhLfG1IVBn/",
+    "https://www.instagram.com/reel/DXOWScJD8H3/",
+    "https://youtube.com/shorts/sKeIQP-dP4A",
+    "https://youtu.be/QHXfx7C4WUE",
+    "Nitish Rajput (6YbRFCAwydo, Ce43Rt_h5jw)"
+  ],
+  "core_principles": {
+    "1_multi_plane_2_5d_cutouts": "Never rely solely on basic 3D stickmen/models on an empty plane. Place Alpha-masked PNG photo cutouts on separate Z-depth planes in Blender 3D space (BG sky/city at Z=-10m, Midground pillars/crowd/gates at Z=-4m, Hero subject cutout at Z=0m, Foreground bokeh/embers at Z=+2m) so 3D camera dolly/pan creates rich real parallax.",
+    "2_real_shadows_and_lighting": "Cast directional spot/sun light across foreground cutout planes onto background wall planes, matching Nitish Rajput & IG reel 3D viewport style. Use warm rim lights (gold/amber) + cool shadows (deep indigo/teal).",
+    "3_zero_scene_repetition": "Every single lyric/script beat MUST switch visual composition: alternate between (a) 2.5D character cutout + fort/palace backdrop, (b) 3D angled historical/geopolitical map with glowing markers, (c) dramatic silhouette/sword/flag close-up, (d) kinetic 3D Devanagari/English typography embedded in the 3D scene between layers.",
+    "4_integrated_3d_typography": "Do NOT trap lyrics in a static bottom subtitle bar. Place stylized bold typography as 3D text/image planes inside the scene (behind foreground subjects or framed in sky/archways) with subtle metallic/glow shader and slow camera push.",
+    "5_cinematic_filters_and_dof": "Use AgX/ACESFilmic tone mapping, shallow Depth of Field (f-stop 1.8-2.4 focused on hero Z-plane), film vignette, volumetric dust/embers, and mood-locked color grading (Crimson+Gold for epic war, Teal+Orange for documentary/Nitish style, Deep Indigo+Amber for emotional)."
+  }
+}

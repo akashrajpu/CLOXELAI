@@ -948,9 +948,15 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
         parts = [p.strip() for p in re.split(r"(?<=[,।|])\s+|\s+(?=(?:और|लेकिन|पर|तुझे|जहाँ|aur|lekin|tujhe|jahan)\b)", ln, flags=re.I) if p.strip()]
         raw_lyrics.extend(parts if len(parts) > 1 else [ln])
 
+    # Deduplicate consecutive identical lyric lines so repeats stay in ONE continuous scene (zero cut!)
+    if synced_items:
+        from director_verified_engine import deduplicate_lyric_beats
+        synced_items = deduplicate_lyric_beats(synced_items)
+        raw_lines_in = [x["text"] for x in synced_items]
+
     display_title = song_title or singer or "3D Blender Song"
     # Use exact synced vocal timestamps when available; otherwise space every ~5s
-    use_synced_ts = bool(synced_items and len(synced_items) >= 6 and len(synced_items) == len(raw_lines_in))
+    use_synced_ts = bool(synced_items and len(synced_items) >= 4 and len(synced_items) == len(raw_lines_in))
     n_beats = len(synced_items) if use_synced_ts else max(10, min(52, len(raw_lyrics) if len(raw_lyrics) >= 10 else round(dur / 5.0)))
     _prog(68, f"Understanding lyrics & generating Gemini 3D scene code ({n_beats} scenes)...")
     gem = _gemini_plan_song_scenes(
@@ -979,7 +985,7 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     )
     cams_default = ["orbit_slow", "dolly_in_hero", "silhouette_wide", "over_shoulder", "crane_reveal", "low_angle_epic"]
     scenes_cfg, tl, cut_arr = [], [], [0.0]
-    prev_env = None
+    prev_env, prev_act, prev_cam = None, None, None
 
     # If song has an instrumental intro before first vocal line, start with a clean no-lyric intro beat
     if use_synced_ts and float(synced_items[0].get("start", 0.0)) > 1.2:
@@ -1020,6 +1026,13 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
         chosen_act = gs.get("action") or actions_default[i % len(actions_default)]
         if chosen_act == "sit_bench" and chosen_env != "rainy_street":
             chosen_act = "walk_together" if i % 2 == 0 else ("sword_salute" if song_mood == "epic" else "slow_dance")
+        if chosen_act == prev_act:
+            chosen_act = actions_default[(i + 1) % len(actions_default)]
+        prev_act = chosen_act
+        chosen_cam = gs.get("camera") or gs.get("camera_style") or cams_default[i % len(cams_default)]
+        if chosen_cam == prev_cam:
+            chosen_cam = cams_default[(i + 1) % len(cams_default)]
+        prev_cam = chosen_cam
         sc_id = len(scenes_cfg)
         sc_code = gs.get("scene_code") or []
         if not sc_code:
@@ -1067,7 +1080,7 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
             "vo": line,
             "env": chosen_env,
             "action": chosen_act,
-            "camera": gs.get("camera") or gs.get("camera_style") or cams_default[i % len(cams_default)],
+            "camera": chosen_cam,
             "weather": gs.get("weather") or ("petals" if song_mood == "romantic" else ("rain" if song_mood == "sad" else "embers")),
             "sky_top": gs.get("sky_top") or ("#1a0505" if song_mood == "epic" else "#13072e"),
             "sky_horizon": gs.get("sky_horizon") or ("#c2410c" if song_mood == "epic" else "#9d174d"),
