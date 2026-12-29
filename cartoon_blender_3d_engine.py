@@ -56,8 +56,11 @@ def _plan_story_scenes(req, mood: str, lang: str, tts_voice: str) -> dict:
             '{"title": "short catchy title (max 5 words)", "subtitle": "short 3-word tagline", "scenes": ['
             '{"id": 0, "key": "short_snake_key", "style": "acting emotion instruction in English", '
             '"caption": "short readable subtitle line", "vo": "expressive spoken line with ... pauses", '
-            '"env": "one of temple|fire|hut|street|room|dawn", '
-            '"action": "one of threshold|campfire|whisper|table_point|march|handoff|walk_scene|confront"}]}\n'
+            '"env": "one of flower_meadow|mountain_waterfall|royal_palace|moonlit_lake|rainy_street|rooftop_city|campfire_forest|ancient_temple|battlefield_fort|sunrise_meadow", '
+            '"action": "one of explain_present|walk_together|dramatic_confront|solo_look_moon|kneel_pray|hero_stand|slow_dance|sit_bench", '
+            '"camera": "one of orbit_slow|dolly_in_hero|low_angle_epic|over_shoulder|crane_reveal|silhouette_wide", '
+            '"weather": "one of fireflies|embers|rain|petals|stars|none", '
+            '"lighting_color": "#hex"}]}'
             f"Use {lang} script for title, subtitle, caption, and vo. Make exactly {target_n} scenes."
         )
         for model in ("gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"):
@@ -98,8 +101,9 @@ def _plan_story_scenes(req, mood: str, lang: str, tts_voice: str) -> dict:
             ]
         )
 
-    envs = ["temple", "hut", "fire", "street", "room", "dawn"] if mood in ("horror", "thriller") else ["room", "street", "hut", "fire", "temple", "dawn"]
-    actions = ["walk_scene", "table_point", "whisper", "march", "handoff", "confront"]
+    envs = ["ancient_temple", "campfire_forest", "rainy_street", "royal_palace", "mountain_waterfall", "rooftop_city"]
+    actions = ["explain_present", "walk_together", "dramatic_confront", "solo_look_moon", "hero_stand", "slow_dance"]
+    cams = ["orbit_slow", "dolly_in_hero", "crane_reveal", "low_angle_epic", "over_shoulder", "silhouette_wide"]
     scenes = []
     for i, ln in enumerate(lines[:8]):
         scenes.append({
@@ -110,6 +114,8 @@ def _plan_story_scenes(req, mood: str, lang: str, tts_voice: str) -> dict:
             "vo": ln,
             "env": envs[i % len(envs)],
             "action": actions[i % len(actions)],
+            "camera": cams[i % len(cams)],
+            "weather": "embers" if mood in ("horror", "thriller", "epic") else "fireflies",
         })
     return {"title": topic[:32], "subtitle": "", "scenes": scenes}
 

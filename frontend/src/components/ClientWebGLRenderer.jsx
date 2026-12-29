@@ -840,7 +840,16 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           const segEnd = cutArr[beatIdx + 1] || totalDur;
           const k = Math.min(1, Math.max(0, (elapsed - segStart) / Math.max(0.1, segEnd - segStart)));
 
-          const env = beat.env || 'moonlit_lake';
+          const rawEnv = beat.env || 'moonlit_lake';
+          const envAlias = {
+            temple: 'ancient_temple',
+            fire: 'campfire_forest',
+            hut: 'sunrise_meadow',
+            dawn: 'sunrise_meadow',
+            street: 'rainy_street',
+            room: 'royal_palace',
+          };
+          const env = envAlias[rawEnv] || rawEnv;
           const action = beat.action || 'slow_dance';
           const camMode = beat.camera || 'orbit_slow';
           const weather = beat.weather || 'petals';
