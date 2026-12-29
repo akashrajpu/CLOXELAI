@@ -72,29 +72,28 @@ def try_gemini_clip(vo: str, style: str, lang: str, voice_name: str, out_mp3: Pa
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
         },
     }
-    for attempt in range(2):
-        try:
-            r = requests.post(url, json=payload, timeout=60)
-            if r.status_code == 200:
-                b64 = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
-                raw = base64.b64decode(b64)
-                wav_p = out_mp3.with_suffix(".wav")
-                with wave.open(str(wav_p), "wb") as wf:
-                    wf.setnchannels(1)
-                    wf.setsampwidth(2)
-                    wf.setframerate(24000)
-                    wf.writeframes(raw)
-                master_studio_mp3(wav_p, out_mp3)
-                wav_p.unlink(missing_ok=True)
-                return True
-            if r.status_code == 429:
-                print("⚠️ Gemini TTS quota 429 — switching to Free ElevenLabs-Grade IndicF5 Voice Cloning.", flush=True)
-                GEMINI_QUOTA_OK = False
-                return False
-            print(f"Gemini TTS HTTP {r.status_code}: {r.text[:140]}", flush=True)
-        except Exception as e:
-            print(f"Gemini TTS warn: {e}", flush=True)
-        time.sleep(1.5)
+    try:
+        r = requests.post(url, json=payload, timeout=18)
+        if r.status_code == 200:
+            b64 = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
+            raw = base64.b64decode(b64)
+            wav_p = out_mp3.with_suffix(".wav")
+            with wave.open(str(wav_p), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(24000)
+                wf.writeframes(raw)
+            master_studio_mp3(wav_p, out_mp3)
+            wav_p.unlink(missing_ok=True)
+            return True
+        if r.status_code == 429:
+            print("⚠️ Gemini TTS quota 429 — switching to Free ElevenLabs-Grade IndicF5/Edge TTS.", flush=True)
+            GEMINI_QUOTA_OK = False
+            return False
+        print(f"Gemini TTS HTTP {r.status_code}: {r.text[:140]}", flush=True)
+    except Exception as e:
+        print(f"Gemini TTS fast-fallback (timeout/net): {e}", flush=True)
+        GEMINI_QUOTA_OK = False
     return False
 
 
