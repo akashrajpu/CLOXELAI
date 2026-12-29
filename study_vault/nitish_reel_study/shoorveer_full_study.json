@@ -1,0 +1,56 @@
+{
+  "video_studied": "SHOORVEER Tribute to RANA SANGA (QHXfx7C4WUE, 0:00 - 3:58, 120 frames analyzed)",
+  "shot_grammar": [
+    {
+      "shot_type": "macro_reveal_zoom_out",
+      "example": "0:12-0:18 (Aankhon mein aag -> Talwar haath -> Veeron ke chamakte chehre -> Sampoorna Kshatriya)",
+      "technique": "Start extreme close-up on hero eyes, pull back to sword hand, then full body with crimson blood moon behind."
+    },
+    {
+      "shot_type": "jharokha_arch_parchment_frame",
+      "example": "Mewad dhara ka oj liye",
+      "technique": "Ornate dark Rajasthani stone arch foreground cutout framing warm parchment battle artwork with floating dust."
+    },
+    {
+      "shot_type": "3d_diagonal_arrow_or_weapon_closeup",
+      "example": "Shaurya dhanush ka baan hai tu / Paini dhaar talwar",
+      "technique": "3D metallic arrow/crossed swords sweeping diagonally across dark crimson mist with sharp specular rim highlights."
+    },
+    {
+      "shot_type": "carved_stone_typography_wall",
+      "example": "Mere Rana abhimaan hai tu / Ekling deewaan hai tu",
+      "technique": "Textured dark stone/metal slab with embossed golden/stone 3D Devanagari typography + subtle camera push & light sweep."
+    },
+    {
+      "shot_type": "unrolling_parchment_scroll",
+      "example": "Ajmer, Chaksu, ya Khanwa / Dholpur, Chanderi, ya Malwa",
+      "technique": "Crimson-lit vintage scroll unrolling with clean dark-ink place names."
+    },
+    {
+      "shot_type": "angled_3d_war_map",
+      "example": "Mewad ri maati poot janya",
+      "technique": "3D tilted Mewar/Rajasthan map tinted deep crimson-orange with glowing city markers and slow flyover."
+    },
+    {
+      "shot_type": "fire_ring_or_lion_ember_burst",
+      "example": "Dahaad maara / Khanwa mein",
+      "technique": "Glowing ring of fire & flying embers bursting behind bold typography."
+    },
+    {
+      "shot_type": "silhouette_army_sunset",
+      "example": "Suraj feeka / Chhod ke ran bhaga dushman",
+      "technique": "High-contrast black silhouettes of raised swords & cavalry against blazing golden-orange sky."
+    },
+    {
+      "shot_type": "tribute_history_scroll_outro",
+      "example": "3:20-3:58",
+      "technique": "Warm golden/saffron historical tribute text scrolling upward over dark crimson backdrop, ending on title poster."
+    }
+  ],
+  "pacing_and_chorus_rules": {
+    "no_static_3d_puppet_zoom": "NEVER leave one 3D stickman/puppet zooming slowly for minutes.",
+    "verse_lines": "Every unique verse couplet gets a fresh visual shot (macro -> weapon -> map -> scroll -> silhouette -> fort).",
+    "chorus_hooks": "Signature chorus visuals (carved stone wall, flying 3D arrow, Jharokha arch) return cleanly on chorus repeats while verses never repeat.",
+    "typography": "Typography is integrated directly into the 3D/2.5D art (carved in stone, floating in mist, or on parchment) — NEVER a bottom black subtitle box."
+  }
+}
