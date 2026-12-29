@@ -784,24 +784,47 @@ def prepare_cartoon_blender_3d_client_bundle(req, job_id: str, job_dir: str, can
         )
         external_audio_ready = out_wav.exists()
     elif has_yt:
-        _prog(25, "Extracting voice track from YouTube link...")
+        _prog(25, "Extracting spoken voice track from YouTube video (no song matching)...")
         try:
-            from song_video_engine import download_youtube_song_audio
-            res_aud = download_youtube_song_audio(
-                source_type="url",
-                song_url=yt_voice_url,
-                target_dir=str(Path(job_dir).resolve()),
-            )
-            aud_p = (res_aud or {}).get("audio_path")
-            if aud_p and os.path.exists(aud_p):
+            # 1. Fetch exact video title via YouTube oEmbed so topic/story always matches the video
+            if not topic:
+                try:
+                    oe = requests.get(f"https://www.youtube.com/oembed?url={requests.utils.quote(yt_voice_url, safe='')}&format=json", timeout=8)
+                    if oe.status_code == 200:
+                        yt_title = (oe.json().get("title") or "").strip()
+                        if yt_title:
+                            topic = yt_title
+                            try:
+                                req.topic = yt_title
+                            except Exception:
+                                pass
+                except Exception:
+                    pass
+
+            # 2. Extract ACTUAL spoken YouTube audio directly via yt-dlp (NEVER JioSaavn song search!)
+            yt_raw_out = str(Path(job_dir).resolve() / "yt_voice.%(ext)s")
+            yt_cmd = [
+                sys.executable, "-m", "yt_dlp",
+                "--no-playlist", "-x", "--audio-format", "mp3",
+                "-o", yt_raw_out,
+            ]
+            cookies_p = BASE_DIR / "cookies.txt"
+            if cookies_p.exists():
+                yt_cmd.extend(["--cookies", str(cookies_p)])
+            yt_cmd.append(yt_voice_url)
+            subprocess.run(yt_cmd, timeout=90, check=False)
+            yt_mp3 = Path(job_dir).resolve() / "yt_voice.mp3"
+            if yt_mp3.exists() and yt_mp3.stat().st_size > 5000:
                 subprocess.run(
-                    ["ffmpeg", "-y", "-i", aud_p, "-ar", "44100", "-ac", "2", str(out_wav)],
+                    ["ffmpeg", "-y", "-i", str(yt_mp3), "-ar", "44100", "-ac", "2", str(out_wav)],
                     timeout=60,
                     check=True,
                 )
                 external_audio_ready = out_wav.exists()
+            else:
+                print(f"⚠️ [CB3D YT Voice] YouTube blocked cloud IP; falling back to AI voiceover on '{topic or yt_voice_url}' (no song).")
         except Exception as e_ytv:
-            print(f"⚠️ [CB3D YT Voice] Fallback to TTS voiceover: {e_ytv}")
+            print(f"⚠️ [CB3D YT Voice] Fallback to AI voiceover: {e_ytv}")
 
     _prog(45, "Planning 3D scenes with Gemini AI & Director KB...")
     plan = _plan_story_scenes(req, mood, lang, tts_voice)
