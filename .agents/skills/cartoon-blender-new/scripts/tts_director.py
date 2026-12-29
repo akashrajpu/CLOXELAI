@@ -97,9 +97,13 @@ def try_gemini_clip(vo: str, style: str, lang: str, voice_name: str, out_mp3: Pa
     return False
 
 
+_INDICF5_CLIENT = None
+INDICF5_QUOTA_OK = True
+
+
 def try_indicf5_clip(vo: str, style: str, lang: str, out_mp3: Path) -> bool:
-    global _INDICF5_CLIENT
-    if not lang.lower().startswith("hi"):
+    global _INDICF5_CLIENT, INDICF5_QUOTA_OK
+    if not INDICF5_QUOTA_OK or not lang.lower().startswith("hi"):
         return False
     st_low = style.lower()
     if any(w in st_low for w in ("panic", "fast", "urgent", "action", "shock", "terrified")):
@@ -128,7 +132,10 @@ def try_indicf5_clip(vo: str, style: str, lang: str, out_mp3: Path) -> bool:
         raw_wav.unlink(missing_ok=True)
         return True
     except Exception as e:
-        print(f"IndicF5 warn ({out_mp3.name}): {str(e)[:160]}", flush=True)
+        msg = str(e)
+        if any(k in msg.lower() for k in ("zerogpu", "quota", "exceeded", "limit")):
+            INDICF5_QUOTA_OK = False
+        print(f"IndicF5 warn ({out_mp3.name}): {msg[:160]}", flush=True)
         return False
 
 
