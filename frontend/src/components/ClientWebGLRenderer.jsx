@@ -615,8 +615,10 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         // Dynamic Gemini Scene-Code Prop Group (rebuilt per lyric line)
         const dynamicPropGroup = new THREE.Group();
         scene.add(dynamicPropGroup);
+        const darkWoodM = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.85 });
 
         const buildDynamicSceneProps = (sceneCode = []) => {
+          try {
           while (dynamicPropGroup.children.length > 0) {
             const child = dynamicPropGroup.children[0];
             dynamicPropGroup.remove(child);
@@ -707,6 +709,9 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             holder.userData = { baseX: px, baseY: py, baseZ: pz, anim: String(spec.anim || 'float_spin') };
             dynamicPropGroup.add(holder);
           }
+          } catch (propErr) {
+            console.warn('Dynamic prop build skipped:', propErr);
+          }
         };
 
         // Load MakeHuman Characters
@@ -790,7 +795,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           ];
           const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
           const isMp4Native = mimeType.includes('mp4');
-          const safeBitrate = Math.min(4000000, Math.max(900000, Math.floor((20 * 1024 * 1024 * 8) / Math.max(10, totalDur))));
+          const safeBitrate = Math.min(3500000, Math.max(450000, Math.floor((18 * 1024 * 1024 * 8) / Math.max(10, totalDur))));
           recorder = mimeType
             ? new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: safeBitrate })
             : new MediaRecorder(combinedStream, { videoBitsPerSecond: safeBitrate });
@@ -823,7 +828,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             setProgress(100);
             return;
           }
-
+          try {
           analyser.getByteFrequencyData(freqData);
           const bass = freqData.slice(0, 8).reduce((a, b) => a + b, 0) / (8 * 255);
 
@@ -980,6 +985,9 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           // Composite smooth 3D WebGL frame + Cinema Letterbox + Lyrics onto master canvas
           ctx2d.drawImage(glCanvas, 0, 0, W, H);
           drawOverlayText(ctx2d, W, H, elapsed, payload, beat);
+          } catch (frameErr) {
+            console.warn('Frame render warning:', frameErr);
+          }
 
           // Throttle React UI updates to 2Hz so main thread never lags 3D rendering!
           const nowMs = performance.now();
