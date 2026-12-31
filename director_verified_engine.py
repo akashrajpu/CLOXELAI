@@ -340,7 +340,7 @@ def verify_screenshot_with_gemini_vision(
         "If all tiles look crisp, well-lit, well-framed and emotionally accurate, return verdict='PASS' and fixes=[]."
     )
 
-    for model in ("gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.0-flash"):
+    for model in ("gemini-3-flash-preview", "gemini-2.0-flash"):
         try:
             r = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
@@ -550,8 +550,11 @@ def verify_shot_frames_strict(
         f"Allowed anim: {', '.join(valid_anims)}"
     )
 
+    import time
     last_err = "Unknown Gemini error"
-    for model in ("gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash"):
+    for attempt_idx, model in enumerate(("gemini-3-flash-preview", "gemini-3-flash-preview", "gemini-2.0-flash")):
+        if attempt_idx > 0:
+            time.sleep(1.5)
         try:
             r = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
@@ -568,7 +571,7 @@ def verify_shot_frames_strict(
                         "maxOutputTokens": 2048,
                     },
                 },
-                timeout=30,
+                timeout=45,
             )
             if r.status_code != 200:
                 last_err = f"{model} HTTP {r.status_code}: {r.text[:160]}"
