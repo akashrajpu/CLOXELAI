@@ -137,7 +137,46 @@ function buildFallbackCharacter(clothHex = 0x993322) {
 /**
  * Natural MakeHuman Arm-Down Base + Expressive Cinematic Poses (eliminates T-Pose completely!)
  */
-function applyCharacterPose(ch, action, t, k, bass, isCompanion = false) {
+function applyFacialExpression(ch, expr = 'neutral', t = 0, bass = 0, isCompanion = false) {
+  // Safe clamped facial-bone expressions (model has MORPHS=[], so only subtle bone rotations)
+  const phase = isCompanion ? 1.1 : 0.0;
+  const blinkCycle = (t + phase) % 3.6;
+  const blink = blinkCycle > 3.45 ? 0.22 : 0.0;
+  const glance = Math.sin(t * 0.85 + phase) * 0.06;
+  ch.rot('eye.L', 0, glance, 0);
+  ch.rot('eye.R', 0, glance, 0);
+  ch.rot('oculi01.L', blink, 0, 0);
+  ch.rot('oculi01.R', blink, 0, 0);
+
+  if (expr === 'sing') {
+    const jawOpen = 0.06 + Math.abs(Math.sin(t * 6.5 + phase)) * 0.11 + bass * 0.08;
+    ch.rot('jaw', jawOpen, 0, 0);
+    ch.rot('risorius02.L', 0, 0, 0.05);
+    ch.rot('risorius02.R', 0, 0, -0.05);
+  } else if (expr === 'smile') {
+    ch.rot('jaw', 0.03, 0, 0);
+    ch.rot('risorius02.L', -0.03, 0, 0.09);
+    ch.rot('risorius02.R', -0.03, 0, -0.09);
+    ch.rot('oculi02.L', -0.04, 0, 0);
+    ch.rot('oculi02.R', -0.04, 0, 0);
+  } else if (expr === 'sad') {
+    ch.rot('jaw', 0.01, 0, 0);
+    ch.rot('oris06.L', 0.06, 0, -0.05);
+    ch.rot('oris06.R', 0.06, 0, 0.05);
+    ch.rot('oculi01.L', Math.max(blink, 0.07), 0, 0.04);
+    ch.rot('oculi01.R', Math.max(blink, 0.07), 0, -0.04);
+  } else if (expr === 'shock') {
+    ch.rot('jaw', 0.22, 0, 0);
+    ch.rot('oculi01.L', -0.07, 0, 0);
+    ch.rot('oculi01.R', -0.07, 0, 0);
+  } else if (expr === 'determined') {
+    ch.rot('jaw', 0.0, 0, 0);
+    ch.rot('oculi02.L', 0.06, 0, 0.05);
+    ch.rot('oculi02.R', 0.06, 0, -0.05);
+  }
+}
+
+function applyCharacterPose(ch, action, t, k, bass, isCompanion = false, facialExpr = 'neutral') {
   ch.reset();
   // Bring arms cleanly down to human sides (MakeHuman rest arms stick out at ~45 deg)
   ch.rot('upperarm01.L', 0.06, 0, -1.08);
@@ -147,6 +186,7 @@ function applyCharacterPose(ch, action, t, k, bass, isCompanion = false) {
 
   const breath = Math.sin(t * 2.0 + (isCompanion ? 1.0 : 0.0)) * 0.025;
   ch.rot('spine03', breath, 0, 0);
+  applyFacialExpression(ch, facialExpr, t, bass, isCompanion);
 
   if (action === 'walk_together' || action === 'walk_scene') {
     const cyc = t * 3.4 + (isCompanion ? 0.5 : 0.0);
@@ -317,10 +357,17 @@ function drawOverlayText(ctx, w, h, t, payload, currentBeat) {
 
 export default function ClientWebGLRenderer({ payload, apiBase, userId, onComplete, onError }) {
   const displayCanvasRef = useRef(null);
+  const approvalResolveRef = useRef(null);
   const [progress, setProgress] = useState(0);
   const [phaseLabel, setPhaseLabel] = useState('Initializing Local GPU 3D Studio...');
   const [localBlobUrl, setLocalBlobUrl] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [shotListRows, setShotListRows] = useState([]);
+  const [showShotList, setShowShotList] = useState(true);
+  const [previewCards, setPreviewCards] = useState([]);
+  const [awaitingApproval, setAwaitingApproval] = useState(false);
+  const [qaError, setQaError] = useState(null);
+  const [reportRows, setReportRows] = useState([]);
 
   useEffect(() => {
     if (!payload) return undefined;
@@ -874,8 +921,8 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             companion.root.position.set(0.85, 0.12 * (envLake.visible ? 1 : 0), -0.3);
             companion.root.rotation.y = -0.45;
           }
-          applyCharacterPose(hero, sAct, tVal, kVal, bassVal, false);
-          applyCharacterPose(companion, sAct, tVal, kVal, bassVal, true);
+          applyCharacterPose(hero, sAct, tVal, kVal, bassVal, false, sb?.facial_expr || 'neutral');
+          applyCharacterPose(companion, sAct, tVal, kVal, bassVal, true, sb?.facial_expr || 'neutral');
 
           let cx = 0, cy = 1.55, cz = 3.8, ly = 1.25;
           const cc = sb?.camera_custom;
@@ -902,95 +949,197 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           cam.lookAt(0, ly, 0.1);
         };
 
-        // Gemini Vision Screenshot Verification & Auto-Fix Loop (up to 2 passes before recording)
+        // STEP 1: Populate Shot List Table immediately for user inspection
+        const initialRows = scenesList.map((sc, idx) => {
+          const st = Number(cutArr[idx] ?? idx * 4).toFixed(1);
+          const en = Number(cutArr[idx + 1] ?? (idx + 1) * 4).toFixed(1);
+          return {
+            id: sc.id ?? idx,
+            time_range: sc.time_range || `${st}s - ${en}s`,
+            caption: sc.caption || sc.vo || '',
+            meaning: sc.meaning || sc.caption || '',
+            env: sc.env || 'moonlit_lake',
+            body_detail: sc.body_detail || sc.action || 'slow_dance',
+            facial_expr: sc.facial_expr || 'neutral',
+            camera: sc.camera || 'orbit_slow',
+            lighting_color: sc.lighting_color || '#f43f5e',
+          };
+        });
+        setShotListRows(initialRows);
+        setReportRows([]);
+        setPreviewCards([]);
+        setQaError(null);
+        setAwaitingApproval(false);
+
+        // STEP 2, 3 & 4: Strict 3-Frame (Start/Mid/End) Gemini Vision Verification per shot (max 3 retries, ZERO silent fallback)
         if (!isGlslSong && scenesList.length > 0) {
-          try {
-            const sampleIndices = [];
-            const maxSamples = Math.min(6, scenesList.length);
-            for (let si = 0; si < maxSamples; si++) {
-              const idx = maxSamples === 1 ? 0 : Math.round((si * (scenesList.length - 1)) / (maxSamples - 1));
-              if (!sampleIndices.includes(idx)) sampleIndices.push(idx);
-            }
-            const contactCanvas = document.createElement('canvas');
-            contactCanvas.width = 1280;
-            contactCanvas.height = 720;
-            const cCtx = contactCanvas.getContext('2d');
-            const cols = sampleIndices.length <= 4 ? 2 : 3;
-            const rows = Math.ceil(sampleIndices.length / cols);
-            const tileW = Math.floor(contactCanvas.width / cols);
-            const tileH = Math.floor(contactCanvas.height / rows);
+          const modeHint = payload.engine === 'blender_song_video' ? 'song' : 'documentary';
+          const stripCanvas = document.createElement('canvas');
+          stripCanvas.width = 960;
+          stripCanvas.height = 180;
+          const sCtx = stripCanvas.getContext('2d');
 
-            const buildContactSheet = () => {
-              cCtx.fillStyle = '#090d16';
-              cCtx.fillRect(0, 0, contactCanvas.width, contactCanvas.height);
-              sampleIndices.forEach((sIdx, ti) => {
-                const sb = scenesList[sIdx] || {};
-                applyThreeBeatSetup(sb, sIdx, 0.35, sIdx * 2.4 + 0.8, 0.28);
+          const renderThreeFrameStrip = (sIdx) => {
+            const sb = scenesList[sIdx] || {};
+            const segSt = Number(cutArr[sIdx] ?? sIdx * 4);
+            const segEn = Number(cutArr[sIdx + 1] ?? segSt + 4);
+            const segDur = Math.max(1.0, segEn - segSt);
+            const marks = [
+              { label: 'START', k: 0.10 },
+              { label: 'MID', k: 0.50 },
+              { label: 'END', k: 0.90 },
+            ];
+            sCtx.fillStyle = '#090d16';
+            sCtx.fillRect(0, 0, 960, 180);
+            marks.forEach((m, mi) => {
+              applyThreeBeatSetup(sb, sIdx, m.k, segSt + m.k * segDur, 0.25 + m.k * 0.25);
+              renderer.render(scene, cam);
+              const tx = mi * 320;
+              sCtx.drawImage(glCanvas, tx, 0, 320, 180);
+              sCtx.fillStyle = 'rgba(0,0,0,0.72)';
+              sCtx.fillRect(tx + 6, 6, 58, 20);
+              sCtx.fillStyle = '#fde68a';
+              sCtx.font = 'bold 11px sans-serif';
+              sCtx.fillText(m.label, tx + 12, 20);
+            });
+            return stripCanvas.toDataURL('image/jpeg', 0.80);
+          };
+
+          const recordShortPreviewClip = async (sIdx) => {
+            if (typeof glCanvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') return null;
+            try {
+              const cStream = glCanvas.captureStream(12);
+              const cChunks = [];
+              const cRec = new MediaRecorder(cStream, { mimeType: 'video/webm' });
+              cRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) cChunks.push(ev.data); };
+              const doneP = new Promise((res) => { cRec.onstop = () => res(URL.createObjectURL(new Blob(cChunks, { type: 'video/webm' }))); });
+              cRec.start(100);
+              const sb = scenesList[sIdx] || {};
+              for (let fi = 0; fi < 14; fi++) {
+                const kf = fi / 13;
+                applyThreeBeatSetup(sb, sIdx, kf, sIdx * 3 + kf * 2.5, 0.28);
                 renderer.render(scene, cam);
-                const col = ti % cols;
-                const row = Math.floor(ti / cols);
-                const tx = col * tileW;
-                const ty = row * tileH;
-                cCtx.drawImage(glCanvas, tx, ty, tileW, tileH);
-                cCtx.fillStyle = 'rgba(0,0,0,0.72)';
-                cCtx.fillRect(tx + 8, ty + 8, 56, 24);
-                cCtx.fillStyle = '#fde68a';
-                cCtx.font = 'bold 14px sans-serif';
-                cCtx.fillText(`S${sb.id ?? sIdx}`, tx + 16, ty + 25);
-              });
-              return contactCanvas.toDataURL('image/jpeg', 0.82);
-            };
+                await new Promise((r) => setTimeout(r, 65));
+              }
+              cRec.stop();
+              return await doneP;
+            } catch {
+              return null;
+            }
+          };
 
-            const modeHint = payload.engine === 'blender_song_video' ? 'song' : 'documentary';
-            for (let pass = 0; pass < 2; pass++) {
-              if (cancelled) break;
-              setPhaseLabel(pass === 0
-                ? '🔍 Sending 3D Screenshots to Gemini Vision for Visual QA...'
-                : '🔄 Re-verifying Fixed 3D Scenes with Gemini Vision...');
-              const screenshotB64 = buildContactSheet();
-              const sampledPayload = sampleIndices.map((sIdx) => {
-                const sb = scenesList[sIdx] || {};
-                return { ...sb, id: sb.id ?? sIdx };
-              });
-              const vRes = await fetch(`${apiBase || ''}/verify-3d-scene-screenshot`, {
+          const verifyOneShotStrict = async (sIdx) => {
+            const fixedWhatList = [];
+            let lastStrip = '';
+            let lastVerdict = 'FAIL';
+            let lastReason = '';
+            let attemptsUsed = 0;
+
+            for (let attempt = 0; attempt < 3; attempt++) {
+              if (cancelled) return null;
+              attemptsUsed = attempt + 1;
+              setPhaseLabel(`🔍 Verifying Shot ${sIdx + 1}/${scenesList.length} (Start/Mid/End, Try ${attemptsUsed}/3)...`);
+              lastStrip = renderThreeFrameStrip(sIdx);
+              const shotObj = { ...scenesList[sIdx], id: scenesList[sIdx].id ?? sIdx };
+              const vRes = await fetch(`${apiBase || ''}/verify-shot-frames`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  screenshot_b64: screenshotB64,
-                  scenes: sampledPayload,
+                  strip_b64: lastStrip,
+                  shot: shotObj,
                   mode: modeHint,
                   title: payload.title || '',
                 }),
               });
-              if (!vRes.ok) break;
-              const vData = await vRes.json();
-              const fixes = Array.isArray(vData?.fixes) ? vData.fixes : [];
-              if (fixes.length === 0) {
-                setPhaseLabel(`✅ Gemini Vision Verified: ${vData?.summary || 'All 3D scenes clean'}`);
-                break;
+              if (!vRes.ok) {
+                throw new Error(`Shot ${sIdx + 1} verification HTTP ${vRes.status} — stopped (no silent fallback).`);
               }
-              fixes.forEach((fx) => {
-                const targetIdx = scenesList.findIndex((s, i) => Number(s.id ?? i) === Number(fx.id));
-                if (targetIdx >= 0) {
-                  scenesList[targetIdx] = {
-                    ...scenesList[targetIdx],
-                    ...(fx.env ? { env: fx.env } : {}),
-                    ...(fx.action ? { action: fx.action } : {}),
-                    ...(fx.camera ? { camera: fx.camera } : {}),
-                    ...(fx.camera_custom ? { camera_custom: fx.camera_custom } : {}),
-                    ...(fx.sky_top ? { sky_top: fx.sky_top } : {}),
-                    ...(fx.sky_horizon ? { sky_horizon: fx.sky_horizon } : {}),
-                    ...(fx.lighting_color ? { lighting_color: fx.lighting_color } : {}),
-                    ...(fx.light_boost ? { light_boost: fx.light_boost } : {}),
-                    ...(Array.isArray(fx.scene_code) && fx.scene_code.length ? { scene_code: fx.scene_code } : {}),
-                  };
-                }
-              });
-              setPhaseLabel(`🛠️ Gemini Vision fixed ${fixes.length} scene(s): ${vData?.summary || ''}`);
+              const vData = await vRes.json();
+              if (!vData.ok || vData.verdict === 'ERROR') {
+                throw new Error(`Shot ${sIdx + 1} Gemini Vision Error: ${vData.error || 'Verification failed'} — stopped.`);
+              }
+              lastVerdict = vData.verdict;
+              lastReason = vData.reason || '';
+              if (lastVerdict === 'PASS') break;
+
+              const fx = vData.fix || {};
+              const changedKeys = Object.keys(fx).filter((k) => fx[k] !== undefined && fx[k] !== null);
+              if (changedKeys.length) {
+                fixedWhatList.push(`Try ${attemptsUsed}: ${changedKeys.join(', ')} (${lastReason.slice(0, 60)})`);
+                scenesList[sIdx] = {
+                  ...scenesList[sIdx],
+                  ...(fx.env ? { env: fx.env } : {}),
+                  ...(fx.action ? { action: fx.action } : {}),
+                  ...(fx.facial_expr ? { facial_expr: fx.facial_expr } : {}),
+                  ...(fx.camera ? { camera: fx.camera } : {}),
+                  ...(fx.camera_custom ? { camera_custom: fx.camera_custom } : {}),
+                  ...(fx.sky_top ? { sky_top: fx.sky_top } : {}),
+                  ...(fx.sky_horizon ? { sky_horizon: fx.sky_horizon } : {}),
+                  ...(fx.lighting_color ? { lighting_color: fx.lighting_color } : {}),
+                  ...(fx.light_boost ? { light_boost: fx.light_boost } : {}),
+                  ...(Array.isArray(fx.scene_code) && fx.scene_code.length ? { scene_code: fx.scene_code } : {}),
+                };
+              }
             }
-          } catch (visErr) {
-            console.warn('Gemini Vision screenshot QA skipped:', visErr);
+
+            const row = {
+              id: scenesList[sIdx].id ?? sIdx,
+              caption: scenesList[sIdx].caption || '',
+              verdict: lastVerdict,
+              reason: lastReason,
+              fixedWhat: fixedWhatList.length ? fixedWhatList.join(' | ') : 'Passed first check',
+              stripDataUrl: lastStrip,
+              retries: attemptsUsed,
+            };
+            setReportRows((prev) => [...prev.filter((r) => r.id !== row.id), row].sort((a, b) => a.id - b.id));
+            return row;
+          };
+
+          // STEP 2: Pick 3 distinct shots first, verify them, show images + short clips, and wait for user's "Haan"
+          const previewIndices = [];
+          if (scenesList.length <= 3) {
+            for (let i = 0; i < scenesList.length; i++) previewIndices.push(i);
+          } else {
+            previewIndices.push(0, Math.floor(scenesList.length / 2), scenesList.length - 1);
           }
+
+          const cards = [];
+          for (const pIdx of previewIndices) {
+            if (cancelled) return;
+            const row = await verifyOneShotStrict(pIdx);
+            if (!row) return;
+            const clipUrl = await recordShortPreviewClip(pIdx);
+            cards.push({
+              ...row,
+              time_range: initialRows[pIdx]?.time_range || '',
+              env: scenesList[pIdx]?.env,
+              action: scenesList[pIdx]?.action,
+              facial_expr: scenesList[pIdx]?.facial_expr || 'neutral',
+              clipUrl,
+            });
+            setPreviewCards([...cards]);
+          }
+
+          if (scenesList.length > previewIndices.length && !cancelled) {
+            setPhaseLabel('⏸️ Step 2: 3 Preview Shots Ready — Review Shots & Click "Haan, Baaki Shots Banao"');
+            setAwaitingApproval(true);
+            const approved = await new Promise((resolve) => {
+              approvalResolveRef.current = resolve;
+            });
+            setAwaitingApproval(false);
+            if (!approved || cancelled) {
+              setPhaseLabel('⏹️ Cancelled by user before remaining shots.');
+              return;
+            }
+          }
+
+          // STEP 3: Verify ALL remaining shots (100% coverage, 3 frames each, max 3 retries)
+          for (let sIdx = 0; sIdx < scenesList.length; sIdx++) {
+            if (cancelled) return;
+            if (previewIndices.includes(sIdx)) continue;
+            await verifyOneShotStrict(sIdx);
+          }
+          setPhaseLabel('✅ All Shots Verified by Gemini Vision — Starting Full Video Recording...');
         }
 
         // Paint & AI-verify initial 3D Scene 0 frame before captureStream() so video is never black/blank!
@@ -1224,8 +1373,8 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             companion.root.rotation.y = -0.45;
           }
 
-          applyCharacterPose(hero, action, elapsed, k, bass, false);
-          applyCharacterPose(companion, action, elapsed, k, bass, true);
+          applyCharacterPose(hero, action, elapsed, k, bass, false, beat.facial_expr || 'neutral');
+          applyCharacterPose(companion, action, elapsed, k, bass, true, beat.facial_expr || 'neutral');
 
           // Flicker flame, animate waterfall mist & pulse lights dynamically with beat
           flameMesh.scale.set(1 + bass * 0.35, 1 + Math.sin(elapsed * 16) * 0.2 + bass * 0.5, 1 + bass * 0.35);
@@ -1330,6 +1479,8 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
       } catch (err) {
         if (!cancelled) {
           console.error('ClientWebGLRenderer Error:', err);
+          setQaError(err.message || 'Verification / WebGL Render Error');
+          setPhaseLabel(`❌ Stopped: ${err.message || 'Verification failed'}`);
           if (onError) onError(err.message || 'Browser WebGL GPU Render Failed');
         }
       }
@@ -1339,6 +1490,10 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
 
     return () => {
       cancelled = true;
+      if (approvalResolveRef.current) {
+        try { approvalResolveRef.current(false); } catch {}
+        approvalResolveRef.current = null;
+      }
       if (rafId) cancelAnimationFrame(rafId);
       try { if (audioCtx) audioCtx.close(); } catch {}
       try { if (composer) composer.dispose(); } catch {}
@@ -1357,7 +1512,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
         <span style={{ fontWeight: 700, color: '#f472b6', fontSize: '0.95rem' }}>
-          ⚡ Client-Side 3D GPU Studio (Bloom + Dynamic Scenes)
+          ⚡ Client-Side 3D GPU Studio (Verified Shot-by-Shot Pipeline)
         </span>
         <span style={{ fontSize: '0.88rem', color: '#fde68a', fontWeight: 700 }}>{progress}%</span>
       </div>
@@ -1371,9 +1526,139 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         }} />
       </div>
 
-      <div style={{ fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '12px' }}>
+      <div style={{ fontSize: '0.85rem', color: qaError ? '#fca5a5' : '#cbd5e1', marginBottom: '12px' }}>
         {uploading ? '☁️ ' : '🎬 '}{phaseLabel}
       </div>
+
+      {qaError && (
+        <div style={{
+          background: 'rgba(127, 29, 29, 0.55)',
+          border: '1px solid rgba(248, 113, 113, 0.6)',
+          borderRadius: '10px',
+          padding: '10px 14px',
+          marginBottom: '12px',
+          fontSize: '0.82rem',
+          color: '#fecaca',
+        }}>
+          <strong>Verification Stopped (No Silent Fallback):</strong> {qaError}
+        </div>
+      )}
+
+      {shotListRows.length > 0 && (
+        <div style={{ marginBottom: '14px', border: '1px solid rgba(148,163,184,0.22)', borderRadius: '10px', overflow: 'hidden' }}>
+          <button
+            type="button"
+            onClick={() => setShowShotList((v) => !v)}
+            style={{
+              width: '100%',
+              textAlign: 'left',
+              padding: '9px 12px',
+              background: 'rgba(30,41,59,0.9)',
+              color: '#fde68a',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+              border: 'none',
+              cursor: 'pointer',
+              display: 'flex',
+              justifyContent: 'space-between',
+            }}
+          >
+            <span>📋 Step 1: Shot List ({shotListRows.length} Shots — Body/Hands/Legs + Facial-Bone Expressions)</span>
+            <span>{showShotList ? '▲ Hide' : '▼ Show'}</span>
+          </button>
+          {showShotList && (
+            <div style={{ maxHeight: '220px', overflowY: 'auto', fontSize: '0.75rem', background: '#0b1120' }}>
+              <div style={{ padding: '6px 10px', color: '#94a3b8', borderBottom: '1px solid rgba(148,163,184,0.15)' }}>
+                Rig Note: Full body, arms, legs, head & subtle facial-bone expressions (`jaw`, `eye`, `oculi`, `risorius`) supported. Phoneme lip-sync (`MORPHS: []`) & cloth sim not supported by model.
+              </div>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+                <thead>
+                  <tr style={{ background: 'rgba(30,41,59,0.65)', color: '#cbd5e1' }}>
+                    <th style={{ padding: '6px' }}>#</th>
+                    <th style={{ padding: '6px' }}>Time</th>
+                    <th style={{ padding: '6px' }}>Line & Meaning</th>
+                    <th style={{ padding: '6px' }}>Jagah</th>
+                    <th style={{ padding: '6px' }}>Acting (Body)</th>
+                    <th style={{ padding: '6px' }}>Face</th>
+                    <th style={{ padding: '6px' }}>Camera</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shotListRows.map((r) => (
+                    <tr key={r.id} style={{ borderTop: '1px solid rgba(148,163,184,0.12)', color: '#e2e8f0' }}>
+                      <td style={{ padding: '5px 6px' }}>{Number(r.id) + 1}</td>
+                      <td style={{ padding: '5px 6px', whiteSpace: 'nowrap' }}>{r.time_range}</td>
+                      <td style={{ padding: '5px 6px' }}>{r.caption}</td>
+                      <td style={{ padding: '5px 6px' }}>{r.env}</td>
+                      <td style={{ padding: '5px 6px' }}>{r.body_detail}</td>
+                      <td style={{ padding: '5px 6px' }}>{r.facial_expr}</td>
+                      <td style={{ padding: '5px 6px' }}>{r.camera}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {previewCards.length > 0 && (
+        <div style={{ marginBottom: '14px', padding: '12px', borderRadius: '12px', background: 'rgba(30, 41, 59, 0.72)', border: '1px solid rgba(251, 191, 36, 0.35)' }}>
+          <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#fde68a', marginBottom: '8px' }}>
+            🎬 Step 2: First {previewCards.length} Preview Shots (Start / Mid / End + Clip)
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
+            {previewCards.map((c) => (
+              <div key={c.id} style={{ background: '#090d16', borderRadius: '10px', padding: '8px', border: '1px solid rgba(148,163,184,0.2)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '4px' }}>
+                  <span style={{ fontWeight: 700, color: '#f472b6' }}>Shot {Number(c.id) + 1} ({c.time_range})</span>
+                  <span style={{ fontWeight: 700, color: c.verdict === 'PASS' ? '#4ade80' : '#f87171' }}>{c.verdict} (Try {c.retries})</span>
+                </div>
+                <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginBottom: '6px' }}>{c.caption}</div>
+                {c.stripDataUrl && <img src={c.stripDataUrl} alt={`Shot ${c.id}`} style={{ width: '100%', borderRadius: '6px', marginBottom: '6px' }} />}
+                {c.clipUrl && <video src={c.clipUrl} controls loop muted playsInline style={{ width: '100%', borderRadius: '6px', maxHeight: '130px' }} />}
+                <div style={{ fontSize: '0.7rem', color: '#94a3b8', marginTop: '4px' }}>{c.reason || c.fixedWhat}</div>
+              </div>
+            ))}
+          </div>
+          {awaitingApproval && (
+            <div style={{ marginTop: '12px', display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={() => { if (approvalResolveRef.current) approvalResolveRef.current(true); }}
+                style={{
+                  padding: '10px 20px',
+                  borderRadius: '10px',
+                  background: 'linear-gradient(135deg, #22c55e, #10b981)',
+                  color: '#fff',
+                  fontWeight: 700,
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontSize: '0.9rem',
+                }}
+              >
+                ✅ Haan, Baaki Sab Shots Verify & Render Karo
+              </button>
+              <button
+                type="button"
+                onClick={() => { if (approvalResolveRef.current) approvalResolveRef.current(false); }}
+                style={{
+                  padding: '10px 16px',
+                  borderRadius: '10px',
+                  background: '#334155',
+                  color: '#f8fafc',
+                  fontWeight: 600,
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontSize: '0.85rem',
+                }}
+              >
+                ⏹️ Cancel
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       <canvas
         ref={displayCanvasRef}
@@ -1386,6 +1671,40 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           border: '1px solid rgba(255,255,255,0.08)',
         }}
       />
+
+      {reportRows.length > 0 && (
+        <div style={{ marginTop: '14px', border: '1px solid rgba(74, 222, 128, 0.35)', borderRadius: '10px', overflow: 'hidden' }}>
+          <div style={{ padding: '8px 12px', background: 'rgba(20, 83, 45, 0.45)', color: '#86efac', fontWeight: 700, fontSize: '0.82rem' }}>
+            📊 Step 5: Gemini Vision Shot Verification Report ({reportRows.filter((r) => r.verdict === 'PASS').length}/{reportRows.length} Verified PASS)
+          </div>
+          <div style={{ maxHeight: '240px', overflowY: 'auto', fontSize: '0.74rem', background: '#0b1120' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+              <thead>
+                <tr style={{ background: 'rgba(30,41,59,0.65)', color: '#cbd5e1' }}>
+                  <th style={{ padding: '6px' }}>Shot #</th>
+                  <th style={{ padding: '6px' }}>Status</th>
+                  <th style={{ padding: '6px' }}>Kya Theek Kiya / Reason</th>
+                  <th style={{ padding: '6px' }}>Start / Mid / End Screenshot</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reportRows.map((r) => (
+                  <tr key={r.id} style={{ borderTop: '1px solid rgba(148,163,184,0.12)', color: '#e2e8f0' }}>
+                    <td style={{ padding: '6px', fontWeight: 700 }}>#{Number(r.id) + 1}</td>
+                    <td style={{ padding: '6px', fontWeight: 700, color: r.verdict === 'PASS' ? '#4ade80' : '#f87171' }}>
+                      {r.verdict} (Try {r.retries}/3)
+                    </td>
+                    <td style={{ padding: '6px' }}>{r.fixedWhat}</td>
+                    <td style={{ padding: '6px' }}>
+                      {r.stripDataUrl && <img src={r.stripDataUrl} alt={`Verified Shot ${r.id}`} style={{ width: '180px', borderRadius: '4px' }} />}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {localBlobUrl && (
         <div style={{ marginTop: '12px', display: 'flex', gap: '10px', justifyContent: 'center' }}>

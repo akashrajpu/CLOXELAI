@@ -652,6 +652,9 @@ def _gemini_plan_song_scenes_batch(
         "2. For each scene, choose:\n"
         "   - env: flower_meadow|mountain_waterfall|royal_palace|moonlit_lake|rainy_street|rooftop_city|campfire_forest|ancient_temple|battlefield_fort|sunrise_meadow\n"
         "   - action: slow_dance|romantic_embrace|walk_together|sit_bench|solo_look_moon|kneel_pray|sword_salute|dramatic_confront|hero_stand|explain_present\n"
+        "   - facial_expr: neutral|smile|sad|sing|shock|determined|blink_soft\n"
+        "   - meaning: short 1-line meaning of this lyric line\n"
+        "   - body_detail: short note on hands, legs & head movement for this line\n"
         "   - camera: orbit_slow|dolly_in_hero|low_angle_epic|over_shoulder|crane_reveal|silhouette_wide\n"
         "   - weather: petals|rain|embers|fireflies|stars|none\n"
         "   - lighting_color: '#hex' accent light matching line emotion\n"
@@ -662,7 +665,7 @@ def _gemini_plan_song_scenes_batch(
         "Return ONLY valid JSON:\n"
         '{"mood": "romantic|epic|sad|horror|energetic", '
         '"character_pair": "couple|warriors|solo_hero|mentor_youth", '
-        '"scenes": [{"id": <idx>, "caption": "<line>", "env": "...", "action": "...", "camera": "...", "weather": "...", "sky_top": "#hex", "sky_horizon": "#hex", "lighting_color": "#hex", "camera_custom": {"start":[x,y,z],"end":[x,y,z],"lookY":1.3}, "scene_code": [...]}]}'
+        '"scenes": [{"id": <idx>, "caption": "<line>", "meaning": "...", "body_detail": "...", "facial_expr": "...", "env": "...", "action": "...", "camera": "...", "weather": "...", "sky_top": "#hex", "sky_horizon": "#hex", "lighting_color": "#hex", "camera_custom": {"start":[x,y,z],"end":[x,y,z],"lookY":1.3}, "scene_code": [...]}]}'
     )
     for model in ("gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"):
         try:
@@ -1108,11 +1111,16 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
                     {"type": "floating_lotus", "x": 1.4, "y": 0.4, "z": -0.5, "scale": 1.0, "color": "#f472b6", "anim": "float_spin"},
                 ]
 
+        default_expr = "smile" if song_mood == "romantic" else ("sad" if song_mood == "sad" else ("determined" if song_mood == "epic" else "sing"))
         scenes_cfg.append({
             "id": sc_id,
             "key": f"beat_{sc_id}",
+            "time_range": f"{st_t:.1f}s - {en_t:.1f}s",
             "caption": line,
             "vo": line,
+            "meaning": gs.get("meaning") or line,
+            "body_detail": gs.get("body_detail") or f"{chosen_act} (arms, legs & head synchronized)",
+            "facial_expr": gs.get("facial_expr") or default_expr,
             "env": chosen_env,
             "action": chosen_act,
             "camera": chosen_cam,

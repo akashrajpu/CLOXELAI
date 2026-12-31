@@ -413,3 +413,241 @@ def verify_screenshot_with_gemini_vision(
             print(f"⚠️ [Gemini Vision QA] {model} failed: {e_vis}")
 
     return {"ok": False, "verdict": "FALLBACK", "summary": "Gemini Vision check unavailable", "fixes": []}
+
+
+def verify_shot_frames_strict(
+    strip_b64: str,
+    shot: Dict[str, Any],
+    mode: str = "song",
+    title: str = "",
+) -> Dict[str, Any]:
+    """
+    Strict 3-frame (Start / Mid / End) Gemini Vision QA for a SINGLE shot.
+    - Uses responseMimeType='application/json' + strict responseSchema.
+    - NEVER silently passes on API error, timeout, missing key, or broken JSON.
+    """
+    key = os.getenv("GEMINI_API_KEY")
+    if not key:
+        return {
+            "ok": False,
+            "verdict": "ERROR",
+            "error": "GEMINI_API_KEY environment variable is missing. Cannot verify shot without Gemini Vision.",
+        }
+
+    b64_clean = (strip_b64 or "").strip()
+    if "," in b64_clean and b64_clean.startswith("data:"):
+        b64_clean = b64_clean.split(",", 1)[1]
+    if not b64_clean:
+        return {"ok": False, "verdict": "ERROR", "error": "Empty 3-frame screenshot strip received."}
+
+    valid_envs = [
+        "flower_meadow", "mountain_waterfall", "royal_palace", "moonlit_lake",
+        "rainy_street", "rooftop_city", "campfire_forest", "ancient_temple",
+        "battlefield_fort", "sunrise_meadow",
+    ]
+    valid_actions = [
+        "slow_dance", "romantic_embrace", "walk_together", "sit_bench",
+        "solo_look_moon", "kneel_pray", "sword_salute", "dramatic_confront",
+        "hero_stand", "explain_present",
+    ]
+    valid_exprs = ["neutral", "smile", "sad", "sing", "shock", "determined", "blink_soft"]
+    valid_cams = [
+        "orbit_slow", "dolly_in_hero", "low_angle_epic",
+        "over_shoulder", "crane_reveal", "silhouette_wide",
+    ]
+    valid_prop_types = [
+        "sword_glow", "war_banner", "shield_emblem", "torch_pillar", "throne_gold",
+        "horse_silhouette", "flower_arch", "glowing_lantern", "floating_lotus",
+        "heart_aura", "star_cluster", "crescent_moon", "crystal_pillar", "boat_wooden",
+    ]
+    valid_anims = ["float_spin", "wave", "pulse_beat", "orbit_hero", "rise_up", "sway"]
+
+    response_schema = {
+        "type": "OBJECT",
+        "properties": {
+            "verdict": {"type": "STRING", "enum": ["PASS", "FAIL"]},
+            "action_matches_line": {"type": "BOOLEAN"},
+            "motion_across_frames": {"type": "BOOLEAN"},
+            "face_visible": {"type": "BOOLEAN"},
+            "limbs_clean": {"type": "BOOLEAN"},
+            "lighting_ok": {"type": "BOOLEAN"},
+            "camera_ok": {"type": "BOOLEAN"},
+            "reason": {"type": "STRING"},
+            "fix": {
+                "type": "OBJECT",
+                "properties": {
+                    "env": {"type": "STRING"},
+                    "action": {"type": "STRING"},
+                    "facial_expr": {"type": "STRING"},
+                    "camera": {"type": "STRING"},
+                    "sky_top": {"type": "STRING"},
+                    "sky_horizon": {"type": "STRING"},
+                    "lighting_color": {"type": "STRING"},
+                    "light_boost": {"type": "NUMBER"},
+                    "camera_custom": {
+                        "type": "OBJECT",
+                        "properties": {
+                            "start": {"type": "ARRAY", "items": {"type": "NUMBER"}},
+                            "end": {"type": "ARRAY", "items": {"type": "NUMBER"}},
+                            "lookY": {"type": "NUMBER"},
+                        },
+                    },
+                    "scene_code": {
+                        "type": "ARRAY",
+                        "items": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "type": {"type": "STRING"},
+                                "x": {"type": "NUMBER"},
+                                "y": {"type": "NUMBER"},
+                                "z": {"type": "NUMBER"},
+                                "scale": {"type": "NUMBER"},
+                                "color": {"type": "STRING"},
+                                "anim": {"type": "STRING"},
+                            },
+                        },
+                    },
+                },
+            },
+        },
+        "required": [
+            "verdict", "action_matches_line", "motion_across_frames",
+            "face_visible", "limbs_clean", "lighting_ok", "camera_ok", "reason",
+        ],
+    }
+
+    shot_summary = {
+        "id": shot.get("id", 0),
+        "time_range": shot.get("time_range", ""),
+        "line": str(shot.get("caption") or shot.get("vo") or "")[:140],
+        "meaning": str(shot.get("meaning") or "")[:140],
+        "env": shot.get("env"),
+        "action": shot.get("action"),
+        "facial_expr": shot.get("facial_expr", "neutral"),
+        "camera": shot.get("camera"),
+        "camera_custom": shot.get("camera_custom"),
+        "lighting_color": shot.get("lighting_color"),
+        "scene_code": shot.get("scene_code") or [],
+    }
+
+    prompt = (
+        f"You are a Strict 3D Visual QA Inspector ({mode.upper()}, Title='{title[:80]}').\n"
+        "This image shows 3 frames of ONE shot side-by-side: LEFT=Start, CENTER=Mid, RIGHT=End.\n"
+        f"Planned Shot:\n{json.dumps(shot_summary, ensure_ascii=False)}\n\n"
+        "Check ALL 6 questions strictly:\n"
+        "1. action_matches_line: Does the character pose/environment match the line & meaning?\n"
+        "2. motion_across_frames: Is there clear visible movement between Left, Center, and Right frames?\n"
+        "3. face_visible: Can you clearly see the character's face/head (not hidden behind props or turned away in darkness)?\n"
+        "4. limbs_clean: Are arms/legs natural (not twisted inside torso, floating, or clipping into ground/props)?\n"
+        "5. lighting_ok: Is the scene well-lit (not too dark/underexposed)?\n"
+        "6. camera_ok: Is the camera framing good (not blocked by pillars/trees, characters not cut off)?\n\n"
+        "If ANY of the 6 checks fails, set verdict='FAIL', explain clearly in 'reason', and provide concrete 'fix' values.\n"
+        f"Allowed env: {', '.join(valid_envs)}\n"
+        f"Allowed action: {', '.join(valid_actions)}\n"
+        f"Allowed facial_expr: {', '.join(valid_exprs)}\n"
+        f"Allowed camera: {', '.join(valid_cams)}\n"
+        f"Allowed scene_code types: {', '.join(valid_prop_types)}\n"
+        f"Allowed anim: {', '.join(valid_anims)}"
+    )
+
+    last_err = "Unknown Gemini error"
+    for model in ("gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash"):
+        try:
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                json={
+                    "contents": [{
+                        "parts": [
+                            {"inline_data": {"mime_type": "image/jpeg", "data": b64_clean}},
+                            {"text": prompt},
+                        ]
+                    }],
+                    "generationConfig": {
+                        "responseMimeType": "application/json",
+                        "responseSchema": response_schema,
+                        "maxOutputTokens": 2048,
+                    },
+                },
+                timeout=30,
+            )
+            if r.status_code != 200:
+                last_err = f"{model} HTTP {r.status_code}: {r.text[:160]}"
+                continue
+
+            raw_text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(raw_text)
+            verdict = str(parsed.get("verdict") or "").upper()
+            if verdict not in ("PASS", "FAIL"):
+                last_err = f"{model} invalid verdict '{verdict}'"
+                continue
+
+            checks_ok = all(
+                bool(parsed.get(k))
+                for k in ("action_matches_line", "motion_across_frames", "face_visible", "limbs_clean", "lighting_ok", "camera_ok")
+            )
+            if not checks_ok:
+                verdict = "FAIL"
+
+            clean_fix: Dict[str, Any] = {}
+            raw_fix = parsed.get("fix") or {}
+            if isinstance(raw_fix, dict):
+                if raw_fix.get("env") in valid_envs:
+                    clean_fix["env"] = raw_fix["env"]
+                if raw_fix.get("action") in valid_actions:
+                    clean_fix["action"] = raw_fix["action"]
+                if raw_fix.get("facial_expr") in valid_exprs:
+                    clean_fix["facial_expr"] = raw_fix["facial_expr"]
+                if raw_fix.get("camera") in valid_cams:
+                    clean_fix["camera"] = raw_fix["camera"]
+                cc = raw_fix.get("camera_custom")
+                if isinstance(cc, dict) and isinstance(cc.get("start"), list) and isinstance(cc.get("end"), list) and len(cc["start"]) == 3 and len(cc["end"]) == 3:
+                    clean_fix["camera_custom"] = {
+                        "start": [max(-5.0, min(5.0, float(v))) for v in cc["start"]],
+                        "end": [max(-5.0, min(5.0, float(v))) for v in cc["end"]],
+                        "lookY": max(0.5, min(3.0, float(cc.get("lookY", 1.25)))),
+                    }
+                for ckey in ("sky_top", "sky_horizon", "lighting_color"):
+                    cval = str(raw_fix.get(ckey) or "").strip()
+                    if cval.startswith("#") and len(cval) in (4, 7):
+                        clean_fix[ckey] = cval
+                if "light_boost" in raw_fix:
+                    try:
+                        clean_fix["light_boost"] = max(0.85, min(2.0, float(raw_fix["light_boost"])))
+                    except Exception:
+                        pass
+                if isinstance(raw_fix.get("scene_code"), list):
+                    sc_list = []
+                    for p in raw_fix["scene_code"][:4]:
+                        if not isinstance(p, dict) or p.get("type") not in valid_prop_types:
+                            continue
+                        sc_list.append({
+                            "type": p["type"],
+                            "x": max(-4.0, min(4.0, float(p.get("x", 0)))),
+                            "y": max(0.0, min(3.8, float(p.get("y", 0)))),
+                            "z": max(-5.0, min(2.0, float(p.get("z", -1.5)))),
+                            "scale": max(0.5, min(2.0, float(p.get("scale", 1.0)))),
+                            "color": str(p.get("color") or "#fbbf24") if str(p.get("color") or "").startswith("#") else "#fbbf24",
+                            "anim": p.get("anim") if p.get("anim") in valid_anims else "float_spin",
+                        })
+                    if sc_list:
+                        clean_fix["scene_code"] = sc_list
+
+            return {
+                "ok": True,
+                "model": model,
+                "verdict": verdict,
+                "checks": {
+                    "action_matches_line": bool(parsed.get("action_matches_line")),
+                    "motion_across_frames": bool(parsed.get("motion_across_frames")),
+                    "face_visible": bool(parsed.get("face_visible")),
+                    "limbs_clean": bool(parsed.get("limbs_clean")),
+                    "lighting_ok": bool(parsed.get("lighting_ok")),
+                    "camera_ok": bool(parsed.get("camera_ok")),
+                },
+                "reason": str(parsed.get("reason") or "")[:220],
+                "fix": clean_fix,
+            }
+        except Exception as e_strict:
+            last_err = f"{model} error: {str(e_strict)[:160]}"
+
+    return {"ok": False, "verdict": "ERROR", "error": last_err}

@@ -6258,6 +6258,28 @@ async def verify_3d_scene_screenshot(req: VerifySceneScreenshotRequest):
         return {"ok": False, "verdict": "ERROR", "summary": str(e_v)[:140], "fixes": []}
 
 
+class VerifyShotFramesRequest(BaseModel):
+    strip_b64: str
+    shot: Dict[str, Any]
+    mode: str = "song"
+    title: str = ""
+
+
+@app.post("/verify-shot-frames")
+async def verify_shot_frames(req: VerifyShotFramesRequest):
+    """Strict 3-frame (Start/Mid/End) Gemini Vision verification for one shot with responseSchema (no silent pass)."""
+    try:
+        from director_verified_engine import verify_shot_frames_strict
+        return verify_shot_frames_strict(
+            strip_b64=req.strip_b64,
+            shot=req.shot,
+            mode=req.mode,
+            title=req.title,
+        )
+    except Exception as e_sf:
+        return {"ok": False, "verdict": "ERROR", "error": str(e_sf)[:180]}
+
+
 @app.post("/complete-client-render/{job_id}")
 async def complete_client_render(
     job_id: str,
