@@ -218,9 +218,9 @@ def verify_and_fix_scene_plan(
                 f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={key}",
                 json={
                     "contents": [{"parts": [{"text": critic_prompt}]}],
-                    "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 4096},
+                    "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 8192},
                 },
-                timeout=22,
+                timeout=25,
             )
             if r.status_code == 200:
                 parsed = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])

@@ -300,21 +300,16 @@ function drawOverlayText(ctx, w, h, t, payload, currentBeat) {
     const padY = 12;
     const totalH = lines.length * lineH + padY * 2;
     const boxY = h - barH - totalH - h * 0.025;
-    const boxX = (w - boxW) / 2;
 
-    ctx.fillStyle = 'rgba(6, 9, 18, 0.72)';
-    ctx.strokeStyle = 'rgba(244, 114, 182, 0.42)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.roundRect(boxX, boxY, boxW, totalH, 12);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#f8fafc';
-    ctx.shadowColor = 'rgba(0,0,0,0.95)';
-    ctx.shadowBlur = 8;
+    ctx.fillStyle = '#fef3c7';
+    ctx.shadowColor = 'rgba(0,0,0,0.98)';
+    ctx.shadowBlur = 12;
+    ctx.lineWidth = Math.max(3, Math.round(h * 0.004));
+    ctx.strokeStyle = 'rgba(0,0,0,0.85)';
     lines.forEach((ln, idx) => {
-      ctx.fillText(ln, w / 2, boxY + padY + (idx + 0.82) * lineH);
+      const ly = boxY + padY + (idx + 0.82) * lineH;
+      ctx.strokeText(ln, w / 2, ly);
+      ctx.fillText(ln, w / 2, ly);
     });
     ctx.restore();
   }

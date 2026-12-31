@@ -1132,17 +1132,11 @@ def prepare_blender_song_client_bundle(req, job_id: str, job_dir: str, cancel_ch
     scenes_cfg = _enrich_scenes_with_director_kb(scenes_cfg, display_title, aspect)
     from director_verified_engine import verify_and_fix_scene_plan
     scenes_cfg = verify_and_fix_scene_plan(scenes_cfg, mode="song", context_hint=display_title)
-    from glsl_song_raymarch_engine import GLSL_RAYMARCH_FRAGMENT, build_glsl_song_shots
-    glsl_shots, ver_source = build_glsl_song_shots(scenes_cfg, song_mood, display_title)
     stream_url = str((dl_info or {}).get("stream_url") or "")
     direct_audio_url = stream_url if ("saavncdn.com" in stream_url and stream_url.startswith("http")) else ""
-    _prog(95, "Handing over Pure-Code GLSL 3D Song stage to your CPU/GPU...")
+    _prog(95, "Handing over 3D Song stage to your Device GPU...")
     return {
         "engine": "blender_song_video",
-        "render_mode": "glsl_raymarch_webgl2",
-        "glsl_fragment": GLSL_RAYMARCH_FRAGMENT,
-        "shots": glsl_shots,
-        "verifier_source": ver_source,
         "job_id": job_id,
         "title": display_title,
         "subtitle": singer or "Cloxel 3D Stage",
