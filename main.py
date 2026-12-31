@@ -6236,6 +6236,28 @@ async def get_client_render_media(job_id: str, filename: str):
     return FileResponse(file_path, media_type=mtype)
 
 
+class VerifySceneScreenshotRequest(BaseModel):
+    screenshot_b64: str
+    scenes: List[Dict[str, Any]]
+    mode: str = "song"
+    title: str = ""
+
+
+@app.post("/verify-3d-scene-screenshot")
+async def verify_3d_scene_screenshot(req: VerifySceneScreenshotRequest):
+    """Receive a rendered 3D contact-sheet screenshot from ClientWebGLRenderer and verify/fix scenes via Gemini Vision."""
+    try:
+        from director_verified_engine import verify_screenshot_with_gemini_vision
+        return verify_screenshot_with_gemini_vision(
+            screenshot_b64=req.screenshot_b64,
+            sampled_scenes=req.scenes,
+            mode=req.mode,
+            title=req.title,
+        )
+    except Exception as e_v:
+        return {"ok": False, "verdict": "ERROR", "summary": str(e_v)[:140], "fixes": []}
+
+
 @app.post("/complete-client-render/{job_id}")
 async def complete_client_render(
     job_id: str,

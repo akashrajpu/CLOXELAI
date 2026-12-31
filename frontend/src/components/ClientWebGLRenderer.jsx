@@ -397,7 +397,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         }
 
         let scene, cam, skyMat, envLake, envStreet, envCity, envForest, envFort, envFlowers, envWaterfall, envPalace, ground;
-        let pGeo, pMat, pCount = 260, hero, companion, accentLight, flameMesh, waterfallMist, waterfallStream;
+        let pGeo, pMat, pCount = 260, hero, companion, keyLight, accentLight, rimLight, flameMesh, waterfallMist, waterfallStream;
         let dynamicPropGroup, buildDynamicSceneProps = () => {};
 
         if (!isGlslSong) {
@@ -642,7 +642,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(particles);
 
         // Lighting Rig (Key Spot + Warm Accent + Cool Rim)
-        const keyLight = new THREE.SpotLight(0xffd6e7, 45, 32, 0.65, 0.7, 1.4);
+        keyLight = new THREE.SpotLight(0xffd6e7, 45, 32, 0.65, 0.7, 1.4);
         keyLight.position.set(3.8, 5.5, 4.8);
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(512, 512);
@@ -652,7 +652,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         accentLight.position.set(-1.4, 2.2, 1.2);
         scene.add(accentLight);
 
-        const rimLight = new THREE.DirectionalLight(0x93c5fd, 1.8);
+        rimLight = new THREE.DirectionalLight(0x93c5fd, 1.8);
         rimLight.position.set(-3.5, 4.5, -5);
         scene.add(rimLight);
 
@@ -811,6 +811,188 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         source.connect(analyser);
         if (dest) analyser.connect(dest);
 
+        // Helper to apply a beat's 3D environment, lighting, props & pose for verification or rendering
+        const applyThreeBeatSetup = (sb, sbIdx, kVal = 0.35, tVal = 0.8, bassVal = 0.25) => {
+          const rawEnv = sb?.env || 'moonlit_lake';
+          const envAlias = {
+            temple: 'ancient_temple',
+            fire: 'campfire_forest',
+            hut: 'sunrise_meadow',
+            dawn: 'sunrise_meadow',
+            street: 'rainy_street',
+            room: 'royal_palace',
+          };
+          const sEnv = envAlias[rawEnv] || rawEnv;
+          const sAct = sb?.action || 'slow_dance';
+          const sCam = sb?.camera || 'orbit_slow';
+          const sWeather = sb?.weather || 'petals';
+
+          if (skyMat.map) skyMat.map.dispose();
+          skyMat.map = buildGradientSkyTex(sb?.sky_top || '#13072e', sb?.sky_horizon || '#9d174d');
+          skyMat.needsUpdate = true;
+
+          envLake.visible = (sEnv === 'moonlit_lake');
+          envStreet.visible = (sEnv === 'rainy_street');
+          envCity.visible = (sEnv === 'rooftop_city' || sEnv === 'hitech_lab');
+          envForest.visible = (sEnv === 'campfire_forest' || sEnv === 'mountain_cliff');
+          envFort.visible = (sEnv === 'ancient_temple' || sEnv === 'battlefield_fort' || sEnv === 'palace_courtyard');
+          envFlowers.visible = (sEnv === 'flower_meadow' || sEnv === 'sunrise_meadow');
+          envWaterfall.visible = (sEnv === 'mountain_waterfall');
+          envPalace.visible = (sEnv === 'royal_palace');
+          ground.visible = !(envLake.visible || envFlowers.visible || envWaterfall.visible);
+
+          pMat.color.setHex(sWeather === 'rain' ? 0x93c5fd : (sWeather === 'embers' ? 0xff7b29 : 0xf472b6));
+          pMat.size = sWeather === 'rain' ? 0.045 : 0.085;
+          if (sb?.lighting_color) {
+            try { accentLight.color.set(sb.lighting_color); } catch {}
+          }
+          const lb = Math.max(0.85, Math.min(2.0, Number(sb?.light_boost || 1.0)));
+          if (keyLight) keyLight.intensity = 45 * lb;
+          if (rimLight) rimLight.intensity = 1.8 * lb;
+          if (renderer) renderer.toneMappingExposure = 1.05 * Math.min(1.45, lb);
+          buildDynamicSceneProps(sb?.scene_code || []);
+
+          if (sAct === 'sit_bench' && envStreet.visible) {
+            hero.root.position.set(-0.36, 0.12, 0.08);
+            hero.root.rotation.y = 0.12;
+            companion.root.position.set(0.36, 0.12, 0.08);
+            companion.root.rotation.y = -0.18;
+          } else if (sAct === 'romantic_embrace' || sAct === 'slow_dance') {
+            hero.root.position.set(-0.28, 0.12 * (envLake.visible ? 1 : 0), 0.25);
+            hero.root.rotation.y = Math.PI * 0.42;
+            companion.root.position.set(0.28, 0.12 * (envLake.visible ? 1 : 0), 0.25);
+            companion.root.rotation.y = -Math.PI * 0.42;
+          } else if (sAct === 'walk_together') {
+            const zPos = THREE.MathUtils.lerp(2.4, -0.6, kVal);
+            hero.root.position.set(-0.34, 0.12 * (envLake.visible ? 1 : 0), zPos);
+            hero.root.rotation.y = Math.PI;
+            companion.root.position.set(0.34, 0.12 * (envLake.visible ? 1 : 0), zPos + 0.1);
+            companion.root.rotation.y = Math.PI;
+          } else {
+            hero.root.position.set(-0.35, 0.12 * (envLake.visible ? 1 : 0), 0.4);
+            hero.root.rotation.y = 0.2;
+            companion.root.position.set(0.85, 0.12 * (envLake.visible ? 1 : 0), -0.3);
+            companion.root.rotation.y = -0.45;
+          }
+          applyCharacterPose(hero, sAct, tVal, kVal, bassVal, false);
+          applyCharacterPose(companion, sAct, tVal, kVal, bassVal, true);
+
+          let cx = 0, cy = 1.55, cz = 3.8, ly = 1.25;
+          const cc = sb?.camera_custom;
+          if (cc && Array.isArray(cc.start) && Array.isArray(cc.end) && cc.start.length === 3 && cc.end.length === 3) {
+            cx = THREE.MathUtils.lerp(Number(cc.start[0]) || 0, Number(cc.end[0]) || 0, kVal);
+            cy = THREE.MathUtils.lerp(Number(cc.start[1]) || 1.5, Number(cc.end[1]) || 1.5, kVal);
+            cz = THREE.MathUtils.lerp(Number(cc.start[2]) || 4.0, Number(cc.end[2]) || 3.2, kVal);
+            ly = Number(cc.lookY ?? 1.25);
+          } else if (sCam === 'dolly_in_hero') {
+            cz = THREE.MathUtils.lerp(4.4, 2.2, kVal);
+            cx = Math.sin(kVal * 0.6) * 0.8;
+            cy = 1.48;
+          } else if (sCam === 'low_angle_epic') {
+            cx = -1.6 + kVal * 0.9; cy = 0.78; cz = 3.1; ly = 1.45;
+          } else if (sCam === 'silhouette_wide') {
+            cx = 0.4; cy = 1.35; cz = 5.6 - kVal * 0.6;
+          } else if (sCam === 'crane_reveal') {
+            cx = Math.sin(kVal * 1.2) * 2.2; cy = THREE.MathUtils.lerp(3.2, 1.45, kVal); cz = 4.2;
+          } else {
+            const ang = sbIdx * 0.7 + kVal * 0.55;
+            cx = Math.sin(ang) * 3.4; cz = Math.cos(ang) * 3.4 + 0.3;
+          }
+          cam.position.set(cx, cy, cz);
+          cam.lookAt(0, ly, 0.1);
+        };
+
+        // Gemini Vision Screenshot Verification & Auto-Fix Loop (up to 2 passes before recording)
+        if (!isGlslSong && scenesList.length > 0) {
+          try {
+            const sampleIndices = [];
+            const maxSamples = Math.min(6, scenesList.length);
+            for (let si = 0; si < maxSamples; si++) {
+              const idx = maxSamples === 1 ? 0 : Math.round((si * (scenesList.length - 1)) / (maxSamples - 1));
+              if (!sampleIndices.includes(idx)) sampleIndices.push(idx);
+            }
+            const contactCanvas = document.createElement('canvas');
+            contactCanvas.width = 1280;
+            contactCanvas.height = 720;
+            const cCtx = contactCanvas.getContext('2d');
+            const cols = sampleIndices.length <= 4 ? 2 : 3;
+            const rows = Math.ceil(sampleIndices.length / cols);
+            const tileW = Math.floor(contactCanvas.width / cols);
+            const tileH = Math.floor(contactCanvas.height / rows);
+
+            const buildContactSheet = () => {
+              cCtx.fillStyle = '#090d16';
+              cCtx.fillRect(0, 0, contactCanvas.width, contactCanvas.height);
+              sampleIndices.forEach((sIdx, ti) => {
+                const sb = scenesList[sIdx] || {};
+                applyThreeBeatSetup(sb, sIdx, 0.35, sIdx * 2.4 + 0.8, 0.28);
+                renderer.render(scene, cam);
+                const col = ti % cols;
+                const row = Math.floor(ti / cols);
+                const tx = col * tileW;
+                const ty = row * tileH;
+                cCtx.drawImage(glCanvas, tx, ty, tileW, tileH);
+                cCtx.fillStyle = 'rgba(0,0,0,0.72)';
+                cCtx.fillRect(tx + 8, ty + 8, 56, 24);
+                cCtx.fillStyle = '#fde68a';
+                cCtx.font = 'bold 14px sans-serif';
+                cCtx.fillText(`S${sb.id ?? sIdx}`, tx + 16, ty + 25);
+              });
+              return contactCanvas.toDataURL('image/jpeg', 0.82);
+            };
+
+            const modeHint = payload.engine === 'blender_song_video' ? 'song' : 'documentary';
+            for (let pass = 0; pass < 2; pass++) {
+              if (cancelled) break;
+              setPhaseLabel(pass === 0
+                ? '🔍 Sending 3D Screenshots to Gemini Vision for Visual QA...'
+                : '🔄 Re-verifying Fixed 3D Scenes with Gemini Vision...');
+              const screenshotB64 = buildContactSheet();
+              const sampledPayload = sampleIndices.map((sIdx) => {
+                const sb = scenesList[sIdx] || {};
+                return { ...sb, id: sb.id ?? sIdx };
+              });
+              const vRes = await fetch(`${apiBase || ''}/verify-3d-scene-screenshot`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  screenshot_b64: screenshotB64,
+                  scenes: sampledPayload,
+                  mode: modeHint,
+                  title: payload.title || '',
+                }),
+              });
+              if (!vRes.ok) break;
+              const vData = await vRes.json();
+              const fixes = Array.isArray(vData?.fixes) ? vData.fixes : [];
+              if (fixes.length === 0) {
+                setPhaseLabel(`✅ Gemini Vision Verified: ${vData?.summary || 'All 3D scenes clean'}`);
+                break;
+              }
+              fixes.forEach((fx) => {
+                const targetIdx = scenesList.findIndex((s, i) => Number(s.id ?? i) === Number(fx.id));
+                if (targetIdx >= 0) {
+                  scenesList[targetIdx] = {
+                    ...scenesList[targetIdx],
+                    ...(fx.env ? { env: fx.env } : {}),
+                    ...(fx.action ? { action: fx.action } : {}),
+                    ...(fx.camera ? { camera: fx.camera } : {}),
+                    ...(fx.camera_custom ? { camera_custom: fx.camera_custom } : {}),
+                    ...(fx.sky_top ? { sky_top: fx.sky_top } : {}),
+                    ...(fx.sky_horizon ? { sky_horizon: fx.sky_horizon } : {}),
+                    ...(fx.lighting_color ? { lighting_color: fx.lighting_color } : {}),
+                    ...(fx.light_boost ? { light_boost: fx.light_boost } : {}),
+                    ...(Array.isArray(fx.scene_code) && fx.scene_code.length ? { scene_code: fx.scene_code } : {}),
+                  };
+                }
+              });
+              setPhaseLabel(`🛠️ Gemini Vision fixed ${fixes.length} scene(s): ${vData?.summary || ''}`);
+            }
+          } catch (visErr) {
+            console.warn('Gemini Vision screenshot QA skipped:', visErr);
+          }
+        }
+
         // Paint & AI-verify initial 3D Scene 0 frame before captureStream() so video is never black/blank!
         try {
           if (isGlslSong && gl2 && glslProg) {
@@ -828,8 +1010,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             gl2.uniform1f(glslUniforms.uSceneType, Number(sh0.scene_type ?? 0));
             gl2.drawArrays(gl2.TRIANGLE_STRIP, 0, 4);
           } else {
-            cam.position.set(0, 1.55, 3.8);
-            cam.lookAt(0, 1.25, 0.1);
+            applyThreeBeatSetup(scenesList[0] || {}, 0, 0.0, 0.0, 0.25);
             renderer.render(scene, cam);
           }
           ctx2d.drawImage(glCanvas, 0, 0, W, H);
@@ -968,6 +1149,10 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
             if (beat.lighting_color) {
               try { accentLight.color.set(beat.lighting_color); } catch {}
             }
+            const lb = Math.max(0.85, Math.min(2.0, Number(beat.light_boost || 1.0)));
+            if (keyLight) keyLight.intensity = 45 * lb;
+            if (rimLight) rimLight.intensity = 1.8 * lb;
+            if (renderer) renderer.toneMappingExposure = 1.05 * Math.min(1.45, lb);
             buildDynamicSceneProps(beat.scene_code || []);
           }
 

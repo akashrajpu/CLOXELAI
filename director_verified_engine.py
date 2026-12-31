@@ -258,3 +258,158 @@ def verify_and_fix_scene_plan(
         prev_cam = sc["camera"]
 
     return scenes
+
+
+def verify_screenshot_with_gemini_vision(
+    screenshot_b64: str,
+    sampled_scenes: List[Dict[str, Any]],
+    mode: str = "song",
+    title: str = "",
+    api_key: str | None = None,
+) -> Dict[str, Any]:
+    """
+    Send the rendered 3D contact-sheet screenshot to Gemini Vision so Gemini
+    inspects actual pixels (darkness, blocked camera, floating/overlapping props,
+    weak emotion/color, character framing) and returns concrete code/scene fixes.
+    """
+    key = api_key or os.getenv("GEMINI_API_KEY")
+    if not key:
+        return {"ok": False, "verdict": "SKIPPED", "summary": "GEMINI_API_KEY not set", "fixes": []}
+
+    b64_clean = (screenshot_b64 or "").strip()
+    if "," in b64_clean and b64_clean.startswith("data:"):
+        b64_clean = b64_clean.split(",", 1)[1]
+    if not b64_clean:
+        return {"ok": False, "verdict": "SKIPPED", "summary": "Empty screenshot", "fixes": []}
+
+    valid_envs = {
+        "flower_meadow", "mountain_waterfall", "royal_palace", "moonlit_lake",
+        "rainy_street", "rooftop_city", "campfire_forest", "ancient_temple",
+        "battlefield_fort", "sunrise_meadow",
+    }
+    valid_actions = {
+        "slow_dance", "romantic_embrace", "walk_together", "sit_bench",
+        "solo_look_moon", "kneel_pray", "sword_salute", "dramatic_confront",
+        "hero_stand", "explain_present",
+    }
+    valid_cams = {
+        "orbit_slow", "dolly_in_hero", "low_angle_epic",
+        "over_shoulder", "crane_reveal", "silhouette_wide",
+    }
+    valid_prop_types = {
+        "sword_glow", "war_banner", "shield_emblem", "torch_pillar", "throne_gold",
+        "horse_silhouette", "flower_arch", "glowing_lantern", "floating_lotus",
+        "heart_aura", "star_cluster", "crescent_moon", "crystal_pillar", "boat_wooden",
+    }
+    valid_anims = {"float_spin", "wave", "pulse_beat", "orbit_hero", "rise_up", "sway"}
+
+    compact_scenes = [
+        {
+            "id": sc.get("id", idx),
+            "caption": str(sc.get("caption") or "")[:90],
+            "env": sc.get("env"),
+            "action": sc.get("action"),
+            "camera": sc.get("camera"),
+            "camera_custom": sc.get("camera_custom"),
+            "lighting_color": sc.get("lighting_color"),
+            "sky_top": sc.get("sky_top"),
+            "sky_horizon": sc.get("sky_horizon"),
+            "scene_code": sc.get("scene_code") or [],
+        }
+        for idx, sc in enumerate(sampled_scenes or [])
+    ]
+
+    vision_prompt = (
+        f"You are a Strict 3D Blender/Three.js Visual QA Director ({mode.upper()} mode, Title='{title[:80]}').\n"
+        "Look closely at this rendered 3D contact-sheet screenshot. Each tile is labeled S<id> in the top-left.\n"
+        f"Current scene blueprints:\n{json.dumps(compact_scenes, ensure_ascii=False)}\n\n"
+        "Inspect the ACTUAL RENDERED PIXELS of every tile for:\n"
+        "1. Too dark / underexposed / characters hard to see -> increase light_boost (1.2 to 1.8) & brighten sky/lighting_color.\n"
+        "2. Camera blocked by prop/pillar, too far, or characters cut off -> set camera_custom {start:[x,y,z], end:[x,y,z], lookY:1.25} (x:-4..4, y:0.8..3.5, z:2.2..5.5).\n"
+        "3. Environment or sky colors clash with the caption emotion -> fix env, sky_top, sky_horizon, lighting_color.\n"
+        "4. Props (scene_code) floating weirdly, blocking faces, or missing -> return cleaner scene_code array (1-3 props).\n\n"
+        f"Allowed env: {', '.join(sorted(valid_envs))}\n"
+        f"Allowed action: {', '.join(sorted(valid_actions))}\n"
+        f"Allowed camera: {', '.join(sorted(valid_cams))}\n"
+        f"Allowed scene_code types: {', '.join(sorted(valid_prop_types))}\n"
+        f"Allowed anim: {', '.join(sorted(valid_anims))}\n\n"
+        'Return ONLY valid JSON: {"verdict": "PASS" or "FIXED", "summary": "short 1-line report of what you saw", '
+        '"fixes": [{"id": 0, "reason": "short reason", "env": "...", "action": "...", "camera": "...", '
+        '"camera_custom": {"start":[x,y,z],"end":[x,y,z],"lookY":1.25}, "sky_top": "#hex", "sky_horizon": "#hex", '
+        '"lighting_color": "#hex", "light_boost": 1.35, "scene_code": [{"type":"...","x":0,"y":0,"z":-1.5,"scale":1.0,"color":"#hex","anim":"..."}]}]}\n'
+        "If all tiles look crisp, well-lit, well-framed and emotionally accurate, return verdict='PASS' and fixes=[]."
+    )
+
+    for model in ("gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.0-flash"):
+        try:
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                json={
+                    "contents": [{
+                        "parts": [
+                            {"inline_data": {"mime_type": "image/jpeg", "data": b64_clean}},
+                            {"text": vision_prompt},
+                        ]
+                    }],
+                    "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 8192},
+                },
+                timeout=35,
+            )
+            if r.status_code != 200:
+                print(f"⚠️ [Gemini Vision QA] {model} HTTP {r.status_code}: {r.text[:160]}")
+                continue
+            parsed = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            raw_fixes = parsed.get("fixes") or []
+            clean_fixes = []
+            for fx in raw_fixes:
+                if not isinstance(fx, dict) or "id" not in fx:
+                    continue
+                item: Dict[str, Any] = {"id": int(fx["id"]), "reason": str(fx.get("reason") or "Visual refinement")[:120]}
+                if fx.get("env") in valid_envs:
+                    item["env"] = fx["env"]
+                if fx.get("action") in valid_actions:
+                    item["action"] = fx["action"]
+                if fx.get("camera") in valid_cams:
+                    item["camera"] = fx["camera"]
+                cc = fx.get("camera_custom")
+                if isinstance(cc, dict) and isinstance(cc.get("start"), list) and isinstance(cc.get("end"), list) and len(cc["start"]) == 3 and len(cc["end"]) == 3:
+                    item["camera_custom"] = {
+                        "start": [max(-5.0, min(5.0, float(v))) for v in cc["start"]],
+                        "end": [max(-5.0, min(5.0, float(v))) for v in cc["end"]],
+                        "lookY": max(0.5, min(3.0, float(cc.get("lookY", 1.25)))),
+                    }
+                for ckey in ("sky_top", "sky_horizon", "lighting_color"):
+                    cval = str(fx.get(ckey) or "").strip()
+                    if cval.startswith("#") and len(cval) in (4, 7):
+                        item[ckey] = cval
+                if "light_boost" in fx:
+                    try:
+                        item["light_boost"] = max(0.85, min(2.0, float(fx["light_boost"])))
+                    except Exception:
+                        pass
+                if isinstance(fx.get("scene_code"), list):
+                    sc_list = []
+                    for p in fx["scene_code"][:4]:
+                        if not isinstance(p, dict) or p.get("type") not in valid_prop_types:
+                            continue
+                        sc_list.append({
+                            "type": p["type"],
+                            "x": max(-4.0, min(4.0, float(p.get("x", 0)))),
+                            "y": max(0.0, min(3.8, float(p.get("y", 0)))),
+                            "z": max(-5.0, min(2.0, float(p.get("z", -1.5)))),
+                            "scale": max(0.5, min(2.0, float(p.get("scale", 1.0)))),
+                            "color": str(p.get("color") or "#fbbf24") if str(p.get("color") or "").startswith("#") else "#fbbf24",
+                            "anim": p.get("anim") if p.get("anim") in valid_anims else "float_spin",
+                        })
+                    if sc_list:
+                        item["scene_code"] = sc_list
+                clean_fixes.append(item)
+
+            verdict = "FIXED" if clean_fixes else "PASS"
+            summary = str(parsed.get("summary") or ("All sampled scenes look clean" if not clean_fixes else f"Fixed {len(clean_fixes)} scene(s)"))[:180]
+            print(f"🔍 [Gemini Vision QA] ({model}) Verdict={verdict} | {summary}")
+            return {"ok": True, "model": model, "verdict": verdict, "summary": summary, "fixes": clean_fixes}
+        except Exception as e_vis:
+            print(f"⚠️ [Gemini Vision QA] {model} failed: {e_vis}")
+
+    return {"ok": False, "verdict": "FALLBACK", "summary": "Gemini Vision check unavailable", "fixes": []}
