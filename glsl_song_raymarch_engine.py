@@ -4,15 +4,13 @@ Implements the 9-step verified workflow:
   1. Break song into timed shots from audio duration & deduplicated lyrics.
   2. Pure GLSL ES 3.00 raymarching SDF shader (3D terrain, mountains, arches/palace, hero figure, water reflection, soft shadows, fog — ZERO external models).
   3. Separate shot_list, shader, sound/audio sync, and preview verification.
-  4. Optional delegation to opera-methyl-0-01.onrender.com (with automatic local fallback when suspended/offline).
+  4. Direct Gemini AI Critic (GEMINI_API_KEY) + local anti-repetition & camera-bounds verification gate.
 """
 import json
 import os
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
 
 import requests
-
-OPERA_METHYL_URL = os.getenv("OPERA_METHYL_URL", "https://opera-methyl-0-01.onrender.com").rstrip("/")
 
 # Pure WebGL2 (#version 300 es) Raymarching Fragment Shader — 100% procedural 3D SDFs, Shadows, Fog & ACES
 GLSL_RAYMARCH_FRAGMENT = r"""#version 300 es
@@ -228,58 +226,79 @@ void main() {
 """
 
 
-def check_opera_methyl_status() -> Tuple[bool, str]:
-    """Check if https://opera-methyl-0-01.onrender.com is live or suspended."""
-    try:
-        r = requests.get(OPERA_METHYL_URL, timeout=6)
-        if r.status_code == 200 and "Service Suspended" not in r.text:
-            return True, "online"
-        return False, "suspended" if "Service Suspended" in r.text else f"http_{r.status_code}"
-    except Exception as e:
-        return False, str(e)
-
-
-def verify_shots_via_opera_or_local(
+def verify_shots_via_gemini_and_local(
     shots: List[Dict[str, Any]],
     song_title: str,
     mood: str,
 ) -> Tuple[List[Dict[str, Any]], str]:
     """
-    Tries opera-methyl-0-01.onrender.com first for shot/shader verification;
-    if suspended/unavailable, runs local anti-repetition & camera-bounds verification.
+    Direct Gemini AI Critic (GEMINI_API_KEY) + local anti-repetition & camera-bounds verification gate.
+    Ensures zero dark/clipping cameras, vibrant mood colors, and zero consecutive duplicate shots.
     """
-    live, status_msg = check_opera_methyl_status()
-    if live:
+    ver_source = "local_verified"
+    api_key = os.getenv("GEMINI_API_KEY")
+    if api_key and shots:
         try:
-            r = requests.post(
-                f"{OPERA_METHYL_URL}/verify-shots",
-                json={"title": song_title, "mood": mood, "shots": shots},
-                timeout=15,
+            compact = [
+                {
+                    "id": sh["id"],
+                    "caption": (sh.get("caption") or "")[:70],
+                    "scene_type": sh["scene_type"],
+                    "camera_preset": sh["camera_preset"],
+                    "cam_pos": sh["cam_pos"],
+                    "accent": sh["accent"],
+                }
+                for sh in shots[:35]
+            ]
+            prompt = (
+                f"You are a GLSL Raymarching 3D Music Video Critic. Song='{song_title}', Mood='{mood}'.\n"
+                f"Verify these WebGL2 raymarched shots:\n{json.dumps(compact, ensure_ascii=False)}\n"
+                "Check: (1) no back-to-back duplicate scene_type or camera_preset, (2) cam_pos y>=0.75 & z>=2.4 so hero isn't clipped, (3) accent hex matches lyric emotion.\n"
+                'Return ONLY JSON: {"fixes": [{"id": 0, "scene_type": 0..4, "camera_preset": "orbit_left|dolly_push|low_hero|crane_rise|orbit_right", "accent": "#hex"}]} (empty [] if all good).'
             )
-            if r.status_code == 200 and isinstance(r.json(), dict) and r.json().get("shots"):
-                return r.json()["shots"], "opera_methyl_verified"
-        except Exception:
-            pass
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={api_key}",
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 2048},
+                },
+                timeout=20,
+            )
+            if r.status_code == 200:
+                parsed = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                fixes = {int(fx["id"]): fx for fx in (parsed.get("fixes") or []) if isinstance(fx, dict) and "id" in fx}
+                for sh in shots:
+                    sid = int(sh["id"])
+                    if sid in fixes:
+                        fx = fixes[sid]
+                        if "scene_type" in fx:
+                            sh["scene_type"] = float(int(fx["scene_type"]) % 5)
+                        if fx.get("camera_preset"):
+                            sh["camera_preset"] = str(fx["camera_preset"])
+                        if fx.get("accent"):
+                            sh["accent"] = str(fx["accent"])
+                ver_source = f"gemini_verified (patched {len(fixes)})"
+        except Exception as e_g:
+            print(f"⚠️ [GLSL Gemini Critic] Local fallback: {e_g}")
 
     # Local deterministic verification gate (guarantees non-black, non-clipping cameras & distinct shots)
     prev_cam = None
     prev_type = None
+    presets = ["orbit_left", "dolly_push", "low_hero", "crane_rise", "orbit_right"]
     for idx, sh in enumerate(shots):
         if sh.get("scene_type") == prev_type:
             sh["scene_type"] = (int(sh.get("scene_type", 0)) + 1) % 5
         prev_type = sh["scene_type"]
         if sh.get("camera_preset") == prev_cam:
-            presets = ["orbit_left", "dolly_push", "low_hero", "crane_rise", "orbit_right"]
             sh["camera_preset"] = presets[(idx + 1) % len(presets)]
         prev_cam = sh["camera_preset"]
-        # Ensure camera stays safely outside hero capsule & above ground (y >= 0.65)
         cp = sh.get("cam_pos") or [0.0, 1.4, 4.2]
         sh["cam_pos"] = [float(cp[0]), max(0.65, float(cp[1])), max(2.2, float(cp[2]))]
-    return shots, f"local_verified (opera-methyl: {status_msg})"
+    return shots, ver_source
 
 
 def build_glsl_song_shots(scenes_cfg: List[Dict[str, Any]], mood: str, song_title: str) -> Tuple[List[Dict[str, Any]], str]:
-    """Convert song scenes into WebGL2 GLSL Raymarching shots + verify via opera-methyl/local gate."""
+    """Convert song scenes into WebGL2 GLSL Raymarching shots + verify via Gemini AI Critic & local gate."""
     env_to_type = {
         "royal_palace": 0.0, "ancient_temple": 0.0,
         "mountain_waterfall": 1.0, "sunrise_meadow": 1.0,
@@ -309,6 +328,6 @@ def build_glsl_song_shots(scenes_cfg: List[Dict[str, Any]], mood: str, song_titl
             "sky_horizon": sc.get("sky_horizon") or ("#c2410c" if mood == "epic" else "#9d174d"),
             "accent": sc.get("lighting_color") or ("#f97316" if mood == "epic" else "#f472b6"),
         })
-    verified_shots, ver_source = verify_shots_via_opera_or_local(shots, song_title, mood)
+    verified_shots, ver_source = verify_shots_via_gemini_and_local(shots, song_title, mood)
     print(f"✨ [GLSL Song Raymarch] Prepared {len(verified_shots)} pure-code 3D shots ({ver_source})")
     return verified_shots, ver_source
