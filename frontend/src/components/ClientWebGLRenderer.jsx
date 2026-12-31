@@ -345,6 +345,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         const scenesList = payload.scenes || [];
         const isRomantic = ['romantic', 'sad'].includes(payload.mood);
 
+        const isGlslSong = payload.render_mode === 'glsl_raymarch_webgl2' && Boolean(payload.glsl_fragment);
         const masterCanvas = displayCanvasRef.current;
         if (!masterCanvas) return;
         masterCanvas.width = W;
@@ -357,6 +358,54 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         const glCanvas = document.createElement('canvas');
         glCanvas.width = glW;
         glCanvas.height = glH;
+
+        let gl2 = null;
+        let glslProg = null;
+        let glslUniforms = {};
+        const hexToVec3 = (hex) => {
+          const clean = String(hex || '#13072e').replace('#', '');
+          const n = parseInt(clean.length === 3 ? clean.replace(/(.)/g, '$1$1') : clean, 16) || 0;
+          return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+        };
+
+        if (isGlslSong) {
+          setPhaseLabel('Compiling Pure-Code GLSL 3D Raymarching Shader...');
+          gl2 = glCanvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
+          if (!gl2) throw new Error('WebGL2 is required for GLSL 3D Song rendering');
+          const vsSrc = `#version 300 es\nlayout(location=0) in vec2 aPos;\nout vec2 vUv;\nvoid main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}`;
+          const compileSh = (type, src) => {
+            const sh = gl2.createShader(type);
+            gl2.shaderSource(sh, src);
+            gl2.compileShader(sh);
+            if (!gl2.getShaderParameter(sh, gl2.COMPILE_STATUS)) {
+              throw new Error(`GLSL compile error: ${gl2.getShaderInfoLog(sh)}`);
+            }
+            return sh;
+          };
+          glslProg = gl2.createProgram();
+          gl2.attachShader(glslProg, compileSh(gl2.VERTEX_SHADER, vsSrc));
+          gl2.attachShader(glslProg, compileSh(gl2.FRAGMENT_SHADER, payload.glsl_fragment));
+          gl2.linkProgram(glslProg);
+          if (!gl2.getProgramParameter(glslProg, gl2.LINK_STATUS)) {
+            throw new Error(`GLSL link error: ${gl2.getProgramInfoLog(glslProg)}`);
+          }
+          gl2.useProgram(glslProg);
+          const vbo = gl2.createBuffer();
+          gl2.bindBuffer(gl2.ARRAY_BUFFER, vbo);
+          gl2.bufferData(gl2.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl2.STATIC_DRAW);
+          gl2.enableVertexAttribArray(0);
+          gl2.vertexAttribPointer(0, 2, gl2.FLOAT, false, 0, 0);
+          gl2.viewport(0, 0, glW, glH);
+          for (const uname of ['uTime', 'uResolution', 'uBass', 'uCamPos', 'uCamTarget', 'uSkyTop', 'uSkyHorizon', 'uAccent', 'uSceneType']) {
+            glslUniforms[uname] = gl2.getUniformLocation(glslProg, uname);
+          }
+        }
+
+        let scene, cam, skyMat, envLake, envStreet, envCity, envForest, envFort, envFlowers, envWaterfall, envPalace, ground;
+        let pGeo, pMat, pCount = 260, hero, companion, accentLight, flameMesh, waterfallMist, waterfallStream;
+        let dynamicPropGroup, buildDynamicSceneProps = () => {};
+
+        if (!isGlslSong) {
         renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(1);
         renderer.setSize(glW, glH, false);
@@ -365,14 +414,14 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;
 
-        const scene = new THREE.Scene();
+        scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(isRomantic ? 0x1a0826 : 0x0b101d, 0.020);
         scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 
-        const cam = new THREE.PerspectiveCamera(42, W / H, 0.08, 120);
+        cam = new THREE.PerspectiveCamera(42, W / H, 0.08, 120);
 
         // Sky Dome + Glowing Moon / Sun + Starfield
-        const skyMat = new THREE.MeshBasicMaterial({
+        skyMat = new THREE.MeshBasicMaterial({
           map: buildGradientSkyTex(scenesList[0]?.sky_top || '#13072e', scenesList[0]?.sky_horizon || '#9d174d'),
           side: THREE.BackSide, fog: false,
         });
@@ -386,14 +435,14 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
 
         // Ground (Wet/Reflective Surface for Lake/Rain/Courtyard)
         const groundMat = new THREE.MeshStandardMaterial({ color: 0x1a1d26, roughness: 0.35, metalness: 0.25 });
-        const ground = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), groundMat);
+        ground = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), groundMat);
         ground.rotation.x = -Math.PI / 2;
         ground.receiveShadow = true;
         scene.add(ground);
 
         // === Modular 3D Environment Groups (switched cleanly per Gemini scene!) ===
         // 1. Water Lake + Wooden Pier + Lanterns
-        const envLake = new THREE.Group();
+        envLake = new THREE.Group();
         const water = new THREE.Mesh(
           new THREE.PlaneGeometry(50, 50),
           new THREE.MeshPhysicalMaterial({ color: 0x07192e, roughness: 0.08, metalness: 0.65, clearcoat: 1.0 })
@@ -419,7 +468,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(envLake);
 
         // 2. Rainy Streetlamp + Park Bench (`oUOZ3OZac1I` Aaj Bhi style)
-        const envStreet = new THREE.Group();
+        envStreet = new THREE.Group();
         const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 4.2, 10), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7 }));
         lampPole.position.set(-1.6, 2.1, -0.8);
         const lampHead = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), new THREE.MeshBasicMaterial({ color: 0xffd27d }));
@@ -437,7 +486,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(envStreet);
 
         // 3. Rooftop City Skyline
-        const envCity = new THREE.Group();
+        envCity = new THREE.Group();
         const bMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6, metalness: 0.4 });
         const winMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
         for (let bi = -5; bi <= 5; bi++) {
@@ -455,13 +504,13 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(envCity);
 
         // 4. Campfire Forest (`Amavas` / Romantic bonfire)
-        const envForest = new THREE.Group();
+        envForest = new THREE.Group();
         for (const [tx, tz, sc] of [[-3.5, -2.5, 1.2], [3.5, -2.2, 1.3], [-4.5, 1.5, 1.1], [4.2, 1.8, 1.15]]) {
           const tr = createTreeGroup(0x14532d, 0x3b2314, sc);
           tr.position.set(tx, 0, tz);
           envForest.add(tr);
         }
-        const flameMesh = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.78, 10), new THREE.MeshBasicMaterial({ color: 0xff6b1a }));
+        flameMesh = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.78, 10), new THREE.MeshBasicMaterial({ color: 0xff6b1a }));
         flameMesh.position.set(0, 0.42, 0.8);
         for (let li = 0; li < 5; li++) {
           const log = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.9, 8), new THREE.MeshStandardMaterial({ color: 0x2b180e }));
@@ -473,7 +522,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(envForest);
 
         // 5. Ancient Temple / Fort Battlements (`QHXfx7C4WUE` Shoorveer style)
-        const envFort = new THREE.Group();
+        envFort = new THREE.Group();
         const stoneM = new THREE.MeshStandardMaterial({ color: 0x7c4a36, roughness: 0.88 });
         const goldM = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.85, roughness: 0.25 });
         for (const px of [-2.4, 2.4]) {
@@ -494,7 +543,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(envFort);
 
         // 6. Natural Flower Bushes & Colorful Meadow (`flower_meadow` / `sunrise_meadow`)
-        const envFlowers = new THREE.Group();
+        envFlowers = new THREE.Group();
         const meadowGround = new THREE.Mesh(
           new THREE.PlaneGeometry(60, 60),
           new THREE.MeshStandardMaterial({ color: 0x1e4d2b, roughness: 0.92 })
@@ -524,19 +573,19 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(envFlowers);
 
         // 7. Mountain Waterfall (`mountain_waterfall` — Pahad + Pani ka Jharna + River + Mist)
-        const envWaterfall = new THREE.Group();
+        envWaterfall = new THREE.Group();
         const cliffMat = new THREE.MeshStandardMaterial({ color: 0x3f3a36, roughness: 0.94, flatShading: true });
         for (const [mx, my, mz, mr, mh] of [[-5.5, 4.5, -9, 4.8, 10], [5.2, 4.2, -9.2, 4.6, 9.5], [0, 5.2, -10.5, 5.5, 11.5]]) {
           const peak = new THREE.Mesh(new THREE.ConeGeometry(mr, mh, 7), cliffMat);
           peak.position.set(mx, my, mz);
           envWaterfall.add(peak);
         }
-        const waterfallStream = new THREE.Mesh(
+        waterfallStream = new THREE.Mesh(
           new THREE.PlaneGeometry(2.2, 8.2),
           new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.88, side: THREE.DoubleSide })
         );
         waterfallStream.position.set(0, 4.1, -6.2);
-        const waterfallMist = new THREE.Mesh(
+        waterfallMist = new THREE.Mesh(
           new THREE.SphereGeometry(1.4, 14, 14),
           new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.52 })
         );
@@ -555,7 +604,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(envWaterfall);
 
         // 8. Grand Royal Palace (`royal_palace` — Khubsurat Mahal + Domes + Lotus Pool)
-        const envPalace = new THREE.Group();
+        envPalace = new THREE.Group();
         const marbleM = new THREE.MeshStandardMaterial({ color: 0xf1e6d2, roughness: 0.35 });
         const palaceBody = new THREE.Mesh(new THREE.BoxGeometry(11.5, 4.2, 3.2), marbleM);
         palaceBody.position.set(0, 2.1, -6.5); palaceBody.castShadow = true;
@@ -584,16 +633,16 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(envPalace);
 
         // Weather Particle System (Petals / Rain / Embers)
-        const pCount = 260;
+        pCount = 260;
         const pPos = new Float32Array(pCount * 3);
         for (let i = 0; i < pCount; i++) {
           pPos[i * 3] = (Math.random() - 0.5) * 12;
           pPos[i * 3 + 1] = Math.random() * 5.5 + 0.1;
           pPos[i * 3 + 2] = (Math.random() - 0.5) * 12;
         }
-        const pGeo = new THREE.BufferGeometry();
+        pGeo = new THREE.BufferGeometry();
         pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        const pMat = new THREE.PointsMaterial({ color: 0xf472b6, size: 0.075, transparent: true, opacity: 0.9 });
+        pMat = new THREE.PointsMaterial({ color: 0xf472b6, size: 0.075, transparent: true, opacity: 0.9 });
         const particles = new THREE.Points(pGeo, pMat);
         scene.add(particles);
 
@@ -604,7 +653,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         keyLight.shadow.mapSize.set(512, 512);
         scene.add(keyLight);
 
-        const accentLight = new THREE.PointLight(0xf43f5e, 18, 16, 1.6);
+        accentLight = new THREE.PointLight(0xf43f5e, 18, 16, 1.6);
         accentLight.position.set(-1.4, 2.2, 1.2);
         scene.add(accentLight);
 
@@ -613,11 +662,11 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         scene.add(rimLight);
 
         // Dynamic Gemini Scene-Code Prop Group (rebuilt per lyric line)
-        const dynamicPropGroup = new THREE.Group();
+        dynamicPropGroup = new THREE.Group();
         scene.add(dynamicPropGroup);
         const darkWoodM = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.85 });
 
-        const buildDynamicSceneProps = (sceneCode = []) => {
+        buildDynamicSceneProps = (sceneCode = []) => {
           try {
           while (dynamicPropGroup.children.length > 0) {
             const child = dynamicPropGroup.children[0];
@@ -717,7 +766,6 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         // Load MakeHuman Characters
         setPhaseLabel('Loading 3D Characters & Environments into Your GPU...');
         const baseAssets = `${apiBase || ''}${payload.assets_base_url || '/cb3d-assets'}`;
-        let hero, companion;
         try {
           hero = await loadMakeHumanChar(baseAssets, 'boy', 0xffe4d1, isRomantic ? 0x1e293b : 0x8b261d);
         } catch {
@@ -735,6 +783,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
         }
         if (cancelled) return;
         scene.add(hero.root, companion.root);
+        } // end if (!isGlslSong)
 
         // Audio Setup + Direct CDN / Local / Server Audio Fetch
         setPhaseLabel('Syncing Song/Voice Audio & Starting Live 3D GPU Render...');
@@ -769,9 +818,25 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
 
         // Paint & AI-verify initial 3D Scene 0 frame before captureStream() so video is never black/blank!
         try {
-          cam.position.set(0, 1.55, 3.8);
-          cam.lookAt(0, 1.25, 0.1);
-          renderer.render(scene, cam);
+          if (isGlslSong && gl2 && glslProg) {
+            const sh0 = (payload.shots && payload.shots[0]) || {};
+            const cp0 = sh0.cam_pos || [0.0, 1.35, 4.1];
+            const ct0 = sh0.cam_target || [0.0, 1.15, -0.4];
+            gl2.uniform1f(glslUniforms.uTime, 0.0);
+            gl2.uniform2f(glslUniforms.uResolution, glW, glH);
+            gl2.uniform1f(glslUniforms.uBass, 0.25);
+            gl2.uniform3f(glslUniforms.uCamPos, cp0[0], cp0[1], cp0[2]);
+            gl2.uniform3f(glslUniforms.uCamTarget, ct0[0], ct0[1], ct0[2]);
+            gl2.uniform3fv(glslUniforms.uSkyTop, hexToVec3(sh0.sky_top || '#13072e'));
+            gl2.uniform3fv(glslUniforms.uSkyHorizon, hexToVec3(sh0.sky_horizon || '#9d174d'));
+            gl2.uniform3fv(glslUniforms.uAccent, hexToVec3(sh0.accent || '#f472b6'));
+            gl2.uniform1f(glslUniforms.uSceneType, Number(sh0.scene_type ?? 0));
+            gl2.drawArrays(gl2.TRIANGLE_STRIP, 0, 4);
+          } else {
+            cam.position.set(0, 1.55, 3.8);
+            cam.lookAt(0, 1.25, 0.1);
+            renderer.render(scene, cam);
+          }
           ctx2d.drawImage(glCanvas, 0, 0, W, H);
           const samplePx = ctx2d.getImageData(0, 0, Math.min(64, W), Math.min(64, H)).data;
           let lumaSum = 0;
@@ -855,6 +920,22 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           const segStart = cutArr[beatIdx] || 0;
           const segEnd = cutArr[beatIdx + 1] || totalDur;
           const k = Math.min(1, Math.max(0, (elapsed - segStart) / Math.max(0.1, segEnd - segStart)));
+
+          if (isGlslSong && gl2 && glslProg) {
+            const sh = (payload.shots && payload.shots[beatIdx]) || {};
+            const cp = sh.cam_pos || [0.0, 1.35, 4.0];
+            const ct = sh.cam_target || [0.0, 1.15, -0.4];
+            gl2.uniform1f(glslUniforms.uTime, elapsed);
+            gl2.uniform2f(glslUniforms.uResolution, glW, glH);
+            gl2.uniform1f(glslUniforms.uBass, bass);
+            gl2.uniform3f(glslUniforms.uCamPos, cp[0] + Math.sin(k * 1.4) * 0.45, cp[1], cp[2] - k * 0.35);
+            gl2.uniform3f(glslUniforms.uCamTarget, ct[0], ct[1], ct[2]);
+            gl2.uniform3fv(glslUniforms.uSkyTop, hexToVec3(sh.sky_top || beat.sky_top));
+            gl2.uniform3fv(glslUniforms.uSkyHorizon, hexToVec3(sh.sky_horizon || beat.sky_horizon));
+            gl2.uniform3fv(glslUniforms.uAccent, hexToVec3(sh.accent || beat.lighting_color));
+            gl2.uniform1f(glslUniforms.uSceneType, Number(sh.scene_type ?? (beatIdx % 5)));
+            gl2.drawArrays(gl2.TRIANGLE_STRIP, 0, 4);
+          } else {
 
           const rawEnv = beat.env || 'moonlit_lake';
           const envAlias = {
@@ -1007,6 +1088,7 @@ export default function ClientWebGLRenderer({ payload, apiBase, userId, onComple
           cam.lookAt(lx, ly, lz);
 
           renderer.render(scene, cam);
+          } // end else Three.js path
 
           // Composite smooth 3D WebGL frame + Cinema Letterbox + Lyrics onto master canvas
           ctx2d.drawImage(glCanvas, 0, 0, W, H);
